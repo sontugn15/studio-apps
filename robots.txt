@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sontugn15.github.io/studio-apps/sitemap.xml
