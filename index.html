@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio App — free web tools</title>
+<meta name="description" content="Small, free web tools made every night by Studio App.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0f1424);--card:light-dark(#fff,#18203a);--ink:light-dark(#1b2030,#e8ecf8);--muted:light-dark(#5b6480,#a4aecb);--accent:#2f7de1;--hot:#ff5a36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+header{background:#141a2e;color:#fff;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+header h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800}
+header p{margin:12px 0 0;max-width:60ch;color:#c8d0ea}
+main{max-width:1100px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:14px;padding:20px;color:inherit;text-decoration:none;box-shadow:0 1px 3px #0002;transition:transform .15s}
+a.card:hover{transform:translateY(-2px)}a.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{width:48px;height:48px;border-radius:12px;background:var(--hot);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+.card h2{margin:4px 0 0;font-size:20px}.card p{margin:0;color:var(--muted);font-size:15px}.card small{color:var(--muted);font-size:13px;margin-top:auto}
+.count{color:var(--muted);margin:0 0 16px}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style></head><body>
+<header><h1>Studio App</h1><p>Small, free tools for everyday problems. A new one ships every night. No sign-up, everything runs in your browser.</p></header>
+<main><p class="count" id="count">Loading…</p><div class="grid" id="grid"></div></main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+ list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ document.getElementById('count').textContent=list.length+(list.length===1?' tool':' tools');
+ document.getElementById('grid').innerHTML=list.map(a=>`<a class="card" href="${encodeURIComponent(a.slug)}/"><span class="ic" style="background:hsl(${hue(String(a.slug))} 65% 50%)">${esc(String(a.name).charAt(0))}</span><h2>${esc(a.name)}</h2><p>${esc(a.desc)}</p><small>${esc(a.date)}</small></a>`).join('');
+}).catch(()=>{document.getElementById('count').textContent='Could not load the list. Refresh to try again.'});
+}
+</script>
+</body></html>
