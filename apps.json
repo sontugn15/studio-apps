@@ -1,3 +1,4 @@
 [
-  {"slug":"roomcalc","name":"RoomCalc","desc":"Measure a room once. Get the paint, wallpaper, flooring and baseboard you need to buy, with doors and windows taken off.","date":"2026-11-27"}
+  {"slug": "roomcalc", "name": "RoomCalc", "desc": "Measure a room once. Get the paint, wallpaper, flooring and baseboard you need to buy, with doors and windows taken off.", "date": "2026-11-27"},
+  {"slug": "stair-calculator", "name": "Stair Calculator", "desc": "Enter the floor-to-floor height to get risers, treads, stringer length and cut marks, drawn to scale and checked against IRC, IBC and UK code.", "date": "2026-11-29"}
 ]
