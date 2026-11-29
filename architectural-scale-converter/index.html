@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Architectural Scale Converter – Drawing to Real Size</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free architectural scale converter: turn drawing measurements into real size and back at 1:50, 1/4&quot;=1'-0&quot;, 1&quot;=20' and more. Find a scale or fit a sheet.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/architectural-scale-converter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Architectural Scale Converter – Drawing to Real Size">
+<meta property="og:description" content="Convert scaled drawing measurements to real size and back. Metric, architectural and engineering scales, scale finder, paper fit and print rescale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/architectural-scale-converter/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Architectural Scale Converter","url":"https://sontugn15.github.io/studio-apps/architectural-scale-converter/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Convert measurements on a scaled drawing to real size and back, using metric ratio scales, architectural imperial scales and engineering scales. Includes a scale finder, a paper-fit tool and a print rescale percentage.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert a drawing measurement to real size?","acceptedAnswer":{"@type":"Answer","text":"Multiply the length you measured on the drawing by the scale factor. At 1:50 the factor is 50, so 84 mm on paper is 4,200 mm or 4.2 m in reality. For imperial architectural scales the factor is 12 divided by the inch value: at 1/4\" = 1'-0\" the factor is 48, so 3 inches on paper is 144 inches, or 12 feet."}},
+{"@type":"Question","name":"What does 1/4 inch = 1 foot mean as a ratio?","acceptedAnswer":{"@type":"Answer","text":"A quarter inch on paper stands for 12 inches in reality, so the ratio is 1:48. Other common ones: 1/8\" = 1'-0\" is 1:96, 3/16\" = 1'-0\" is 1:64, 1/2\" = 1'-0\" is 1:24 and 1\" = 1'-0\" is 1:12."}},
+{"@type":"Question","name":"How do I find the scale of a drawing with no scale noted?","acceptedAnswer":{"@type":"Answer","text":"Measure something on the drawing whose real size you know, such as a dimensioned wall or a standard door (about 2,040 mm or 6'-8\" tall). Divide the real length by the measured length, in the same unit. The result is the scale factor; round it to the nearest standard scale."}},
+{"@type":"Question","name":"What percentage do I print at to change scale?","acceptedAnswer":{"@type":"Answer","text":"Divide the old scale factor by the new one and multiply by 100. To turn a 1:100 drawing into 1:50, print at 100 / 50 = 200%. To print an A1 sheet on A3 the scale halves, so a 1:50 drawing becomes 1:100. Moving down one A-size (A1 to A2) is about 71%."}},
+{"@type":"Question","name":"Can I measure a PDF on screen with this?","acceptedAnswer":{"@type":"Answer","text":"Only if you know the zoom is true size or you calibrate it. Screen and print scaling often change the size. Measure a dimensioned line on the same sheet first, put both values into the scale finder, and use the scale it reports instead of the one printed on the title block."}}
+]}
+</script>
+<style>
+/* Layout: cutting mat — main converter card with live scale bar up top, three smaller tool cards below in a wrapping grid, then reference text */
+:root{
+  --bg:#E8EDE9; --card:#FBFCFA; --ink:#14211B; --muted:#56655D; --line:#C6D1CA; --grid:#D9E2DC;
+  --mat:#1E5C47; --mat-ink:#F2F7F3; --accent:#1E6B52; --accent-soft:#D6E8DF; --ruler:#E9C34A; --ruler-ink:#3A2E06;
+  --warn:#9A5B00; --warn-soft:#F5E6C8;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1613; --card:#15201B; --ink:#E1EBE5; --muted:#9AAEA3; --line:#2C3D35; --grid:#1D2A24;
+  --mat:#173F32; --mat-ink:#E4F1EA; --accent:#6CC6A1; --accent-soft:#1E3A2F; --ruler:#E2BD45; --ruler-ink:#2A2104;
+  --warn:#EAB35C; --warn-soft:#3A2B12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1613; --card:#15201B; --ink:#E1EBE5; --muted:#9AAEA3; --line:#2C3D35; --grid:#1D2A24;
+  --mat:#173F32; --mat-ink:#E4F1EA; --accent:#6CC6A1; --accent-soft:#1E3A2F; --ruler:#E2BD45; --ruler-ink:#2A2104;
+  --warn:#EAB35C; --warn-soft:#3A2B12; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.wrap>*{min-width:0}
+h1{font:800 clamp(28px,4.6vw,42px)/1.05 var(--f-display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);max-width:64ch}
+h2{font:700 20px/1.2 var(--f-display);margin:0 0 10px;text-wrap:balance}
+h3{font:700 16px/1.25 var(--f-display);margin:18px 0 4px}
+.label{font:600 12px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* main converter on the mat */
+.mat{background:var(--mat);color:var(--mat-ink);border-radius:14px;padding:20px;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:20px 20px;display:grid;gap:16px}
+.mat .label{color:var(--mat-ink);opacity:.8}
+.mat .result .label{color:var(--muted);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row>*{min-width:0}
+.f{display:grid;gap:4px}
+.f.grow{flex:1 1 220px}
+select,input[type=text],input[type=number]{font:500 17px/1.2 var(--f-mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+select{font-family:var(--f-body);font-weight:600;font-size:16px}
+.mat select,.mat input{border-color:transparent}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ruler);outline-offset:2px}
+.seg{display:inline-flex;border-radius:8px;overflow:hidden;background:rgba(0,0,0,.22)}
+.seg button{font:600 15px var(--f-body);border:0;background:transparent;color:var(--mat-ink);padding:10px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ruler);color:var(--ruler-ink)}
+.swap{font:600 15px var(--f-body);border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--mat-ink);border-radius:8px;padding:10px 12px;cursor:pointer}
+.custom{display:flex;gap:8px;align-items:center}
+.custom input{width:110px}
+.result{background:var(--card);color:var(--ink);border-radius:10px;padding:16px;display:grid;gap:10px}
+.big{font:700 clamp(28px,6vw,44px)/1.05 var(--f-mono);letter-spacing:-.02em;overflow-wrap:anywhere}
+.alts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px var(--f-mono);background:var(--accent-soft);color:var(--ink);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.sub{color:var(--muted);font-size:15px}
+.copy{justify-self:start;font:600 14px var(--f-body);border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:8px;padding:6px 12px;cursor:pointer}
+.barbox{overflow-x:auto}
+.barbox svg{display:block;max-width:100%;height:auto}
+/* secondary tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.card p.hint{margin:0;color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+.out{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:4px}
+.out strong{font:700 22px/1.2 var(--f-mono)}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:14px}
+/* reference */
+.ref{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font:600 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td{font:400 15px var(--f-mono)}
+.prose{max-width:70ch}
+.prose p,.prose li{color:var(--ink)}
+.prose code{font:14px var(--f-mono);background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+details{border-top:1px solid var(--grid);padding:10px 0}
+summary{font:600 17px var(--f-display);cursor:pointer}
+details p{margin:8px 0 0}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.related a span{display:block;color:var(--muted);font-size:14px}
+.related a:hover{border-color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-top:10px}
+footer a{color:var(--accent)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--card)!important;text-decoration:none;font-weight:600}
+@media (max-width:520px){.mat{padding:14px}.seg button{padding:9px 10px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Architectural Scale Converter</h1>
+    <p class="lede">Turn a length measured on a scaled drawing into real size, or a real size into what to draw. Works with metric ratios like 1:50, architectural scales like 1/4" = 1'-0" and engineering scales like 1" = 20'.</p>
+  </header>
+
+  <section class="mat" aria-label="Scale converter">
+    <div class="row">
+      <div class="f grow">
+        <label class="label" for="scale">Drawing scale</label>
+        <select id="scale"></select>
+      </div>
+      <div class="f" id="customBox" hidden>
+        <label class="label" for="customK">Custom 1 :</label>
+        <div class="custom"><input id="customK" type="number" min="0.0001" step="any" value="75" inputmode="decimal"></div>
+      </div>
+      <div class="f">
+        <span class="label" id="dirLbl">Direction</span>
+        <div class="seg" role="group" aria-labelledby="dirLbl">
+          <button type="button" id="dirD2R" aria-pressed="true">Drawing → Real</button>
+          <button type="button" id="dirR2D" aria-pressed="false">Real → Drawing</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="f grow">
+        <label class="label" for="val" id="valLbl">Measured on drawing</label>
+        <input id="val" type="text" value="84" inputmode="text" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="f" style="width:150px">
+        <label class="label" for="inUnit">Unit</label>
+        <select id="inUnit"></select>
+      </div>
+      <div class="f" style="width:150px">
+        <label class="label" for="outUnit">Show result in</label>
+        <select id="outUnit"></select>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="label" id="resLbl">Real size</div>
+      <div class="big" id="big">4.2 m</div>
+      <div class="alts" id="alts"></div>
+      <div class="sub" id="ratioLine"></div>
+      <button type="button" class="copy" id="copyBtn">Copy result</button>
+      <div class="barbox" id="barbox" aria-label="Scale bar for the selected scale"></div>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="More scale tools">
+    <div class="card" id="finder">
+      <h2>Find the scale</h2>
+      <p class="hint">Measure a dimensioned line on the drawing and enter its real length.</p>
+      <div class="f"><label class="label" for="fd">Measured on drawing</label>
+        <div class="pair"><input id="fd" type="text" value="38" inputmode="text"><select id="fdU"></select></div></div>
+      <div class="f"><label class="label" for="fr">Real length</label>
+        <div class="pair"><input id="fr" type="text" value="3.8" inputmode="text"><select id="frU"></select></div></div>
+      <div class="out" aria-live="polite"><span class="label">Scale</span><strong id="fOut">1:100</strong><span class="sub" id="fNear"></span></div>
+    </div>
+
+    <div class="card" id="fitter">
+      <h2>Fit to paper</h2>
+      <p class="hint">The largest standard scale that fits your plan on a sheet, margins included.</p>
+      <div class="f"><label class="label" for="pw">Plan width × depth (real)</label>
+        <div class="pair"><input id="pw" type="text" value="18.5" inputmode="text"><select id="pU"></select></div>
+        <input id="ph" type="text" value="12" inputmode="text" aria-label="Plan depth"></div>
+      <div class="row">
+        <div class="f grow"><label class="label" for="paper">Sheet</label><select id="paper"></select></div>
+        <div class="f" style="width:120px"><label class="label" for="margin">Margin (mm)</label><input id="margin" type="number" value="15" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label class="label" for="fam">Scale family</label><select id="fam"><option value="metric">Metric (1:n)</option><option value="arch">Architectural (in = 1 ft)</option><option value="eng">Engineering (1 in = n ft)</option></select></div>
+      <div class="out" aria-live="polite"><span class="label">Largest scale that fits</span><strong id="pOut">1:100</strong><span class="sub" id="pNote"></span></div>
+    </div>
+
+    <div class="card" id="rescaler">
+      <h2>Change scale when printing</h2>
+      <p class="hint">The print zoom that turns one scale into another.</p>
+      <div class="f"><label class="label" for="rFrom">Drawing is at</label><select id="rFrom"></select></div>
+      <div class="f"><label class="label" for="rTo">I want it at</label><select id="rTo"></select></div>
+      <div class="out" aria-live="polite"><span class="label">Print at</span><strong id="rOut">200%</strong><span class="sub" id="rNote"></span></div>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2 id="tblTitle">Quick reference at 1:50</h2>
+    <div class="tablewrap"><table id="tbl"><thead><tr><th>On drawing</th><th>Real size</th><th>Real size</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="ref prose">
+    <h2>How to use</h2>
+    <ol>
+      <li>Pick the scale printed in the title block or under the drawing title. Choose <em>Custom</em> for anything else.</li>
+      <li>Choose <em>Drawing → Real</em> to read a plan, or <em>Real → Drawing</em> to work out what to draw.</li>
+      <li>Type the length. Feet and inches accept forms like <code>12' 6 1/2"</code>, <code>12'6</code> or <code>12-6</code>.</li>
+      <li>The result appears in your chosen unit, with the other units listed below it. The scale bar shows what one bar length is worth at this scale.</li>
+    </ol>
+    <h2>How scale conversion works</h2>
+    <p>Every scale reduces to a single factor <em>k</em>: how many units of real length one unit on paper stands for. Real size = drawing length × <em>k</em>, and drawing length = real size ÷ <em>k</em>, as long as both sides use the same unit.</p>
+    <p>For a metric ratio the factor is the second number: 1:50 means <em>k</em> = 50. For an architectural scale written as <em>a</em>" = 1'-0", the factor is 12 ÷ <em>a</em>, because one foot is 12 inches. So 1/4" = 1'-0" gives 12 ÷ 0.25 = 48. An engineering scale written as 1" = <em>n</em>' gives <em>k</em> = 12 × <em>n</em>, so 1" = 20' is 1:240.</p>
+    <p>To change scale on a printer, the zoom is old <em>k</em> ÷ new <em>k</em>. Going from 1:100 to 1:50 is 100 ÷ 50 = 200%. ISO A-sizes step by √2, so each size down (A1 to A2) is about 71% and two sizes down (A1 to A3) is exactly 50%, which turns 1:50 into 1:100.</p>
+    <h2>Frequently asked questions</h2>
+    <details open><summary>How do I convert a drawing measurement to real size?</summary><p>Multiply the length you measured on the drawing by the scale factor. At 1:50 the factor is 50, so 84 mm on paper is 4,200 mm or 4.2 m. At 1/4" = 1'-0" the factor is 48, so 3 inches on paper is 144 inches, or 12 feet.</p></details>
+    <details><summary>What does 1/4 inch = 1 foot mean as a ratio?</summary><p>A quarter inch on paper stands for 12 inches in reality, so the ratio is 1:48. Other common ones: 1/8" = 1'-0" is 1:96, 3/16" = 1'-0" is 1:64, 1/2" = 1'-0" is 1:24 and 1" = 1'-0" is 1:12.</p></details>
+    <details><summary>How do I find the scale of a drawing with no scale noted?</summary><p>Measure something whose real size you know, such as a dimensioned wall or a standard door (about 2,040 mm or 6'-8" tall). Put both lengths into <em>Find the scale</em>. It divides real by measured and shows the nearest standard scales.</p></details>
+    <details><summary>What percentage do I print at to change scale?</summary><p>Divide the old scale factor by the new one. To turn 1:100 into 1:50, print at 200%. Printing an A1 sheet on A3 halves the scale, so 1:50 becomes 1:100.</p></details>
+    <details><summary>Can I measure a PDF on screen with this?</summary><p>Only if you calibrate it. Screen zoom and "fit to page" printing change sizes without telling you. Measure a dimensioned line on the same sheet first, use <em>Find the scale</em>, and use the scale it reports instead of the one in the title block.</p></details>
+    <details><summary>Which scale should I use for a floor plan?</summary><p>Houses are usually drawn at 1:50 or 1:100 in metric, or 1/4" = 1'-0" (1:48) in the US. Site plans go to 1:200 to 1:500, or 1" = 20' to 1" = 50'. Details are drawn at 1:5 to 1:20, or 1 1/2" to 3" = 1'-0". <em>Fit to paper</em> picks the largest one that fits your sheet.</p></details>
+  </section>
+
+  <section>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringer layout with code checks</span></a>
+      <a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+    </div>
+  </section>
+
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Always check printed scale against a dimensioned line before you rely on it.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // units in mm
+  var U = {mm:1, cm:10, m:1000, in:25.4, ft:304.8, ftin:304.8};
+  var UNIT_OPTS = [["mm","mm"],["cm","cm"],["m","m"],["in","inches"],["ft","feet (decimal)"],["ftin","ft & in"]];
+  var FR = ["1/32","1/16","3/32","1/8","3/16","1/4","3/8","1/2","3/4","1","1 1/2","3"];
+  var FRV = [1/32,1/16,3/32,1/8,3/16,1/4,3/8,1/2,3/4,1,1.5,3];
+  var SCALES = [];
+  [1,2,5,10,20,25,50,100,200,250,500,1000,1250,2500,5000].forEach(function(n){SCALES.push({id:"m"+n,fam:"metric",label:"1:"+n,k:n});});
+  FR.forEach(function(f,i){var k=12/FRV[i];SCALES.push({id:"a"+i,fam:"arch",label:f+"\" = 1'-0\"",k:k,sub:"1:"+fmtNum(k)});});
+  [10,20,30,40,50,60,100,200].forEach(function(n){SCALES.push({id:"e"+n,fam:"eng",label:"1\" = "+n+"'",k:12*n,sub:"1:"+(12*n)});});
+  var FAMNAME = {metric:"Metric",arch:"Architectural",eng:"Engineering"};
+  var PAPERS = [["A0",841,1189],["A1",594,841],["A2",420,594],["A3",297,420],["A4",210,297],
+    ["ARCH E 36×48\"",914.4,1219.2],["ARCH D 24×36\"",609.6,914.4],["ARCH C 18×24\"",457.2,609.6],["ARCH B 12×18\"",304.8,457.2],["ARCH A 9×12\"",228.6,304.8],
+    ["ANSI D 22×34\"",558.8,863.6],["ANSI B 11×17\"",279.4,431.8],["ANSI A 8.5×11\"",215.9,279.4]];
+
+  function $(id){return document.getElementById(id);}
+  function fmtNum(x,d){
+    if(!isFinite(x)) return "–";
+    if(d===undefined){ d = Math.abs(x)>=100?1:Math.abs(x)>=10?2:3; }
+    var s = x.toFixed(d);
+    if(s.indexOf(".")>=0) s = s.replace(/0+$/,"").replace(/\.$/,"");
+    var p = s.split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+    return p.join(".");
+  }
+  function gcd(a,b){return b?gcd(b,a%b):a;}
+  // feet-inches with fraction to 1/16
+  function fmtFtIn(mm){
+    var neg = mm<0; var t = Math.round(Math.abs(mm)/25.4*16); // sixteenths
+    var ft = Math.floor(t/192), rem = t-ft*192, inch = Math.floor(rem/16), six = rem-inch*16;
+    var fr = "";
+    if(six){var g=gcd(six,16); fr=" "+(six/g)+"/"+(16/g);}
+    var s = (ft? ft+"' ":"")+inch+fr+"\"";
+    if(!ft && !inch && fr) s = fr.trim()+"\"";
+    return (neg?"−":"")+s;
+  }
+  function fmtIn(mm){
+    var t = Math.round(Math.abs(mm)/25.4*16), inch=Math.floor(t/16), six=t-inch*16, fr="";
+    if(six){var g=gcd(six,16); fr=(inch?" ":"")+(six/g)+"/"+(16/g);}
+    return (inch||!six?inch:"")+fr+"\"";
+  }
+  function fmtUnit(mm,u){
+    if(u==="ftin") return fmtFtIn(mm);
+    var v = mm/U[u];
+    var d = u==="mm"?(Math.abs(v)<10?2:Math.abs(v)<1000?1:0):u==="m"?(Math.abs(v)<1?4:3):u==="cm"?2:u==="in"?3:3;
+    return fmtNum(v,d)+" "+(u==="in"?"in":u==="ft"?"ft":u);
+  }
+  // parse number with optional fraction e.g. "6 1/2", "1/4", "3.5"
+  function parseNum(s){
+    s = s.trim(); if(!s) return NaN;
+    var m = s.match(/^(\d+(?:\.\d+)?)\s+(\d+)\/(\d+)$/); if(m) return +m[1] + (+m[2])/(+m[3]);
+    m = s.match(/^(\d+)\/(\d+)$/); if(m) return (+m[1])/(+m[2]);
+    m = s.match(/^\d*\.?\d+$/); if(m) return +s;
+    return NaN;
+  }
+  // parse a length string in unit u -> mm
+  function parseLen(str,u){
+    var s = String(str).replace(/,/g,"").replace(/[″“”]/g,'"').replace(/[′‘’]/g,"'").trim();
+    if(!s) return NaN;
+    if(u==="ftin"){
+      var m = s.match(/^(\d+(?:\.\d+)?)\s*'\s*-?\s*(.*?)\s*"?\s*$/);
+      if(m){ var inch = m[2]===""?0:parseNum(m[2]); return isNaN(inch)?NaN:(+m[1]*12+inch)*25.4; }
+      m = s.match(/^(.*?)\s*"$/); if(m){ var iv=parseNum(m[1]); return isNaN(iv)?NaN:iv*25.4; }
+      m = s.match(/^(\d+)\s*-\s*(.+)$/); if(m){ var i2=parseNum(m[2]); return isNaN(i2)?NaN:(+m[1]*12+i2)*25.4; }
+      m = s.match(/^(\d+)\s+(\d+(?:\.\d+)?(?:\s+\d+\/\d+)?)$/);
+      if(m){ var i3=parseNum(m[2]); return isNaN(i3)?NaN:(+m[1]*12+i3)*25.4; }
+      var f = parseNum(s); return isNaN(f)?NaN:f*304.8;
+    }
+    var n = parseNum(s.replace(/\s*(mm|cm|m|in|ft|"|')$/,""));
+    return isNaN(n)?NaN:n*U[u];
+  }
+  function fillUnits(sel,def){ sel.innerHTML = UNIT_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===def?" selected":"")+'>'+o[1]+'</option>';}).join(""); }
+  function fillScales(sel,def,withCustom){
+    var html=""; ["metric","arch","eng"].forEach(function(f){
+      html += '<optgroup label="'+FAMNAME[f]+'">';
+      SCALES.forEach(function(s){ if(s.fam===f) html += '<option value="'+s.id+'"'+(s.id===def?" selected":"")+'>'+s.label+(s.sub?"  ("+s.sub+")":"")+'</option>'; });
+      html += '</optgroup>';
+    });
+    if(withCustom) html += '<optgroup label="Other"><option value="custom">Custom 1:n</option></optgroup>';
+    sel.innerHTML = html;
+  }
+  function byId(id){ for(var i=0;i<SCALES.length;i++) if(SCALES[i].id===id) return SCALES[i]; return null; }
+
+  // ---------- main converter ----------
+  var dir = "d2r";
+  fillScales($("scale"),"m50",true); fillUnits($("inUnit"),"mm"); fillUnits($("outUnit"),"m");
+  function curScale(){
+    var v = $("scale").value;
+    if(v==="custom"){ var k=parseFloat($("customK").value); return {id:"custom",fam:"metric",label:"1:"+fmtNum(k),k:k}; }
+    return byId(v);
+  }
+  var lastCopy = "";
+  function update(){
+    var sc = curScale(); $("customBox").hidden = $("scale").value!=="custom";
+    var inU=$("inUnit").value, outU=$("outUnit").value;
+    var mm = parseLen($("val").value,inU);
+    $("valLbl").textContent = dir==="d2r"?"Measured on drawing":"Real size";
+    $("resLbl").textContent = dir==="d2r"?"Real size":"Draw it at";
+    var big=$("big"), alts=$("alts");
+    if(!sc || !(sc.k>0)){ big.textContent="Enter a scale above 0"; alts.innerHTML=""; $("ratioLine").textContent=""; return; }
+    if(isNaN(mm)){ big.textContent="Check the length"; alts.innerHTML='<span class="chip">Try 84, 3 1/2 or 12\' 6"</span>'; $("ratioLine").textContent=""; drawBar(sc); return; }
+    var res = dir==="d2r"? mm*sc.k : mm/sc.k;
+    big.textContent = fmtUnit(res,outU);
+    lastCopy = big.textContent;
+    var others = ["mm","m","in","ftin"].filter(function(u){return u!==outU;});
+    if(outU==="m") others = ["mm","cm","ftin","in"];
+    alts.innerHTML = others.map(function(u){return '<span class="chip">'+fmtUnit(res,u)+'</span>';}).join("");
+    $("ratioLine").textContent = sc.label+" means 1 unit on paper = "+fmtNum(sc.k)+" units in reality"+(sc.fam==="arch"?" (1:"+fmtNum(sc.k)+")":"")+". "+
+      (dir==="d2r"? fmtUnit(mm,inU)+" × "+fmtNum(sc.k)+" = "+fmtUnit(res,outU) : fmtUnit(mm,inU)+" ÷ "+fmtNum(sc.k)+" = "+fmtUnit(res,outU))+".";
+    drawBar(sc); table(sc);
+  }
+  function nice(x){ var p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p; }
+  function drawBar(sc){
+    // bar covers ~100 mm of paper (or 4 in). Choose a nice real length.
+    var metric = sc.fam==="metric";
+    var paperMax = metric?100:101.6; // mm on paper
+    var realMax = paperMax*sc.k; // mm real
+    var unit, uLen, label;
+    if(metric){ if(realMax>=2000){unit="m";uLen=1000;} else if(realMax>=50){unit="mm";uLen=1;} else {unit="mm";uLen=1;} }
+    else { if(realMax>=304.8*2){unit="ft";uLen=304.8;} else {unit="in";uLen=25.4;} }
+    var seg = nice(realMax/uLen/5); var nSeg = Math.max(1,Math.floor(realMax/uLen/seg)); if(nSeg>5) nSeg=5;
+    var totalReal = seg*nSeg*uLen, totalPaper = totalReal/sc.k; // mm
+    var W=440, pad=26, px = (W-2*pad)/totalPaper;
+    var h = '<svg viewBox="0 0 '+W+' 78" width="'+W+'" role="img" aria-label="Scale bar: '+fmtNum(seg*nSeg)+' '+unit+' at '+sc.label+'">';
+    for(var i=0;i<nSeg;i++){
+      var x = pad+i*seg*uLen/sc.k*px, w = seg*uLen/sc.k*px;
+      h += '<rect x="'+x.toFixed(1)+'" y="22" width="'+w.toFixed(1)+'" height="12" fill="'+(i%2?'var(--card)':'var(--ink)')+'" stroke="var(--ink)" stroke-width="1"/>';
+      h += '<text x="'+x.toFixed(1)+'" y="16" font-size="14" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace">'+fmtNum(seg*i)+'</text>';
+    }
+    var xe = pad+totalPaper*px;
+    h += '<text x="'+xe.toFixed(1)+'" y="16" font-size="14" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono, monospace">'+fmtNum(seg*nSeg)+' '+unit+'</text>';
+    h += '<text x="'+pad+'" y="56" font-size="14" fill="var(--muted)" font-family="Source Sans 3, sans-serif">Scale bar '+sc.label+' · full bar is '+fmtUnit(totalPaper,metric?"mm":"in")+' on paper</text>';
+    h += '</svg>';
+    $("barbox").innerHTML = h;
+  }
+  function table(sc){
+    $("tblTitle").textContent = "Quick reference at "+sc.label;
+    var metric = sc.fam==="metric", rows;
+    if(metric) rows=[1,5,10,20,50,100,200].map(function(v){return [v, v+" mm"];});
+    else rows=[[25.4/16,'1/16"'],[25.4/8,'1/8"'],[25.4/4,'1/4"'],[25.4/2,'1/2"'],[25.4,'1"'],[25.4*2,'2"'],[25.4*6,'6"'],[25.4*12,'12"']];
+    $("tbl").querySelector("tbody").innerHTML = rows.map(function(r){
+      var real=r[0]*sc.k;
+      return '<tr><td>'+r[1]+'</td><td>'+(metric?fmtUnit(real,real>=1000?"m":"mm"):fmtFtIn(real))+'</td><td>'+(metric?fmtFtIn(real):fmtUnit(real,real>=1000?"m":"mm"))+'</td></tr>';
+    }).join("");
+  }
+  function setDir(d){
+    if(d===dir) return;
+    // carry the current result over as the new input
+    var sc=curScale(), inU=$("inUnit").value, outU=$("outUnit").value, mm=parseLen($("val").value,inU);
+    dir=d; $("dirD2R").setAttribute("aria-pressed",d==="d2r"); $("dirR2D").setAttribute("aria-pressed",d==="r2d");
+    if(sc && sc.k>0 && !isNaN(mm)){
+      var res = d==="r2d"? mm*sc.k : mm/sc.k; // previous result
+      $("inUnit").value=outU; $("outUnit").value=inU;
+      $("val").value = outU==="ftin"? fmtFtIn(res).replace("−","-") : String(+(res/U[outU]).toFixed(4));
+    }
+    update();
+  }
+  $("dirD2R").addEventListener("click",function(){setDir("d2r");});
+  $("dirR2D").addEventListener("click",function(){setDir("r2d");});
+  ["scale","inUnit","outUnit"].forEach(function(id){$(id).addEventListener("change",update);});
+  ["val","customK"].forEach(function(id){$(id).addEventListener("input",update);});
+  $("scale").addEventListener("change",function(){
+    // sensible default units by family
+    var sc=curScale(); if(!sc) return;
+    var metricIn = ["mm","cm","m"].indexOf($("inUnit").value)>=0;
+    if(sc.fam!=="metric" && metricIn && dir==="d2r"){ $("inUnit").value="in"; $("outUnit").value="ftin"; $("val").value="3"; update(); }
+    if(sc.fam==="metric" && !metricIn && dir==="d2r"){ $("inUnit").value="mm"; $("outUnit").value="m"; $("val").value="84"; update(); }
+  });
+  $("copyBtn").addEventListener("click",function(){
+    var b=this, txt=lastCopy;
+    function done(m){b.textContent=m; setTimeout(function(){b.textContent="Copy result";},1400);}
+    try{ navigator.clipboard.writeText(txt).then(function(){done("Copied");},function(){sel();}); }catch(e){ sel(); }
+    function sel(){ var r=document.createRange(); r.selectNodeContents($("big")); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); done("Selected, press Ctrl+C"); }
+  });
+
+  // ---------- scale finder ----------
+  fillUnits($("fdU"),"mm"); fillUnits($("frU"),"m");
+  function finder(){
+    var d=parseLen($("fd").value,$("fdU").value), r=parseLen($("fr").value,$("frU").value);
+    if(!(d>0)||!(r>0)){ $("fOut").textContent="–"; $("fNear").textContent="Enter both lengths above 0."; return; }
+    var k=r/d;
+    $("fOut").textContent = k>=1? "1:"+fmtNum(k,k<10?2:k<100?1:0) : fmtNum(1/k,2)+":1";
+    var parts=[];
+    ["metric","arch","eng"].forEach(function(f){
+      var best=null; SCALES.forEach(function(s){ if(s.fam!==f) return; var e=Math.abs(Math.log(s.k/k)); if(!best||e<best.e) best={s:s,e:e}; });
+      var pct=(best.s.k/k-1)*100;
+      parts.push(FAMNAME[f]+": "+best.s.label+(Math.abs(pct)<0.5?" (exact)":" ("+(pct>0?"+":"")+fmtNum(pct,1)+"%)"));
+    });
+    $("fNear").textContent = "Nearest standard · "+parts.join(" · ");
+  }
+  ["fd","fr"].forEach(function(id){$(id).addEventListener("input",finder);});
+  ["fdU","frU"].forEach(function(id){$(id).addEventListener("change",finder);});
+
+  // ---------- paper fit ----------
+  fillUnits($("pU"),"m");
+  $("paper").innerHTML = PAPERS.map(function(p,i){return '<option value="'+i+'"'+(i===3?" selected":"")+'>'+p[0]+'</option>';}).join("");
+  function fitter(){
+    var u=$("pU").value, W=parseLen($("pw").value,u), H=parseLen($("ph").value,u), p=PAPERS[+$("paper").value], m=parseFloat($("margin").value)||0, fam=$("fam").value;
+    var aw=p[1]-2*m, ah=p[2]-2*m;
+    if(!(W>0)||!(H>0)){ $("pOut").textContent="–"; $("pNote").textContent="Enter the plan width and depth."; return; }
+    if(aw<=0||ah<=0){ $("pOut").textContent="–"; $("pNote").textContent="The margin is larger than the sheet."; return; }
+    // try both orientations, take the smaller required k
+    var kA=Math.max(W/aw,H/ah), kB=Math.max(W/ah,H/aw), kmin=Math.min(kA,kB), land = kB<kA;
+    var list=SCALES.filter(function(s){return s.fam===fam;}).sort(function(a,b){return a.k-b.k;});
+    var pick=null; for(var i=0;i<list.length;i++){ if(list[i].k>=kmin-1e-9){pick=list[i];break;} }
+    if(!pick){ $("pOut").textContent="Too large"; $("pNote").textContent="Even "+list[list.length-1].label+" does not fit. Use a bigger sheet or another scale family."; return; }
+    var dw=W/pick.k, dh=H/pick.k, sw=land?p[2]:p[1], sh=land?p[1]:p[2];
+    var fill=Math.round(dw*dh/((sw-2*m)*(sh-2*m))*100);
+    $("pOut").textContent = pick.label+(pick.sub?" ("+pick.sub+")":"");
+    $("pNote").textContent = "Drawn size "+fmtNum(dw,0)+" × "+fmtNum(dh,0)+" mm on "+p[0]+" "+(sw>sh?"landscape":"portrait")+" ("+fmtNum(sw,0)+" × "+fmtNum(sh,0)+" mm), about "+fill+"% of the printable area. Exact fit would be 1:"+fmtNum(kmin,0)+".";
+  }
+  ["pw","ph","margin"].forEach(function(id){$(id).addEventListener("input",fitter);});
+  ["pU","paper","fam"].forEach(function(id){$(id).addEventListener("change",fitter);});
+
+  // ---------- rescale ----------
+  fillScales($("rFrom"),"m100",false); fillScales($("rTo"),"m50",false);
+  function rescale(){
+    var a=byId($("rFrom").value), b=byId($("rTo").value), pct=a.k/b.k*100;
+    $("rOut").textContent = fmtNum(pct,pct<10?2:1)+"%";
+    var note = pct>100? "The drawing gets bigger. Check it still fits your sheet." : pct<100? "The drawing gets smaller." : "No change.";
+    if(Math.abs(pct-50)<0.5) note += " Same as printing an A1 sheet on A3.";
+    if(Math.abs(pct-70.7)<0.6) note += " Same as dropping one A-size (A1 to A2).";
+    if(Math.abs(pct-141.4)<0.6) note += " Same as going up one A-size (A2 to A1).";
+    $("rNote").textContent = note;
+  }
+  ["rFrom","rTo"].forEach(function(id){$(id).addEventListener("change",rescale);});
+
+  update(); finder(); fitter(); rescale();
+  window.__scale = {parseLen:parseLen, fmtFtIn:fmtFtIn};
+})();
+</script>
+</body></html>
