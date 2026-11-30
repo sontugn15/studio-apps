@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Perspective Grid Generator – 1, 2 &amp; 3 Point, Printable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free perspective grid generator: drag vanishing points, set the horizon, overlay a photo and download a printable 1, 2 or 3 point grid as PNG, SVG or PDF.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/perspective-grid-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perspective Grid Generator – 1, 2 &amp; 3 Point, Printable">
+<meta property="og:description" content="Drag vanishing points on or off the page, colour each set of lines, lay a grid over your photo and print it at true paper size.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/perspective-grid-generator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Perspective Grid Generator","url":"https://sontugn15.github.io/studio-apps/perspective-grid-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Make printable one, two and three point perspective grids. Drag vanishing points anywhere, including off the sheet, colour each set of lines, overlay a photo, and export PNG, SVG or a print-ready page.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where should I put the vanishing points in two point perspective?","acceptedAnswer":{"@type":"Answer","text":"On the horizon line, and usually off the paper. If the two points sit closer together than the width of the sheet, boxes near the edges look stretched. Spreading them about one and a half to two page widths apart gives a natural, relaxed view."}},
+{"@type":"Question","name":"What does the horizon line height change?","acceptedAnswer":{"@type":"Answer","text":"The horizon is the viewer's eye level. A horizon low on the page makes objects tower over you, like standing on the street. A high horizon looks down on things, like a view from a balcony. For a standing person drawn at life scale the horizon passes through every head at roughly the same height."}},
+{"@type":"Question","name":"When should I use one, two or three point perspective?","acceptedAnswer":{"@type":"Answer","text":"One point suits views straight down a corridor, road or room, where one face is parallel to you. Two point suits a building corner or an object seen at an angle. Three point adds a vertical vanishing point for tall buildings seen from below or cities seen from above."}},
+{"@type":"Question","name":"How do I print the grid at the right size?","acceptedAnswer":{"@type":"Answer","text":"Pick the paper size and orientation, then press Print. The page is set to that exact size with no margin. In the print dialog choose Actual size or 100% scale rather than Fit to page. Save as PDF from the same dialog if you want a file."}},
+{"@type":"Question","name":"Can I check the perspective of a photo or drawing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Load the image as an underlay, switch the paper to match the image, then drag the vanishing points until the rays follow two parallel edges in the picture. The image stays on your device; nothing is uploaded."}}
+]}
+</script>
+<style>
+/* VOICE work tool for illustrators and architects
+   IDEA a sheet of tracing paper taped to a dark drafting board, the vanishing points pinned to the board beyond the sheet
+   PICTURE the live grid, large, with draggable vanishing points shown outside the paper
+   COLOUR white paper, deep board blue #17324D, ink #15202B, ray colours non-photo blue / vermilion / green
+   TYPE Archivo + Source Sans 3
+   LAYOUT laptop: board left (fills), control panel right 330px; phone: title, board, controls */
+:root{
+  --bg:#F4F6F8; --card:#FFFFFF; --ink:#15202B; --muted:#5A6672; --line:#D3DAE1;
+  --board:#17324D; --board2:#1E3E5E; --paper:#FFFFFF; --accent:#D8452B; --accent-ink:#FFFFFF; --soft:#E7EEF5;
+  --c1:#2F8FD8; --c2:#D8452B; --c3:#2E9E6A;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1218; --card:#151C24; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2A3542;
+  --board:#0B1A29; --board2:#11253A; --soft:#1B2633; --accent:#F0644A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1218; --card:#151C24; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2A3542;
+  --board:#0B1A29; --board2:#11253A; --soft:#1B2633; --accent:#F0644A; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f-display);letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 24px/1.2 var(--f-display);letter-spacing:-.01em;margin:0 0 12px}
+h3{font:700 17px/1.3 var(--f-display);margin:18px 0 6px}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 18px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.board{background:var(--board);border-radius:14px;position:relative;height:clamp(380px,74vh,760px);overflow:hidden;background-image:radial-gradient(circle at 1px 1px,var(--board2) 1px,transparent 1.4px);background-size:18px 18px}
+.board svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.board .hint{position:absolute;left:12px;bottom:10px;color:#C9D6E3;font-size:13px;pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel .row{margin-bottom:14px}
+.lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+.lab output{font-weight:400;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:600 15px var(--f-body);padding:10px 4px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+select,input[type=file]{font:16px var(--f-body);width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+input[type=file]{padding:7px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatches button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{font:600 15px var(--f-body);padding:11px 6px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button{font:600 14px var(--f-body);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.presets button:hover{border-color:var(--accent)}
+.readout{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.readout.warn{background:color-mix(in srgb,var(--accent) 16%,var(--card))}
+.status{font-size:14px;color:var(--muted);min-height:1.4em;margin-top:8px}
+details.more summary{cursor:pointer;font-weight:600;padding:4px 0}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.content section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.content .full{grid-column:1/-1}
+.content p,.content li{max-width:70ch}
+.content ol{padding-left:22px}
+.faq h3{margin-top:16px}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.related a span{display:block;color:var(--muted);font-size:14px}
+.related a:hover{border-color:var(--accent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:8px 0 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-top:28px}
+footer a{color:var(--accent)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--accent-ink)!important;text-decoration:none;font-weight:600}
+#printArea{display:none}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.board{height:clamp(320px,62vh,560px)}.content{grid-template-columns:minmax(0,1fr)}}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea svg{display:block;width:100%;height:100%}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Perspective Grid Generator</h1>
+    <p class="lede">Make a printable one, two or three point perspective grid. Drag the vanishing points, even off the sheet, set the eye level, lay it over a photo, then print or download it.</p>
+  </header>
+  <div class="presets" id="presets" aria-label="Presets"></div>
+  <div class="app">
+    <div>
+      <div class="board" id="board"><svg id="stage" role="img" aria-label="Perspective grid preview"></svg><div class="hint">Drag the dots to move the vanishing points</div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <form class="panel" id="panel" onsubmit="return false">
+      <div class="row"><div class="lab">Perspective</div>
+        <div class="seg" id="mode"><button type="button" data-m="1">1-point</button><button type="button" data-m="2">2-point</button><button type="button" data-m="3">3-point</button></div></div>
+      <div class="row"><div class="lab">Paper</div>
+        <div class="two"><select id="paper"></select><select id="orient"><option value="l">Landscape</option><option value="p">Portrait</option></select></div></div>
+      <div class="row"><div class="lab"><label for="hz">Horizon (eye level)</label><output id="hzO"></output></div><input type="range" id="hz" min="0" max="100" step="1"></div>
+      <div class="row"><div class="lab"><label for="rays">Lines per vanishing point</label><output id="raysO"></output></div><input type="range" id="rays" min="6" max="90" step="1"></div>
+      <div class="row" id="vertRow"><div class="lab"><label for="verts">Vertical lines</label><output id="vertsO"></output></div><input type="range" id="verts" min="0" max="40" step="1"></div>
+      <div class="row" id="horRow"><div class="lab"><label for="hors">Depth lines (floor &amp; ceiling)</label><output id="horsO"></output></div><input type="range" id="hors" min="0" max="30" step="1"></div>
+      <div class="row"><div class="lab">Line colour</div>
+        <div class="swatches" id="colors"></div>
+        <label class="chk"><input type="checkbox" id="byVP"> Colour each vanishing point</label></div>
+      <div class="row"><div class="lab"><label for="weight">Line weight</label><output id="weightO"></output></div><input type="range" id="weight" min="0.1" max="1" step="0.05"></div>
+      <details class="more row"><summary>More options</summary>
+        <div class="row" style="margin-top:10px"><div class="lab"><label for="op">Line opacity</label><output id="opO"></output></div><input type="range" id="op" min="15" max="100" step="5"></div>
+        <label class="chk"><input type="checkbox" id="showHz"> Bold horizon line</label>
+        <label class="chk"><input type="checkbox" id="showVP"> Mark vanishing points on the sheet</label>
+        <label class="chk"><input type="checkbox" id="border"> Sheet border</label>
+        <div class="row" style="margin-top:10px"><div class="lab"><label for="img">Photo underlay</label></div><input type="file" id="img" accept="image/*">
+          <div class="lab" style="margin-top:8px"><label for="imgOp">Photo opacity</label><output id="imgOpO"></output></div><input type="range" id="imgOp" min="10" max="100" step="5"></div>
+      </details>
+      <div class="btns"><button type="button" class="btn primary" id="png">PNG</button><button type="button" class="btn" id="svgB">SVG</button><button type="button" class="btn" id="print">Print / PDF</button></div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="readout" id="readout"></div>
+    </form>
+  </div>
+
+  <div class="content">
+    <section>
+      <h2>How to use</h2>
+      <ol>
+        <li>Pick 1, 2 or 3-point perspective, or start from a preset.</li>
+        <li>Choose the paper size and orientation you will draw on.</li>
+        <li>Drag the vanishing points on the board. They can sit outside the sheet, which is where they usually belong in two point views.</li>
+        <li>Set how many lines you want and their colour and weight. Light non-photo blue is easy to draw over and fades on scans.</li>
+        <li>Press Print / PDF and choose 100% scale, or download a PNG (200 dpi at paper size) or an SVG for Illustrator, Procreate or Figma.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>How a perspective grid works</h2>
+      <p>Parallel edges in the world meet at a single point in a picture: the vanishing point. Every horizontal set of parallels vanishes somewhere on the <strong>horizon line</strong>, which is always at the viewer's eye level.</p>
+      <p><strong>1-point:</strong> one face is square to you, so its edges stay horizontal and vertical and only depth recedes. The depth lines here are spaced by 1&nbsp;/&nbsp;distance, so equal floor tiles shrink toward the horizon the way they do in a photo.</p>
+      <p><strong>2-point:</strong> you look at a corner. The two sets of horizontal edges run to two points on the horizon, verticals stay vertical. For a right-angled box, the viewer stands on a semicircle drawn between the two points, so points set too close mean a viewer too close: the image distorts beyond a 60° cone of vision.</p>
+      <p><strong>3-point:</strong> tilting the view up or down makes verticals converge too, to a third point far above (worm's-eye) or below (bird's-eye) the horizon.</p>
+    </section>
+    <section class="full faq">
+      <h2>Frequently asked questions</h2>
+      <h3>Where should I put the vanishing points in two point perspective?</h3>
+      <p>On the horizon line, and usually off the paper. If the two points sit closer together than the width of the sheet, boxes near the edges look stretched. Spreading them about one and a half to two page widths apart gives a natural view. The panel warns you when they are too close.</p>
+      <h3>What does the horizon line height change?</h3>
+      <p>The horizon is the viewer's eye level. Low on the page, objects tower over you as if you stood on the street. High on the page, you look down on them as from a balcony. People of the same height standing on level ground all have their eyes on the horizon when it is drawn at standing eye level.</p>
+      <h3>When should I use one, two or three point perspective?</h3>
+      <p>One point for views straight down a corridor, road or room. Two point for a building corner or an object turned at an angle. Three point for tall buildings seen from below or a city seen from above.</p>
+      <h3>How do I print the grid at the right size?</h3>
+      <p>Pick the paper and orientation, then press Print / PDF. The page is set to that exact size with no margin. In the print dialog choose Actual size or 100% rather than Fit to page. Choose Save as PDF there if you want a file.</p>
+      <h3>Can I check the perspective of a photo or drawing?</h3>
+      <p>Yes. Load it under More options; the paper switches to the photo's proportions. Drag the vanishing points until the lines follow two parallel edges in the picture. The image stays on your device and is never uploaded.</p>
+    </section>
+    <section class="full">
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing size to real size at any scale</span></a>
+        <a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringer layout</span></a>
+        <a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+      </div>
+    </section>
+  </div>
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Free to use for any drawing, personal or commercial.</footer>
+</div>
+<div id="printArea"></div>
+<style id="pageStyle"></style>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var PAPERS=[["A4",297,210],["A3",420,297],["A2",594,420],["Letter",279.4,215.9],["Tabloid / Ledger",431.8,279.4],["Square",250,250],["Screen 16:9",320,180]];
+var COLORS=[["#2F8FD8","Non-photo blue"],["#3B4048","Graphite"],["#9AA3AD","Light grey"],["#D8452B","Red"]];
+var VPC=["#2F8FD8","#D8452B","#2E9E6A"];
+var st={mode:2,paper:0,land:true,hz:0.42,v0x:0.5,v1x:-0.35,v2x:1.3,v3x:0.5,v3y:2.0,rays:36,verts:14,hors:12,color:0,byVP:true,weight:0.3,op:85,showHz:true,showVP:true,border:true,img:null,imgW:0,imgH:0,imgOp:60};
+var PRESETS=[
+ ["Room interior",{mode:1,hz:0.5,v0x:0.5,rays:40,verts:10,hors:14}],
+ ["Street corner",{mode:2,hz:0.62,v1x:-0.45,v2x:1.5,rays:40,verts:16}],
+ ["Product sketch",{mode:2,hz:0.25,v1x:-0.25,v2x:1.2,rays:30,verts:12}],
+ ["Skyscraper from below",{mode:3,hz:0.85,v1x:-0.4,v2x:1.4,v3x:0.5,v3y:-1.1,rays:36}],
+ ["City from above",{mode:3,hz:0.12,v1x:-0.3,v2x:1.3,v3x:0.5,v3y:1.9,rays:36}]
+];
+function dims(){
+  if(st.paper===-1){var s=300/Math.max(st.imgW,st.imgH);return [st.imgW*s,st.imgH*s];}
+  var p=PAPERS[st.paper],a=p[1],b=p[2];
+  return st.land?[a,b]:[b,a];
+}
+function f(n,d){return (+n).toFixed(d===undefined?2:d);}
+// rays from a point, fan covering rectangle 0..W,0..H
+function fan(px,py,n,W,H){
+  var L=6*(W+H)+Math.hypot(px-W/2,py-H/2), out=[], lo, hi, base;
+  var inside=px>0&&px<W&&py>0&&py<H;
+  if(inside){base=0;lo=0;hi=2*Math.PI;}
+  else{
+    base=Math.atan2(H/2-py,W/2-px);lo=Infinity;hi=-Infinity;
+    [[0,0],[W,0],[0,H],[W,H]].forEach(function(c){var d=Math.atan2(c[1]-py,c[0]-px)-base;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;lo=Math.min(lo,d);hi=Math.max(hi,d);});
+  }
+  for(var i=0;i<n;i++){var a=base+lo+(hi-lo)*(inside?i/n:(i+0.5)/n);out.push("M"+f(px)+" "+f(py)+"L"+f(px+L*Math.cos(a))+" "+f(py+L*Math.sin(a)));}
+  return out.join("");
+}
+function vps(W,H){
+  var hy=st.hz*H;
+  if(st.mode===1) return [[st.v0x*W,hy]];
+  var a=[[st.v1x*W,hy],[st.v2x*W,hy]];
+  if(st.mode===3) a.push([st.v3x*W,st.v3y*H]);
+  return a;
+}
+// line groups: [{d, color}]
+function groups(W,H){
+  var col=COLORS[st.color][0], g=[], P=vps(W,H), hy=st.hz*H, i;
+  P.forEach(function(p,k){g.push({d:fan(p[0],p[1],st.rays,W,H),c:st.byVP&&st.mode>1?VPC[k]:col});});
+  if(st.mode<3&&st.verts>0){var d="";for(i=1;i<=st.verts;i++){var x=W*i/(st.verts+1);d+="M"+f(x)+" 0V"+f(H);}g.push({d:d,c:st.byVP&&st.mode>1?"#555B63":col});}
+  if(st.mode===1&&st.hors>0){var dd="";
+    [[H-hy,1],[hy,-1]].forEach(function(s){var D=s[0];if(D<=1)return;for(var j=0;j<st.hors;j++){var off=D/(1+j*0.5);if(off<0.6)break;dd+="M0 "+f(hy+s[1]*off)+"H"+f(W);}});
+    g.push({d:dd,c:col});}
+  return g;
+}
+function sheet(W,H,forExport){
+  var w=st.weight, o=st.op/100, s="", gs=groups(W,H), hy=st.hz*H;
+  s+='<rect x="0" y="0" width="'+f(W)+'" height="'+f(H)+'" fill="#fff"/>';
+  if(st.img) s+='<image href="'+st.img+'" x="0" y="0" width="'+f(W)+'" height="'+f(H)+'" preserveAspectRatio="xMidYMid slice" opacity="'+(st.imgOp/100)+'"/>';
+  s+='<g clip-path="url(#clp)" fill="none" stroke-linecap="round">';
+  gs.forEach(function(g){s+='<path d="'+g.d+'" stroke="'+g.c+'" stroke-width="'+f(w,3)+'" stroke-opacity="'+o+'"/>';});
+  if(st.showHz) s+='<path d="M0 '+f(hy)+'H'+f(W)+'" stroke="'+(st.byVP&&st.mode>1?"#15202B":COLORS[st.color][0])+'" stroke-width="'+f(w*2.6,3)+'"/>';
+  if(st.showVP){var r=Math.max(W,H)*0.006;vps(W,H).forEach(function(p,k){s+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(r)+'" fill="'+(st.byVP&&st.mode>1?VPC[k]:"#D8452B")+'"/>';});}
+  s+='</g>';
+  if(st.border) s+='<rect x="'+f(w/2,3)+'" y="'+f(w/2,3)+'" width="'+f(W-w,3)+'" height="'+f(H-w,3)+'" fill="none" stroke="#15202B" stroke-width="'+f(w*1.5,3)+'"/>';
+  return '<defs><clipPath id="clp"><rect x="0" y="0" width="'+f(W)+'" height="'+f(H)+'"/></clipPath></defs>'+s;
+}
+var VB={x:0,y:0,w:1,h:1};
+function render(){
+  var d=dims(),W=d[0],H=d[1],P=vps(W,H),i;
+  var minx=0,maxx=W,miny=0,maxy=H;
+  P.forEach(function(p){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);});
+  var pad=Math.max(W,H)*0.08;
+  VB={x:minx-pad,y:miny-pad,w:maxx-minx+2*pad,h:maxy-miny+2*pad};
+  var svg=$("stage"), hy=st.hz*H, R=Math.max(VB.w,VB.h)*0.016;
+  var bd=$("board"),bw=bd.clientWidth||600,vh=window.innerHeight||800;
+  bd.style.height=Math.round(Math.max(300,Math.min(vh*(window.innerWidth<900?0.62:0.8),bw*VB.h/VB.w)))+"px";
+  svg.setAttribute("viewBox",[VB.x,VB.y,VB.w,VB.h].map(function(n){return f(n);}).join(" "));
+  var s='<rect x="'+f(W*0.012)+'" y="'+f(H*0.016)+'" width="'+f(W)+'" height="'+f(H)+'" fill="#000" opacity=".28"/>';
+  s+=sheet(W,H,false);
+  // horizon & guides outside the sheet
+  s+='<path d="M'+f(VB.x)+' '+f(hy)+'H'+f(VB.x+VB.w)+'" stroke="#E8EEF4" stroke-opacity=".45" stroke-width="'+f(R*0.12)+'" stroke-dasharray="'+f(R*0.6)+' '+f(R*0.5)+'"/>';
+  P.forEach(function(p,k){[[0,0],[W,0],[0,H],[W,H]].forEach(function(c){s+='<path d="M'+f(p[0])+' '+f(p[1])+'L'+f(c[0])+' '+f(c[1])+'" stroke="'+(st.mode>1?VPC[k]:"#F0644A")+'" stroke-opacity=".5" stroke-width="'+f(R*0.08)+'"/>';});});
+  var names=st.mode===1?["v0"]:["v1","v2","v3"];
+  P.forEach(function(p,k){var c=st.mode>1&&st.byVP?VPC[k]:"#F0644A";
+    s+='<g class="h" data-h="'+names[k]+'" style="cursor:grab;touch-action:none"><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(R*1.9)+'" fill="transparent"/><circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+f(R*0.9)+'" fill="'+c+'" stroke="#fff" stroke-width="'+f(R*0.25)+'"/>'+
+    '<text x="'+f(p[0])+'" y="'+f(p[1]-R*1.6)+'" text-anchor="middle" font-size="'+f(R*1.5)+'" font-family="Source Sans 3,system-ui,sans-serif" font-weight="600" fill="#fff">VP'+(st.mode===1?"":k+1)+'</text></g>';});
+  svg.innerHTML=s;
+  // outputs
+  $("hzO").textContent=Math.round(st.hz*100)+"% from top";
+  $("raysO").textContent=st.rays; $("vertsO").textContent=st.verts; $("horsO").textContent=st.hors;
+  $("weightO").textContent=f(st.weight,2)+" mm"; $("opO").textContent=st.op+"%"; $("imgOpO").textContent=st.imgOp+"%";
+  $("vertRow").hidden=st.mode===3; $("horRow").hidden=st.mode!==1;
+  Array.prototype.forEach.call($("mode").children,function(b){b.setAttribute("aria-pressed",+b.dataset.m===st.mode?"true":"false");});
+  Array.prototype.forEach.call($("colors").children,function(b,k){b.setAttribute("aria-pressed",k===st.color?"true":"false");});
+  var lg="";
+  if(st.mode>1&&st.byVP){for(i=0;i<st.mode;i++)lg+='<span><i style="background:'+VPC[i]+'"></i>VP'+(i+1)+(i===2?" (verticals)":i===0?" (left faces)":" (right faces)")+'</span>';}
+  $("legend").innerHTML=lg;
+  // readout
+  var ro=$("readout"), warn=false, t="";
+  var eye=st.hz<0.33?"High horizon: you look down on the scene.":st.hz>0.66?"Low horizon: objects tower above eye level.":"Horizon near the middle: a standing eye-level view.";
+  if(st.mode===1){t="Vanishing point "+Math.round(st.v0x*100)+"% across. "+eye;}
+  else{
+    var sp=Math.abs(st.v2x-st.v1x);
+    t="Vanishing points "+f(sp,2)+" page widths apart. ";
+    if(sp<1.2){warn=true;t+="They are close together, so corners near the edges will look stretched. Spread them wider than about 1.5 page widths for a natural view.";}
+    else t+=eye;
+    if(st.mode===3){t+=" VP3 is "+(st.v3y*H<hy?"above the horizon: worm's-eye view of tall things.":"below the horizon: bird's-eye view looking down.");}
+  }
+  ro.textContent=t; ro.className="readout"+(warn?" warn":"");
+}
+// controls
+function syncInputs(){
+  $("hz").value=Math.round(st.hz*100); $("rays").value=st.rays; $("verts").value=st.verts; $("hors").value=st.hors;
+  $("weight").value=st.weight; $("op").value=st.op; $("imgOp").value=st.imgOp;
+  $("byVP").checked=st.byVP; $("showHz").checked=st.showHz; $("showVP").checked=st.showVP; $("border").checked=st.border;
+  $("paper").value=st.paper; $("orient").value=st.land?"l":"p"; $("orient").disabled=st.paper===-1;
+}
+function fillPaper(){
+  var o=PAPERS.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>';}).join("");
+  if(st.img) o+='<option value="-1">Match photo</option>';
+  $("paper").innerHTML=o;
+}
+fillPaper();
+$("presets").innerHTML=PRESETS.map(function(p,i){return '<button type="button" data-p="'+i+'">'+p[0]+'</button>';}).join("");
+$("presets").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var p=PRESETS[+b.dataset.p][1];for(var k in p)st[k]=p[k];syncInputs();render();});
+$("colors").innerHTML=COLORS.map(function(c,i){return '<button type="button" title="'+c[1]+'" aria-label="'+c[1]+'" style="background:'+c[0]+'" data-c="'+i+'"></button>';}).join("");
+$("colors").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.color=+b.dataset.c;render();});
+$("mode").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.mode=+b.dataset.m;render();});
+[["hz",function(v){st.hz=v/100;}],["rays",function(v){st.rays=v;}],["verts",function(v){st.verts=v;}],["hors",function(v){st.hors=v;}],["weight",function(v){st.weight=v;}],["op",function(v){st.op=v;}],["imgOp",function(v){st.imgOp=v;}]].forEach(function(a){$(a[0]).addEventListener("input",function(){a[1](parseFloat(this.value));render();});});
+["byVP","showHz","showVP","border"].forEach(function(id){$(id).addEventListener("change",function(){st[id]=this.checked;render();});});
+$("paper").addEventListener("change",function(){st.paper=+this.value;$("orient").disabled=st.paper===-1;render();});
+$("orient").addEventListener("change",function(){st.land=this.value==="l";render();});
+$("img").addEventListener("change",function(){
+  var file=this.files&&this.files[0]; if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){var im=new Image();im.onload=function(){st.img=rd.result;st.imgW=im.naturalWidth;st.imgH=im.naturalHeight;st.paper=-1;fillPaper();syncInputs();render();msg("Photo loaded. Drag the vanishing points to match its edges.");};im.onerror=function(){msg("That file could not be read as an image.");};im.src=rd.result;};
+  rd.readAsDataURL(file);
+});
+// dragging
+var drag=null, svgEl=$("stage");
+function toSvg(e){var r=svgEl.getBoundingClientRect(),sc=Math.min(r.width/VB.w,r.height/VB.h),ox=(r.width-VB.w*sc)/2,oy=(r.height-VB.h*sc)/2;return [VB.x+(e.clientX-r.left-ox)/sc,VB.y+(e.clientY-r.top-oy)/sc];}
+svgEl.addEventListener("pointerdown",function(e){var g=e.target.closest(".h");if(!g)return;drag=g.dataset.h;svgEl.setPointerCapture(e.pointerId);e.preventDefault();});
+svgEl.addEventListener("pointermove",function(e){
+  if(!drag)return; var d=dims(),W=d[0],H=d[1],p=toSvg(e);
+  var cx=function(v,a,b){return Math.max(a,Math.min(b,v));};
+  var x=cx(p[0]/W,-2,3), y=cx(p[1]/H,-3,4);
+  if(drag==="v3"){st.v3x=x;st.v3y=y;}
+  else{st.hz=cx(y,0,1); if(drag==="v0")st.v0x=x; else if(drag==="v1")st.v1x=x; else st.v2x=x; $("hz").value=Math.round(st.hz*100);}
+  render();
+});
+function endDrag(){drag=null;}
+svgEl.addEventListener("pointerup",endDrag); svgEl.addEventListener("pointercancel",endDrag);
+// export
+function msg(t){$("status").textContent=t;}
+function exportSVG(wAttr,hAttr){var d=dims();return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+wAttr+'" height="'+hAttr+'" viewBox="0 0 '+f(d[0])+' '+f(d[1])+'">'+sheet(d[0],d[1],true)+'</svg>';}
+function fname(ext){var d=dims();return "perspective-grid-"+st.mode+"pt-"+Math.round(d[0])+"x"+Math.round(d[1])+"."+ext;}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}
+$("svgB").addEventListener("click",function(){var d=dims();download(new Blob([exportSVG(f(d[0])+"mm",f(d[1])+"mm")],{type:"image/svg+xml"}),fname("svg"));msg("SVG saved at "+Math.round(d[0])+" × "+Math.round(d[1])+" mm.");});
+$("png").addEventListener("click",function(){
+  var d=dims(),k=200/25.4,pw=d[0]*k,ph=d[1]*k,m=Math.max(pw,ph);if(m>4096){pw*=4096/m;ph*=4096/m;}pw=Math.round(pw);ph=Math.round(ph);
+  var im=new Image();
+  im.onload=function(){try{var c=document.createElement("canvas");c.width=pw;c.height=ph;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,pw,ph);x.drawImage(im,0,0,pw,ph);c.toBlob(function(b){if(b){download(b,fname("png"));msg("PNG saved, "+pw+" × "+ph+" px.");}else msg("PNG export failed in this browser. Try SVG.");},"image/png");}catch(err){msg("PNG export failed in this browser. Try SVG.");}};
+  im.onerror=function(){msg("PNG export failed in this browser. Try SVG.");};
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(exportSVG(pw,ph));
+});
+$("print").addEventListener("click",function(){
+  var d=dims(); $("printArea").innerHTML=exportSVG("100%","100%");
+  $("printArea").style.width=f(d[0])+"mm"; $("printArea").style.height=f(d[1])+"mm";
+  $("pageStyle").textContent="@page{size:"+f(d[0])+"mm "+f(d[1])+"mm;margin:0}";
+  msg("In the print dialog choose 100% / Actual size. Save as PDF works too.");
+  try{window.print();}catch(err){}
+});
+syncInputs(); render();
+var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(render,120);});
+})();
+</script>
+</body>
+</html>
