@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Wheelchair Ramp Calculator – ADA Length, Slope &amp; Landings</title>
+<meta name="description" content="Free wheelchair ramp calculator: enter the rise to get ADA or UK Part M ramp length, slope, runs, landings and handrail length, with a scaled side drawing.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/wheelchair-ramp-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wheelchair Ramp Calculator – ADA Length, Slope &amp; Landings">
+<meta property="og:description" content="Enter the height of the step or porch. Get the ramp length, number of runs, landings, handrails and a code check, drawn to scale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/wheelchair-ramp-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wheelchair Ramp Calculator","url":"https://sontugn15.github.io/studio-apps/wheelchair-ramp-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Calculate wheelchair ramp length, slope, number of runs, landings and handrail length from the total rise, and check an existing ramp against the ADA 2010 Standards and UK Approved Document M.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long does a wheelchair ramp need to be?","acceptedAnswer":{"@type":"Answer","text":"Under the ADA the steepest slope allowed is 1:12, so every inch of rise needs 12 inches of ramp. A 24 inch rise needs a 24 foot ramp. Each run can climb at most 30 inches, so higher rises are split into runs with 60 inch level landings between them, which makes the overall footprint longer than the ramp itself."}},
+{"@type":"Question","name":"What is the ADA slope for a wheelchair ramp?","acceptedAnswer":{"@type":"Answer","text":"The maximum running slope is 1:12, which is 8.33 percent or about 4.8 degrees. The cross slope must not be steeper than 1:48. Where space is very tight on an existing site, the 2010 Standards allow 1:10 for a rise of up to 6 inches and 1:8 for a rise of up to 3 inches."}},
+{"@type":"Question","name":"When does a ramp need handrails?","acceptedAnswer":{"@type":"Answer","text":"Under the ADA, a ramp run with a rise greater than 6 inches needs handrails on both sides, 34 to 38 inches above the ramp surface, continuous across landings and extending 12 inches past the top and bottom of each run."}},
+{"@type":"Question","name":"How big does a ramp landing have to be?","acceptedAnswer":{"@type":"Answer","text":"ADA landings must be at least 60 inches long and at least as wide as the widest run leading to them. Where the ramp turns, the landing must be at least 60 by 60 inches. In England, Approved Document M asks for landings of at least 1200 mm at the top and bottom and 1500 mm between flights."}},
+{"@type":"Question","name":"Is 1:12 a comfortable slope for a manual wheelchair?","acceptedAnswer":{"@type":"Answer","text":"1:12 is the legal maximum, not a comfortable target. Many people who push themselves find 1:16 or 1:20 much easier, and attendants pushing a chair also find gentler ramps safer. If you have the room, choose a gentler slope."}}
+]}
+</script>
+<style>
+/* VOICE work: a contractor's and architect's tool, plain and exact
+   IDEA the elevation sheet a ramp builder pins up: concrete profile, rails, dimensions, signage blue
+   PICTURE the live side elevation of the whole ramp drawn to scale, runs, landings and rails
+   COLOUR pure white, ink, accessibility-sign blue, concrete grey, green/orange for checks
+   TYPE Public Sans 800 + Public Sans
+   LAYOUT laptop: title row, then inputs (left 340px) beside figures and drawing; phone: title, figures, drawing, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1318);--ink:light-dark(#11161d,#e8edf3);--muted:light-dark(#56606c,#9aa5b1);--line:light-dark(#d9dde2,#2a323c);--panel:light-dark(#f4f6f8,#151c24);--blue:light-dark(#1450b4,#7fb0ff);--blue-soft:light-dark(#e6eefb,#16253d);--conc:light-dark(#d8d4cc,#3a3f46);--conc2:light-dark(#bdb7ab,#2b3036);--ok:light-dark(#1d7a3c,#61c98a);--warn:light-dark(#b5520f,#f3a462);--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.tool{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-bottom:14px}
+.seg button{flex:1;font:600 15px var(--f);border:0;border-radius:8px;padding:9px 6px;background:none;color:var(--ink);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.in:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.in input:focus-visible{outline:none}
+.seg button:focus-visible,select:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.in input{flex:1;font:500 17px var(--f);border:0;background:none;color:var(--ink);padding:10px 12px;width:100%}
+.in span{padding-right:12px;color:var(--muted);white-space:nowrap}
+select{width:100%;font:500 16px var(--f);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn{font:500 14px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:34px}
+.btn:hover{border-color:var(--blue)}
+.out{display:grid;gap:14px;align-content:start}
+#f{grid-column:1;grid-row:1/span 2}
+.res,.det{grid-column:2}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.fig1{border-top:3px solid var(--line);padding-top:8px}
+.fig1.lead{border-color:var(--blue)}
+.fig1 b{display:block;font:800 clamp(24px,3vw,34px)/1.1 var(--f);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig1.lead b{color:var(--blue)}
+.fig1 span{font-size:14px;color:var(--muted)}
+.fig{position:relative;height:clamp(240px,30vw,340px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 18px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.checks i{font-style:normal;font-weight:800;text-align:center}
+.ok i{color:var(--ok)}.warn i{color:var(--warn)}.info i{color:var(--blue)}
+.checks small{display:block;color:var(--muted);font-size:13px}
+h2{font:800 24px/1.15 var(--f);letter-spacing:-.01em;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:14px}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--warn);font-weight:700}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+article{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px 48px}
+article section{max-width:68ch}
+article h2{margin-top:18px}
+.formula{font:500 15px/1.8 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--panel)}
+.related a:hover{border-color:var(--blue)}
+.related b{display:block}.related span{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--blue)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--blue);color:var(--bg)!important;text-decoration:none;font-weight:600}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}#f,.res,.det{grid-column:1;grid-row:auto}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Wheelchair Ramp Calculator</h1>
+  <p class="lede">Enter how high the ramp must climb. Get the ADA or UK ramp length, slope, runs, landings and handrails, drawn to scale.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+
+  <section class="out res" aria-live="polite">
+    <div class="figs" id="figs"></div>
+    <div class="fig" id="draw" role="img" aria-label="Side elevation of the ramp drawn to scale"><svg id="svg"></svg></div>
+  </section>
+  <form class="panel" id="f" autocomplete="off">
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" id="mDesign" aria-pressed="true">Design a ramp</button>
+      <button type="button" id="mCheck" aria-pressed="false">Check a ramp</button>
+    </div>
+    <div class="seg" role="group" aria-label="Units">
+      <button type="button" id="uImp" aria-pressed="true">Inches / feet</button>
+      <button type="button" id="uMet" aria-pressed="false">Millimetres</button>
+    </div>
+    <label for="rise">Total rise (ground to door threshold)</label>
+    <div class="in"><input id="rise" type="number" inputmode="decimal" min="0" step="any" value="36"><span id="riseU">in</span></div>
+    <div class="presets" id="presets"></div>
+    <div id="designOnly">
+      <label for="std">Standard / slope</label>
+      <select id="std">
+        <option value="ada">ADA 2010 – max 1:12</option>
+        <option value="adaex">ADA existing site, space-limited</option>
+        <option value="c16">Gentle 1:16 (easier to self-propel)</option>
+        <option value="c20">Very gentle 1:20</option>
+        <option value="uk">UK Approved Document M</option>
+        <option value="custom">Custom slope 1:N</option>
+      </select>
+      <div id="customBox" hidden><label for="cn">Slope 1 :</label><div class="in"><input id="cn" type="number" min="4" step="any" value="14"><span>run per 1 rise</span></div></div>
+      <label for="width">Clear width between handrails</label>
+      <div class="in"><input id="width" type="number" inputmode="decimal" min="0" step="any" value="36"><span id="widthU">in</span></div>
+    </div>
+    <div id="checkOnly" hidden>
+      <label for="run">Horizontal length of the sloped part</label>
+      <div class="in"><input id="run" type="number" inputmode="decimal" min="0" step="any" value="30"><span id="runU">ft</span></div>
+      <p class="hint">Measure level along the ground, not along the slope. For a ramp with landings, check one run at a time.</p>
+    </div>
+    <p class="hint" style="margin-top:14px">Results are a planning aid. Confirm with your local building department before you build.</p>
+  </form>
+  <section class="out det">
+    <ul class="checks" id="checks"></ul>
+    <div class="scroll" id="tableBox"></div>
+    <div class="copyrow"><button class="btn" type="button" id="copy">Copy summary</button><span class="hint" id="copied"></span></div>
+  </section>
+</div></main>
+
+<div class="band"><article>
+  <section>
+    <h2>How to use the ramp calculator</h2>
+    <ol>
+      <li>Measure the total rise: the vertical height from the ground where the ramp will start to the top of the door threshold or porch floor.</li>
+      <li>Pick a standard. ADA 1:12 is the steepest legal slope for public buildings in the US; 1:16 or 1:20 is kinder for people pushing themselves.</li>
+      <li>Read the ramp length, the number of runs and landings, and the overall footprint you need on site. The drawing updates as you type.</li>
+      <li>Switch to <b>Check a ramp</b> to test an existing or proposed ramp: enter its rise and level length to see its slope and which standards it meets.</li>
+    </ol>
+    <h2>How the numbers are worked out</h2>
+    <p>The slope ratio 1:12 means 12 units of level run for every 1 unit of rise, so the sloped length is simply the rise times 12.</p>
+    <div class="formula">ramp run   = rise × N          (slope 1:N)
+runs       = ceil(rise ÷ max rise per run)
+footprint  = runs + landings between runs
+             + top and bottom landings
+grade %    = 100 ÷ N        angle = atan(1 ÷ N)</div>
+    <p>The ADA caps each run at 30 in (760 mm) of rise and asks for a 60 in (1525 mm) level landing at the top, bottom and between runs. Handrails run on both sides when a run rises more than 6 in, and extend 12 in beyond each end.</p>
+    <p>UK Approved Document M uses a sliding scale: a 2 m going may be 1:12, a 5 m going 1:15 and a 10 m going 1:20, interpolated in between, with no flight rising more than 500 mm. The calculator picks the number of flights that gives the shortest total length.</p>
+  </section>
+  <section>
+    <h2>Frequently asked questions</h2>
+    <details open><summary>How long does a wheelchair ramp need to be?</summary><p>At the ADA maximum of 1:12, each inch of rise needs a foot of ramp: a 24 in rise needs 24 ft. Rises above 30 in are split into runs with 60 in landings, so the footprint is longer than the ramp itself.</p></details>
+    <details><summary>What is the ADA slope for a wheelchair ramp?</summary><p>No steeper than 1:12 (8.33%, about 4.8°), with a cross slope no steeper than 1:48. On existing sites with no room, 1:10 is allowed for a rise up to 6 in and 1:8 for a rise up to 3 in.</p></details>
+    <details><summary>When does a ramp need handrails?</summary><p>Under the ADA, whenever a run rises more than 6 in. Rails go on both sides, 34 to 38 in above the surface, continuous across landings, extending 12 in at the top and bottom.</p></details>
+    <details><summary>How big does a landing have to be?</summary><p>ADA landings are at least 60 in long and as wide as the ramp; a landing where the ramp turns must be at least 60 × 60 in. In England, Approved Document M asks for 1200 mm at the top and bottom and 1500 mm between flights.</p></details>
+    <details><summary>Is 1:12 comfortable for a manual wheelchair?</summary><p>It is the legal maximum, not a comfortable target. Many users find 1:16 or 1:20 much easier, and so do helpers pushing a chair. If you have the space, go gentler.</p></details>
+    <details><summary>Do home ramps have to follow the ADA?</summary><p>Private homes are usually not covered by the ADA, but local residential codes and most ramp makers use the same 1:12 slope, 36 in width and 60 in landings as a safe baseline.</p></details>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="../stair-calculator/"><b>Stair Calculator</b><span>Risers, treads and stringers</span></a>
+      <a href="../architectural-scale-converter/"><b>Architectural Scale Converter</b><span>Drawing to real size</span></a>
+      <a href="../roomcalc/"><b>RoomCalc</b><span>Paint, flooring, baseboard</span></a>
+    </div>
+  </section>
+</article></div>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Based on the 2010 ADA Standards §405 and Approved Document M (England).</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IN=25.4;
+const st={mode:'design',imp:true};
+const STD={
+  ada:{name:'ADA 2010',N:12,maxRun:762,lEnd:1524,lInt:1524,ext:304.8,minW:914.4,rail:152.4},
+  adaex:{name:'ADA existing site',N:12,maxRun:762,lEnd:1524,lInt:1524,ext:304.8,minW:914.4,rail:152.4},
+  c16:{name:'Gentle 1:16',N:16,maxRun:762,lEnd:1524,lInt:1524,ext:304.8,minW:914.4,rail:152.4},
+  c20:{name:'Very gentle 1:20',N:20,maxRun:762,lEnd:1524,lInt:1524,ext:304.8,minW:914.4,rail:152.4},
+  uk:{name:'Approved Document M',uk:true,maxRun:500,lEnd:1200,lInt:1500,ext:300,minW:1500,rail:0,maxTotal:2000},
+  custom:{name:'Custom',N:14,maxRun:762,lEnd:1524,lInt:1524,ext:304.8,minW:914.4,rail:152.4}
+};
+// UK: max gradient 1:k for a going g (mm), interpolated
+const ukK=g=>g<=2000?12:g<=5000?12+(g-2000)/1000:g<=10000?15+(g-5000)/1000:20;
+function ukGoing(r){ // going needed for a flight of rise r (mm)
+  if(r<=2000/12)return r*12;
+  let lo=2000,hi=10000;
+  for(let i=0;i<60;i++){const m=(lo+hi)/2;(m/ukK(m)<r)?lo=m:hi=m}
+  return hi;
+}
+function frac(x){ // inches to nearest 1/8 as ft-in
+  let t=Math.round(x*8)/8,ft=Math.floor(t/12),i=t-ft*12;
+  if(i>=12){ft++;i-=12}
+  const w=Math.floor(i),f=Math.round((i-w)*8);
+  const fs=f?[,'⅛','¼','⅜','½','⅝','¾','⅞'][f]:'';
+  const ins=(w||!fs?w:'')+fs+'″';
+  return ft?ft+'′ '+ins:ins;
+}
+const L=mm=>st.imp?frac(mm/IN):(mm>=1000?(mm/1000).toFixed(2)+' m':Math.round(mm)+' mm');
+const Lshort=mm=>st.imp?(mm/IN>=36?(Math.round(mm/IN/12*10)/10)+' ft':Math.round(mm/IN)+' in'):(mm>=1000?(mm/1000).toFixed(2)+' m':Math.round(mm)+' mm');
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+
+function design(R,key){
+  const s={...STD[key]};
+  if(key==='custom')s.N=Math.max(4,num('cn')||12);
+  const notes=[];
+  let flights=[];
+  if(s.uk){
+    const nMin=Math.max(1,Math.ceil(R/s.maxRun-1e-9)),nMax=Math.max(nMin,Math.ceil(R/(2000/12)));
+    let best=null;
+    for(let n=nMin;n<=nMax;n++){const g=ukGoing(R/n),tot=n*g+(n-1)*s.lInt;if(!best||tot<best.tot)best={n,g,tot}}
+    for(let i=0;i<best.n;i++)flights.push({rise:R/best.n,run:best.g,N:ukK(best.g)});
+  }else{
+    let N=s.N;
+    if(key==='adaex'){if(R<=76.2+1e-6)N=8;else if(R<=152.4+1e-6)N=10;else notes.push('Rise is over 6 in, so the existing-site exception does not apply: 1:12 is used.')}
+    const n=Math.max(1,Math.ceil(R/s.maxRun-1e-9));
+    for(let i=0;i<n;i++)flights.push({rise:R/n,run:R/n*N,N});
+  }
+  const n=flights.length,run=flights.reduce((a,f)=>a+f.run,0);
+  const foot=run+(n-1)*s.lInt+2*s.lEnd;
+  const slopeLen=flights.reduce((a,f)=>a+Math.hypot(f.run,f.rise),0);
+  const rails=R>s.rail||s.uk;
+  const railLen=slopeLen+(n-1)*s.lInt+2*s.ext;
+  return {s,key,R,flights,n,run,foot,slopeLen,rails,railLen,notes,N:flights[0].N};
+}
+function figs(list){$('figs').innerHTML=list.map((f,i)=>`<div class="fig1${i?'':' lead'}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}
+function checks(list){$('checks').innerHTML=list.map(c=>`<li class="${c[0]}"><i>${c[0]==='ok'?'✓':c[0]==='warn'?'!':'i'}</i><div>${c[1]}${c[2]?`<small>${c[2]}</small>`:''}</div></li>`).join('')}
+const pct=N=>(100/N).toFixed(2)+'%',deg=N=>(Math.atan(1/N)*180/Math.PI).toFixed(1)+'°';
+let last=null,summary='';
+
+function render(){
+  const R=num('rise')*(st.imp?IN:1);
+  if(st.mode==='design'){
+    const key=$('std').value,d=design(R,key),s=d.s,W=num('width')*(st.imp?IN:1);
+    last=d;
+    if(R<=0){figs([['–','Enter the rise']]);checks([]);$('tableBox').innerHTML='';drawRamp(null);return}
+    figs([[L(d.run),'ramp length (sloped part, level measure)'],['1:'+(Math.round(d.N*10)/10),pct(d.N)+' grade · '+deg(d.N)],[d.n+' run'+(d.n>1?'s':''),(d.n-1)+' landing'+(d.n===2?'':'s')+' between runs'],[L(d.foot),'straight footprint incl. top & bottom landings']]);
+    const c=[];
+    if(s.uk){
+      c.push(['ok',`Gradient 1:${d.N.toFixed(1)} on a ${L(d.flights[0].run)} going`,'Within the Approved Document M sliding scale (1:12 at 2 m to 1:20 at 10 m).']);
+      c.push(['ok',`Each flight rises ${L(d.flights[0].rise)}`,'No flight may rise more than 500 mm.']);
+      if(R>s.maxTotal)c.push(['warn','Total rise is over 2 m','Approved Document M expects a lift instead of ramped access above this rise.']);
+      if(R>300)c.push(['info','Provide steps as well','Where a ramp rises more than 300 mm, stepped access should be provided too.']);
+      c.push(['info','Landings: 1200 mm top and bottom, 1500 mm between flights','Clear of any door swing.']);
+      c.push([W>=s.minW?'ok':'warn',`Clear width ${L(W)}`,'Approved Document M asks for at least 1500 mm unobstructed width (1000 mm on some existing sites).']);
+      c.push(['info','Handrails on both sides',`About ${L(d.railLen)} of rail per side, including 300 mm extensions.`]);
+    }else{
+      const ada=key!=='custom'||d.N>=12;
+      c.push([d.N>=12||(key==='adaex'&&R<=152.4)?'ok':'warn',`Slope 1:${Math.round(d.N*10)/10}`,d.N>=12?'Meets the ADA maximum of 1:12 (§405.2).':key==='adaex'?'Allowed only on existing sites where space is limited (§405.2 exception).':'Steeper than the ADA maximum of 1:12.']);
+      c.push(['ok',`Each run rises ${L(d.flights[0].rise)}`,'ADA limit is 30 in (760 mm) per run (§405.6).']);
+      c.push(['info',`Level landings 60 in long at top, bottom${d.n>1?' and between runs':''}`,'At least as wide as the ramp; 60 × 60 in where the ramp turns (§405.7).']);
+      c.push([d.rails?'info':'ok',d.rails?'Handrails needed on both sides':'Handrails not required',d.rails?`Rise over 6 in. 34–38 in high, about ${L(d.railLen)} of rail per side incl. 12 in extensions (§405.8).`:'Rise is 6 in or less (§405.8).']);
+      c.push([W>=s.minW?'ok':'warn',`Clear width ${L(W)}`,W>=s.minW?'ADA minimum is 36 in between handrails (§405.5).':'Below the ADA minimum of 36 in between handrails (§405.5).']);
+      c.push(['info','Cross slope no steeper than 1:48','Plus edge protection where the side drops off (§405.3, §405.9).']);
+      if(!ada)c.push(['warn','Not ADA compliant','Use 1:12 or gentler for public or commercial work.']);
+    }
+    d.notes.forEach(n=>c.push(['info',n,'']));
+    checks(c);
+    $('tableBox').innerHTML=`<table><thead><tr><th>Part</th><th>Rise</th><th>Level length</th><th>Along slope</th></tr></thead><tbody>${['Bottom landing'].map(x=>`<tr><td>${x}</td><td>0</td><td>${L(s.lEnd)}</td><td>–</td></tr>`).join('')}${d.flights.map((f,i)=>`<tr><td>Run ${i+1}</td><td>${L(f.rise)}</td><td>${L(f.run)}</td><td>${L(Math.hypot(f.run,f.rise))}</td></tr>${i<d.n-1?`<tr><td>Landing ${i+1}</td><td>0</td><td>${L(s.lInt)}</td><td>–</td></tr>`:''}`).join('')}<tr><td>Top landing</td><td>0</td><td>${L(s.lEnd)}</td><td>–</td></tr><tr><th>Total</th><th>${L(R)}</th><th>${L(d.foot)}</th><th></th></tr></tbody></table>`;
+    summary=`Wheelchair ramp, ${s.name}: rise ${L(R)}, slope 1:${Math.round(d.N*10)/10} (${pct(d.N)}), ${d.n} run(s), ramp length ${L(d.run)}, footprint ${L(d.foot)}${d.rails?`, handrails ${L(d.railLen)} per side`:''}.`;
+    drawRamp(d);
+  }else{
+    const run=num('run')*(st.imp?12*IN:1000);
+    if(R<=0||run<=0){figs([['–','Enter rise and length']]);checks([]);$('tableBox').innerHTML='';drawRamp(null);return}
+    const N=run/R,ukMax=ukK(run),flat=N>=20;
+    figs([['1:'+N.toFixed(1),'slope ratio'],[pct(N),'grade'],[deg(N),'angle'],[L(Math.hypot(run,R)),'length along the slope']]);
+    const rows=[
+      ['ADA new construction','1:12, max 30 in rise per run',N>=12-1e-9&&R<=762],
+      ['ADA existing site','1:10 to 6 in rise, 1:8 to 3 in',N>=12-1e-9&&R<=762||N>=10-1e-9&&R<=152.4||N>=8-1e-9&&R<=76.2],
+      ['UK Approved Document M',`1:${ukMax.toFixed(1)} for this going, max 500 mm rise`,N>=ukMax-1e-9&&R<=500],
+      ['Comfortable for self-propelling','1:16 or gentler',N>=16-1e-9],
+      ['Very gentle','1:20 or gentler',N>=20-1e-9]];
+    $('tableBox').innerHTML=`<table><thead><tr><th>Standard</th><th>Limit</th><th>Result</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2]?'pass':'fail'}">${r[2]?'Pass':'Fails'}</td></tr>`).join('')}</tbody></table>`;
+    const need=R*12;
+    checks([[N>=12?'ok':'warn',N>=12?'Slope is within ADA 1:12':'Steeper than ADA 1:12',N>=12?'':`At 1:12 this rise needs ${L(need)} of level run, ${L(need-run)} more than now.`],[R>762?'warn':'ok',`Rise of this run: ${L(R)}`,R>762?'Over 30 in: split it with a 60 in landing.':'Within the 30 in per-run limit.'],[R>152.4?'info':'ok',R>152.4?'Handrails needed on both sides':'Handrails not required by ADA','Rails are required when a run rises more than 6 in.'],...(flat?[['info','At 1:20 or flatter, the ADA treats this as a walking surface, not a ramp','Handrails and landings rules for ramps then do not apply.']]:[])]);
+    summary=`Ramp check: rise ${L(R)}, level run ${L(run)} → slope 1:${N.toFixed(1)} (${pct(N)}, ${deg(N)}). ADA 1:12: ${N>=12&&R<=762?'pass':'fail'}.`;
+    drawRamp({check:true,R,flights:[{rise:R,run,N}],n:1,s:{lEnd:run*0.12,lInt:0,ext:0},rails:R>152.4,foot:run*1.24});
+  }
+}
+
+function drawRamp(d){
+  const svg=$('svg'),box=$('draw'),W=box.clientWidth,H=box.clientHeight;
+  if(!d||!W){svg.innerHTML='';return}
+  const mL=18,mR=st.imp?78:86,mT=40,mB=46;
+  const sx=(W-mL-mR)/d.foot;
+  let e=1;const maxH=H-mT-mB,railH=865;
+  if((d.R+railH)*sx<maxH*0.7)e=Math.max(1,Math.floor(maxH*0.8/((d.R+railH)*sx)));
+  e=Math.min(e,8);const sy=sx*e;
+  const y0=H-mB,Y=v=>y0-v*sy,X=v=>mL+v*sx;
+  let x=0,y=0;const pts=[[0,0]],segs=[];
+  x+=d.s.lEnd;pts.push([x,0]);
+  d.flights.forEach((f,i)=>{segs.push({x0:x,x1:x+f.run,y0:y,y1:y+f.rise});x+=f.run;y+=f.rise;pts.push([x,y]);if(i<d.n-1){x+=d.s.lInt;pts.push([x,y])}});
+  x+=d.s.lEnd;pts.push([x,y]);
+  const P=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  const blue=getComputedStyle(box).getPropertyValue('--blue');
+  let g=`<rect x="0" y="${y0}" width="${W}" height="${mB}" fill="var(--panel)"/><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--muted)" stroke-width="1"/>`;
+  g+=`<polygon points="${X(0)},${y0} ${P} ${X(x)},${y0}" fill="var(--conc)"/>`;
+  for(let i=1;i<=24;i++){const hx=mL+(W-mL-mR)*i/25;g+=`<line x1="${hx}" x2="${hx-10}" y1="${y0-2}" y2="${y0-12}" stroke="var(--conc2)" stroke-width="1.2"/>`}
+  g+=`<polyline points="${P}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(d.rails){
+    const rp=[];segs.forEach((s,i)=>{rp.push([s.x0-(i?0:d.s.ext),s.y0]);rp.push([s.x1+(i===segs.length-1?d.s.ext:0),s.y1])});
+    g+=`<polyline points="${rp.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]+railH).toFixed(1)).join(' ')}" fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round"/>`;
+    const posts=[];segs.forEach(s=>{const k=Math.max(2,Math.round((s.x1-s.x0)/1800));for(let j=0;j<=k;j++){const px=s.x0+(s.x1-s.x0)*j/k,py=s.y0+(s.y1-s.y0)*j/k;posts.push(`<line x1="${X(px)}" x2="${X(px)}" y1="${Y(py)}" y2="${Y(py+railH)}" stroke="${blue}" stroke-width="1.5" opacity=".6"/>`)}});
+    g+=posts.join('');
+  }
+  // wheelchair user at bottom landing
+  const cx=X(d.s.lEnd*0.45),r=Math.max(7,Math.min(16,660/2*sy));
+  g+=`<g fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round"><circle cx="${cx}" cy="${y0-r}" r="${r}"/><path d="M${cx-r*0.2} ${y0-r} h${r*1.1} l${r*0.6} ${r*0.7}"/><path d="M${cx-r*0.2} ${y0-r} v-${r*1.5}"/></g><circle cx="${cx-r*0.1}" cy="${y0-r*3.1}" r="${r*0.35}" fill="${blue}"/>`;
+  // dimensions
+  const narrow=W<520;
+  segs.forEach((s,i)=>{if(narrow&&segs.length>2&&i%2)return;const mx=(X(s.x0)+X(s.x1))/2;g+=`<line x1="${X(s.x0)}" x2="${X(s.x1)}" y1="${y0+14}" y2="${y0+14}" stroke="var(--muted)"/><line x1="${X(s.x0)}" x2="${X(s.x0)}" y1="${y0+9}" y2="${y0+19}" stroke="var(--muted)"/><line x1="${X(s.x1)}" x2="${X(s.x1)}" y1="${y0+9}" y2="${y0+19}" stroke="var(--muted)"/><text x="${mx}" y="${y0+36}" text-anchor="middle">${d.check?'':'Run '+(i+1)+' · '}${Lshort(s.x1-s.x0)}</text>`});
+  const rx=X(x)+12;
+  g+=`<line x1="${rx}" x2="${rx}" y1="${y0}" y2="${Y(d.R)}" stroke="var(--ink)"/><line x1="${rx-5}" x2="${rx+5}" y1="${Y(d.R)}" y2="${Y(d.R)}" stroke="var(--ink)"/><text x="${rx+6}" y="${(y0+Y(d.R))/2+4}">${Lshort(d.R)}</text><text x="${rx+6}" y="${(y0+Y(d.R))/2+20}" style="fill:var(--muted)">rise</text>`;
+  g+=`<text x="${mL}" y="22" style="font-weight:600">Side elevation</text><text x="${W-12}" y="22" text-anchor="end" style="fill:var(--muted)">${e>1?'Height exaggerated ×'+e:'Drawn to scale'}</text>`;
+  svg.innerHTML=g;
+}
+
+function setUnits(imp){
+  if(imp===st.imp)return;
+  const k=imp?1/IN:IN;
+  ['rise','width'].forEach(id=>{const v=parseFloat($(id).value);if(v)$(id).value=+(v*k).toFixed(imp?1:0)});
+  const rv=parseFloat($('run').value);if(rv)$('run').value=+(imp?rv/0.3048:rv*0.3048).toFixed(2);
+  st.imp=imp;$('uImp').setAttribute('aria-pressed',imp);$('uMet').setAttribute('aria-pressed',!imp);
+  $('riseU').textContent=$('widthU').textContent=imp?'in':'mm';$('runU').textContent=imp?'ft':'m';
+  presets();render();
+}
+function presets(){
+  const P=st.imp?[['One step',7],['Porch',24],['Deck',36],['High deck',60]]:[['One step',180],['Porch',600],['Deck',900],['High deck',1500]];
+  $('presets').innerHTML=P.map(p=>`<button type="button" class="btn" data-v="${p[1]}">${p[0]} · ${p[1]} ${st.imp?'in':'mm'}</button>`).join('');
+}
+function setMode(m){st.mode=m;$('mDesign').setAttribute('aria-pressed',m==='design');$('mCheck').setAttribute('aria-pressed',m==='check');$('designOnly').hidden=m!=='design';$('checkOnly').hidden=m!=='check';render()}
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('rise').value=b.dataset.v;render()}});
+$('uImp').onclick=()=>setUnits(true);$('uMet').onclick=()=>setUnits(false);
+$('mDesign').onclick=()=>setMode('design');$('mCheck').onclick=()=>setMode('check');
+$('std').addEventListener('change',()=>{$('customBox').hidden=$('std').value!=='custom';if($('std').value==='uk'&&num('width')<(st.imp?59:1500))$('width').value=st.imp?59:1500;render()});
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary);$('copied').textContent='Copied.'}catch(err){$('copied').textContent=summary}};
+const ro=new ResizeObserver(()=>render());ro.observe($('draw'));
+presets();render();
+}
+</script>
+</body></html>

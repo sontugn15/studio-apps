@@ -2,5 +2,6 @@
   {"slug": "roomcalc", "name": "RoomCalc", "desc": "Measure a room once. Get the paint, wallpaper, flooring and baseboard you need to buy, with doors and windows taken off.", "date": "2026-11-27"},
   {"slug": "stair-calculator", "name": "Stair Calculator", "desc": "Enter the floor-to-floor height to get risers, treads, stringer length and cut marks, drawn to scale and checked against IRC, IBC and UK code.", "date": "2026-11-29"},
   {"slug": "architectural-scale-converter", "name": "Architectural Scale Converter", "desc": "Convert drawing measurements to real size and back at 1:50, 1/4\" = 1'-0\" or 1\" = 20', find a drawing's scale, fit a plan to a sheet and get the print zoom.", "date": "2026-11-30"},
-  {"slug": "perspective-grid-generator", "name": "Perspective Grid Generator", "desc": "Make printable 1, 2 and 3 point perspective grids: drag vanishing points on or off the sheet, lay the grid over a photo, then print or download PNG/SVG.", "date": "2026-11-30"}
+  {"slug": "perspective-grid-generator", "name": "Perspective Grid Generator", "desc": "Make printable 1, 2 and 3 point perspective grids: drag vanishing points on or off the sheet, lay the grid over a photo, then print or download PNG/SVG.", "date": "2026-11-30"},
+  {"slug": "wheelchair-ramp-calculator", "name": "Wheelchair Ramp Calculator", "desc": "Enter the rise to get ADA or UK ramp length, slope, runs, landings and handrail length, drawn to scale, or check an existing ramp.", "date": "2026-12-01"}
 ]
