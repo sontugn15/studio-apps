@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>LRV Calculator – Light Reflectance Value Contrast Check</title>
+<meta name="description" content="Free LRV calculator: get the light reflectance value of any colour or photo and check the contrast between two surfaces against BS 8300, Part M and AS 1428.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/lrv-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LRV Calculator – Light Reflectance Value Contrast Check">
+<meta property="og:description" content="Pick two colours, a paint chip LRV or a spot on a photo. See the LRV difference, a pass or fail for BS 8300, Part M and AS 1428, and a colour that would pass.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/lrv-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"LRV Calculator","url":"https://sontugn15.github.io/studio-apps/lrv-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Estimate the light reflectance value (LRV) of a colour or a spot on a photo and check the visual contrast between two surfaces against BS 8300, Approved Document M, AS 1428.1 and WCAG.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is LRV?","acceptedAnswer":{"@type":"Answer","text":"Light reflectance value (LRV) is the share of visible light a surface reflects, on a scale from 0 (perfect black) to 100 (perfect white). It is the luminance factor Y of the colour multiplied by 100. Most paint and flooring makers print the LRV on the colour card or data sheet."}},
+{"@type":"Question","name":"What LRV difference is needed for accessibility in the UK?","acceptedAnswer":{"@type":"Answer","text":"BS 8300 and Approved Document M treat surfaces as visually contrasting when their LRVs differ by at least 30 points. A difference of 20 points can be acceptable when the lighter surface is lit to at least 200 lux. Less than 20 points is not enough."}},
+{"@type":"Question","name":"How do you calculate LRV from a hex or RGB colour?","acceptedAnswer":{"@type":"Answer","text":"Convert each sRGB channel to linear light, then LRV = 100 x (0.2126 R + 0.7152 G + 0.0722 B). For example #808080 gives an LRV of about 21.6. Screens and photos are not calibrated, so treat the result as an estimate within a few points and use the manufacturer's measured LRV for sign-off."}},
+{"@type":"Question","name":"How is luminance contrast worked out under AS 1428.1?","acceptedAnswer":{"@type":"Answer","text":"Australia uses the Bowman-Sapolinski formula: contrast = 125 x (Y2 - Y1) / (Y1 + Y2 + 25), where Y1 and Y2 are the darker and lighter LRVs. Doorways, handrails and integrated tactile indicators need at least 30 percent; discrete tactile indicators 45 percent and composite ones 60 percent."}},
+{"@type":"Question","name":"Is LRV contrast the same as WCAG contrast ratio?","acceptedAnswer":{"@type":"Answer","text":"Both start from the same luminance, but WCAG uses a ratio, (L1 + 0.05) / (L2 + 0.05), and is meant for text on screens. Building standards use the LRV difference or the Bowman-Sapolinski percentage. For printed signs, checking both is sensible."}}
+]}
+</script>
+<style>
+/* VOICE work: an access consultant's and specifier's tool, plain and exact
+   IDEA the paint fan deck chip with its LRV printed on it, held against the wall it must stand out from
+   PICTURE a live room corner painted in the two chosen colours, with a 0–100 LRV ruler showing the gap
+   COLOUR pure white, ink, accessibility-sign blue (same family as the ramp tool), green/orange/red for checks
+   TYPE Public Sans 800 + Public Sans
+   LAYOUT laptop: title row, inputs 340px left, scene + ruler + checks right; phone: title, scene, ruler, inputs, checks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1318);--ink:light-dark(#11161d,#e8edf3);--muted:light-dark(#56606c,#9aa5b1);--line:light-dark(#d9dde2,#2a323c);--panel:light-dark(#f4f6f8,#151c24);--blue:light-dark(#1450b4,#7fb0ff);--blue-soft:light-dark(#e6eefb,#16253d);--ok:light-dark(#1d7a3c,#61c98a);--warn:light-dark(#a8540c,#f3a462);--bad:light-dark(#b3261e,#ff8a80);--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 24px/1.15 var(--f);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:600 17px/1.3 var(--f);margin:18px 0 4px}
+.lede{margin:0;color:var(--muted);max-width:66ch}
+.tool{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.surf+.surf{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.surf-h{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.surf-h b{font-size:17px}
+.chip{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);flex:none}
+label{display:block;font-weight:600;font-size:15px;margin:10px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.in input{flex:1;font:500 17px var(--f);border:0;background:none;color:var(--ink);padding:10px 12px;width:100%}
+.in input[type=color]{flex:none;width:46px;height:40px;padding:4px;cursor:pointer}
+.in:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.in input:focus-visible{outline:none}
+select{width:100%;font:500 16px var(--f);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-top:10px}
+.seg button{flex:1;font:600 14px var(--f);border:0;border-radius:8px;padding:8px 4px;background:none;color:var(--ink);cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:500 14px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.out{display:grid;gap:16px}
+.scene{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.scene svg{display:block;width:100%;height:auto;transition:filter .3s}
+.scene.grey svg{filter:grayscale(1)}
+.scene.blur svg{filter:grayscale(1) blur(4px)}
+.viewseg{position:absolute;right:10px;top:10px;display:flex;gap:4px;background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:10px;padding:3px;border:1px solid var(--line)}
+.viewseg button{font:600 13px var(--f);border:0;border-radius:7px;padding:6px 9px;background:none;color:var(--ink);cursor:pointer;min-height:32px}
+.viewseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ruler{padding:14px 16px 10px}
+.rtrack{position:relative;height:34px;border-radius:6px;background:linear-gradient(90deg,#000,#fff);border:1px solid var(--line)}
+.rgap{position:absolute;top:-6px;bottom:-6px;border:2px solid var(--blue);border-radius:6px;background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.rmark{position:absolute;top:-4px;width:18px;height:42px;margin-left:-9px;border-radius:5px;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--bg)}
+.rticks{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fig b{display:block;font:800 clamp(26px,3.6vw,40px)/1.05 var(--f);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig span{font-size:14px;color:var(--muted)}
+.fig.main b{color:var(--blue)}
+.checks{display:grid;gap:8px}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ck .dot{width:12px;height:12px;border-radius:50%}
+.ck p{margin:0;font-size:15px;line-height:1.35}
+.ck small{display:block;color:var(--muted);font-size:13px}
+.ck em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.pass .dot{background:var(--ok)}.pass em{color:var(--ok)}
+.maybe .dot{background:var(--warn)}.maybe em{color:var(--warn)}
+.fail .dot{background:var(--bad)}.fail em{color:var(--bad)}
+.fix{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--blue-soft)}
+.fix .chip{width:36px;height:36px}
+.fix p{margin:0;flex:1 1 220px;font-size:15px}
+.photo{margin-top:10px}
+.photo canvas{display:block;width:100%;border-radius:8px;border:1px solid var(--line);cursor:crosshair;margin-top:8px}
+.copyok{font-size:13px;color:var(--ok)}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.info p,.info li{max-width:68ch}
+.info ol{padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font-size:15px;background:var(--panel);padding:1px 5px;border-radius:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;max-width:72ch}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related a{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.related a:hover{border-color:var(--blue)}
+.related b{display:block}.related span{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--blue)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.out{order:-1}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.scene svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>LRV Calculator: light reflectance value contrast</h1>
+<p class="lede">Pick two colours, type the LRV from a paint chip, or click a spot on a photo. See the LRV difference and whether the pair passes BS 8300, Approved Document M and AS 1428.1.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+<form class="panel" id="f" autocomplete="off">
+  <div class="surf" data-s="a">
+    <div class="surf-h"><b>Background surface</b><div class="chip" id="chipA"></div></div>
+    <label for="roleA">What is it?</label>
+    <select id="roleA"><option>Wall</option><option>Floor</option><option>Stair tread</option><option>Door</option><option>Sign background</option></select>
+    <div class="seg" role="group" aria-label="Background input"><button type="button" data-m="a" data-v="color" aria-pressed="true">Colour</button><button type="button" data-m="a" data-v="lrv" aria-pressed="false">Known LRV</button></div>
+    <div class="row" id="colA"><div><label for="hexA">Hex or RGB</label><div class="in"><input type="color" id="pickA" aria-label="Pick background colour"><input id="hexA" inputmode="text" spellcheck="false"></div></div></div>
+    <div id="lrvBoxA" hidden><label for="lrvA">LRV from the maker's data sheet</label><div class="in"><input id="lrvA" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div></div>
+  </div>
+  <div class="surf" data-s="b">
+    <div class="surf-h"><b>Feature surface</b><div class="chip" id="chipB"></div></div>
+    <label for="roleB">What is it?</label>
+    <select id="roleB"><option>Door</option><option>Handrail</option><option>Floor</option><option>Stair nosing</option><option>Sign text</option></select>
+    <div class="seg" role="group" aria-label="Feature input"><button type="button" data-m="b" data-v="color" aria-pressed="true">Colour</button><button type="button" data-m="b" data-v="lrv" aria-pressed="false">Known LRV</button></div>
+    <div class="row" id="colB"><div><label for="hexB">Hex or RGB</label><div class="in"><input type="color" id="pickB" aria-label="Pick feature colour"><input id="hexB" inputmode="text" spellcheck="false"></div></div></div>
+    <div id="lrvBoxB" hidden><label for="lrvB">LRV from the maker's data sheet</label><div class="in"><input id="lrvB" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div></div>
+  </div>
+  <div class="surf">
+    <b>Examples</b>
+    <div class="btns" id="presets"></div>
+    <div class="btns"><button type="button" class="btn" id="swap">Swap surfaces</button><button type="button" class="btn" id="copy">Copy result</button><span class="copyok" id="copyok" aria-live="polite"></span></div>
+  </div>
+  <div class="surf photo">
+    <b>Sample from a photo</b>
+    <p class="hint">Upload a photo, then click the background and then the feature. A 5×5 pixel patch is averaged. Phone cameras adjust exposure, so this is a rough guide only.</p>
+    <input type="file" id="file" accept="image/*" style="margin-top:8px;max-width:100%">
+    <p class="hint" id="pickNext" hidden></p>
+    <canvas id="cv" hidden></canvas>
+  </div>
+</form>
+
+<section class="out" aria-live="polite">
+  <div class="scene" id="scene"><svg id="room" viewBox="0 0 640 340" role="img" aria-label="Room preview in the two chosen colours"></svg>
+    <div class="viewseg" role="group" aria-label="Preview view"><button type="button" data-view="" aria-pressed="true">Colour</button><button type="button" data-view="grey" aria-pressed="false">Greyscale</button><button type="button" data-view="blur" aria-pressed="false">Low vision</button></div>
+    <div class="ruler"><div class="rtrack" id="track"><div class="rgap" id="gap"></div><div class="rmark" id="mA"></div><div class="rmark" id="mB"></div></div><div class="rticks"><span>0 black</span><span>25</span><span>50</span><span>75</span><span>100 white</span></div></div>
+  </div>
+  <div class="figs">
+    <div class="fig main"><b id="dOut">0</b><span>LRV difference (points)</span></div>
+    <div class="fig"><b id="aOut">0</b><span id="aLab">Background LRV</span></div>
+    <div class="fig"><b id="bOut">0</b><span id="bLab">Feature LRV</span></div>
+  </div>
+  <div class="checks" id="checks"></div>
+  <div class="fix" id="fix" hidden></div>
+</section>
+</div></main>
+
+<section class="band" style="background:var(--panel)"><div class="wrap info">
+<div>
+<h2>How to use the LRV calculator</h2>
+<ol>
+<li>Set the background surface, such as the wall, and the feature that must stand out from it, such as the door or handrail.</li>
+<li>Enter each colour as a hex code (<code>#c9c3b6</code>) or RGB (<code>201, 195, 182</code>), or switch to Known LRV and type the value printed on the paint or flooring data sheet.</li>
+<li>Read the LRV difference and the pass or fail for each standard. If the pair falls short, the tool suggests a darker or lighter version of the feature colour that reaches 30 points.</li>
+<li>Use Greyscale and Low vision to see the pair roughly as someone with reduced colour or acuity might.</li>
+</ol>
+<h3>Typical LRVs (about)</h3>
+<div class="scroll"><table><thead><tr><th>Surface</th><th>Typical LRV</th></tr></thead><tbody>
+<tr><td>Brilliant white paint</td><td class="n">85–94</td></tr>
+<tr><td>Magnolia or off-white</td><td class="n">70–80</td></tr>
+<tr><td>Light oak or birch</td><td class="n">35–50</td></tr>
+<tr><td>Natural grey concrete</td><td class="n">25–40</td></tr>
+<tr><td>Mid grey paint</td><td class="n">20–30</td></tr>
+<tr><td>Dark walnut</td><td class="n">8–15</td></tr>
+<tr><td>Black paint or rubber</td><td class="n">3–6</td></tr>
+</tbody></table></div>
+<p class="hint">Ranges vary by product and finish. Use the manufacturer's measured value for sign-off.</p>
+</div>
+<div>
+<h2>How LRV and contrast are worked out</h2>
+<p><b>LRV from a colour.</b> Each sRGB channel is turned into linear light (<code>c/12.92</code> below 0.04045, otherwise <code>((c+0.055)/1.055)^2.4</code>). Then <code>LRV = 100 × (0.2126 R + 0.7152 G + 0.0722 B)</code>. Pure white is 100, pure black 0, and <code>#808080</code> is about 21.6, not 50, because the eye is far more sensitive to dark tones.</p>
+<p><b>UK: BS 8300 and Approved Document M.</b> The test is the plain difference between the two LRVs. 30 points or more is a visual contrast. 20 to 29 points can be enough only if the lighter surface gets at least 200 lux. Under 20 points fails.</p>
+<p><b>Australia: AS 1428.1.</b> Luminance contrast uses the Bowman-Sapolinski formula <code>C = 125 × (Y2 − Y1) / (Y1 + Y2 + 25)</code>, with Y1 the darker LRV. Doors, handrails and integrated tactile indicators need 30%, discrete tactile indicators 45%, composite ones 60%. Because the formula divides by the sum, a dark pair needs fewer points of difference than a light one.</p>
+<p><b>WCAG contrast ratio.</b> For lettering on signs and screens, <code>(L1 + 0.05) / (L2 + 0.05)</code> with L = LRV/100. 4.5:1 suits normal text and 3:1 large text.</p>
+<p><b>Suggested fix.</b> The feature colour is mixed with black or white in linear light until it is 30 points away, so the hue stays the same while the tone changes.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details open><summary>What is LRV?</summary><p>Light reflectance value is the share of visible light a surface reflects, on a scale from 0 (perfect black) to 100 (perfect white). It is the luminance factor Y of the colour multiplied by 100. Most paint and flooring makers print it on the colour card or data sheet.</p></details>
+<details><summary>What LRV difference is needed for accessibility in the UK?</summary><p>BS 8300 and Approved Document M treat surfaces as visually contrasting when their LRVs differ by at least 30 points. 20 points can be acceptable when the lighter surface is lit to at least 200 lux. Less than 20 points is not enough.</p></details>
+<details><summary>How accurate is an LRV worked out from a hex code or photo?</summary><p>For a known sRGB colour the maths is exact, but the colour on screen is only an approximation of the real paint, so expect a few points of error. Photos are less reliable: cameras change exposure and white balance, and light falls unevenly. Use this tool to compare options early, then confirm with the manufacturer's measured LRV or a reflectance meter.</p></details>
+<details><summary>How is luminance contrast worked out under AS 1428.1?</summary><p>Australia uses Bowman-Sapolinski: contrast = 125 × (Y2 − Y1) / (Y1 + Y2 + 25). Doorways, handrails and integrated tactile ground surface indicators need at least 30%, discrete indicators 45% and composite ones 60%. For example LRVs of 20 and 60 give 47.6%.</p></details>
+<details><summary>Is LRV contrast the same as WCAG contrast ratio?</summary><p>Both start from the same luminance, but WCAG uses a ratio and is meant for text on screens, while building standards use the LRV difference or the Bowman-Sapolinski percentage. For printed signage, checking both is sensible.</p></details>
+<details><summary>Which surfaces need to contrast?</summary><p>Typical cases are walls against floors, doors or door frames against walls, door furniture against the door, handrails against walls, stair nosings against treads, and sign lettering against the sign. Your local guidance lists exactly which elements apply.</p></details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Related tools</h2>
+<div class="related">
+<a href="../wheelchair-ramp-calculator/"><b>Wheelchair Ramp Calculator</b><span>ADA and Part M ramp length, landings and handrails.</span></a>
+<a href="../stair-calculator/"><b>Stair Calculator</b><span>Risers, treads and stringer layout with code checks.</span></a>
+<a href="../roomcalc/"><b>RoomCalc</b><span>Paint, flooring and baseboard quantities for a room.</span></a>
+</div>
+</div></section>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · LRVs from colours are estimates. Based on BS 8300-1:2018, Approved Document M and AS 1428.1.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st={a:{mode:'color',hex:'#e9e4d8',lrv:null},b:{mode:'color',hex:'#c8bfae',lrv:null}};
+const presets=[
+ {n:'Off-white wall, beige door',a:['Wall','#e9e4d8'],b:['Door','#c8bfae']},
+ {n:'White wall, oak door',a:['Wall','#f4f3ef'],b:['Door','#b8865a']},
+ {n:'Grey wall, black handrail',a:['Wall','#b9bcbe'],b:['Handrail','#202224']},
+ {n:'Concrete stair, yellow nosing',a:['Stair tread','#9c9a94'],b:['Stair nosing','#f2c230']},
+ {n:'Blue sign, white text',a:['Sign background','#1f4e9a'],b:['Sign text','#ffffff']}
+];
+const lin=c=>{c/=255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4};
+const unlin=v=>{v=Math.min(1,Math.max(0,v));const c=v<=0.0031308?12.92*v:1.055*v**(1/2.4)-0.055;return Math.round(c*255)};
+const hex2rgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const rgb2hex=a=>'#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
+const parse=s=>{s=(s||'').trim();let m=s.match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);if(m)return '#'+(m[1].length===3?m[1].split('').map(x=>x+x).join(''):m[1]).toLowerCase();m=s.match(/^(?:rgb\()?\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)?$/i);if(m&&[m[1],m[2],m[3]].every(v=>+v<=255))return rgb2hex([+m[1],+m[2],+m[3]]);return null};
+const Y=hex=>{const [r,g,b]=hex2rgb(hex).map(lin);return 0.2126*r+0.7152*g+0.0722*b};
+const lrvOf=k=>st[k].mode==='lrv'?(st[k].lrv??0):Y(st[k].hex)*100;
+const greyHex=l=>{const v=unlin(l/100);return rgb2hex([v,v,v])};
+const shown=k=>st[k].mode==='lrv'?greyHex(lrvOf(k)):st[k].hex;
+const r1=v=>(Math.round(v*10)/10).toFixed(1);
+// colour at target LRV, same hue: mix with black or white in linear light
+const toTarget=(hex,target)=>{const c=hex2rgb(hex).map(lin);const y=0.2126*c[0]+0.7152*c[1]+0.0722*c[2];const t=target/100;let out;if(t<=y){const k=y>0?t/y:0;out=c.map(v=>v*k)}else{const k=(t-y)/(1-y);out=c.map(v=>v+(1-v)*k)}return rgb2hex(out.map(unlin))};
+function scene(){
+ const A=shown('a'),B=shown('b'),rb=$('roleB').value,ra=$('roleA').value;
+ const floorBg=ra==='Floor'||ra==='Stair tread';
+ const wall=floorBg?'#d8d6d0':A, floor=floorBg?A:'#8a8680';
+ let s=`<rect width="640" height="340" fill="${wall}"/><polygon points="0,250 640,250 640,340 0,340" fill="${floor}"/><rect y="248" width="640" height="3" fill="#000" opacity=".12"/>`;
+ if(rb==='Door'){s+=`<rect x="250" y="40" width="130" height="210" fill="${B}"/><rect x="250" y="40" width="130" height="210" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/><rect x="356" y="148" width="14" height="5" rx="2" fill="#000" opacity=".55"/><polygon points="250,250 380,250 392,262 238,262" fill="#000" opacity=".1"/>`}
+ else if(rb==='Handrail'){s+=`<rect x="0" y="120" width="640" height="14" rx="7" fill="${B}"/><rect x="0" y="132" width="640" height="3" fill="#000" opacity=".15"/>`+[120,320,520].map(x=>`<rect x="${x}" y="132" width="8" height="18" fill="${B}"/>`).join('')}
+ else if(rb==='Floor'){s+=`<polygon points="0,250 640,250 640,340 0,340" fill="${B}"/>`}
+ else if(rb==='Stair nosing'){const T=floorBg?A:'#9c9a94';for(let i=0;i<4;i++){const y=160+i*45,x=140+i*0;s+=`<rect x="${120-i*30}" y="${y}" width="${400+i*60}" height="45" fill="${T}"/><rect x="${120-i*30}" y="${y}" width="${400+i*60}" height="9" fill="${B}"/><rect x="${120-i*30}" y="${y+40}" width="${400+i*60}" height="5" fill="#000" opacity=".18"/>`}}
+ else {const bg=ra==='Sign background'?A:'#1f4e9a';s+=`<rect x="200" y="70" width="240" height="110" rx="8" fill="${bg}"/><rect x="200" y="70" width="240" height="110" rx="8" fill="none" stroke="#000" stroke-opacity=".2"/><text x="320" y="138" text-anchor="middle" font-family="Public Sans,system-ui,sans-serif" font-weight="800" font-size="40" fill="${B}">Toilets</text>`}
+ $('room').innerHTML=s;
+}
+function calc(){
+ const la=lrvOf('a'),lb=lrvOf('b'),d=Math.abs(la-lb),lo=Math.min(la,lb),hi=Math.max(la,lb);
+ const bs=125*(hi-lo)/(lo+hi+25),wc=(hi/100+0.05)/(lo/100+0.05);
+ $('chipA').style.background=shown('a');$('chipB').style.background=shown('b');
+ $('aOut').textContent=r1(la);$('bOut').textContent=r1(lb);$('dOut').textContent=r1(d);
+ $('aLab').textContent=$('roleA').value+' LRV';$('bLab').textContent=$('roleB').value+' LRV';
+ $('mA').style.left=la+'%';$('mA').style.background=shown('a');$('mB').style.left=lb+'%';$('mB').style.background=shown('b');
+ $('gap').style.left=lo+'%';$('gap').style.width=(hi-lo)+'%';
+ const ck=(cls,t,s,v)=>`<div class="ck ${cls}"><span class="dot"></span><p>${t}<small>${s}</small></p><em>${v}</em></div>`;
+ const uk=d>=30?['pass','Pass']:d>=20?['maybe','Pass at 200 lux+']:['fail','Fail'];
+ const au=t=>bs>=t?'pass':'fail';
+ const wv=wc>=4.5?['pass','Pass']:wc>=3?['maybe','Large text only']:['fail','Fail'];
+ $('checks').innerHTML=
+  ck(uk[0],'UK: BS 8300 and Approved Document M','LRV difference '+r1(d)+' points. Needs 30, or 20 with at least 200 lux on the lighter surface.',uk[1])+
+  ck(au(30),'Australia: AS 1428.1 doors, handrails, integrated TGSIs','Luminance contrast '+r1(bs)+'% (Bowman-Sapolinski). Needs 30%.',bs>=30?'Pass':'Fail')+
+  ck(au(45),'AS 1428.4.1 discrete tactile indicators','Needs 45%. Composite indicators need 60%: '+(bs>=60?'met':'not met')+'.',bs>=45?'Pass':'Fail')+
+  ck(wv[0],'WCAG contrast ratio, for sign lettering',r1(wc)+':1. Needs 4.5:1 for normal text, 3:1 for large text.',wv[1]);
+ const fx=$('fix');
+ if(d<30){
+  const alt=la>=50?la-30.5:la+30.5; const ok=alt>=0&&alt<=100; const target=alt;
+  if(ok){const base=st.b.mode==='lrv'?greyHex(lb):st.b.hex;const h=toTarget(base,target);const nl=Y(h)*100;
+   fx.innerHTML=`<div class="chip" style="background:${h}"></div><p>To reach 30 points, make the ${$('roleB').value.toLowerCase()} ${la>=50?'darker':'lighter'}: about <b>${h}</b>, LRV ${r1(nl)}${st.b.mode==='lrv'?' (aim for a product with this LRV)':''}.</p><button type="button" class="btn pri" id="useFix">Use this colour</button>`;
+   $('useFix').onclick=()=>{setMode('b','color');setHex('b',h);calc()};}
+  else fx.innerHTML='<p>No colour can reach 30 points against this background. Change the background instead.</p>';
+  fx.hidden=false;
+ } else fx.hidden=true;
+ scene();
+ summary=`${$('roleA').value} LRV ${r1(la)}${st.a.mode==='color'?' ('+st.a.hex+')':''}, ${$('roleB').value} LRV ${r1(lb)}${st.b.mode==='color'?' ('+st.b.hex+')':''}. Difference ${r1(d)} points (BS 8300: ${uk[1]}). AS 1428 luminance contrast ${r1(bs)}%. WCAG ${r1(wc)}:1.`;
+}
+let summary='';
+function setHex(k,h){st[k].hex=h;$('pick'+k.toUpperCase()).value=h;$('hex'+k.toUpperCase()).value=h}
+function setMode(k,m){st[k].mode=m;const K=k.toUpperCase();$('col'+K).hidden=m!=='color';$('lrvBox'+K).hidden=m!=='lrv';document.querySelectorAll(`[data-m="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));if(m==='lrv'&&st[k].lrv==null){st[k].lrv=+r1(Y(st[k].hex)*100);$('lrv'+K).value=st[k].lrv}}
+['a','b'].forEach(k=>{const K=k.toUpperCase();
+ $('pick'+K).addEventListener('input',e=>{setHex(k,e.target.value);calc()});
+ $('hex'+K).addEventListener('input',e=>{const h=parse(e.target.value);e.target.parentElement.style.borderColor=h?'':'var(--bad)';if(h){st[k].hex=h;$('pick'+K).value=h;calc()}});
+ $('lrv'+K).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v)){st[k].lrv=Math.min(100,Math.max(0,v));calc()}});
+ $('role'+K).addEventListener('change',calc);
+});
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.m,b.dataset.v);calc()}));
+$('presets').innerHTML=presets.map((p,i)=>`<button type="button" class="btn" data-p="${i}">${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=presets[+b.dataset.p];$('roleA').value=p.a[0];$('roleB').value=p.b[0];setMode('a','color');setMode('b','color');setHex('a',p.a[1]);setHex('b',p.b[1]);calc()});
+$('swap').addEventListener('click',()=>{const t=st.a;st.a=st.b;st.b=t;['a','b'].forEach(k=>{const K=k.toUpperCase();setHex(k,st[k].hex);if(st[k].lrv!=null)$('lrv'+K).value=st[k].lrv;setMode(k,st[k].mode)});calc()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);$('copyok').textContent='Copied'}catch(e){$('copyok').textContent='Copy not available here'}setTimeout(()=>$('copyok').textContent='',2000)});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{$('scene').className='scene '+b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('f').addEventListener('submit',e=>e.preventDefault());
+// photo sampling
+const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true});let next='a';
+const say=()=>{$('pickNext').hidden=false;$('pickNext').textContent='Click the '+(next==='a'?'background ('+$('roleA').value.toLowerCase()+')':'feature ('+$('roleB').value.toLowerCase()+')')+'.'};
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,900/img.width);cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cx.drawImage(img,0,0,cv.width,cv.height);cv.hidden=false;next='a';say();URL.revokeObjectURL(img.src)};img.onerror=()=>{$('pickNext').hidden=false;$('pickNext').textContent='That file could not be read as an image.'};img.src=URL.createObjectURL(f)});
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=Math.round((e.clientX-r.left)*cv.width/r.width),y=Math.round((e.clientY-r.top)*cv.height/r.height);const d=cx.getImageData(Math.max(0,x-2),Math.max(0,y-2),5,5).data;let s=[0,0,0],n=0;for(let i=0;i<d.length;i+=4){s[0]+=lin(d[i]);s[1]+=lin(d[i+1]);s[2]+=lin(d[i+2]);n++}const h=rgb2hex(s.map(v=>unlin(v/n)));setMode(next,'color');setHex(next,h);next=next==='a'?'b':'a';say();calc()});
+setHex('a',st.a.hex);setHex('b',st.b.hex);calc();
+}
+</script>
+</body></html>
