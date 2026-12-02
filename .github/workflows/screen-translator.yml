@@ -1,0 +1,48 @@
+name: Build Screen Translator APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/screen-translator/**"
+      - ".github/workflows/screen-translator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android/screen-translator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk ScreenTranslator.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScreenTranslator
+          path: android/screen-translator/ScreenTranslator.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: screen-translator-v1.0.${{ github.run_number }}
+          name: Dịch màn hình 1.0.${{ github.run_number }}
+          make_latest: true
+          files: android/screen-translator/ScreenTranslator.apk
+          body: |
+            App Android dịch đè lên màn hình khi lướt (dịch trên máy bằng ML Kit).
+            Tải ScreenTranslator.apk bên dưới về điện thoại Android 8.0 trở lên rồi mở để cài.
+            Mỗi bản build có khoá ký mới: muốn cài bản mới hơn thì gỡ bản cũ trước.

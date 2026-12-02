@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dịch màn hình</string>
+    <string name="service_name">Dịch màn hình (dịch đè khi lướt)</string>
+    <string name="service_desc">Đọc chữ đang hiển thị trên màn hình và vẽ bản dịch đè lên đúng chỗ khi bạn lướt. Việc dịch chạy ngay trên điện thoại bằng ML Kit; chữ trên màn hình không được gửi đi đâu. Mạng chỉ dùng để tải gói ngôn ngữ lần đầu.</string>
+</resources>
