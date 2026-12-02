@@ -50,5 +50,7 @@ android {
 dependencies {
     implementation("com.google.mlkit:translate:17.0.3")
     implementation("com.google.mlkit:language-id:17.0.6")
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    // OCR models come from Google Play services (downloaded once), which keeps the APK small.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.1")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.1")
 }

@@ -41,6 +41,12 @@ import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
+import java.util.concurrent.Executors
 import java.util.ArrayDeque
 import kotlin.math.abs
 import kotlin.math.max
@@ -88,6 +94,15 @@ class ScreenTranslateService : AccessibilityService() {
     private var lastOcrAt = 0L
     private var ocrUrgent = true // after a scroll or a new screen; plain content changes re-read at most every 3 s
     private var recognizer: TextRecognizer? = null
+    private var recognizerJa: TextRecognizer? = null
+    // set when the current screen shows kana: Han-only strings are then Japanese, and OCR uses the Japanese model
+    private var japaneseScreen = false
+
+    // Online engine (Google Translate). One worker so requests go out one batch at a time.
+    private var engine = "google"
+    private val net = Executors.newSingleThreadExecutor()
+    private val outbox = LinkedHashMap<String, MutableList<String>>() // source language -> texts
+    private val flushRunnable = Runnable { flushOnline() }
     private val ocrRetry = Runnable { if (wantOcr()) capture() }
 
     // text -> translation (null = keep original: already in target language / unknown)
@@ -112,6 +127,10 @@ class ScreenTranslateService : AccessibilityService() {
             Prefs.TARGET -> {
                 val t = Prefs.target(p)
                 if (t != target) { target = t; resetTranslation(); updateBubble(); scheduleRefresh(0) }
+            }
+            Prefs.ENGINE -> {
+                val e = p.getString(Prefs.ENGINE, "google") ?: "google"
+                if (e != engine) { engine = e; resetTranslation(); scheduleRefresh(0) }
             }
             Prefs.OCR -> {
                 ocrOn = p.getBoolean(Prefs.OCR, true)
@@ -138,9 +157,11 @@ class ScreenTranslateService : AccessibilityService() {
         target = Prefs.target(prefs)
         enabled = prefs.getBoolean(Prefs.ENABLED, true)
         ocrOn = prefs.getBoolean(Prefs.OCR, true)
+        engine = prefs.getString(Prefs.ENGINE, "google") ?: "google"
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+            recognizerJa = TextRecognition.getClient(JapaneseTextRecognizerOptions.Builder().build())
         }
         langId = LanguageIdentification.getClient(
             LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.4f).build()
@@ -351,6 +372,7 @@ class ScreenTranslateService : AccessibilityService() {
             for (i in n.childCount - 1 downTo 0) n.getChild(i)?.let { stack.push(it) }
         }
         items = out
+        japaneseScreen = out.count { t -> t.text.any { it in '\u3040'..'\u30FF' } } >= 2
         for (it in out + ocrItems) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && (out.any { colors[it.text] == null } || wantOcr())) capture()
@@ -461,7 +483,7 @@ class ScreenTranslateService : AccessibilityService() {
 
     /** Find text the accessibility tree does not expose (pictures, custom drawing) and add it as items. */
     private fun runOcr(bmp: Bitmap) {
-        val rec = recognizer ?: run { bmp.recycle(); return }
+        val rec = (if (japaneseScreen) recognizerJa else null) ?: recognizer ?: run { bmp.recycle(); return }
         ocrDirty = false; ocrUrgent = false
         lastOcrAt = SystemClock.uptimeMillis()
         val shown = visibleLabelRects()
@@ -561,7 +583,8 @@ class ScreenTranslateService : AccessibilityService() {
     private fun cjk(t: String): String? = when {
         t.any { it in '\u3040'..'\u30FF' } -> TranslateLanguage.JAPANESE
         t.any { it in '\uAC00'..'\uD7AF' || it in '\u1100'..'\u11FF' } -> TranslateLanguage.KOREAN
-        t.any { it in '\u4E00'..'\u9FFF' || it in '\u3400'..'\u4DBF' || it in '\uF900'..'\uFAFF' } -> TranslateLanguage.CHINESE
+        t.any { it in '\u4E00'..'\u9FFF' || it in '\u3400'..'\u4DBF' || it in '\uF900'..'\uFAFF' } ->
+            if (japaneseScreen) TranslateLanguage.JAPANESE else TranslateLanguage.CHINESE
         else -> null
     }
 
@@ -582,7 +605,7 @@ class ScreenTranslateService : AccessibilityService() {
         val gen = generation
         val byScript = cjk(text)
         if (byScript != null) {
-            if (byScript == target) done(text, null) else translate(byScript, text)
+            if (byScript == target) done(text, null) else route(byScript, text)
             return
         }
         id.identifyLanguage(text)
@@ -593,10 +616,92 @@ class ScreenTranslateService : AccessibilityService() {
                     code.endsWith("-Latn") -> null // romanised Chinese/Japanese etc.
                     else -> TranslateLanguage.fromLanguageTag(code) ?: guessScript(text)
                 }
-                if (lang == null || lang == target) { done(text, null); return@addOnSuccessListener }
-                translate(lang, text)
+                if (lang == target) { done(text, null); return@addOnSuccessListener }
+                if (lang == null) {
+                    // Unknown to ML Kit: Google can still detect it; offline has nothing to offer.
+                    if (engine == "google") route("auto", text) else done(text, null)
+                    return@addOnSuccessListener
+                }
+                route(lang, text)
             }
             .addOnFailureListener { if (gen == generation) pending.remove(text) }
+    }
+
+    /** Send to the chosen engine. Online failures fall back to the offline model. */
+    private fun route(src: String, text: String) {
+        if (engine != "google") { if (src == "auto") done(text, null) else translate(src, text); return }
+        outbox.getOrPut(src) { mutableListOf() }.add(text)
+        main.removeCallbacks(flushRunnable)
+        main.postDelayed(flushRunnable, 60)
+    }
+
+    private fun flushOnline() {
+        val gen = generation
+        val tl = target
+        val groups = outbox.entries.map { it.key to it.value.toList() }
+        outbox.clear()
+        for ((src, texts) in groups) {
+            // batches of up to 40 strings / ~3500 characters, one line each
+            var batch = ArrayList<String>(); var chars = 0
+            val batches = ArrayList<List<String>>()
+            for (t in texts) {
+                if (batch.isNotEmpty() && (batch.size >= 40 || chars + t.length > 3500)) { batches.add(batch); batch = ArrayList(); chars = 0 }
+                batch.add(t); chars += t.length + 1
+            }
+            if (batch.isNotEmpty()) batches.add(batch)
+            for (b in batches) net.execute {
+                val res = try { googleBatch(src, tl, b) } catch (_: Exception) { null }
+                main.post {
+                    if (gen != generation) return@post
+                    for (t in b) {
+                        val r = res?.get(t)
+                        when {
+                            r != null -> done(t, if (r.isBlank()) null else r)
+                            src != "auto" -> translate(src, t) // offline fallback
+                            else -> pending.remove(t)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun gCode(c: String) = when (c) { "zh" -> "zh-CN"; "he" -> "iw"; else -> c }
+
+    /** Google Translate web endpoint. Lines in, lines out; a batch that comes back misaligned is retried one by one. */
+    private fun googleBatch(src: String, tl: String, texts: List<String>): Map<String, String> {
+        val lines = texts.map { it.replace('\n', ' ').replace('\r', ' ') }
+        val out = HashMap<String, String>()
+        val joined = googleCall(src, tl, lines.joinToString("\n"))
+        val parts = joined?.split('\n')?.map { it.trim() }
+        if (parts != null && parts.size == lines.size) {
+            texts.forEachIndexed { i, t -> out[t] = parts[i] }
+        } else if (texts.size > 1) {
+            texts.forEachIndexed { i, t -> googleCall(src, tl, lines[i])?.let { out[t] = it.trim() } }
+        } else if (joined != null) out[texts[0]] = joined.trim()
+        return out
+    }
+
+    private fun googleCall(src: String, tl: String, q: String): String? {
+        val conn = URL("https://translate.googleapis.com/translate_a/single").openConnection() as HttpURLConnection
+        try {
+            conn.requestMethod = "POST"
+            conn.connectTimeout = 6000; conn.readTimeout = 8000
+            conn.doOutput = true
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8")
+            conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) ScreenTranslator")
+            val body = "client=gtx&dt=t&sl=" + gCode(src) + "&tl=" + gCode(tl) + "&q=" + URLEncoder.encode(q, "UTF-8")
+            conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+            if (conn.responseCode != 200) return null
+            val json = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val segs = JSONArray(json).optJSONArray(0) ?: return null
+            val sb = StringBuilder()
+            for (i in 0 until segs.length()) {
+                val seg = segs.optJSONArray(i) ?: continue
+                if (!seg.isNull(0)) sb.append(seg.optString(0))
+            }
+            return sb.toString()
+        } finally { conn.disconnect() }
     }
 
     private fun translate(src: String, text: String) {
@@ -641,7 +746,7 @@ class ScreenTranslateService : AccessibilityService() {
 
     private fun resetTranslation() {
         generation++
-        cache.clear(); pending.clear(); ready.clear(); waiting.clear()
+        cache.clear(); pending.clear(); ready.clear(); waiting.clear(); outbox.clear()
         translators.values.forEach { it.close() }
         translators.clear()
         clearLabels()
@@ -724,6 +829,8 @@ class ScreenTranslateService : AccessibilityService() {
         translators.values.forEach { it.close() }
         langId?.close()
         recognizer?.close()
+        recognizerJa?.close()
+        net.shutdownNow()
         super.onDestroy()
     }
 }

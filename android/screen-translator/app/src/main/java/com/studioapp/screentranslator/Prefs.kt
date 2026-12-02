@@ -8,6 +8,7 @@ object Prefs {
     const val TARGET = "target"
     const val ENABLED = "enabled"
     const val OCR = "ocr"
+    const val ENGINE = "engine" // "google" (online) or "offline"
     const val BUBBLE_X = "bubble_x"
     const val BUBBLE_Y = "bubble_y"
 

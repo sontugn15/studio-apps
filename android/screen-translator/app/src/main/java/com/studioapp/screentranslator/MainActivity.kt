@@ -14,6 +14,8 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
@@ -46,7 +48,7 @@ class MainActivity : Activity() {
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(Color.parseColor("#11161D"))
         })
-        col.addView(text("Lướt tới đâu, bản dịch hiện đè lên đúng chỗ chữ gốc tới đó, trong mọi ứng dụng: Facebook, Chrome, báo, email… Dịch ngay trên máy, chữ trên màn hình không gửi đi đâu."))
+        col.addView(text("Lướt tới đâu, bản dịch hiện đè lên đúng chỗ chữ gốc tới đó, trong mọi ứng dụng: Facebook, Chrome, báo, email… Chọn dịch online bằng Google cho câu tự nhiên, hoặc offline ngay trên máy cho riêng tư."))
 
         status = TextView(this).apply {
             textSize = 16f
@@ -79,6 +81,23 @@ class MainActivity : Activity() {
         }
         col.addView(spinner, lp(top = 6))
 
+        col.addView(heading("Bộ dịch"))
+        val engines = listOf("google" to "Google Dịch online: câu tự nhiên hơn, cần mạng. Chữ trên màn hình được gửi tới Google để dịch.",
+            "offline" to "Offline trên máy (ML Kit): riêng tư, không cần mạng, nhưng câu cứng hơn.")
+        val group = RadioGroup(this)
+        val current = prefs.getString(Prefs.ENGINE, "google")
+        engines.forEachIndexed { i, (code, label) ->
+            group.addView(RadioButton(this).apply {
+                id = 1000 + i
+                text = label
+                textSize = 15f
+                isChecked = code == current
+                setPadding(0, dp(6), 0, dp(6))
+            })
+        }
+        group.setOnCheckedChangeListener { _, checked -> prefs.edit().putString(Prefs.ENGINE, engines[checked - 1000].first).apply() }
+        col.addView(group, lp(top = 4))
+
         col.addView(CheckBox(this).apply {
             text = "Dịch cả chữ trong ảnh và chữ vẽ riêng (OCR, Android 11 trở lên)"
             textSize = 15f
@@ -87,11 +106,12 @@ class MainActivity : Activity() {
             layoutParams = lp(top = 10)
         })
 
-        col.addView(heading("3. Tải trước gói dịch (nên dùng Wi-Fi)"))
+        col.addView(heading("3. Gói dịch offline (dự phòng khi mất mạng, nên tải bằng Wi-Fi)"))
         col.addView(text("Mỗi cặp ngôn ngữ cần một gói khoảng 30 MB, tải một lần rồi dịch không cần mạng. Gói cho ngôn ngữ khác sẽ tự tải khi gặp."))
         downloadInfo = text("")
         col.addView(button("Tải gói Tiếng Anh → ngôn ngữ đã chọn") { predownload(TranslateLanguage.ENGLISH, Prefs.target(prefs)) })
         col.addView(button("Tải gói Tiếng Trung → ngôn ngữ đã chọn") { predownload(TranslateLanguage.CHINESE, Prefs.target(prefs)) })
+        col.addView(button("Tải gói Tiếng Nhật → ngôn ngữ đã chọn") { predownload(TranslateLanguage.JAPANESE, Prefs.target(prefs)) })
         col.addView(downloadInfo)
 
         col.addView(heading("Cách dùng"))
