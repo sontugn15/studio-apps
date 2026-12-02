@@ -29,11 +29,16 @@ jobs:
       # Keep the same signing key between builds so new versions install over old ones.
       - uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
-          key: screen-translator-signing-key-v1
+          path: ~/st-signing/stable.jks
+          key: screen-translator-signing-key-v2
+      - name: Create signing key if missing
+        run: |
+          mkdir -p ~/st-signing
+          [ -f ~/st-signing/stable.jks ] || keytool -genkeypair -v -keystore ~/st-signing/stable.jks -alias st -keyalg RSA -keysize 2048 -validity 10000 -storepass studioapp -keypass studioapp -dname "CN=Studio App"
       - name: Build APK
         env:
           VERSION_CODE: ${{ github.run_number }}
+          SIGNING_STORE: /home/runner/st-signing/stable.jks
         run: gradle --no-daemon assembleRelease
       - name: Rename APK
         run: cp app/build/outputs/apk/release/app-release.apk ScreenTranslator.apk

@@ -17,11 +17,23 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
+    val store = System.getenv("SIGNING_STORE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        create("stable") {
+            if (store != null) {
+                storeFile = store
+                storePassword = "studioapp"
+                keyAlias = "st"
+                keyPassword = "studioapp"
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so it can be sideloaded.
-            signingConfig = signingConfigs.getByName("debug")
+            // CI keeps one key between builds so updates install over the old version.
+            signingConfig = if (store != null) signingConfigs.getByName("stable") else signingConfigs.getByName("debug")
         }
     }
     compileOptions {
