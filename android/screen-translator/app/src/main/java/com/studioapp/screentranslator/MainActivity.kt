@@ -81,11 +81,12 @@ class MainActivity : Activity() {
         col.addView(heading("3. Tải trước gói dịch (nên dùng Wi-Fi)"))
         col.addView(text("Mỗi cặp ngôn ngữ cần một gói khoảng 30 MB, tải một lần rồi dịch không cần mạng. Gói cho ngôn ngữ khác sẽ tự tải khi gặp."))
         downloadInfo = text("")
-        col.addView(button("Tải gói Tiếng Anh → ngôn ngữ đã chọn") { predownload(Prefs.target(prefs)) })
+        col.addView(button("Tải gói Tiếng Anh → ngôn ngữ đã chọn") { predownload(TranslateLanguage.ENGLISH, Prefs.target(prefs)) })
+        col.addView(button("Tải gói Tiếng Trung → ngôn ngữ đã chọn") { predownload(TranslateLanguage.CHINESE, Prefs.target(prefs)) })
         col.addView(downloadInfo)
 
         col.addView(heading("Cách dùng"))
-        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Không dịch được chữ nằm trong ảnh, video hay game (chỉ đọc được chữ thật của ứng dụng)."))
+        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Tự nhận ra tiếng Trung, Anh, Nhật, Hàn… và hơn 50 ngôn ngữ khác. Muốn dịch sang tiếng Trung thì chọn "Tiếng Trung" ở bước 2.\n• Bản dịch nằm sát đúng dòng chữ gốc, dùng lại màu nền và màu chữ của ứng dụng (Android 11 trở lên).\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Không dịch được chữ nằm trong ảnh, video hay game (chỉ đọc được chữ thật của ứng dụng)."))
 
         setContentView(ScrollView(this).apply {
             setBackgroundColor(Color.WHITE)
@@ -110,20 +111,20 @@ class MainActivity : Activity() {
         return list.split(':').any { it.equals(cn, ignoreCase = true) }
     }
 
-    private fun predownload(target: String) {
-        if (target == TranslateLanguage.ENGLISH) {
-            downloadInfo.text = "Ngôn ngữ đích là Tiếng Anh: gói sẽ tự tải khi gặp ngôn ngữ khác."
+    private fun predownload(src: String, target: String) {
+        if (target == src) {
+            downloadInfo.text = "Ngôn ngữ đích trùng ngôn ngữ nguồn: không cần gói này."
             return
         }
-        downloadInfo.text = "Đang tải gói Tiếng Anh → ${name(target)}…"
+        downloadInfo.text = "Đang tải gói ${name(src)} → ${name(target)}…"
         val tr = Translation.getClient(
             TranslatorOptions.Builder()
-                .setSourceLanguage(TranslateLanguage.ENGLISH)
+                .setSourceLanguage(src)
                 .setTargetLanguage(target)
                 .build()
         )
         tr.downloadModelIfNeeded(DownloadConditions.Builder().build())
-            .addOnSuccessListener { downloadInfo.text = "Đã có gói Tiếng Anh → ${name(target)}."; tr.close() }
+            .addOnSuccessListener { downloadInfo.text = "Đã có gói ${name(src)} → ${name(target)}."; tr.close() }
             .addOnFailureListener { downloadInfo.text = "Tải thất bại: ${it.message}. Kiểm tra mạng rồi thử lại."; tr.close() }
     }
 

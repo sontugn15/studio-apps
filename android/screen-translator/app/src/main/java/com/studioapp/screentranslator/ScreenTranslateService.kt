@@ -3,16 +3,21 @@ package com.studioapp.screentranslator
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.text.TextUtils
 import android.util.TypedValue
+import android.view.Display
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -38,29 +43,40 @@ import kotlin.math.min
 
 /**
  * Reads the text the foreground app shows, translates it on device with ML Kit
- * and draws each translation over the original text, in an overlay that lets
- * touches pass through. While the user scrolls the overlay is hidden; when the
- * scroll settles the visible text is read again and the overlay is redrawn.
+ * and draws each translation exactly over the original lines, in the app's own
+ * background and text colours (sampled from a screenshot on Android 11+), like
+ * Google's in-place translation. Touches pass through. While the user scrolls
+ * the overlay is hidden; when the scroll settles the screen is read again.
  */
 class ScreenTranslateService : AccessibilityService() {
 
-    private data class Item(val text: String, val rect: Rect)
+    /**
+     * @param box tight bounds of the glyphs (from per-character locations when the app reports them)
+     * @param area the view's bounds; a longer translation may spill into it
+     * @param textPx estimated original text size
+     */
+    private data class Item(
+        val text: String, val box: Rect, val area: Rect,
+        val lines: Int, val textPx: Float, val centered: Boolean
+    ) {
+        val key get() = "$text|${box.left},${box.top},${box.right},${box.bottom}"
+    }
+
+    private data class Colors(val bg: Int, val fg: Int)
 
     private val main = Handler(Looper.getMainLooper())
     private lateinit var wm: WindowManager
     private lateinit var prefs: SharedPreferences
     private var overlay: FrameLayout? = null
     private var bubble: TextView? = null
-    private var bubbleLp: WindowManager.LayoutParams? = null
 
     private var enabled = true
     private var target = "vi"
     private var items: List<Item> = emptyList()
 
     // text -> translation (null = keep original: already in target language / unknown)
-    private val cache = object : LinkedHashMap<String, String?>(512, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String?>?) = size > 4000
-    }
+    private val cache = lru<String?>(4000)
+    private val colors = lru<Colors>(800)
     private val pending = HashSet<String>()
     private val translators = HashMap<String, Translator>()
     private val ready = HashSet<String>()
@@ -69,6 +85,8 @@ class ScreenTranslateService : AccessibilityService() {
     private var generation = 0
 
     private var firstPendingAt = 0L
+    private var lastShotAt = 0L
+    private var shooting = false
     private val refreshRunnable = Runnable { firstPendingAt = 0L; refresh() }
     private val renderRunnable = Runnable { render() }
 
@@ -85,6 +103,10 @@ class ScreenTranslateService : AccessibilityService() {
         }
     }
 
+    private fun <V> lru(maxSize: Int) = object : LinkedHashMap<String, V>(256, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, V>?) = size > maxSize
+    }
+
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     override fun onServiceConnected() {
@@ -95,7 +117,7 @@ class ScreenTranslateService : AccessibilityService() {
         enabled = prefs.getBoolean(Prefs.ENABLED, true)
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
         langId = LanguageIdentification.getClient(
-            LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.45f).build()
+            LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.4f).build()
         )
         addOverlay()
         addBubble()
@@ -170,7 +192,7 @@ class ScreenTranslateService : AccessibilityService() {
             }
             true
         }
-        try { wm.addView(tv, lp); bubble = tv; bubbleLp = lp } catch (e: Exception) { bubble = null }
+        try { wm.addView(tv, lp); bubble = tv } catch (e: Exception) { bubble = null }
         updateBubble()
     }
 
@@ -206,13 +228,13 @@ class ScreenTranslateService : AccessibilityService() {
             AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
                 overlay?.alpha = 0f
                 firstPendingAt = 0L
-                scheduleRefresh(170)
+                scheduleRefresh(200)
             }
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
                 overlay?.removeAllViews()
                 scheduleRefresh(350)
             }
-            else -> scheduleRefresh(280)
+            else -> scheduleRefresh(300)
         }
     }
 
@@ -249,27 +271,162 @@ class ScreenTranslateService : AccessibilityService() {
         var visited = 0
         val stack = ArrayDeque<AccessibilityNodeInfo>()
         roots.forEach { stack.push(it) }
-        while (stack.isNotEmpty() && visited < 2500 && out.size < 180) {
+        while (stack.isNotEmpty() && visited < 2500 && out.size < 160) {
             val n = stack.pop()
             visited++
             if (!n.isVisibleToUser || n.isEditable || n.isPassword) continue
             val t = n.text?.toString()?.trim()
             if (t != null && t.length >= 2 && t.any { it.isLetter() }) {
-                val r = Rect()
-                n.getBoundsInScreen(r)
-                if (r.width() > dp(6) && r.height() > dp(6) && r.intersect(screen)) {
-                    val key = "$t|${r.left},${r.top},${r.right},${r.bottom}"
-                    if (seen.add(key)) out.add(Item(t, r))
+                val area = Rect()
+                n.getBoundsInScreen(area)
+                if (area.width() > dp(6) && area.height() > dp(6) && Rect.intersects(area, screen)) {
+                    val item = measure(n, t, area, screen)
+                    if (item != null && seen.add(item.key)) out.add(item)
                 }
             }
             for (i in n.childCount - 1 downTo 0) n.getChild(i)?.let { stack.push(it) }
         }
         items = out
         for (it in out) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
-        render()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && out.any { colors[it.key] == null }) capture()
+        else render()
     }
 
+    /** Tight glyph bounds, line count and text size from per-character locations. */
+    @Suppress("DEPRECATION")
+    private fun measure(n: AccessibilityNodeInfo, t: String, area: Rect, screen: Rect): Item? {
+        val raw = n.text?.toString() ?: t
+        var chars: List<RectF> = emptyList()
+        if (n.availableExtraData.contains(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY)) {
+            val args = Bundle().apply {
+                putInt(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_START_INDEX, 0)
+                putInt(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_LENGTH, min(raw.length, 800))
+            }
+            try {
+                if (n.refreshWithExtraData(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY, args)) {
+                    val arr = n.extras.getParcelableArray(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY)
+                    if (arr != null) {
+                        chars = arr.indices.mapNotNull { i ->
+                            val r = arr[i] as? RectF
+                            if (r != null && i < raw.length && !raw[i].isWhitespace() && r.width() > 0 && r.height() > 0) r else null
+                        }
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+        if (chars.isEmpty()) {
+            val box = Rect(area); if (!box.intersect(screen)) return null
+            val px = min(area.height() * 0.62f, 18f * resources.displayMetrics.scaledDensity)
+            return Item(t, box, box, max(1, (area.height() / (px * 1.35f)).toInt()), px, false)
+        }
+        val u = RectF(chars[0]); chars.forEach { u.union(it) }
+        val box = Rect(u.left.toInt(), u.top.toInt(), kotlin.math.ceil(u.right).toInt(), kotlin.math.ceil(u.bottom).toInt())
+        if (!box.intersect(screen) || box.width() < 2) return null
+        // lines: group characters by their top edge
+        val heights = chars.map { it.height() }.sorted()
+        val lineH = heights[heights.size / 2]
+        var lines = 0; var lastTop = -1e9f
+        for (c in chars.sortedBy { it.top }) if (c.top > lastTop + lineH * 0.5f) { lines++; lastTop = c.top }
+        val leftGap = box.left - area.left; val rightGap = area.right - box.right
+        val centered = lines == 1 && leftGap > dp(6) && abs(leftGap - rightGap) < dp(6)
+        return Item(t, box, area, max(1, lines), lineH / 1.2f, centered)
+    }
+
+    // ---------- colours ----------
+
+    private fun capture() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { render(); return }
+        val now = SystemClock.uptimeMillis()
+        if (shooting) return
+        if (now - lastShotAt < 360) {
+            render()
+            main.postDelayed({ if (items.any { colors[it.key] == null }) capture() }, 380 - (now - lastShotAt))
+            return
+        }
+        shooting = true
+        val ov = overlay
+        val wasVisible = (ov?.alpha ?: 0f) > 0f
+        ov?.alpha = 0f // never sample our own labels
+        main.postDelayed({
+            lastShotAt = SystemClock.uptimeMillis()
+            try {
+                takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : AccessibilityService.TakeScreenshotCallback {
+                    override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+                        shooting = false
+                        try {
+                            val hw = Bitmap.wrapHardwareBuffer(result.hardwareBuffer, result.colorSpace)
+                            val bmp = hw?.copy(Bitmap.Config.ARGB_8888, false)
+                            result.hardwareBuffer.close()
+                            if (bmp != null) {
+                                for (it in items) if (colors[it.key] == null) colors[it.key] = sample(bmp, it.box)
+                                bmp.recycle()
+                            }
+                        } catch (_: Exception) {}
+                        render()
+                    }
+                    override fun onFailure(errorCode: Int) {
+                        shooting = false
+                        if (wasVisible) ov?.alpha = 1f
+                        render()
+                    }
+                })
+            } catch (_: Exception) { shooting = false; render() }
+        }, 48)
+    }
+
+    /** Background = most common colour around the glyph box; text = the interior colour furthest from it. */
+    private fun sample(bmp: Bitmap, box: Rect): Colors {
+        val pad = dp(2)
+        val r = Rect(box.left - pad, box.top - pad, box.right + pad, box.bottom + pad)
+        if (!r.intersect(0, 0, bmp.width - 1, bmp.height - 1)) return Colors(Color.WHITE, Color.BLACK)
+        val buckets = HashMap<Int, IntArray>() // key -> [count, rSum, gSum, bSum]
+        fun add(c: Int) {
+            val k = ((Color.red(c) shr 4) shl 8) or ((Color.green(c) shr 4) shl 4) or (Color.blue(c) shr 4)
+            val a = buckets.getOrPut(k) { IntArray(4) }
+            a[0]++; a[1] += Color.red(c); a[2] += Color.green(c); a[3] += Color.blue(c)
+        }
+        val stepX = max(1, r.width() / 40); val stepY = max(1, r.height() / 12)
+        var x = r.left
+        while (x <= r.right) { add(bmp.getPixel(x, r.top)); add(bmp.getPixel(x, r.bottom)); x += stepX }
+        var y = r.top
+        while (y <= r.bottom) { add(bmp.getPixel(r.left, y)); add(bmp.getPixel(r.right, y)); y += stepY }
+        val best = buckets.values.maxByOrNull { it[0] } ?: return Colors(Color.WHITE, Color.BLACK)
+        val bg = Color.rgb(best[1] / best[0], best[2] / best[0], best[3] / best[0])
+
+        var maxD = 0; val inner = ArrayList<Int>()
+        val ix = max(1, box.width() / 60); val iy = max(1, box.height() / 16)
+        y = max(box.top, 0)
+        while (y < min(box.bottom, bmp.height)) {
+            x = max(box.left, 0)
+            while (x < min(box.right, bmp.width)) { inner.add(bmp.getPixel(x, y)); x += ix }
+            y += iy
+        }
+        fun dist(c: Int) = abs(Color.red(c) - Color.red(bg)) + abs(Color.green(c) - Color.green(bg)) + abs(Color.blue(c) - Color.blue(bg))
+        inner.forEach { maxD = max(maxD, dist(it)) }
+        val fg = if (maxD < 90) {
+            if (lum(bg) > 0.5) Color.rgb(17, 22, 29) else Color.WHITE
+        } else {
+            val strong = inner.filter { dist(it) >= maxD * 0.7 }
+            Color.rgb(strong.sumOf { Color.red(it) } / strong.size, strong.sumOf { Color.green(it) } / strong.size, strong.sumOf { Color.blue(it) } / strong.size)
+        }
+        return Colors(bg, fg)
+    }
+
+    private fun lum(c: Int) = (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) / 255.0
+
     // ---------- translate ----------
+
+    /** Script fallback when language ID is unsure on short strings. */
+    private fun guessScript(t: String): String? = when {
+        t.any { it in '぀'..'ヿ' } -> TranslateLanguage.JAPANESE
+        t.any { it in '가'..'힯' } -> TranslateLanguage.KOREAN
+        t.any { it in '一'..'鿿' || it in '㐀'..'䶿' } -> TranslateLanguage.CHINESE
+        t.any { it in 'Ѐ'..'ӿ' } -> TranslateLanguage.RUSSIAN
+        t.any { it in '฀'..'๿' } -> TranslateLanguage.THAI
+        t.all { it.code < 128 } -> TranslateLanguage.ENGLISH
+        else -> null
+    }
 
     private fun request(text: String) {
         val id = langId ?: return
@@ -278,9 +435,11 @@ class ScreenTranslateService : AccessibilityService() {
         id.identifyLanguage(text)
             .addOnSuccessListener { code ->
                 if (gen != generation) return@addOnSuccessListener
-                var src: String? = code
-                if (code == "und") src = if (text.all { it.code < 128 }) TranslateLanguage.ENGLISH else null
-                val lang = src?.let { TranslateLanguage.fromLanguageTag(it) }
+                val lang = when {
+                    code == "und" -> guessScript(text)
+                    code.endsWith("-Latn") -> null // romanised Chinese/Japanese etc.
+                    else -> TranslateLanguage.fromLanguageTag(code) ?: guessScript(text)
+                }
                 if (lang == null || lang == target) { done(text, null); return@addOnSuccessListener }
                 translate(lang, text)
             }
@@ -299,7 +458,7 @@ class ScreenTranslateService : AccessibilityService() {
         if (list != null) { list.add(text); return }
         waiting[key] = mutableListOf(text)
         val gen = generation
-        Toast.makeText(this, "Đang tải gói dịch ${src.uppercase()} → ${target.uppercase()} (lần đầu)…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Đang chuẩn bị gói dịch ${src.uppercase()} → ${target.uppercase()}…", Toast.LENGTH_SHORT).show()
         tr.downloadModelIfNeeded(DownloadConditions.Builder().build())
             .addOnSuccessListener {
                 if (gen != generation) return@addOnSuccessListener
@@ -341,33 +500,47 @@ class ScreenTranslateService : AccessibilityService() {
         val ov = overlay ?: return
         ov.removeAllViews()
         if (!enabled) return
+        if (shooting) return // the capture callback renders
         val loc = IntArray(2)
         ov.getLocationOnScreen(loc)
-        val minPx = 7f * resources.displayMetrics.scaledDensity
-        val capPx = 26f * resources.displayMetrics.density
+        val sd = resources.displayMetrics.scaledDensity
         for (item in items) {
             val tr = cache[item.text] ?: continue
             if (tr.isBlank() || tr.equals(item.text, ignoreCase = true)) continue
-            val w = item.rect.width(); val h = item.rect.height()
+            val c = colors[item.key]
+            val box = item.box
+            // Single lines may run on to the end of their view, as a translation is often longer.
+            val left: Int; val right: Int
+            if (item.centered) { left = item.area.left; right = item.area.right }
+            else { left = box.left; right = if (item.lines == 1) max(box.right, item.area.right) else box.right }
+            val w = right - left
+            val h = box.height()
+            val maxPx = max(7f * sd, item.textPx)
+            val minPx = max(6f * sd, item.textPx * 0.55f)
             val tv = TextView(this).apply {
                 text = tr
-                setTextColor(Color.parseColor("#11161D"))
-                gravity = Gravity.CENTER_VERTICAL or Gravity.START
-                setPadding(dp(2), 0, dp(2), 0)
                 includeFontPadding = false
-                background = GradientDrawable().apply {
-                    cornerRadius = dp(3).toFloat()
-                    setColor(Color.parseColor("#F7FFFDF2"))
+                setPadding(0, 0, 0, 0)
+                gravity = (if (item.centered) Gravity.CENTER_HORIZONTAL else Gravity.START) or Gravity.CENTER_VERTICAL
+                maxLines = item.lines
+                ellipsize = TextUtils.TruncateAt.END
+                setLineSpacing(0f, 0.95f)
+                if (c != null) {
+                    setTextColor(c.fg)
+                    background = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(c.bg) }
+                } else {
+                    // No screenshot (Android 10 and older): light, slightly see-through label.
+                    setTextColor(Color.rgb(17, 22, 29))
+                    background = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(Color.argb(225, 255, 255, 255)) }
                 }
-                val maxPx = max(minPx + 1f, min(capPx, h * 0.78f))
                 setAutoSizeTextTypeUniformWithConfiguration(
-                    minPx.toInt(), maxPx.toInt(), 1, TypedValue.COMPLEX_UNIT_PX
+                    minPx.toInt(), max(minPx.toInt() + 1, maxPx.toInt()), 1, TypedValue.COMPLEX_UNIT_PX
                 )
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
             val lp = FrameLayout.LayoutParams(w, h).apply {
-                leftMargin = item.rect.left - loc[0]
-                topMargin = item.rect.top - loc[1]
+                leftMargin = left - loc[0]
+                topMargin = box.top - loc[1]
             }
             ov.addView(tv, lp)
         }
