@@ -86,7 +86,7 @@ class MainActivity : Activity() {
         col.addView(downloadInfo)
 
         col.addView(heading("Cách dùng"))
-        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Tự nhận ra tiếng Trung, Anh, Nhật, Hàn… và hơn 50 ngôn ngữ khác. Muốn dịch sang tiếng Trung thì chọn "Tiếng Trung" ở bước 2.\n• Bản dịch nằm sát đúng dòng chữ gốc, dùng lại màu nền và màu chữ của ứng dụng (Android 11 trở lên).\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Không dịch được chữ nằm trong ảnh, video hay game (chỉ đọc được chữ thật của ứng dụng)."))
+        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Tự nhận ra tiếng Trung, Anh, Nhật, Hàn… và hơn 50 ngôn ngữ khác. Muốn dịch sang tiếng Trung thì chọn \"Tiếng Trung\" ở bước 2.\n• Bản dịch nằm sát đúng dòng chữ gốc, dùng lại màu nền và màu chữ của ứng dụng (Android 11 trở lên).\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Không dịch được chữ nằm trong ảnh, video hay game (chỉ đọc được chữ thật của ứng dụng)."))
 
         setContentView(ScrollView(this).apply {
             setBackgroundColor(Color.WHITE)
