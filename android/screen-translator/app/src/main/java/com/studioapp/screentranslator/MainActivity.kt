@@ -13,6 +13,7 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
@@ -78,6 +79,14 @@ class MainActivity : Activity() {
         }
         col.addView(spinner, lp(top = 6))
 
+        col.addView(CheckBox(this).apply {
+            text = "Dịch cả chữ trong ảnh và chữ vẽ riêng (OCR, Android 11 trở lên)"
+            textSize = 15f
+            isChecked = prefs.getBoolean(Prefs.OCR, true)
+            setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean(Prefs.OCR, on).apply() }
+            layoutParams = lp(top = 10)
+        })
+
         col.addView(heading("3. Tải trước gói dịch (nên dùng Wi-Fi)"))
         col.addView(text("Mỗi cặp ngôn ngữ cần một gói khoảng 30 MB, tải một lần rồi dịch không cần mạng. Gói cho ngôn ngữ khác sẽ tự tải khi gặp."))
         downloadInfo = text("")
@@ -86,7 +95,7 @@ class MainActivity : Activity() {
         col.addView(downloadInfo)
 
         col.addView(heading("Cách dùng"))
-        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Tự nhận ra tiếng Trung, Anh, Nhật, Hàn… và hơn 50 ngôn ngữ khác. Muốn dịch sang tiếng Trung thì chọn \"Tiếng Trung\" ở bước 2.\n• Bản dịch nằm sát đúng dòng chữ gốc, dùng lại màu nền và màu chữ của ứng dụng (Android 11 trở lên).\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Không dịch được chữ nằm trong ảnh, video hay game (chỉ đọc được chữ thật của ứng dụng)."))
+        col.addView(text("• Khi dịch vụ bật, một nút tròn nhỏ hiện ở mép màn hình. Chạm để tạm tắt/bật lại bản dịch. Kéo để dời chỗ. Nhấn giữ để mở màn hình này.\n• Khi đang lướt, bản dịch ẩn đi; dừng tay là bản dịch hiện lại ở phần mới.\n• Tự nhận ra tiếng Trung, Anh, Nhật, Hàn… và hơn 50 ngôn ngữ khác. Muốn dịch sang tiếng Trung thì chọn \"Tiếng Trung\" ở bước 2.\n• Bản dịch nằm sát đúng dòng chữ gốc, dùng lại màu nền và màu chữ của ứng dụng (Android 11 trở lên).\n• Chữ đã ở ngôn ngữ đích sẽ được giữ nguyên.\n• Chữ trong ảnh (logo, nhãn, ảnh sản phẩm) được đọc bằng OCR sau khi dừng lướt khoảng 1 giây. Chữ trong video đang chạy và game chưa dịch được."))
 
         setContentView(ScrollView(this).apply {
             setBackgroundColor(Color.WHITE)

@@ -36,6 +36,11 @@ import com.google.mlkit.nl.translate.TranslateLanguage
 import com.google.mlkit.nl.translate.Translation
 import com.google.mlkit.nl.translate.Translator
 import com.google.mlkit.nl.translate.TranslatorOptions
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import java.util.ArrayDeque
 import kotlin.math.abs
 import kotlin.math.max
@@ -76,6 +81,15 @@ class ScreenTranslateService : AccessibilityService() {
     // drawn labels by item key; updated in place so nothing blinks between refreshes
     private val labels = HashMap<String, TextView>()
 
+    // Text found by OCR in images and custom-drawn views (Android 11+, from the screenshot).
+    private var ocrItems: List<Item> = emptyList()
+    private var ocrOn = true
+    private var ocrDirty = true
+    private var lastOcrAt = 0L
+    private var ocrUrgent = true // after a scroll or a new screen; plain content changes re-read at most every 3 s
+    private var recognizer: TextRecognizer? = null
+    private val ocrRetry = Runnable { if (wantOcr()) capture() }
+
     // text -> translation (null = keep original: already in target language / unknown)
     private val cache = lru<String?>(4000)
     private val colors = lru<Colors>(800)
@@ -99,6 +113,11 @@ class ScreenTranslateService : AccessibilityService() {
                 val t = Prefs.target(p)
                 if (t != target) { target = t; resetTranslation(); updateBubble(); scheduleRefresh(0) }
             }
+            Prefs.OCR -> {
+                ocrOn = p.getBoolean(Prefs.OCR, true)
+                if (!ocrOn) ocrItems = emptyList() else ocrDirty = true
+                scheduleRefresh(0)
+            }
             Prefs.ENABLED -> {
                 val e = p.getBoolean(Prefs.ENABLED, true)
                 if (e != enabled) { enabled = e; applyEnabled() }
@@ -118,7 +137,11 @@ class ScreenTranslateService : AccessibilityService() {
         prefs = Prefs.get(this)
         target = Prefs.target(prefs)
         enabled = prefs.getBoolean(Prefs.ENABLED, true)
+        ocrOn = prefs.getBoolean(Prefs.OCR, true)
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+        }
         langId = LanguageIdentification.getClient(
             LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.4f).build()
         )
@@ -219,7 +242,7 @@ class ScreenTranslateService : AccessibilityService() {
 
     private fun applyEnabled() {
         updateBubble()
-        if (enabled) scheduleRefresh(0) else { main.removeCallbacks(refreshRunnable); clearLabels() }
+        if (enabled) { ocrDirty = true; scheduleRefresh(0) } else { main.removeCallbacks(refreshRunnable); clearLabels() }
     }
 
     // ---------- events ----------
@@ -236,9 +259,10 @@ class ScreenTranslateService : AccessibilityService() {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
                 clearLabels()
                 colors.clear()
+                ocrItems = emptyList(); ocrDirty = true; ocrUrgent = true
                 scheduleRefresh(350)
             }
-            else -> scheduleRefresh(300)
+            else -> { ocrDirty = true; scheduleRefresh(300) }
         }
     }
 
@@ -250,10 +274,13 @@ class ScreenTranslateService : AccessibilityService() {
      * Everything else on screen stays put (auto-scrolling banners no longer blink the page).
      */
     private fun onScrolled(e: AccessibilityEvent) {
-        if (labels.isEmpty()) return
+        ocrDirty = true; ocrUrgent = true
         val area = Rect()
         val src = e.source
         if (src != null) src.getBoundsInScreen(area) else area.set(0, 0, Int.MAX_VALUE, Int.MAX_VALUE)
+        // OCR text inside the scrolled view has moved: drop it, it is read again once the scroll settles.
+        ocrItems = ocrItems.filter { !Rect.intersects(it.box, area) }
+        if (labels.isEmpty()) return
         var dx = 0; var dy = 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             dx = e.scrollDeltaX.takeIf { it != -1 } ?: 0
@@ -324,9 +351,9 @@ class ScreenTranslateService : AccessibilityService() {
             for (i in n.childCount - 1 downTo 0) n.getChild(i)?.let { stack.push(it) }
         }
         items = out
-        for (it in out) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
+        for (it in out + ocrItems) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && out.any { colors[it.text] == null }) capture()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && (out.any { colors[it.text] == null } || wantOcr())) capture()
         else render()
     }
 
@@ -386,11 +413,17 @@ class ScreenTranslateService : AccessibilityService() {
         val now = SystemClock.uptimeMillis()
         if (now - lastShotAt < 360) {
             render()
-            main.postDelayed({ if (items.any { colors[it.text] == null }) capture() }, 380 - (now - lastShotAt))
+            main.postDelayed({ if (items.any { colors[it.text] == null } || wantOcr()) capture() }, 380 - (now - lastShotAt))
             return
         }
         val todo = items.filter { colors[it.text] == null && !covered(it.box) }
-        if (todo.isEmpty()) { render(); return }
+        val gap = if (ocrUrgent) 1100L else 3000L
+        val doOcr = wantOcr() && now - lastOcrAt > gap
+        if (todo.isEmpty() && !doOcr) {
+            render()
+            if (wantOcr()) { main.removeCallbacks(ocrRetry); main.postDelayed(ocrRetry, max(50L, gap + 50 - (now - lastOcrAt))) }
+            return
+        }
         shooting = true
         lastShotAt = now
         try {
@@ -403,7 +436,7 @@ class ScreenTranslateService : AccessibilityService() {
                         result.hardwareBuffer.close()
                         if (bmp != null) {
                             for (it in todo) if (colors[it.text] == null) colors[it.text] = sample(bmp, it.box)
-                            bmp.recycle()
+                            if (doOcr) runOcr(bmp) else bmp.recycle()
                         }
                     } catch (_: Exception) {}
                     render()
@@ -411,6 +444,65 @@ class ScreenTranslateService : AccessibilityService() {
                 override fun onFailure(errorCode: Int) { shooting = false; shotFailed = true; render() }
             })
         } catch (_: Exception) { shooting = false; render() }
+    }
+
+    private fun wantOcr() = ocrOn && ocrDirty && recognizer != null && enabled
+
+    private fun visibleLabelRects(): List<Rect> = labels.values.mapNotNull { tv ->
+        val r = tv.tag as? Rect
+        if (tv.visibility == View.VISIBLE && r != null) Rect(r).apply { offset(tv.translationX.toInt(), tv.translationY.toInt()) } else null
+    }
+
+    private fun overlap(a: Rect, b: Rect): Float {
+        val i = Rect()
+        if (!i.setIntersect(a, b)) return 0f
+        return i.width().toFloat() * i.height() / max(1f, a.width().toFloat() * a.height())
+    }
+
+    /** Find text the accessibility tree does not expose (pictures, custom drawing) and add it as items. */
+    private fun runOcr(bmp: Bitmap) {
+        val rec = recognizer ?: run { bmp.recycle(); return }
+        ocrDirty = false; ocrUrgent = false
+        lastOcrAt = SystemClock.uptimeMillis()
+        val shown = visibleLabelRects()
+        val gen = generation
+        rec.process(InputImage.fromBitmap(bmp, 0))
+            .addOnSuccessListener { result ->
+                if (gen == generation && enabled && ocrOn) useOcr(result, bmp, shown)
+                bmp.recycle()
+                render()
+            }
+            .addOnFailureListener { bmp.recycle() }
+    }
+
+    private fun useOcr(result: Text, bmp: Bitmap, shown: List<Rect>) {
+        val resId = resources.getIdentifier("status_bar_height", "dimen", "android")
+        val statusBar = if (resId > 0) resources.getDimensionPixelSize(resId) else dp(24)
+        val bubbleRect = Rect().also { r ->
+            bubble?.let { b -> val l = IntArray(2); b.getLocationOnScreen(l); r.set(l[0], l[1], l[0] + b.width, l[1] + b.height) }
+        }
+        // keep earlier OCR text whose translation is on screen (OCR can't see under our own labels)
+        val keep = ocrItems.filter { labels[it.key]?.visibility == View.VISIBLE }
+        val found = ArrayList<Item>()
+        for (block in result.textBlocks) {
+            val box = block.boundingBox ?: continue
+            if (box.top < statusBar || box.width() < dp(8) || box.height() < dp(6)) continue
+            val lines = block.lines
+            if (lines.isEmpty()) continue
+            val joined = if (cjk(block.text) != null) lines.joinToString("") { it.text } else lines.joinToString(" ") { it.text }
+            val t = joined.trim()
+            if (t.length < 2 || !t.any { it.isLetter() }) continue
+            if (Rect.intersects(box, bubbleRect)) continue
+            if (shown.any { overlap(box, it) > 0.25f }) continue           // our own translation
+            if (items.any { overlap(box, it.box) > 0.4f }) continue       // already read as real text
+            if (keep.any { Rect.intersects(it.box, box) }) continue
+            val heights = lines.mapNotNull { it.boundingBox?.height() }.sorted()
+            val lineH = if (heights.isEmpty()) box.height().toFloat() / lines.size else heights[heights.size / 2].toFloat()
+            if (colors[t] == null) colors[t] = sample(bmp, box)
+            found.add(Item(t, Rect(box), Rect(box), lines.size, lineH * 0.82f, false))
+        }
+        ocrItems = keep + found
+        for (it in found) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
     }
 
     /** Background = most common colour around the glyph box; text = the interior colour furthest from it. */
@@ -565,7 +657,8 @@ class ScreenTranslateService : AccessibilityService() {
         ov.getLocationOnScreen(loc)
         val sd = resources.displayMetrics.scaledDensity
         val wanted = HashSet<String>()
-        for (item in items) {
+        for (item in items + ocrItems) {
+            if (item.key in wanted) continue
             val tr = cache[item.text] ?: continue
             if (tr.isBlank() || tr.equals(item.text, ignoreCase = true)) continue
             val c = colors[item.text]
@@ -630,6 +723,7 @@ class ScreenTranslateService : AccessibilityService() {
         bubble?.let { try { wm.removeView(it) } catch (_: Exception) {} }
         translators.values.forEach { it.close() }
         langId?.close()
+        recognizer?.close()
         super.onDestroy()
     }
 }
