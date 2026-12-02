@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Hatch Pattern Generator – AutoCAD & Revit .PAT Files</title>
+<meta name="description" content="Free hatch pattern generator: draw a repeating tile or pick brick, tile or hexagon, preview the hatch and download a .pat file for AutoCAD or Revit.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/hatch-pattern-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hatch Pattern Generator – AutoCAD & Revit .PAT Files">
+<meta property="og:description" content="Draw lines on a grid tile and get a working .pat hatch for AutoCAD or a Revit model or drafting fill pattern. Open any .pat file to preview it.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/hatch-pattern-generator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Hatch Pattern Generator","url":"https://sontugn15.github.io/studio-apps/hatch-pattern-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Draw a repeating tile of lines on a grid and export it as an AutoCAD .pat hatch pattern or a Revit model or drafting fill pattern. Includes brick, herringbone, basketweave, tile, plank and hexagon presets and a .pat file viewer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a .pat file?","acceptedAnswer":{"@type":"Answer","text":"A .pat file is a plain text file that defines hatch patterns. Each pattern starts with a header line *NAME, description. Each following line is one family of parallel lines: angle, x-origin, y-origin, delta-x, delta-y, then optional dash lengths, where a positive number is a drawn dash, a negative number is a gap and 0 is a dot."}},
+{"@type":"Question","name":"How do I add a custom hatch pattern to AutoCAD?","acceptedAnswer":{"@type":"Answer","text":"Save the pattern as NAME.pat, where NAME matches the name on the *NAME line, and keep one pattern per file. Put the file in a folder listed under Options > Files > Support File Search Path, restart the HATCH command and pick the pattern from the Custom or User-defined list."}},
+{"@type":"Question","name":"How do I import a .pat file into Revit?","acceptedAnswer":{"@type":"Answer","text":"In Revit go to Manage > Additional Settings > Fill Patterns, choose Model or Drafting, click New, select Custom, then Import and pick the .pat file. Model patterns need the line ;%TYPE=MODEL under the pattern name. This generator adds the Revit header lines for you."}},
+{"@type":"Question","name":"What is the difference between a Revit model and drafting pattern?","acceptedAnswer":{"@type":"Answer","text":"A model pattern has a fixed real size, such as 225 by 75 mm brick courses, and stays the same size at every view scale. A drafting pattern is defined in paper size and looks the same on the sheet whatever the view scale, which suits symbolic hatches such as insulation or diagonal lines."}},
+{"@type":"Question","name":"What size should a brick hatch be?","acceptedAnswer":{"@type":"Answer","text":"Use the brick plus one joint. A UK brick is 215 x 65 mm with 10 mm joints, so the coursing module is 225 x 75 mm. A US modular brick is 7 5/8 x 2 1/4 in with 3/8 in joints, giving 8 in x 2 2/3 in, so three courses rise 8 in."}}
+]}
+</script>
+<style>
+/* VOICE work: a CAD drafter's utility, exact and quiet
+   IDEA the drafting sheet: a graph-paper tile you ink lines on, and the hatched wall it becomes
+   PICTURE large live preview of the repeating hatch, drawn from the generated .pat itself
+   COLOUR white sheet, ink, drafting blue (Studio App family), orange for the active point
+   TYPE Public Sans 800 + Public Sans, IBM Plex Mono for the .pat text
+   LAYOUT laptop: title; editor 400px left, preview + export right; phone: title, preview, editor, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1318);--ink:light-dark(#11161d,#e8edf3);--muted:light-dark(#56606c,#9aa5b1);--line:light-dark(#d9dde2,#2a323c);--panel:light-dark(#f4f6f8,#151c24);--blue:light-dark(#1450b4,#7fb0ff);--blue-soft:light-dark(#e6eefb,#16253d);--grid:light-dark(#c9d6ea,#26364d);--hot:light-dark(#d9480f,#ff9a5c);--ok:light-dark(#1d7a3c,#61c98a);--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 24px/1.15 var(--f);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:600 17px/1.3 var(--f);margin:18px 0 4px}
+.lede{margin:0;color:var(--muted);max-width:70ch}
+.tool{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ph b{font-size:17px}
+.ph span{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+select,input[type=text],input[type=number]{width:100%;font:500 16px var(--f);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus-visible,input:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.step{display:flex;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.step button{width:40px;border:0;background:none;color:var(--ink);font:600 20px var(--f);cursor:pointer}
+.step button:hover{background:var(--blue-soft)}
+.step input{border:0;border-radius:0;text-align:center;padding-inline:0}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.seg button{flex:1;font:600 14px var(--f);border:0;border-radius:6px;padding:7px 4px;background:none;color:var(--ink);cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{font:500 14px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer;min-height:38px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.ed{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;touch-action:manipulation;user-select:none}
+.ed svg{display:block;width:100%;height:auto}
+.ed .pt{fill:var(--bg);stroke:var(--blue);stroke-width:1.5;cursor:pointer}
+.ed .pt:hover{fill:var(--blue)}
+.ed .pt.on{fill:var(--hot);stroke:var(--hot)}
+.ed .hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.ed .hit:hover+.sg{stroke:var(--hot)}
+.ed .sg{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+.ed .gh{stroke:var(--muted);stroke-width:1.5;opacity:.45}
+.ed .gl{stroke:var(--grid);stroke-width:1}
+.ed .tb{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5 4}
+.view{display:grid;gap:12px}
+.fig{position:relative;height:clamp(320px,52vh,560px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ovl{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.ovl>*{pointer-events:auto}
+.tagbox{background:rgba(255,255,255,.92);color:#11161d;border:1px solid #d9dde2;border-radius:8px;padding:5px 10px;font-size:13px}
+.zoom{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:#11161d;border:1px solid #d9dde2;border-radius:8px;padding:4px 10px;font-size:13px;margin-left:auto}
+.zoom input[type=range]{width:120px;accent-color:#1450b4}
+.zoom input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#1450b4}
+.zoom label{margin:0;font-weight:500;font-size:13px;display:flex;gap:6px;align-items:center}
+.imp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;background:var(--blue-soft)}
+.imp p{margin:0;font-size:15px}
+.exp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+pre{margin:8px 0 0;font:13px/1.5 var(--m);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:230px;overflow:auto;white-space:pre}
+.stats{font-size:14px;color:var(--muted);margin:0}
+.stats b{color:var(--ink);font-weight:600}
+.warn{color:var(--hot)}
+.copyok{font-size:13px;color:var(--ok);margin-left:4px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.info p,.info li{max-width:68ch}
+.info ol{padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font:14px var(--m);background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;max-width:72ch}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related a{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.related a:hover{border-color:var(--blue)}
+.related b{display:block}.related span{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--blue)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:980px){.tool{grid-template-columns:minmax(0,1fr)}.view{display:contents}#impbar{order:-3}.fig{order:-2}.edp{order:-1}.info{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{height:300px}.zoom input[type=range]{width:90px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Hatch Pattern Generator for AutoCAD and Revit</h1>
+<p class="lede">Pick a preset or click two grid points to draw a line on the tile. The preview is drawn from the .pat file itself, so what you see is what AutoCAD or Revit will hatch.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+<section class="panel edp" aria-label="Pattern editor">
+ <label for="preset" style="margin-top:0">Start from</label>
+ <select id="preset"></select>
+ <div class="ed" id="ed"><svg id="edsvg" aria-label="Tile editor grid"></svg></div>
+ <p class="hint" id="edhint">Click a grid point, then another, to add a line. Click a line to delete it.</p>
+ <div class="btns"><button class="btn" id="undo" type="button">Undo</button><button class="btn" id="clear" type="button">Clear lines</button></div>
+ <div class="r2" style="margin-top:6px">
+  <div><label for="nx">Grid columns</label><div class="step"><button type="button" data-s="nx" data-d="-1" aria-label="Fewer columns">−</button><input id="nx" type="number" min="1" max="16" inputmode="numeric"><button type="button" data-s="nx" data-d="1" aria-label="More columns">+</button></div></div>
+  <div><label for="ny">Grid rows</label><div class="step"><button type="button" data-s="ny" data-d="-1" aria-label="Fewer rows">−</button><input id="ny" type="number" min="1" max="16" inputmode="numeric"><button type="button" data-s="ny" data-d="1" aria-label="More rows">+</button></div></div>
+ </div>
+ <label>Units</label>
+ <div class="seg" id="units"><button type="button" data-u="mm">Millimetres</button><button type="button" data-u="in">Inches</button></div>
+ <div class="r3">
+  <div><label for="cw">Cell width</label><input id="cw" type="number" step="any" min="0" inputmode="decimal"></div>
+  <div><label for="ch">Cell height</label><input id="ch" type="number" step="any" min="0" inputmode="decimal"></div>
+  <div><label for="rot">Rotate °</label><input id="rot" type="number" step="any" inputmode="decimal"></div>
+ </div>
+ <p class="hint" id="tilesz"></p>
+</section>
+
+<section class="view" aria-label="Preview and export">
+ <div class="imp" id="impbar" hidden><p id="imptxt"></p><select id="imppick" style="width:auto;max-width:100%"></select><button class="btn" id="back" type="button">Back to editor</button></div>
+ <div class="fig" id="fig"><canvas id="cv" aria-label="Hatch preview"></canvas>
+  <div class="ovl"><span class="tagbox" id="scaletag"></span><div class="zoom"><label for="zoom">Zoom <input id="zoom" type="range" min="1" max="30" step="0.5"></label><label><input id="showtile" type="checkbox" checked> Tile</label></div></div>
+ </div>
+ <div class="panel exp">
+  <div>
+   <div class="ph"><b>Your .pat file</b><span id="fams"></span></div>
+   <pre id="pat"></pre>
+  </div>
+  <div>
+   <div class="r2"><div><label for="pname" style="margin-top:0">Pattern name</label><input id="pname" type="text" maxlength="31" autocomplete="off" spellcheck="false"></div>
+   <div><label for="rtype" style="margin-top:0">Revit type</label><select id="rtype"><option value="MODEL">Model</option><option value="DRAFTING">Drafting</option></select></div></div>
+   <div class="btns">
+    <button class="btn pri" id="dlacad" type="button">AutoCAD .pat</button>
+    <button class="btn pri" id="dlrvt" type="button">Revit .pat</button>
+    <button class="btn" id="copy" type="button">Copy text</button><span class="copyok" id="copyok"></span>
+   </div>
+   <div class="btns">
+    <button class="btn" id="dlsvg" type="button">SVG swatch</button>
+    <button class="btn" id="dlpng" type="button">PNG</button>
+    <span class="btn file">Open a .pat file<input id="open" type="file" accept=".pat,.txt,text/plain"></span>
+   </div>
+   <p class="stats" id="stats"></p>
+  </div>
+ </div>
+</section>
+</div></main>
+
+<section class="band"><div class="wrap info">
+<div>
+<h2>How to use the hatch pattern generator</h2>
+<ol>
+<li><b>Pick a preset</b> such as running bond brick, herringbone or hexagon, or choose <i>Blank tile</i>.</li>
+<li><b>Set the grid.</b> The tile is the block that repeats. Cell width and height set the real size, for example 112.5 × 75 mm cells make 225 × 75 mm brick courses.</li>
+<li><b>Draw.</b> Click one grid point, then a second, to add a line. Click a line to remove it. Faint grey lines show the neighbouring tiles so you can check the joins.</li>
+<li><b>Check the preview.</b> It is rendered from the .pat text below, line family by line family.</li>
+<li><b>Download.</b> <i>AutoCAD .pat</i> gives a single-pattern file named after the pattern. <i>Revit .pat</i> adds the <code>;%UNITS</code> and <code>;%TYPE</code> lines Revit needs.</li>
+</ol>
+<h3>Loading the file</h3>
+<p><b>AutoCAD:</b> keep the file name the same as the pattern name, save it in a folder on the Support File Search Path (Options › Files), then pick it in the HATCH command. Draw in the same units the pattern uses, or set the hatch scale (25.4 converts an inch pattern for a millimetre drawing).</p>
+<p><b>Revit:</b> Manage › Additional Settings › Fill Patterns › Model or Drafting › New › Custom › Import, then choose the file. Revit asks for the import scale; leave it at 1.</p>
+</div>
+<div>
+<h2>How a .pat file works</h2>
+<p>A hatch pattern is a set of <b>line families</b>. Each line of the file describes one family of endless parallel lines:</p>
+<p><code>angle, x-origin, y-origin, delta-x, delta-y, dash, gap, …</code></p>
+<p>The first line passes through the origin at the given angle. Every next line is shifted by <b>delta-y</b> at right angles to the line and slid by <b>delta-x</b> along it. Dash lengths are positive, gaps negative, and 0 is a dot. With no dashes the lines are continuous.</p>
+<p>The generator turns each line you draw into one family. For the vertical joint of a 225 × 75 mm running bond it writes <code>90, 0,0, 0,225, 75,-75</code>: vertical lines 225 mm apart, drawn for one 75 mm course and skipped for the next. The joint in the course above is a second family starting at <code>112.5,75</code>, half a brick along.</p>
+<p>To find delta-x and delta-y it looks for the nearest copy of the line in the repeating tiles. Because every line joins two grid points, its slope is a ratio of whole cells, so the pattern always closes up exactly. That is the property Revit checks when it says a pattern "does not repeat".</p>
+<div class="scroll"><table>
+<thead><tr><th>Material</th><th>Unit + joint</th><th>Hatch module</th></tr></thead>
+<tbody>
+<tr><td>UK brick</td><td class="n">215 × 65 + 10 mm</td><td class="n">225 × 75 mm</td></tr>
+<tr><td>US modular brick</td><td class="n">7⅝ × 2¼ + ⅜ in</td><td class="n">8 × 2⅔ in</td></tr>
+<tr><td>Concrete block</td><td class="n">440 × 215 + 10 mm</td><td class="n">450 × 225 mm</td></tr>
+<tr><td>Paver (herringbone)</td><td class="n">200 × 100 mm</td><td class="n">200 × 100 mm</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details open><summary>What is a .pat file?</summary><p>A plain text file of hatch patterns. Each pattern starts with <code>*NAME, description</code>. Each line after it is one family of parallel lines: angle, x-origin, y-origin, delta-x, delta-y and optional dash lengths, where positive numbers are dashes, negative numbers are gaps and 0 is a dot. AutoCAD, Revit, BricsCAD, ZWCAD and DraftSight all read this format.</p></details>
+<details><summary>How do I add a custom hatch pattern to AutoCAD?</summary><p>Save it as <code>NAME.pat</code> with one pattern in the file and the same name on the <code>*NAME</code> line. Put the file in a folder listed under Options › Files › Support File Search Path, then start HATCH and pick it from the custom patterns. If it does not appear, check the folder is on the path and restart AutoCAD.</p></details>
+<details><summary>How do I import a .pat file into Revit?</summary><p>Manage › Additional Settings › Fill Patterns, choose Model or Drafting, click New, select Custom, then Import. Revit only accepts model patterns that carry <code>;%TYPE=MODEL</code> under the name; the Revit download from this page includes it, plus <code>;%UNITS=MM</code> or <code>;%UNITS=INCH</code>.</p></details>
+<details><summary>Model or drafting pattern in Revit?</summary><p>A model pattern has a real size, such as 225 × 75 mm brick courses, and keeps it at every view scale; use it for brick, block, tiles and cladding. A drafting pattern is sized on the sheet and looks the same at 1:50 and 1:200; use it for symbolic hatches like diagonal lines or cross-hatch.</p></details>
+<details><summary>Can I draw curves or circles?</summary><p>No. The .pat format only has straight line families, so arcs must be built from short straight lines. Keep line counts modest: AutoCAD and Revit slow down with patterns of hundreds of families.</p></details>
+<details><summary>Why does my pattern look different in AutoCAD?</summary><p>Usually the scale. A pattern made in millimetres used in an inch drawing looks 25.4 times too large; set the hatch scale or remake it in inches. Also check the hatch origin, which sets where the first tile starts.</p></details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Related tools</h2>
+<div class="related">
+<a href="../architectural-scale-converter/"><b>Architectural Scale Converter</b><span>Drawing to real size at 1:50 or 1/4" = 1'-0".</span></a>
+<a href="../perspective-grid-generator/"><b>Perspective Grid Generator</b><span>Printable 1, 2 and 3 point perspective grids.</span></a>
+<a href="../lrv-calculator/"><b>LRV Calculator</b><span>Light reflectance value and contrast checks.</span></a>
+</div>
+</div></section>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Works offline in your browser. Files are standard .pat text for AutoCAD and Revit.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const egcd=(a,b)=>{if(b===0)return[a,1,0];const[g,x,y]=egcd(b,a%b);return[g,y,x-Math.trunc(a/b)*y]};
+const md=(v,n)=>((v%n)+n)%n;
+const fmt=v=>{let s=(+(+v).toFixed(6)).toString();return s==='-0'?'0':s};
+
+// rect presets -> merged unit-edge segments in the tile
+function rectsToSegs(rects,nx,ny){
+ const H=new Set(),V=new Set();
+ for(const[x0,y0,x1,y1]of rects){
+  for(let x=x0;x<x1;x++){H.add(md(x,nx)+','+md(y0,ny));H.add(md(x,nx)+','+md(y1,ny))}
+  for(let y=y0;y<y1;y++){V.add(md(x0,nx)+','+md(y,ny));V.add(md(x1,nx)+','+md(y,ny))}
+ }
+ const out=[];
+ const runs=(set,n,m,mk)=>{for(let r=0;r<m;r++){const has=i=>set.has(mk(md(i,n),r));let c=0;for(let i=0;i<n;i++)if(has(i))c++;if(!c)continue;if(c===n){out.push(mk2(0,r,n));continue}
+  let miss=0;while(has(miss))miss++;let i=miss+1,end=miss+n;while(i<=end){if(has(i)){let s=i;while(i<=end&&has(i))i++;out.push(mk2(md(s,n),r,i-s))}else i++}}};
+ let mk2;
+ mk2=(s,r,len)=>[s,r,s+len,r];runs(H,nx,ny,(a,b)=>a+','+b);
+ mk2=(s,r,len)=>[r,s,r,s+len];runs(V,ny,nx,(a,b)=>b+','+a);
+ return out;
+}
+function herring(){const r=[];for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){const x=a+2*b,y=a-2*b;if(x<-4||x>8||y<-4||y>8)continue;r.push([x,y,x+2,y+1],[x+2,y-1,x+3,y+1])}return r}
+const HEXS=[[1,0,3,0],[0,1,1,0],[0,1,1,2],[4,1,6,1],[3,2,4,1],[3,2,4,3]];
+const PRESETS=[
+ {id:'running',n:'Running bond brick',nx:2,ny:2,mm:[112.5,75],in:[4,8/3],rects:[[0,0,2,1],[1,1,3,2]]},
+ {id:'stack',n:'Stack bond',nx:2,ny:1,mm:[112.5,75],in:[4,8/3],rects:[[0,0,2,1]]},
+ {id:'block',n:'Concrete block, half bond',nx:2,ny:2,mm:[225,225],in:[8,8],rects:[[0,0,2,1],[1,1,3,2]]},
+ {id:'herring',n:'Herringbone pavers',nx:4,ny:4,mm:[100,100],in:[4,4],rects:herring()},
+ {id:'basket',n:'Basketweave',nx:4,ny:4,mm:[100,100],in:[4,4],rects:[[0,0,2,1],[0,1,2,2],[2,0,3,2],[3,0,4,2],[0,2,1,4],[1,2,2,4],[2,2,4,3],[2,3,4,4]]},
+ {id:'planks',n:'Floor planks, third offset',nx:3,ny:3,mm:[400,200],in:[16,8],segs:[[0,0,3,0],[0,1,3,1],[0,2,3,2],[0,0,0,1],[1,1,1,2],[2,2,2,3]]},
+ {id:'tile',n:'Square tiles 300',nx:1,ny:1,mm:[300,300],in:[12,12],segs:[[0,0,1,0],[0,0,0,1]]},
+ {id:'hex',n:'Hexagon tiles',nx:6,ny:2,mm:[50,50*Math.sqrt(3)],in:[2,2*Math.sqrt(3)],segs:HEXS},
+ {id:'diag',n:'Diagonal lines 45°',nx:1,ny:1,mm:[3,3],in:[.125,.125],segs:[[0,0,1,1]]},
+ {id:'cross',n:'Diagonal cross-hatch',nx:1,ny:1,mm:[4,4],in:[.15,.15],segs:[[0,0,1,1],[0,1,1,0]]},
+ {id:'blank',n:'Blank tile',nx:4,ny:4,mm:[50,50],in:[2,2],segs:[]}
+];
+const S={unit:'mm',nx:2,ny:2,cw:112.5,ch:75,rot:0,segs:[],name:'BRICK_RUNNING',zoom:6,showTile:true,pick:null,imp:null,impI:0};
+const hist=[];
+const snap=()=>{hist.push(JSON.stringify({nx:S.nx,ny:S.ny,cw:S.cw,ch:S.ch,rot:S.rot,segs:S.segs}));if(hist.length>80)hist.shift()};
+
+// one drawn segment -> one PAT line family
+function family(sg){
+ const[x1,y1,x2,y2]=sg,{nx,ny,cw,ch}=S;
+ let dx=x2-x1,dy=y2-y1;const g=gcd(dx,dy);if(!g)return null;
+ const p=dx/g,q=dy/g,L=Math.hypot(p*cw,q*ch);
+ const k=lcm(nx/gcd(nx,p),ny/gcd(ny,q)),P=k*L;
+ const len=g*L;
+ let[G,i,j]=egcd(-q*nx,p*ny);if(G<0){G=-G;i=-i;j=-j}
+ const off=cw*ch*G/L;
+ let al=(i*nx*cw*p*cw+j*ny*ch*q*ch)/L;al=md(al,P);if(P-al<1e-9)al=0;
+ const r=S.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r),ox=x1*cw,oy=y1*ch;
+ const a=md(Math.atan2(q*ch,p*cw)*180/Math.PI+S.rot,360);
+ const dash=P-len>1e-7?[len,-(P-len)]:[];
+ return{a,ox:ox*c-oy*s,oy:ox*s+oy*c,dx:al,dy:off,dash};
+}
+const edFams=()=>S.segs.map(family).filter(Boolean);
+const curFams=()=>S.imp?S.imp[S.impI].fams:edFams();
+const curName=()=>(S.imp?S.imp[S.impI].name:S.name).toUpperCase().replace(/[^A-Z0-9_-]/g,'_')||'PATTERN';
+const curDesc=()=>S.imp?S.imp[S.impI].desc:`${S.nx*S.cw>0?fmt(S.nx*S.cw)+' x '+fmt(S.ny*S.ch)+' '+S.unit+' tile':''}, Studio App hatch generator`;
+const famLine=f=>[fmt(f.a),fmt(f.ox),fmt(f.oy),fmt(f.dx),fmt(f.dy),...f.dash.map(fmt)].join(',');
+function patText(kind){
+ const fs=curFams(),n=curName(),u=(S.imp?S.imp[S.impI].unit:S.unit)==='in'?'INCH':'MM';
+ let t='';
+ if(kind==='revit')t+=`;%UNITS=${u}\n;%VERSION=3.0\n*${n},${curDesc()}\n;%TYPE=${$('rtype').value}\n`;
+ else t+=`*${n},${curDesc()}\n`;
+ return t+fs.map(famLine).join('\n')+'\n';
+}
+
+// .pat parser for the viewer
+function parsePat(txt){
+ const pats=[];let cur=null,unit='mm',type=null;
+ for(let ln of txt.split(/\r?\n/)){
+  ln=ln.trim();if(!ln)continue;
+  if(ln[0]===';'){const m=ln.match(/%UNITS\s*=\s*(\w+)/i);if(m)unit=/inch/i.test(m[1])?'in':'mm';continue}
+  if(ln[0]==='*'){const c=ln.indexOf(',');cur={name:(c<0?ln.slice(1):ln.slice(1,c)).trim(),desc:c<0?'':ln.slice(c+1).trim(),fams:[],unit};pats.push(cur);continue}
+  if(!cur)continue;
+  const v=ln.split(';')[0].split(',').map(x=>parseFloat(x));if(v.length<5||v.some(isNaN))continue;
+  cur.fams.push({a:v[0],ox:v[1],oy:v[2],dx:v[3],dy:v[4],dash:v.slice(5)});
+ }
+ return pats.filter(p=>p.fams.length);
+}
+
+// render families into a callback of line pieces, region in pattern units
+function trace(fams,x0,y0,x1,y1,emit,cap=60000){
+ let n=0;
+ for(const f of fams){
+  const r=f.a*Math.PI/180,u=[Math.cos(r),Math.sin(r)],v=[-u[1],u[0]];
+  const cs=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];
+  const sh=[f.dx*u[0]+f.dy*v[0],f.dx*u[1]+f.dy*v[1]];
+  const per=sh[0]*v[0]+sh[1]*v[1];if(Math.abs(per)<1e-9)continue;
+  const pv=cs.map(c=>((c[0]-f.ox)*v[0]+(c[1]-f.oy)*v[1])/per);
+  const P=f.dash.reduce((s,d)=>s+Math.abs(d),0);
+  for(let k=Math.ceil(Math.min(...pv));k<=Math.floor(Math.max(...pv));k++){
+   const bx=f.ox+k*sh[0],by=f.oy+k*sh[1];
+   const pu=cs.map(c=>(c[0]-bx)*u[0]+(c[1]-by)*u[1]);
+   const s0=Math.min(...pu),s1=Math.max(...pu);
+   if(!f.dash.length||P<=0){emit(bx+s0*u[0],by+s0*u[1],bx+s1*u[0],by+s1*u[1]);if(++n>cap)return n;continue}
+   let s=Math.floor(s0/P)*P;
+   while(s<s1){for(const d of f.dash){const l=Math.abs(d);if(d>=0){const a=Math.max(s,s0),b=Math.min(s+(d===0?P*.004:l),s1);if(b>a){emit(bx+a*u[0],by+a*u[1],bx+b*u[0],by+b*u[1]);if(++n>cap)return n}}s+=l}}
+  }
+ }
+ return n;
+}
+function baseSize(){
+ if(!S.imp)return Math.max(S.nx*S.cw,S.ny*S.ch);
+ const d=S.imp[S.impI].fams.map(f=>Math.abs(f.dy)).filter(x=>x>0).sort((a,b)=>b-a);return(d[0]||1)*2;
+}
+function view(W,H){const sc=W/(S.zoom*baseSize());return{sc,w:W/sc,h:H/sc}}
+function draw(){
+ const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+ cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ const{sc,w,h}=view(W,H);
+ x.save();x.translate(0,H);x.scale(sc,-sc);
+ x.lineWidth=1.25/sc;x.strokeStyle='#11161d';x.lineCap='round';x.beginPath();
+ const n=trace(curFams(),0,0,w,h,(a,b,c,d)=>{x.moveTo(a,b);x.lineTo(c,d)});
+ x.stroke();
+ if(!S.imp&&S.showTile&&S.cw>0&&S.ch>0){
+  const r=S.rot*Math.PI/180;x.rotate(r);x.strokeStyle='#1450b4';x.lineWidth=2/sc;x.setLineDash([6/sc,4/sc]);x.strokeRect(0,0,S.nx*S.cw,S.ny*S.ch);
+ }
+ x.restore();
+ const fams=curFams();
+ if(!fams.length){x.fillStyle='#56606c';x.font='500 16px "Public Sans",system-ui,sans-serif';x.textAlign='center';x.fillText('Draw a line on the tile to start the pattern',W/2,H/2)}
+ const u=S.imp?S.imp[S.impI].unit:S.unit;
+ $('scaletag').textContent=`View ${fmt(+w.toPrecision(3))} × ${fmt(+h.toPrecision(3))} ${u}`+(n>60000?' · too dense, zoom in':'');
+}
+function drawEd(){
+ const svg=$('edsvg'),box=$('ed').clientWidth||360,{nx,ny,cw,ch}=S;
+ const ar=(ny*ch)/(nx*cw)||1,pad=22,maxH=420;
+ let tw=box-2*pad,th=tw*ar;if(th>maxH){th=maxH;tw=th/ar}
+ const W=box,H=th+2*pad,ox=(W-tw)/2,oy=pad,sx=tw/nx,sy=th/ny;
+ const X=i=>ox+i*sx,Y=j=>oy+th-j*sy;
+ let s=`<defs><clipPath id="clp"><rect x="${ox-pad+2}" y="2" width="${tw+2*pad-4}" height="${H-4}"/></clipPath></defs>`;
+ for(let i=0;i<=nx;i++)s+=`<line class="gl" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(ny)}"/>`;
+ for(let j=0;j<=ny;j++)s+=`<line class="gl" x1="${X(0)}" y1="${Y(j)}" x2="${X(nx)}" y2="${Y(j)}"/>`;
+ s+='<g clip-path="url(#clp)">';
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;for(const g of S.segs)s+=`<line class="gh" x1="${X(g[0]+a*nx)}" y1="${Y(g[1]+b*ny)}" x2="${X(g[2]+a*nx)}" y2="${Y(g[3]+b*ny)}"/>`}
+ s+='</g>';
+ s+=`<rect class="tb" x="${ox}" y="${oy}" width="${tw}" height="${th}"/>`;
+ S.segs.forEach((g,k)=>{s+=`<line class="hit" data-k="${k}" x1="${X(g[0])}" y1="${Y(g[1])}" x2="${X(g[2])}" y2="${Y(g[3])}"/><line class="sg" x1="${X(g[0])}" y1="${Y(g[1])}" x2="${X(g[2])}" y2="${Y(g[3])}"/>`});
+ const pr=Math.max(4,Math.min(8,Math.min(sx,sy)/4));
+ for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const on=S.pick&&S.pick[0]===i&&S.pick[1]===j;s+=`<circle class="pt${on?' on':''}" data-i="${i}" data-j="${j}" cx="${X(i)}" cy="${Y(j)}" r="${on?pr+2:pr}"/>`}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+function syncInputs(){
+ $('nx').value=S.nx;$('ny').value=S.ny;
+ $('cw').value=fmt(+S.cw.toFixed(4));$('ch').value=fmt(+S.ch.toFixed(4));$('rot').value=fmt(S.rot);
+ $('pname').value=S.imp?S.imp[S.impI].name:S.name;
+ document.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.unit));
+ $('zoom').value=S.zoom;
+}
+function render(){
+ drawEd();draw();
+ const fs=curFams(),u=S.imp?S.imp[S.impI].unit:S.unit;
+ $('pat').textContent=patText('acad');
+ $('fams').textContent=`${fs.length} line ${fs.length===1?'family':'families'}`;
+ $('tilesz').textContent=`Tile repeats every ${fmt(+(S.nx*S.cw).toFixed(4))} × ${fmt(+(S.ny*S.ch).toFixed(4))} ${S.unit}.`;
+ const ok=fs.length>0;['dlacad','dlrvt','copy','dlsvg','dlpng'].forEach(id=>$(id).disabled=!ok);
+ let st=`File: <b>${curName()}.pat</b> · units ${u==='in'?'inches':'millimetres'}.`;
+ if(fs.length>60)st+=' <span class="warn">Over 60 line families: AutoCAD and Revit may hatch slowly.</span>';
+ $('stats').innerHTML=st;
+ $('impbar').hidden=!S.imp;
+ $('undo').disabled=!hist.length;
+}
+function loadPreset(id){
+ const p=PRESETS.find(x=>x.id===id);if(!p)return;
+ const sz=p[S.unit];S.nx=p.nx;S.ny=p.ny;S.cw=sz[0];S.ch=sz[1];S.rot=0;
+ S.segs=p.segs?p.segs.map(s=>s.slice()):rectsToSegs(p.rects,p.nx,p.ny);
+ S.name=p.n.toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,31);S.pick=null;S.imp=null;
+ syncInputs();render();
+}
+$('preset').innerHTML=PRESETS.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
+$('preset').onchange=e=>{snap();loadPreset(e.target.value)};
+
+$('edsvg').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.classList.contains('pt')){
+  const i=+t.dataset.i,j=+t.dataset.j;
+  if(!S.pick){S.pick=[i,j]}
+  else if(S.pick[0]===i&&S.pick[1]===j){S.pick=null}
+  else{snap();S.segs.push([S.pick[0],S.pick[1],i,j]);S.pick=null;S.imp=null}
+  render();
+ }else if(t.classList.contains('hit')){snap();S.segs.splice(+t.dataset.k,1);S.pick=null;render()}
+ else if(S.pick){S.pick=null;render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pick){S.pick=null;render()}});
+$('undo').onclick=()=>{const h=hist.pop();if(!h)return;Object.assign(S,JSON.parse(h));S.pick=null;S.imp=null;syncInputs();render()};
+$('clear').onclick=()=>{snap();S.segs=[];S.pick=null;S.imp=null;render()};
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;const v=Math.max(1,Math.min(16,S[k]+ +b.dataset.d));if(v!==S[k]){snap();S[k]=v;syncInputs();render()}});
+const num=(id,k,min)=>$(id).addEventListener('input',()=>{const v=parseFloat($(id).value);if(!isFinite(v)||(min!=null&&v<=min))return;S[k]=k==='nx'||k==='ny'?Math.max(1,Math.min(16,Math.round(v))):v;render()});
+num('nx','nx',0);num('ny','ny',0);num('cw','cw',0);num('ch','ch',0);num('rot','rot',null);
+document.querySelectorAll('#units button').forEach(b=>b.onclick=()=>{const u=b.dataset.u;if(u===S.unit)return;const f=u==='in'?1/25.4:25.4;S.cw*=f;S.ch*=f;S.unit=u;syncInputs();render()});
+$('pname').addEventListener('input',()=>{const v=$('pname').value;if(S.imp)S.imp[S.impI].name=v;else S.name=v;render()});
+$('rtype').onchange=render;
+$('zoom').addEventListener('input',()=>{S.zoom=+$('zoom').value;draw()});
+$('showtile').onchange=()=>{S.showTile=$('showtile').checked;draw()};
+
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('dlacad').onclick=()=>save(curName()+'.pat',new Blob([patText('acad').replace(/\n/g,'\r\n')],{type:'text/plain'}));
+$('dlrvt').onclick=()=>save(curName()+'.pat',new Blob([patText('revit').replace(/\n/g,'\r\n')],{type:'text/plain'}));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(patText('acad'));$('copyok').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('pat'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyok').textContent='Selected, press Ctrl+C'}setTimeout(()=>$('copyok').textContent='',2500)};
+$('dlsvg').onclick=()=>{
+ const b=baseSize()*3,ps=[];trace(curFams(),0,0,b,b,(a,c,d,e)=>ps.push(`M${fmt(a)} ${fmt(b-c)}L${fmt(d)} ${fmt(b-e)}`),40000);
+ const u=S.imp?S.imp[S.impI].unit:S.unit;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(b)}${u}" height="${fmt(b)}${u}" viewBox="0 0 ${fmt(b)} ${fmt(b)}"><rect width="100%" height="100%" fill="#fff"/><path d="${ps.join('')}" fill="none" stroke="#000" stroke-width="${fmt(b/600)}" stroke-linecap="round"/></svg>`;
+ save(curName()+'.svg',new Blob([svg],{type:'image/svg+xml'}));
+};
+$('dlpng').onclick=()=>$('cv').toBlob(b=>b&&save(curName()+'.png',b),'image/png');
+$('open').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;const txt=await f.text();const pats=parsePat(txt);e.target.value='';
+ if(!pats.length){$('impbar').hidden=false;$('imptxt').textContent=`No hatch patterns found in ${f.name}.`;$('imppick').hidden=true;return}
+ S.imp=pats;S.impI=0;S.zoom=6;$('imppick').hidden=pats.length<2;
+ $('imppick').innerHTML=pats.map((p,i)=>`<option value="${i}">${p.name.replace(/[&<>"']/g,'')}</option>`).join('');
+ $('imptxt').textContent=`Viewing ${f.name}: ${pats.length} pattern${pats.length>1?'s':''}.`;
+ syncInputs();render();
+});
+$('imppick').onchange=e=>{S.impI=+e.target.value;syncInputs();render()};
+$('back').onclick=()=>{S.imp=null;$('imppick').hidden=false;syncInputs();render()};
+
+window.__hatch={S,family,parsePat,trace,patText,rectsToSegs,loadPreset,PRESETS};
+loadPreset('running');
+const ro=new ResizeObserver(()=>{drawEd();draw()});ro.observe($('fig'));ro.observe($('ed'));
+}
+</script>
+</body></html>
