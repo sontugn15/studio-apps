@@ -73,6 +73,8 @@ class ScreenTranslateService : AccessibilityService() {
     private var enabled = true
     private var target = "vi"
     private var items: List<Item> = emptyList()
+    // drawn labels by item key; updated in place so nothing blinks between refreshes
+    private val labels = HashMap<String, TextView>()
 
     // text -> translation (null = keep original: already in target language / unknown)
     private val cache = lru<String?>(4000)
@@ -87,6 +89,7 @@ class ScreenTranslateService : AccessibilityService() {
     private var firstPendingAt = 0L
     private var lastShotAt = 0L
     private var shooting = false
+    private var shotFailed = false // fall back to plain labels if screenshots are refused
     private val refreshRunnable = Runnable { firstPendingAt = 0L; refresh() }
     private val renderRunnable = Runnable { render() }
 
@@ -216,7 +219,7 @@ class ScreenTranslateService : AccessibilityService() {
 
     private fun applyEnabled() {
         updateBubble()
-        if (enabled) scheduleRefresh(0) else { main.removeCallbacks(refreshRunnable); overlay?.removeAllViews() }
+        if (enabled) scheduleRefresh(0) else { main.removeCallbacks(refreshRunnable); clearLabels() }
     }
 
     // ---------- events ----------
@@ -226,12 +229,13 @@ class ScreenTranslateService : AccessibilityService() {
         if (event.packageName?.toString() == packageName) return
         when (event.eventType) {
             AccessibilityEvent.TYPE_VIEW_SCROLLED -> {
-                overlay?.alpha = 0f
+                onScrolled(event)
                 firstPendingAt = 0L
                 scheduleRefresh(200)
             }
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
-                overlay?.removeAllViews()
+                clearLabels()
+                colors.clear()
                 scheduleRefresh(350)
             }
             else -> scheduleRefresh(300)
@@ -239,6 +243,37 @@ class ScreenTranslateService : AccessibilityService() {
     }
 
     override fun onInterrupt() {}
+
+    /**
+     * Only labels inside the view that scrolled react: they follow the scroll when
+     * the app reports how far it moved, otherwise they hide until the next refresh.
+     * Everything else on screen stays put (auto-scrolling banners no longer blink the page).
+     */
+    private fun onScrolled(e: AccessibilityEvent) {
+        if (labels.isEmpty()) return
+        val area = Rect()
+        val src = e.source
+        if (src != null) src.getBoundsInScreen(area) else area.set(0, 0, Int.MAX_VALUE, Int.MAX_VALUE)
+        var dx = 0; var dy = 0
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            dx = e.scrollDeltaX.takeIf { it != -1 } ?: 0
+            dy = e.scrollDeltaY.takeIf { it != -1 } ?: 0
+        }
+        for (tv in labels.values) {
+            val r = tv.tag as? Rect ?: continue
+            if (!Rect.intersects(r, area)) continue
+            if (dx != 0 || dy != 0) {
+                tv.translationX -= dx; tv.translationY -= dy
+                val moved = Rect(r).apply { offset(tv.translationX.toInt(), tv.translationY.toInt()) }
+                tv.visibility = if (area.contains(moved)) View.VISIBLE else View.INVISIBLE
+            } else tv.visibility = View.INVISIBLE
+        }
+    }
+
+    private fun clearLabels() {
+        overlay?.removeAllViews()
+        labels.clear()
+    }
 
     /** Debounce, but never wait more than ~1 s while content keeps changing. */
     private fun scheduleRefresh(delay: Long) {
@@ -289,7 +324,7 @@ class ScreenTranslateService : AccessibilityService() {
         items = out
         for (it in out) if (!cache.containsKey(it.text) && it.text !in pending) request(it.text)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && out.any { colors[it.key] == null }) capture()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && out.any { colors[it.text] == null }) capture()
         else render()
     }
 
@@ -335,44 +370,45 @@ class ScreenTranslateService : AccessibilityService() {
 
     // ---------- colours ----------
 
+    /** Shown labels that would hide the original pixels we want to sample. */
+    private fun covered(box: Rect): Boolean = labels.values.any { tv ->
+        val r = tv.tag as? Rect
+        tv.visibility == View.VISIBLE && r != null &&
+            Rect.intersects(Rect(r).apply { offset(tv.translationX.toInt(), tv.translationY.toInt()) }, box)
+    }
+
+    /** Screenshot to read the app's colours. The overlay is never hidden for it, so nothing blinks. */
     private fun capture() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { render(); return }
-        val now = SystemClock.uptimeMillis()
         if (shooting) return
+        val now = SystemClock.uptimeMillis()
         if (now - lastShotAt < 360) {
             render()
-            main.postDelayed({ if (items.any { colors[it.key] == null }) capture() }, 380 - (now - lastShotAt))
+            main.postDelayed({ if (items.any { colors[it.text] == null }) capture() }, 380 - (now - lastShotAt))
             return
         }
+        val todo = items.filter { colors[it.text] == null && !covered(it.box) }
+        if (todo.isEmpty()) { render(); return }
         shooting = true
-        val ov = overlay
-        val wasVisible = (ov?.alpha ?: 0f) > 0f
-        ov?.alpha = 0f // never sample our own labels
-        main.postDelayed({
-            lastShotAt = SystemClock.uptimeMillis()
-            try {
-                takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : AccessibilityService.TakeScreenshotCallback {
-                    override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
-                        shooting = false
-                        try {
-                            val hw = Bitmap.wrapHardwareBuffer(result.hardwareBuffer, result.colorSpace)
-                            val bmp = hw?.copy(Bitmap.Config.ARGB_8888, false)
-                            result.hardwareBuffer.close()
-                            if (bmp != null) {
-                                for (it in items) if (colors[it.key] == null) colors[it.key] = sample(bmp, it.box)
-                                bmp.recycle()
-                            }
-                        } catch (_: Exception) {}
-                        render()
-                    }
-                    override fun onFailure(errorCode: Int) {
-                        shooting = false
-                        if (wasVisible) ov?.alpha = 1f
-                        render()
-                    }
-                })
-            } catch (_: Exception) { shooting = false; render() }
-        }, 48)
+        lastShotAt = now
+        try {
+            takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : AccessibilityService.TakeScreenshotCallback {
+                override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+                    shooting = false
+                    try {
+                        val hw = Bitmap.wrapHardwareBuffer(result.hardwareBuffer, result.colorSpace)
+                        val bmp = hw?.copy(Bitmap.Config.ARGB_8888, false)
+                        result.hardwareBuffer.close()
+                        if (bmp != null) {
+                            for (it in todo) if (colors[it.text] == null) colors[it.text] = sample(bmp, it.box)
+                            bmp.recycle()
+                        }
+                    } catch (_: Exception) {}
+                    render()
+                }
+                override fun onFailure(errorCode: Int) { shooting = false; shotFailed = true; render() }
+            })
+        } catch (_: Exception) { shooting = false; render() }
     }
 
     /** Background = most common colour around the glyph box; text = the interior colour furthest from it. */
@@ -491,23 +527,33 @@ class ScreenTranslateService : AccessibilityService() {
         cache.clear(); pending.clear(); ready.clear(); waiting.clear()
         translators.values.forEach { it.close() }
         translators.clear()
-        overlay?.removeAllViews()
+        clearLabels()
     }
 
     // ---------- draw ----------
 
     private fun render() {
         val ov = overlay ?: return
-        ov.removeAllViews()
-        if (!enabled) return
+        if (!enabled) { clearLabels(); return }
         if (shooting) return // the capture callback renders
         val loc = IntArray(2)
         ov.getLocationOnScreen(loc)
         val sd = resources.displayMetrics.scaledDensity
+        val wanted = HashSet<String>()
         for (item in items) {
             val tr = cache[item.text] ?: continue
             if (tr.isBlank() || tr.equals(item.text, ignoreCase = true)) continue
-            val c = colors[item.key]
+            val c = colors[item.text]
+            // On Android 11+ wait for the real colours instead of flashing a white label first.
+            if (c == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !shotFailed) continue
+            wanted.add(item.key)
+            val old = labels[item.key]
+            if (old != null) {
+                old.translationX = 0f; old.translationY = 0f
+                old.visibility = View.VISIBLE
+                if (old.text.toString() != tr) old.text = tr
+                continue
+            }
             val box = item.box
             // Single lines may run on to the end of their view, as a translation is often longer.
             val left: Int; val right: Int
@@ -529,7 +575,6 @@ class ScreenTranslateService : AccessibilityService() {
                     setTextColor(c.fg)
                     background = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(c.bg) }
                 } else {
-                    // No screenshot (Android 10 and older): light, slightly see-through label.
                     setTextColor(Color.rgb(17, 22, 29))
                     background = GradientDrawable().apply { cornerRadius = dp(2).toFloat(); setColor(Color.argb(225, 255, 255, 255)) }
                 }
@@ -537,14 +582,20 @@ class ScreenTranslateService : AccessibilityService() {
                     minPx.toInt(), max(minPx.toInt() + 1, maxPx.toInt()), 1, TypedValue.COMPLEX_UNIT_PX
                 )
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                tag = Rect(left, box.top, right, box.bottom)
             }
             val lp = FrameLayout.LayoutParams(w, h).apply {
                 leftMargin = left - loc[0]
                 topMargin = box.top - loc[1]
             }
             ov.addView(tv, lp)
+            labels[item.key] = tv
         }
-        ov.alpha = 1f
+        val it = labels.entries.iterator()
+        while (it.hasNext()) {
+            val e = it.next()
+            if (e.key !in wanted) { ov.removeView(e.value); it.remove() }
+        }
     }
 
     override fun onDestroy() {
