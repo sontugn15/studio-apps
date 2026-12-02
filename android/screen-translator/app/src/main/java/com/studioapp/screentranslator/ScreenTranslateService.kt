@@ -306,11 +306,13 @@ class ScreenTranslateService : AccessibilityService() {
         var visited = 0
         val stack = ArrayDeque<AccessibilityNodeInfo>()
         roots.forEach { stack.push(it) }
-        while (stack.isNotEmpty() && visited < 2500 && out.size < 160) {
+        while (stack.isNotEmpty() && visited < 8000 && out.size < 260) {
             val n = stack.pop()
             visited++
             if (!n.isVisibleToUser || n.isEditable || n.isPassword) continue
-            val t = n.text?.toString()?.trim()
+            // Many shopping apps (Taobao, Shopee…) draw text in custom views and only expose it as contentDescription.
+            val t = (n.text ?: if (n.childCount == 0 && n.className?.contains("Image") != true) n.contentDescription else null)
+                ?.toString()?.trim()
             if (t != null && t.length >= 2 && t.any { it.isLetter() }) {
                 val area = Rect()
                 n.getBoundsInScreen(area)
@@ -331,7 +333,7 @@ class ScreenTranslateService : AccessibilityService() {
     /** Tight glyph bounds, line count and text size from per-character locations. */
     @Suppress("DEPRECATION")
     private fun measure(n: AccessibilityNodeInfo, t: String, area: Rect, screen: Rect): Item? {
-        val raw = n.text?.toString() ?: t
+        val raw = n.text?.toString() ?: return fallbackItem(t, area, screen)
         var chars: List<RectF> = emptyList()
         if (n.availableExtraData.contains(AccessibilityNodeInfo.EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY)) {
             val args = Bundle().apply {
@@ -453,6 +455,24 @@ class ScreenTranslateService : AccessibilityService() {
 
     // ---------- translate ----------
 
+    private fun fallbackItem(t: String, area: Rect, screen: Rect): Item? {
+        val box = Rect(area); if (!box.intersect(screen)) return null
+        val px = min(area.height() * 0.62f, 18f * resources.displayMetrics.scaledDensity)
+        return Item(t, box, box, max(1, (area.height() / (px * 1.35f)).toInt()), px, false)
+    }
+
+    /**
+     * Chinese, Japanese and Korean are decided by their script: ML Kit's language ID
+     * often calls short all-Han strings (店铺优惠后, 纯手工, 玻璃) Japanese, and the
+     * Japanese model then returns them unchanged.
+     */
+    private fun cjk(t: String): String? = when {
+        t.any { it in '\u3040'..'\u30FF' } -> TranslateLanguage.JAPANESE
+        t.any { it in '\uAC00'..'\uD7AF' || it in '\u1100'..'\u11FF' } -> TranslateLanguage.KOREAN
+        t.any { it in '\u4E00'..'\u9FFF' || it in '\u3400'..'\u4DBF' || it in '\uF900'..'\uFAFF' } -> TranslateLanguage.CHINESE
+        else -> null
+    }
+
     /** Script fallback when language ID is unsure on short strings. */
     private fun guessScript(t: String): String? = when {
         t.any { it in '぀'..'ヿ' } -> TranslateLanguage.JAPANESE
@@ -468,6 +488,11 @@ class ScreenTranslateService : AccessibilityService() {
         val id = langId ?: return
         pending.add(text)
         val gen = generation
+        val byScript = cjk(text)
+        if (byScript != null) {
+            if (byScript == target) done(text, null) else translate(byScript, text)
+            return
+        }
         id.identifyLanguage(text)
             .addOnSuccessListener { code ->
                 if (gen != generation) return@addOnSuccessListener
