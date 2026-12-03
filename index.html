@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio App — free web tools</title>
 <meta name="google-site-verification" content="oiJ4IBFvq0Jo61UPyVj0QHcU4zEp2_1uzNNuRLbtq7c">
-<meta name="description" content="Small, free web tools made every night by Studio App.">
+<meta name="description" content="Free browser tools for architects, builders and DIYers: stair, ramp, scale, LRV and hatch pattern tools, with no sign-up.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +23,15 @@ a.card:hover{transform:translateY(-2px)}a.card:focus-visible{outline:3px solid v
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
 </style></head><body>
 <header><h1>Studio App</h1><p>Small, free tools for everyday problems. A new one ships every night. No sign-up, everything runs in your browser.</p></header>
-<main><p class="count" id="count">Loading…</p><div class="grid" id="grid"></div></main>
+<main><p class="count" id="count">7 tools</p><div class="grid" id="grid"><!--apps-->
+<a class="card" href="hatch-pattern-generator/"><span class="ic" style="background:hsl(183 65% 50%)">H</span><h2>Hatch Pattern Generator</h2><p>Draw a repeating tile or start from brick, herringbone, basketweave or hexagon, preview the hatch and download a .pat file for AutoCAD or Revit.</p><small>2026-12-03</small></a>
+<a class="card" href="lrv-calculator/"><span class="ic" style="background:hsl(11 65% 50%)">L</span><h2>LRV Calculator</h2><p>Get the light reflectance value of a colour, paint chip or photo and check two surfaces against BS 8300, Part M, AS 1428.1 and WCAG contrast.</p><small>2026-12-02</small></a>
+<a class="card" href="wheelchair-ramp-calculator/"><span class="ic" style="background:hsl(120 65% 50%)">W</span><h2>Wheelchair Ramp Calculator</h2><p>Enter the rise to get ADA or UK ramp length, slope, runs, landings and handrail length, drawn to scale, or check an existing ramp.</p><small>2026-12-01</small></a>
+<a class="card" href="architectural-scale-converter/"><span class="ic" style="background:hsl(101 65% 50%)">A</span><h2>Architectural Scale Converter</h2><p>Convert drawing measurements to real size and back at 1:50, 1/4&quot; = 1&#x27;-0&quot; or 1&quot; = 20&#x27;, find a drawing&#x27;s scale, fit a plan to a sheet and get the print zoom.</p><small>2026-11-30</small></a>
+<a class="card" href="perspective-grid-generator/"><span class="ic" style="background:hsl(153 65% 50%)">P</span><h2>Perspective Grid Generator</h2><p>Make printable 1, 2 and 3 point perspective grids: drag vanishing points on or off the sheet, lay the grid over a photo, then print or download PNG/SVG.</p><small>2026-11-30</small></a>
+<a class="card" href="stair-calculator/"><span class="ic" style="background:hsl(218 65% 50%)">S</span><h2>Stair Calculator</h2><p>Enter the floor-to-floor height to get risers, treads, stringer length and cut marks, drawn to scale and checked against IRC, IBC and UK code.</p><small>2026-11-29</small></a>
+<a class="card" href="roomcalc/"><span class="ic" style="background:hsl(128 65% 50%)">R</span><h2>RoomCalc</h2><p>Measure a room once. Get the paint, wallpaper, flooring and baseboard you need to buy, with doors and windows taken off.</p><small>2026-11-27</small></a>
+<!--/apps--></div></main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -31,7 +40,7 @@ fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
  list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  document.getElementById('count').textContent=list.length+(list.length===1?' tool':' tools');
  document.getElementById('grid').innerHTML=list.map(a=>`<a class="card" href="${encodeURIComponent(a.slug)}/"><span class="ic" style="background:hsl(${hue(String(a.slug))} 65% 50%)">${esc(String(a.name).charAt(0))}</span><h2>${esc(a.name)}</h2><p>${esc(a.desc)}</p><small>${esc(a.date)}</small></a>`).join('');
-}).catch(()=>{document.getElementById('count').textContent='Could not load the list. Refresh to try again.'});
+}).catch(()=>{});
 }
 </script>
 </body></html>
