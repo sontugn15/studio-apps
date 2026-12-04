@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Decimal Feet to Feet and Inches Converter (to 1/64")</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Convert decimal feet to feet, inches and fractions (1/2&quot; to 1/64&quot;) and back. Batch-convert survey lists, see the rounding error and a tenths-to-inches chart.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/decimal-feet-to-feet-and-inches/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decimal Feet to Feet and Inches Converter">
+<meta property="og:description" content="Decimal feet to feet-inches-fractions and back, with precision to 1/64 inch, batch conversion and a tenths-to-inches chart.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/decimal-feet-to-feet-and-inches/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Decimal Feet to Feet and Inches Converter","url":"https://sontugn15.github.io/studio-apps/decimal-feet-to-feet-and-inches/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Convert decimal feet to feet, inches and fractions of an inch (1/2 to 1/64) and back to decimal feet. Batch-convert lists of survey or CAD values and read a tenths-to-inches chart.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert decimal feet to feet and inches?","acceptedAnswer":{"@type":"Answer","text":"Keep the whole number as feet, multiply the decimal part by 12 to get inches, then multiply the leftover decimal inches by 16 (or your chosen denominator) and round to get the fraction. Example: 12.37 ft is 12 ft plus 0.37 × 12 = 4.44 in; 0.44 × 16 = 7.04, so the answer is 12' 4-7/16\"."}},
+{"@type":"Question","name":"How do I convert feet and inches to decimal feet?","acceptedAnswer":{"@type":"Answer","text":"Turn the fraction into a decimal, add it to the inches, divide the inches by 12 and add the result to the feet. Example: 5' 7-3/8\" is 7.375 in; 7.375 ÷ 12 = 0.6146, so it is 5.6146 ft."}},
+{"@type":"Question","name":"How many inches is 0.1 feet?","acceptedAnswer":{"@type":"Answer","text":"0.1 ft is exactly 1.2 inches, which is about 1-3/16\". One hundredth of a foot (0.01 ft) is 0.12 inch, just under 1/8\". A quick field rule: 0.08 ft is close to 1 inch, and 0.5 ft is exactly 6 inches."}},
+{"@type":"Question","name":"Why do surveyors and engineers use decimal feet?","acceptedAnswer":{"@type":"Answer","text":"Decimal feet (tenths and hundredths of a foot) are easy to add, subtract and multiply, so survey levels, grading plans, civil drawings and many CAD settings use them. Builders and carpenters read tapes in feet, inches and sixteenths, so values have to be converted on site."}},
+{"@type":"Question","name":"What fraction precision should I use?","acceptedAnswer":{"@type":"Answer","text":"1/16\" suits framing and most tape measures, 1/8\" is fine for rough carpentry and site layout, and 1/32\" or 1/64\" is for finish work, machining or checking CAD output. Rounding to 1/16\" is never more than 1/32\" (about 0.8 mm) off the exact value."}}
+]}
+</script>
+<style>
+/* VOICE work tool for builders, surveyors and drafters
+   IDEA a yellow steel tape measure: red foot badges, black graduations, a hook
+   PICTURE one foot of tape drawn large with a pointer on the converted length
+   COLOUR tape yellow, black ink, tape red for feet; white panels
+   TYPE Barlow Condensed (tape lettering) + Barlow
+   LAYOUT laptop: inputs left, big readout right, tape full width below; phone: title, readout, tape, inputs */
+:root{--bg:#F6F3EA;--card:#FFFFFF;--ink:#16140F;--muted:#5C574B;--line:#D9D3C2;--tape:#F5C400;--tape-ink:#16140F;--red:#C8201E;--soft:#FFF6CC;--focus:#1D4ED8;
+--f-d:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--f-b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13120E;--card:#1D1B16;--ink:#EFEBE0;--muted:#ABA493;--line:#36322A;--tape:#E9B900;--tape-ink:#15130D;--red:#E0433F;--soft:#2D2810;--focus:#93B4FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13120E;--card:#1D1B16;--ink:#EFEBE0;--muted:#ABA493;--line:#36322A;--tape:#E9B900;--tape-ink:#15130D;--red:#E0433F;--soft:#2D2810;--focus:#93B4FF;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1160px;margin:0 auto;display:grid;gap:22px}
+h1{font:800 clamp(32px,5vw,50px)/1.02 var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);max-width:66ch}
+h2{font:700 26px/1.1 var(--f-d);margin:0 0 10px}
+h3{font:700 19px/1.2 var(--f-d);margin:18px 0 4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{font:600 15px var(--f-b);border:0;background:transparent;color:var(--ink);padding:10px 14px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,select,textarea{font:500 18px var(--f-b);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input{font-variant-numeric:tabular-nums}
+.big-in{font:700 32px var(--f-d);padding:8px 12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row3 label{margin-top:0}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.err{color:var(--red);font-size:14px;margin:6px 0 0;font-weight:600}
+.readout{background:var(--tape);color:var(--tape-ink);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.readout .lbl{font-weight:600;font-size:15px}
+.result{font:800 clamp(44px,7vw,76px)/1 var(--f-d);letter-spacing:-.01em;white-space:nowrap;overflow-wrap:normal}
+.result small{font-size:.5em;font-weight:700}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px 14px;border-top:2px solid var(--tape-ink);padding-top:10px}
+.alts div{font-size:14px}
+.alts b{display:block;font:700 22px var(--f-d);white-space:nowrap}
+.work{font-size:15px;background:rgba(255,255,255,.45);border-radius:8px;padding:8px 10px}
+.btn{font:600 15px var(--f-b);border:1.5px solid var(--tape-ink);background:transparent;color:inherit;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:44px}
+.btn.dark{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tapebox{position:relative;height:170px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.tapebox svg{position:absolute;inset:0;width:100%;height:100%}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+textarea{font:500 16px/1.5 var(--f-b);min-height:180px;resize:vertical;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:14px}
+tbody tr.hi td{background:var(--soft)}
+.copy-msg{font-size:14px;color:var(--muted)}
+.text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.text p,.text li{max-width:68ch}
+.formula{font:600 17px var(--f-b);background:var(--soft);border-left:4px solid var(--tape);padding:10px 12px;border-radius:0 8px 8px 0}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.related a span{display:block;color:var(--muted);font-size:14px}
+.related a:hover{border-color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-top:10px}
+footer a{color:var(--red)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--ink);color:var(--card)!important;text-decoration:none;font-weight:600}
+@media (max-width:820px){.tool,.duo,.text{grid-template-columns:minmax(0,1fr)}.readout{order:-1}}
+@media (max-width:520px){.panel{padding:14px}.seg button{padding:9px 10px;font-size:14px}.tapebox{height:150px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Decimal Feet to Feet and Inches Converter</h1>
+    <p class="lede">Type a length like 12.37 ft and read it straight off the tape: feet, inches and the nearest fraction, down to 1/64". Works the other way too, and converts whole lists at once.</p>
+  </header>
+
+  <section class="tool" aria-label="Converter">
+    <div class="panel">
+      <div class="seg" role="group" aria-label="Direction">
+        <button type="button" id="m-dec" aria-pressed="true">Decimal ft → ft-in</button>
+        <button type="button" id="m-fi" aria-pressed="false">Ft-in → decimal ft</button>
+      </div>
+      <div id="in-dec">
+        <label for="dec">Decimal feet</label>
+        <input id="dec" class="big-in" inputmode="decimal" autocomplete="off" value="12.37">
+        <p class="hint">Negative values work too (e.g. −3.25 for an elevation below datum).</p>
+      </div>
+      <div id="in-fi" hidden>
+        <div class="row3" style="margin-top:14px">
+          <div><label for="ft">Feet</label><input id="ft" inputmode="decimal" value="5"></div>
+          <div><label for="inch">Inches</label><input id="inch" inputmode="decimal" value="7"></div>
+          <div><label for="frac">Fraction</label><input id="frac" inputmode="text" value="3/8" placeholder="e.g. 3/8"></div>
+        </div>
+        <p class="hint">Inches may be decimal (7.375) or the fraction can be left empty.</p>
+      </div>
+      <p class="err" id="err" hidden></p>
+      <label for="prec">Round to the nearest</label>
+      <select id="prec">
+        <option value="2">1/2 inch</option><option value="4">1/4 inch</option><option value="8">1/8 inch</option>
+        <option value="16" selected>1/16 inch (tape measure)</option><option value="32">1/32 inch</option><option value="64">1/64 inch</option>
+        <option value="0">Decimal inches (2 places)</option>
+      </select>
+      <div class="btns" style="margin-top:14px">
+        <span class="hint" style="margin:0">Try:</span>
+        <button type="button" class="btn" data-ex="0.1">0.1</button>
+        <button type="button" class="btn" data-ex="7.65">7.65</button>
+        <button type="button" class="btn" data-ex="104.83">104.83</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <div class="lbl" id="r-lbl">12.37 ft equals</div>
+      <div class="result" id="result">12' 4-7/16"</div>
+      <div class="alts">
+        <div>Exact inches<b id="a-in">148.44 in</b></div>
+        <div>Feet + decimal in<b id="a-fdi">12' 4.44"</b></div>
+        <div>Metres<b id="a-m">3.770 m</b></div>
+        <div>Rounding error<b id="a-err">+0.0025 in</b></div>
+      </div>
+      <div class="work" id="work"></div>
+      <div class="btns"><button type="button" class="btn dark" id="copy">Copy result</button><span class="copy-msg" id="copy-msg"></span></div>
+    </div>
+  </section>
+
+  <section aria-label="Tape measure view">
+    <div class="tapebox" id="tape" role="img" aria-label="Tape measure showing the converted length"></div>
+    <p class="hint">The tape shows the last foot of your length. Long ticks are inches, shorter ones halves, quarters, eighths and sixteenths; the red pointer marks the rounded value.</p>
+  </section>
+
+  <section class="duo">
+    <div class="panel">
+      <h2>Batch convert a list</h2>
+      <p class="hint" style="margin-top:0">One value per line. Decimal feet become feet-inches; anything with ' or " (like 5' 7-3/8") becomes decimal feet. Uses the precision chosen above.</p>
+      <label for="batch">Values</label>
+      <textarea id="batch" spellcheck="false">100.00
+98.73
+101.46
+96.05
+5' 7-3/8"
+8' 11 1/2"</textarea>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Input</th><th>Converted</th></tr></thead><tbody id="batch-out"></tbody></table></div>
+      <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="copy-batch">Copy results</button><span class="copy-msg" id="copy-batch-msg"></span></div>
+    </div>
+    <div class="panel">
+      <h2>Tenths and hundredths of a foot in inches</h2>
+      <p class="hint" style="margin-top:0">Exact inches, and the nearest 1/16". The row for your current value is highlighted.</p>
+      <div class="scroll"><table><thead><tr><th>Feet</th><th>Inches</th><th>Nearest 1/16"</th><th>Feet</th><th>Inches</th><th>Nearest 1/16"</th></tr></thead><tbody id="chart"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="panel text">
+    <div>
+      <h2>How to use</h2>
+      <ol>
+        <li>Type the length in decimal feet, for example 12.37 from a survey sheet or CAD readout.</li>
+        <li>Pick how fine the fraction should be. 1/16" matches a standard tape measure.</li>
+        <li>Read feet, inches and fraction in the yellow panel, check the tape view, and copy the result.</li>
+        <li>To go the other way, switch to <b>Ft-in → decimal ft</b> and enter feet, inches and a fraction like 3/8.</li>
+        <li>For a whole column of levels or dimensions, paste them into the batch box.</li>
+      </ol>
+      <h2>How the conversion works</h2>
+      <p>One foot is 12 inches, so the decimal part of a foot times 12 gives inches. The decimal part of the inches times the denominator gives the fraction.</p>
+      <p class="formula">inches = (decimal feet − whole feet) × 12<br>fraction = round(decimal inches × 16) / 16</p>
+      <p>Worked example: 12.37 ft → 0.37 × 12 = 4.44 in → 0.44 × 16 = 7.04 ≈ 7, so 12' 4-7/16". The exact value is 4.44 in and 4-7/16" is 4.4375 in, an error of 0.0025 in.</p>
+      <p>Reverse: 5' 7-3/8" → 3/8 = 0.375, 7.375 ÷ 12 = 0.6146, so 5.6146 ft. This tool rounds in whole fraction steps across the total length, so 6.999 ft becomes 7' 0" rather than 6' 12".</p>
+      <h3>Quick field rules</h3>
+      <ul>
+        <li>0.01 ft = 0.12 in, just under 1/8"</li>
+        <li>0.08 ft ≈ 1 in (0.96 in)</li>
+        <li>0.1 ft = 1.2 in ≈ 1-3/16"</li>
+        <li>0.25 ft = 3 in, 0.5 ft = 6 in, 0.75 ft = 9 in</li>
+        <li>1 ft = 0.3048 m exactly</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Frequently asked questions</h2>
+      <details open><summary>How do I convert decimal feet to feet and inches?</summary><p>Keep the whole number as feet, multiply the decimal part by 12 to get inches, then multiply the leftover decimal inches by 16 (or your chosen denominator) and round. Example: 12.37 ft = 12 ft + 4.44 in, and 0.44 × 16 = 7.04, so 12' 4-7/16".</p></details>
+      <details><summary>How do I convert feet and inches to decimal feet?</summary><p>Turn the fraction into a decimal, add it to the inches, divide by 12 and add to the feet. 5' 7-3/8" = 5 + 7.375 ÷ 12 = 5.6146 ft.</p></details>
+      <details><summary>How many inches is 0.1 feet?</summary><p>Exactly 1.2 inches, about 1-3/16". One hundredth of a foot (0.01 ft) is 0.12 inch, just under 1/8".</p></details>
+      <details><summary>Why do surveyors and engineers use decimal feet?</summary><p>Tenths and hundredths of a foot are easy to add and multiply, so level books, grading plans, civil drawings and many CAD unit settings use them. Builders read tapes in feet, inches and sixteenths, which is why the values get converted on site.</p></details>
+      <details><summary>What fraction precision should I use?</summary><p>1/16" for framing and general building, 1/8" for rough carpentry and layout, 1/32" or 1/64" for finish work or checking CAD output. Rounding to 1/16" is never more than 1/32" (about 0.8 mm) off.</p></details>
+      <details><summary>Does a negative value work?</summary><p>Yes. −3.25 ft converts to −3' 3". The sign applies to the whole length, which is how elevations below a datum are usually written.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing measurements to real size at any scale</span></a>
+      <a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringer layout with code checks</span></a>
+      <a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+    </div>
+  </section>
+
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Check critical dimensions against the drawing before cutting.</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+let mode='dec';
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function parseNum(s){s=String(s).trim().replace(/[−–]/g,'-').replace(/,/g,'');if(s==='')return NaN;if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function parseFrac(s){s=String(s).trim();if(s==='')return 0;let m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m){const d=+m[2];return d?+m[1]/d:NaN}return parseNum(s)}
+// format decimal feet as ft-in. den=0 → decimal inches
+function fmt(ft,den){
+  const neg=ft<0,a=Math.abs(ft);let out,roundedIn;
+  if(den===0){const n=Math.round(a*12*100);const f=Math.floor(n/1200);const i=(n-f*1200)/100;roundedIn=n/100;out=f+"' "+i.toFixed(2).replace(/\.00$/,'')+'"'}
+  else{const n=Math.round(a*12*den);const per=12*den;const f=Math.floor(n/per);const rem=n-f*per;const i=Math.floor(rem/den);let num=rem-i*den;roundedIn=n/den;
+    let fr='';if(num){const g=gcd(num,den);fr=(num/g)+'/'+(den/g)}
+    out=f+"' "+(fr?(i+'-'+fr):i)+'"'}
+  if(neg&&roundedIn>0)out='−'+out;
+  return {text:out,roundedIn:(neg?-1:1)*roundedIn}
+}
+function parseFtIn(s){
+  s=s.trim().replace(/[−–]/g,'-').replace(/[’′]/g,"'").replace(/[”″]/g,'"').replace(/''/g,'"');
+  const neg=s.startsWith('-');if(neg)s=s.slice(1).trim();
+  const m=s.match(/^(?:(\d+(?:\.\d+)?)\s*')?\s*-?\s*(?:(\d+(?:\.\d+)?)?(?:\s*[- ]\s*(\d+)\s*\/\s*(\d+)|\s*(\d+)\s*\/\s*(\d+))?\s*"?)?$/);
+  if(!m||(!m[1]&&!m[2]&&!m[3]&&!m[5]))return NaN;
+  let inch=(m[2]?+m[2]:0);
+  if(m[3]){if(!+m[4])return NaN;inch+=+m[3]/+m[4]}
+  if(m[5]){if(!+m[6])return NaN;inch+=+m[5]/+m[6]}
+  const v=(m[1]?+m[1]:0)+inch/12;return neg?-v:v
+}
+const nf=(x,d)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+let current={ft:12.37,inches:148.44,rounded:148.4375,text:''};
+function update(){
+  const den=+$('prec').value;const err=$('err');err.hidden=true;let ft;
+  if(mode==='dec'){ft=parseNum($('dec').value);if(isNaN(ft)){err.textContent='Enter a number like 12.37';err.hidden=false;return}}
+  else{const f=parseNum($('ft').value||'0'),i=parseNum($('inch').value||'0'),fr=parseFrac($('frac').value);
+    if([f,i,fr].some(isNaN)){err.textContent='Check the feet, inches and fraction (e.g. 3/8)';err.hidden=false;return}
+    const s=f<0?-1:1;ft=f+s*(i+fr)/12}
+  const r=fmt(ft,den);const exactIn=ft*12;
+  current={ft,inches:exactIn,rounded:r.roundedIn,text:r.text,den};
+  const ftTxt=nf(ft,Math.abs(ft)<100?4:3).replace(/0+$/,'').replace(/\.$/,'');
+  if(mode==='dec'){
+    $('r-lbl').textContent=ftTxt+' ft equals';$('result').textContent=r.text;
+    const whole=Math.trunc(ft),di=Math.abs(ft-whole)*12;
+    $('work').textContent=`${nf(Math.abs(ft-whole),4).replace(/^0/,'0')} × 12 = ${nf(di,4)} in`+(den?` → ${nf(di%1,4)} × ${den} = ${nf((di%1)*den,2)} ≈ ${Math.round((di%1)*den)}/${den}`:'');
+  }else{
+    $('r-lbl').textContent=r.text+' equals';$('result').innerHTML=nf(ft,4)+' <small>ft</small>';
+    $('work').textContent=`${nf(Math.abs(ft*12)-Math.trunc(Math.abs(ft))*12,4)} in ÷ 12 = ${nf(Math.abs(ft)%1,4)} ft, plus ${Math.trunc(Math.abs(ft))} ft`;
+  }
+  $('a-in').textContent=nf(exactIn,3).replace(/0+$/,'').replace(/\.$/,'')+' in';
+  const wf=Math.trunc(Math.abs(ft));$('a-fdi').textContent=(ft<0?'−':'')+wf+"' "+nf(Math.abs(ft)*12-wf*12,2)+'"';
+  $('a-m').textContent=nf(ft*0.3048,3)+' m';
+  const e=r.roundedIn-exactIn;$('a-err').textContent=(mode==='dec'?((e>=0?'+':'−')+nf(Math.abs(e),4)+' in'):'none (exact)');
+  drawTape();highlightChart();renderBatch();
+}
+function setMode(m){mode=m;$('m-dec').setAttribute('aria-pressed',m==='dec');$('m-fi').setAttribute('aria-pressed',m==='fi');$('in-dec').hidden=m!=='dec';$('in-fi').hidden=m!=='fi';update()}
+$('m-dec').onclick=()=>setMode('dec');$('m-fi').onclick=()=>setMode('fi');
+['dec','ft','inch','frac','prec'].forEach(id=>$(id).addEventListener('input',update));
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('dec').value=b.dataset.ex;setMode('dec')});
+$('reset').onclick=()=>{$('dec').value='12.37';$('ft').value='5';$('inch').value='7';$('frac').value='3/8';$('prec').value='16';setMode('dec')};
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);$(msg).textContent='Copied'}catch(e){$(msg).textContent='Select and copy manually'}setTimeout(()=>{$(msg).textContent=''},2000)}
+$('copy').onclick=()=>copy(mode==='dec'?current.text:nf(current.ft,4)+' ft',"copy-msg");
+// tape
+const tape=$('tape');
+function drawTape(){
+  const W=tape.clientWidth,H=tape.clientHeight;if(W<200||H<80)return;
+  const cs=getComputedStyle(document.documentElement);
+  const a=Math.abs(current.rounded);const foot=Math.floor(a/12+1e-9);let inFoot=a-foot*12;
+  const L=Math.min(56,W*.1),R=18,top=28,th=H-58,x0=L,x1=W-R,pw=(x1-x0)/12;
+  const step=W<520?8:16;let t='';
+  t+=`<rect x="0" y="${top}" width="${W}" height="${th}" fill="var(--tape)"/>`;
+  t+=`<rect x="0" y="${top}" width="${L-6}" height="${th}" fill="#8C8F94"/><rect x="${L-10}" y="${top-6}" width="6" height="${th+12}" fill="#5F6266"/>`;
+  for(let k=0;k<=12*step;k++){const x=x0+k*pw/step;let h;
+    if(k%step===0)h=th*.55;else if(k%(step/2)===0)h=th*.38;else if(k%(step/4)===0)h=th*.28;else if(step>=8&&k%(step/8)===0)h=th*.2;else h=th*.13;
+    t+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${top+h}" stroke="var(--tape-ink)" stroke-width="${k%step===0?2:1}"/>`;
+    if(k%step===0&&k>0&&k<12*step){t+=`<text x="${x}" y="${top+th-10}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="${W<520?15:20}" fill="var(--tape-ink)">${k/step}</text>`}}
+  // foot badges
+  const badge=(x,n)=>`<rect x="${x-17}" y="${top+th-34}" width="34" height="26" rx="3" fill="var(--red)"/><text x="${x}" y="${top+th-15}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="17" fill="#fff">${n}F</text>`;
+  if(foot>0)t+=badge(x0+20,foot);t+=badge(x1-20,foot+1);
+  const px=x0+inFoot*pw;
+  t+=`<line x1="${px}" y1="${top-8}" x2="${px}" y2="${top+th+6}" stroke="var(--red)" stroke-width="3"/><path d="M${px-8} ${top-14} L${px+8} ${top-14} L${px} ${top-2}Z" fill="var(--red)"/>`;
+  const lab=current.text;const anchor=px<W*.2?'start':px>W*.8?'end':'middle';
+  t+=`<text x="${px}" y="${top-17}" text-anchor="${anchor}" font-family="Barlow,system-ui,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">${lab.replace(/</g,'&lt;')}</text>`;
+  t+=`<text x="${W/2}" y="${H-6}" text-anchor="middle" font-family="Barlow,system-ui,sans-serif" font-size="13" fill="${cs.getPropertyValue('--muted')}">foot ${foot} to ${foot+1} · ${step===16?'1/16':'1/8'}" marks</text>`;
+  tape.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${t}</svg>`;
+}
+const tapeObs=new ResizeObserver(drawTape);tapeObs.observe(tape);
+// chart
+const rows=[];for(let i=1;i<=50;i++){const f=i/100,b=(i+50)/100;rows.push([f,b])}
+$('chart').innerHTML=rows.map(([f,b])=>{const c=v=>`<td>${v.toFixed(2)}</td><td>${(v*12).toFixed(2)}</td><td>${fmt(v,16).text.replace(/^0' /,'').replace(/^0-/,'')}</td>`;return `<tr data-h="${Math.round(f*100)}">${c(f)}${c(b)}</tr>`}).join('');
+function highlightChart(){const h=Math.round((Math.abs(current.ft)%1)*100);document.querySelectorAll('#chart tr').forEach(tr=>{const v=+tr.dataset.h;tr.className=(v===h||v+50===h)?'hi':''})}
+// batch
+function renderBatch(){
+  const den=+$('prec').value;const lines=$('batch').value.split(/\n/).map(s=>s.trim()).filter(Boolean).slice(0,500);
+  const out=lines.map(s=>{let res;if(/['"’”′″]/.test(s)){const v=parseFtIn(s);res=isNaN(v)?'Not recognised':nf(v,4)+' ft'}else{const v=parseNum(s);res=isNaN(v)?'Not recognised':fmt(v,den).text}return [s,res]});
+  $('batch-out').innerHTML=out.map(([a,b])=>`<tr><td></td><td></td></tr>`).join('');
+  const trs=$('batch-out').querySelectorAll('tr');out.forEach(([a,b],i)=>{trs[i].children[0].textContent=a;trs[i].children[1].textContent=b});
+  window.__batch=out;
+}
+$('batch').addEventListener('input',renderBatch);
+$('copy-batch').onclick=()=>copy((window.__batch||[]).map(r=>r.join('\t')).join('\n'),'copy-batch-msg');
+window.__conv={fmt,parseFtIn};
+update();
+}
+</script>
+</body></html>
