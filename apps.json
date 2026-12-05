@@ -7,5 +7,6 @@
   {"slug": "lrv-calculator", "name": "LRV Calculator", "desc": "Get the light reflectance value of a colour, paint chip or photo and check two surfaces against BS 8300, Part M, AS 1428.1 and WCAG contrast.", "date": "2026-12-02"},
   {"slug": "hatch-pattern-generator", "name": "Hatch Pattern Generator", "desc": "Draw a repeating tile or start from brick, herringbone, basketweave or hexagon, preview the hatch and download a .pat file for AutoCAD or Revit.", "date": "2026-12-03"},
   {"slug": "reverberation-time-calculator", "name": "Reverberation Time Calculator", "desc": "Pick the finish of each surface to get RT60 from 125 Hz to 4 kHz with Sabine and Eyring, a check against the room-type target and the acoustic panels needed.", "date": "2026-12-04"},
-  {"slug": "decimal-feet-to-feet-and-inches", "name": "Decimal Feet to Feet and Inches Converter", "desc": "Convert decimal feet to feet, inches and fractions down to 1/64\" and back, with batch mode and a tenths-to-inches chart.", "date": "2026-12-05"}
+  {"slug": "decimal-feet-to-feet-and-inches", "name": "Decimal Feet to Feet and Inches Converter", "desc": "Convert decimal feet to feet, inches and fractions down to 1/64\" and back, with batch mode and a tenths-to-inches chart.", "date": "2026-12-05"},
+  {"slug": "scale-bar-generator", "name": "Scale Bar Generator", "desc": "Make a graphic scale bar for any metric, architectural or engineering drawing scale and download it as a true-size SVG or 300 dpi PNG.", "date": "2026-12-06"}
 ]

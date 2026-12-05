@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scale Bar Generator – Graphic Scale for Drawings (SVG)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free scale bar generator for architectural drawings and maps. Pick 1:100, 1/4&quot;=1'-0&quot; or 1&quot;=20', then download a true-size SVG or 300 dpi PNG.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/scale-bar-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scale Bar Generator – Graphic Scale for Drawings">
+<meta property="og:description" content="Make a graphic scale bar for any metric, architectural or engineering scale. Four styles, subdivided units, true-size SVG and 300 dpi PNG export.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/scale-bar-generator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Scale Bar Generator","url":"https://sontugn15.github.io/studio-apps/scale-bar-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Generate a graphic scale bar for architectural drawings, site plans and maps at any metric, architectural or engineering scale, and download it as a true-size SVG or a 300 dpi PNG.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long is a scale bar on paper?","acceptedAnswer":{"@type":"Answer","text":"Divide the real length the bar represents by the scale factor. A 10 m bar at 1:100 is 10,000 mm / 100 = 100 mm long on paper. A 20 ft bar at 1/4\" = 1'-0\" (1:48) is 240 in / 48 = 5 in long."}},
+{"@type":"Question","name":"Why use a graphic scale bar instead of a written scale?","acceptedAnswer":{"@type":"Answer","text":"A graphic scale shrinks and grows with the drawing. If a 1:100 sheet is printed at 50%, the note \"1:100\" becomes wrong but the bar is still correct, because it was resized by the same amount as everything else. That is why plans sent as PDFs, reduced sets and maps should always carry one."}},
+{"@type":"Question","name":"How many divisions should a scale bar have?","acceptedAnswer":{"@type":"Answer","text":"Four or five main divisions with round values is the usual choice, for example 0, 1, 2, 3, 4, 5 m or 0, 5, 10, 15, 20 ft. Add a subdivided unit to the left of zero when readers need to measure small distances, such as 10 parts of 1 m at 1:50."}},
+{"@type":"Question","name":"Will the downloaded SVG print at the right size?","acceptedAnswer":{"@type":"Answer","text":"Yes. The SVG width and height are written in millimetres, so a 100 mm bar places at 100 mm in Illustrator, InDesign, Inkscape or Affinity. Print at 100% or \"actual size\", not \"fit to page\". The PNG is made at 300 dpi; place it at 300 ppi to keep its size."}},
+{"@type":"Question","name":"What scale bar do I need for 1/8 inch = 1 foot?","acceptedAnswer":{"@type":"Answer","text":"1/8\" = 1'-0\" is 1:96. A 30 ft bar with 3 divisions of 10 ft is 3.75 inches long on paper, a comfortable size for a title block. The generator picks a round length like this automatically when you change scale."}}
+]}
+</script>
+<style>
+/* VOICE work tool for architects, drafters and mapmakers
+   IDEA a drafting sheet on the board: the bar is inked on gridded paper with a red-pencil dimension under it
+   PICTURE the live scale bar drawn large on the sheet, with its paper length dimensioned
+   COLOUR graphite ground, white paper, black ink, red pencil accent, drafting blue for focus
+   TYPE Barlow Condensed (technical lettering) + Barlow
+   LAYOUT laptop: title row, then sheet (wide) left and control panel right; phone: title, sheet, controls */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E4E2DD,#141517);--panel:light-dark(#FFFFFF,#1E2023);--ink:light-dark(#151515,#ECEBE7);--muted:light-dark(#5B5A56,#A7A59F);
+  --line:light-dark(#C9C6BF,#3A3C40);--paper:#FFFFFF;--grid:#E7EEF3;--red:light-dark(#C8361D,#FF7A5C);--blue:light-dark(#1D4ED8,#8DB0FF);--soft:light-dark(#F1EFEA,#26282C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+.lede{margin:.4rem 0 0;color:var(--muted);max-width:62ch}
+.tool{display:grid;gap:18px;margin-top:20px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.sheetbox{position:sticky;top:16px}}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:4px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;padding:clamp(18px,4vw,48px) clamp(14px,3vw,40px);min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#151515}
+#preview svg{display:block;width:100%;height:auto;max-height:260px}
+.dim{position:relative;height:28px;margin:0 auto;color:#C8361D;font:600 15px "Barlow Condensed",sans-serif}
+.dim::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1.5px solid currentColor}
+.dim::after{content:"";position:absolute;left:0;right:0;top:2px;height:13px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor}
+.dim span{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;padding:0 6px;white-space:nowrap}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.readout div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.readout b{display:block;font:700 24px "Barlow Condensed",sans-serif;white-space:nowrap}
+.readout small{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:500}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],input[type=text],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;background:var(--soft);padding:3px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--soft);padding:10px 6px;min-height:44px;cursor:pointer;font-size:15px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:600}
+.fit{display:flex;gap:8px;align-items:end}
+.fit label{flex:1}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+#status{font-size:14px;color:var(--muted);min-height:1.4em;margin:0}
+.legend{font-size:13px;color:var(--muted);margin:0}
+.content{display:grid;gap:28px}
+@media(min-width:900px){.content{grid-template-columns:1fr 1fr;column-gap:48px}}
+.content h2{font-size:30px;margin-bottom:8px}
+.content p,.content li{max-width:68ch}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-x:auto;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--ink)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){.sheet{min-height:200px}.readout b{font-size:20px}.readout div{padding:8px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>Scale Bar Generator</h1>
+  <p class="lede">Make a graphic scale for a plan, section or map at any metric, architectural or engineering scale, then download it at true print size.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tool">
+  <section class="sheetbox" aria-label="Scale bar preview">
+    <div class="sheet">
+      <div id="preview"></div>
+      <div class="dim" id="dim"><span id="dimtxt"></span></div>
+    </div>
+    <div class="readout">
+      <div><b id="rPaper">–</b><small>0 to end, on paper</small></div>
+      <div><b id="rSeg">–</b><small>per division</small></div>
+      <div><b id="rRatio">–</b><small>ratio</small></div>
+    </div>
+  </section>
+
+  <form class="panel" id="f" autocomplete="off">
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Scale system</div>
+      <div class="seg" id="sys" role="group" aria-label="Scale system">
+        <button type="button" data-v="metric" aria-pressed="true">Metric</button>
+        <button type="button" data-v="arch" aria-pressed="false">Architectural</button>
+        <button type="button" data-v="eng" aria-pressed="false">Engineering</button>
+      </div></div>
+    <div class="row">
+      <label>Drawing scale<select id="scale"></select></label>
+      <label>Units<select id="unit"></select></label>
+    </div>
+    <div class="row">
+      <div class="fit"><label>Total length<input type="number" id="len" min="0.001" step="any" value="10"></label></div>
+      <label>Divisions<input type="number" id="div" min="1" max="20" step="1" value="5"></label>
+    </div>
+    <div class="row">
+      <label>Left subdivision<select id="sub"><option value="0">None</option><option value="2">2 parts</option><option value="4">4 parts</option><option value="5" selected>5 parts</option><option value="10">10 parts</option></select></label>
+      <div class="fit"><button type="button" class="btn" id="auto" style="width:100%">Round length</button></div>
+    </div>
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Style</div>
+      <div class="seg" id="sty" role="group" aria-label="Bar style">
+        <button type="button" data-v="blocks" aria-pressed="true">Blocks</button>
+        <button type="button" data-v="checker" aria-pressed="false">Checker</button>
+        <button type="button" data-v="stepped" aria-pressed="false">Stepped</button>
+        <button type="button" data-v="ticks" aria-pressed="false">Ticks</button>
+      </div></div>
+    <div class="row">
+      <label>Bar height (mm)<input type="number" id="bh" min="0.5" max="20" step="0.5" value="2.5"></label>
+      <label>Text height (mm)<input type="number" id="th" min="1" max="12" step="0.5" value="2.5"></label>
+    </div>
+    <div class="row">
+      <label>Title<input type="text" id="title" value=""></label>
+      <label>Ink colour<input type="color" id="ink" value="#151515"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="showTitle" checked> Show title above the bar</label>
+    <label class="chk"><input type="checkbox" id="whiteBg"> White background in PNG</label>
+    <div class="actions">
+      <button type="button" class="btn main" id="dlSvg">Download SVG</button>
+      <button type="button" class="btn" id="dlPng">PNG 300 dpi</button>
+      <button type="button" class="btn" id="copy">Copy SVG code</button>
+      <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <p class="legend">The SVG is sized in millimetres, so it places at true size. Print at 100%, not "fit to page".</p>
+  </form>
+</div>
+</div></main>
+
+<section class="band"><div class="wrap content">
+  <div>
+    <h2>How to use</h2>
+    <ol>
+      <li>Choose the scale system and the scale of your drawing, such as 1:100, 1/4" = 1'-0" or 1" = 20'.</li>
+      <li>The tool picks a round total length that is about 80–120 mm on paper. Change the length or the number of divisions if you need a different bar.</li>
+      <li>Pick a style. Blocks and Checker read well on plans; Ticks is lighter for maps and diagrams.</li>
+      <li>Download the SVG and place it in your layout at 100%, or use the 300 dpi PNG in a report or slide.</li>
+    </ol>
+    <h2 style="margin-top:24px">How the length is worked out</h2>
+    <p>A scale bar is a real distance divided by the scale factor:</p>
+    <div class="formula">paper length = real length ÷ scale factor</div>
+    <p>For metric scales the factor is the number after the colon: at 1:100, 10 m (10,000 mm) becomes 100 mm. For architectural scales the factor is 12 ÷ the inch value, so 1/4" = 1'-0" is 1:48 and 20 ft (240 in) becomes 5 in. For engineering scales 1" = N' the factor is 12 × N, so 1" = 20' is 1:240.</p>
+  </div>
+  <div>
+    <h2>Common scales and a good bar</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Scale</th><th class="n">Ratio</th><th class="n">Bar</th><th class="n">On paper</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table></div>
+    <h2 style="margin-top:24px">FAQ</h2>
+    <details open><summary>Why use a graphic scale instead of a written scale?</summary><p>A graphic scale shrinks and grows with the drawing. If a 1:100 sheet is printed at 50%, the note "1:100" becomes wrong but the bar stays correct, because it was resized with everything else. Reduced sets, PDFs and maps should always carry one.</p></details>
+    <details><summary>How many divisions should a scale bar have?</summary><p>Four or five main divisions with round values, such as 0, 1, 2, 3, 4, 5 m or 0, 5, 10, 15, 20 ft. Add a subdivided unit left of zero when readers need short distances, for example 1 m split into 10 parts at 1:50.</p></details>
+    <details><summary>Will the downloaded SVG print at the right size?</summary><p>Yes. Its width and height are written in millimetres, so a 100 mm bar places at 100 mm in Illustrator, InDesign, Inkscape or Affinity. Print at 100% or "actual size". The PNG is made at 300 dpi, so place it at 300 ppi.</p></details>
+    <details><summary>Can I use it in AutoCAD or Revit?</summary><p>Those programs draw scale bars as annotation in paper space or on sheets. Use this tool for drawings finished outside CAD: presentation boards, competition panels, PDFs marked up in Illustrator, and maps or diagrams in reports.</p></details>
+    <details><summary>What scale bar fits 1/8 inch = 1 foot?</summary><p>1/8" = 1'-0" is 1:96. A 30 ft bar with 3 divisions of 10 ft is 3.75 inches long, a comfortable size for a title block. A 32 ft bar in 4 divisions of 8 ft (4 inches) also works.</p></details>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:30px;margin-bottom:12px">Related tools</h2>
+  <div class="related">
+    <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing measurements to real size and back</span></a>
+    <a href="../hatch-pattern-generator/">Hatch Pattern Generator<span>Brick, tile and herringbone .pat hatches for AutoCAD and Revit</span></a>
+    <a href="../perspective-grid-generator/">Perspective Grid Generator<span>1, 2 and 3-point grids to print or trace</span></a>
+  </div>
+</div></section>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Check one printed bar against a ruler before you send a set out.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const UNIT_MM={mm:1,cm:10,m:1000,in:25.4,ft:304.8};
+const SCALES={
+  metric:[1,2,5,10,20,25,50,100,200,250,500,1000,1250,2000,2500,5000,10000].map(n=>({k:'1:'+n,f:n,t:'SCALE 1:'+n})),
+  arch:[['1/16',1/16],['3/32',3/32],['1/8',1/8],['3/16',3/16],['1/4',1/4],['3/8',3/8],['1/2',1/2],['3/4',3/4],['1',1],['1-1/2',1.5],['3',3]].map(([s,v])=>({k:s+'" = 1\'-0"',f:12/v,t:'SCALE '+s+'" = 1\'-0"'})),
+  eng:[10,20,30,40,50,60,100,200].map(n=>({k:'1" = '+n+'\'',f:12*n,t:'SCALE 1" = '+n+'\''}))
+};
+const UNITS={metric:['m','cm','mm'],arch:['ft','in'],eng:['ft']};
+const DEF={sys:'metric',scale:'1:100',unit:'m',len:10,div:5,sub:'5',sty:'blocks',bh:2.5,th:2.5,ink:'#151515',showTitle:true};
+let st={sys:'metric',sty:'blocks'},titleEdited=false,lastSvg='',lastW=0,lastH=0;
+const fmt=v=>String(parseFloat(v.toFixed(3)));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+function fillScales(keep){
+  const list=SCALES[st.sys];
+  $('scale').innerHTML=list.map((s,i)=>'<option value="'+i+'">'+esc(s.k)+'</option>').join('');
+  const want=keep||(st.sys==='metric'?'1:100':st.sys==='arch'?'1/4" = 1\'-0"':'1" = 20\'');
+  const i=list.findIndex(s=>s.k===want);$('scale').value=String(i<0?0:i);
+  $('unit').innerHTML=UNITS[st.sys].map(u=>'<option>'+u+'</option>').join('');
+}
+function cur(){return SCALES[st.sys][+$('scale').value]}
+function niceFit(){
+  const s=cur(),u=UNIT_MM[$('unit').value],target=100;
+  const raw=target*s.f/u,p=10**Math.floor(Math.log10(raw));
+  let best=null;
+  for(const m of [1,1.5,2,2.5,3,4,5,6,8,10]){const L=m*p,mm=L*u/s.f;if(mm>=60&&mm<=130){const d=Math.abs(mm-target);if(!best||d<best.d)best={L,d}}}
+  const L=best?best.L:Math.round(raw/p)*p;
+  const mant=+(L/p).toFixed(3);
+  const div={1:5,1.5:3,2:4,2.5:5,3:3,4:4,5:5,6:3,8:4,10:5}[mant]||4;
+  $('len').value=fmt(L);$('div').value=div;
+}
+function build(){
+  const s=cur(),unit=$('unit').value,u=UNIT_MM[unit];
+  const L=Math.max(+$('len').value||0,0),n=Math.min(Math.max(Math.round(+$('div').value)||1,1),20);
+  const sub=+$('sub').value,bh=Math.max(+$('bh').value||2.5,0.3),fs=Math.max(+$('th').value||2.5,0.8);
+  const ink=/^#[0-9a-f]{6}$/i.test($('ink').value)?$('ink').value:'#151515';
+  if(!titleEdited)$('title').value=s.t;
+  const title=$('title').value,showT=$('showTitle').checked;
+  if(!(L>0))return null;
+  const paper=L*u/s.f,seg=paper/n,segReal=L/n,lw=Math.max(0.18,bh*0.07);
+  const labels=[];for(let i=0;i<=n;i++)labels.push(fmt(i*segReal));
+  const leftLab=sub?fmt(segReal):'';
+  const cw=fs*0.56,maxc=Math.max(...labels.map(l=>l.length),leftLab.length);
+  const padL=Math.max(maxc*cw/2,lw)+0.5;
+  const xs=padL,x0=xs+(sub?seg:0),xe=x0+paper;
+  const unitW=(unit.length+1)*cw;
+  const titleW=showT?title.length*fs*0.62:0;
+  const W=Math.max(xe+maxc*cw/2+unitW+1,titleW+1);
+  const ty=showT?fs*1.05:0,ny=ty+(showT?fs*0.6:0)+fs*0.95,by=ny+fs*0.45;
+  const H=by+bh+lw+0.6;
+  const g=[];const R=(x,y,w,h,f)=>g.push('<rect x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" fill="'+(f?ink:'none')+'"/>');
+  const Lb=(x1,y1,x2,y2)=>g.push('<line x1="'+fmt(x1)+'" y1="'+fmt(y1)+'" x2="'+fmt(x2)+'" y2="'+fmt(y2)+'"/>');
+  const subW=sub?seg/sub:0,sty=st.sty;
+  if(sty==='blocks'){
+    for(let i=0;i<n;i++)if(i%2===0)R(x0+i*seg,by,seg,bh,1);
+    for(let j=0;j<sub;j++)if((sub-1-j)%2===1)R(xs+j*subW,by,subW,bh,1);
+    R(xs,by,xe-xs,bh,0);for(let i=1;i<n;i++)Lb(x0+i*seg,by,x0+i*seg,by+bh);for(let j=1;j<=sub;j++)Lb(xs+j*subW,by,xs+j*subW,by+bh);
+  }else if(sty==='checker'){
+    const h2=bh/2;
+    for(let i=0;i<n;i++)R(x0+i*seg,by+(i%2?h2:0),seg,h2,1);
+    for(let j=0;j<sub;j++)R(xs+j*subW,by+((sub-1-j)%2?0:h2),subW,h2,1);
+    R(xs,by,xe-xs,bh,0);Lb(xs,by+h2,xe,by+h2);
+  }else if(sty==='stepped'){
+    const h2=bh/2;
+    for(let i=0;i<n;i++){R(x0+i*seg,by+(i%2?h2:0),seg,h2,i%2===0);R(x0+i*seg,by+(i%2?h2:0),seg,h2,0)}
+    for(let j=0;j<sub;j++){const odd=(sub-1-j)%2===0;R(xs+j*subW,by+(odd?h2:0),subW,h2,!odd);R(xs+j*subW,by+(odd?h2:0),subW,h2,0)}
+  }else{
+    Lb(xs,by+bh,xe,by+bh);
+    for(let i=0;i<=n;i++)Lb(x0+i*seg,by,x0+i*seg,by+bh);
+    for(let i=0;i<n;i++)Lb(x0+(i+.5)*seg,by+bh*.45,x0+(i+.5)*seg,by+bh);
+    for(let j=0;j<sub;j++)Lb(xs+j*subW,by+(j===0?0:bh*.45),xs+j*subW,by+bh);
+  }
+  const T=[];
+  const tx=(x,y,s,a)=>T.push('<text x="'+fmt(x)+'" y="'+fmt(y)+'" text-anchor="'+(a||'middle')+'">'+esc(s)+'</text>');
+  labels.forEach((l,i)=>tx(x0+i*seg,ny,l));
+  if(sub)tx(xs,ny,leftLab);
+  tx(xe+maxc*cw/2+cw*0.6,ny,unit,'start');
+  if(showT)T.push('<text x="'+fmt(xs)+'" y="'+fmt(ty)+'" font-weight="700">'+esc(title)+'</text>');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(W)+'mm" height="'+fmt(H)+'mm" viewBox="0 0 '+fmt(W)+' '+fmt(H)+'">'+
+    '<g fill="none" stroke="'+ink+'" stroke-width="'+fmt(lw)+'" stroke-linecap="square">'+g.join('')+'</g>'+
+    '<g fill="'+ink+'" font-family="Arial, Helvetica, sans-serif" font-size="'+fmt(fs)+'">'+T.join('')+'</g></svg>';
+  return {svg,W,H,paper,seg,segReal,unit,s,xs,x0,xe,L};
+}
+function render(){
+  const r=build();
+  if(!r){$('preview').innerHTML='<p style="color:#C8361D;margin:0">Enter a total length above zero.</p>';$('dim').hidden=true;lastSvg='';return}
+  lastSvg=r.svg;lastW=r.W;lastH=r.H;
+  $('preview').innerHTML=r.svg.replace(/width="[^"]+mm" height="[^"]+mm"/,'role="img" aria-label="Scale bar preview"');
+  $('dim').hidden=false;
+  const pv=$('preview').querySelector('svg');
+  requestAnimationFrame(()=>{const px=pv.getBoundingClientRect().width/r.W;const d=$('dim');d.style.width=((r.xe-r.x0)*px)+'px';d.style.marginLeft=(r.x0*px)+'px';d.style.marginRight='auto'});
+  const inch=r.paper/25.4;
+  const pt=r.paper>=1000?fmt(r.paper/10)+' cm':(r.unit==='ft'||r.unit==='in'?fmt(inch)+' in':fmt(r.paper)+' mm');
+  $('rPaper').textContent=pt;
+  $('dimtxt').textContent=pt+' on paper = '+fmt(r.L)+' '+r.unit;
+  $('rSeg').textContent=fmt(r.segReal)+' '+r.unit;
+  $('rRatio').textContent='1:'+fmt(r.s.f);
+}
+function onScale(){niceFit();render()}
+document.querySelectorAll('#sys button').forEach(b=>b.addEventListener('click',()=>{st.sys=b.dataset.v;setSeg('sys',st.sys);fillScales();onScale()}));
+document.querySelectorAll('#sty button').forEach(b=>b.addEventListener('click',()=>{st.sty=b.dataset.v;setSeg('sty',st.sty);render()}));
+$('scale').addEventListener('change',onScale);$('unit').addEventListener('change',onScale);
+$('auto').addEventListener('click',onScale);
+$('title').addEventListener('input',()=>{titleEdited=true;render()});
+['len','div','sub','bh','th','ink','showTitle'].forEach(id=>$(id).addEventListener('input',render));
+$('f').addEventListener('submit',e=>e.preventDefault());
+const say=t=>{$('status').textContent=t};
+function fname(ext){return 'scale-bar-'+cur().k.replace(/[^0-9a-z]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'.'+ext}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('dlSvg').addEventListener('click',()=>{if(!lastSvg)return;save(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+lastSvg],{type:'image/svg+xml'}),fname('svg'));say('SVG saved: '+fmt(lastW)+' × '+fmt(lastH)+' mm.')});
+$('dlPng').addEventListener('click',()=>{if(!lastSvg)return;
+  const k=300/25.4,c=document.createElement('canvas');c.width=Math.ceil(lastW*k);c.height=Math.ceil(lastH*k);
+  const img=new Image();const url=URL.createObjectURL(new Blob([lastSvg],{type:'image/svg+xml'}));
+  img.onload=()=>{const x=c.getContext('2d');if($('whiteBg').checked){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(b=>{if(b){save(b,fname('png'));say('PNG saved: '+c.width+' × '+c.height+' px at 300 dpi.')}else say('PNG export is not available in this browser.')},'image/png')};
+  img.onerror=()=>say('PNG export is not available in this browser. Use the SVG.');img.src=url});
+$('copy').addEventListener('click',async()=>{if(!lastSvg)return;try{await navigator.clipboard.writeText(lastSvg);say('SVG code copied.')}catch(e){say('Copy was blocked. Use Download SVG instead.')}});
+$('reset').addEventListener('click',()=>{st.sys=DEF.sys;st.sty=DEF.sty;setSeg('sys',st.sys);setSeg('sty',st.sty);fillScales(DEF.scale);$('unit').value=DEF.unit;$('len').value=DEF.len;$('div').value=DEF.div;$('sub').value=DEF.sub;$('bh').value=DEF.bh;$('th').value=DEF.th;$('ink').value=DEF.ink;$('showTitle').checked=true;$('whiteBg').checked=false;titleEdited=false;render();say('Reset to 1:100, 10 m.')});
+let rw=0;const ro=new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==rw){rw=w;render()}});ro.observe(document.querySelector('.sheet'));
+// reference table
+const rows=[['1:50',50,5,'m',5],['1:100',100,10,'m',5],['1:200',200,20,'m',4],['1:500',500,50,'m',5],['1/8" = 1\'-0"',96,30,'ft',3],['1/4" = 1\'-0"',48,20,'ft',4],['1" = 20\'',240,100,'ft',5],['1" = 50\'',600,250,'ft',5]];
+$('tbl').innerHTML=rows.map(([k,f,L,u])=>{const mm=L*UNIT_MM[u]/f;return '<tr><td>'+esc(k)+'</td><td class="n">1:'+f+'</td><td class="n">'+L+' '+u+'</td><td class="n">'+(u==='ft'?fmt(mm/25.4)+' in':fmt(mm)+' mm')+'</td></tr>'}).join('');
+fillScales(DEF.scale);$('unit').value='m';render();
+}
+</script>
+</body></html>
