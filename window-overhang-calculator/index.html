@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Window Overhang Calculator – Shade by Latitude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free window overhang calculator: find the depth that shades your window in summer and lets in winter sun, for any latitude and wall direction.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/window-overhang-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Window Overhang Calculator – Shade by Latitude">
+<meta property="og:description" content="Find the overhang depth that shades a window in summer and lets in winter sun, with a live section and a 12-month shading chart.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/window-overhang-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Window Overhang Calculator","url":"https://sontugn15.github.io/studio-apps/window-overhang-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Calculate the overhang, eave or awning depth that shades a window in summer and admits winter sun, for any latitude and wall direction.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How deep should a window overhang be?", "acceptedAnswer": {"@type": "Answer", "text": "For full summer solstice shade on an equator-facing window, overhang depth is (gap + window height) multiplied by about 0.15 at latitude 32°, 0.30 at 40° and 0.46 at 48°. A 60 in window with a 12 in gap at 40° needs about 21.4 in. For shade from late May to late July, use about 0.36 at 40°, or 26 in."}}, {"@type": "Question", "name": "Do overhangs work on east and west windows?", "acceptedAnswer": {"@type": "Answer", "text": "Not well. Morning and afternoon sun is low, so it slips under the overhang. On June 21 at latitude 40°, the 3 pm sun is about 49° high, and a 60 in west window with a 12 in gap would need about 62 in of overhang. Vertical fins, shutters, screens or trees usually work better."}}, {"@type": "Question", "name": "What is the gap between the window and the overhang for?", "acceptedAnswer": {"@type": "Answer", "text": "The gap lets low winter sun reach the top of the glass. With no gap, the top of the window is shaded all year. At latitude 40°, the overhang can be up to twice as deep as the gap and still leave the whole window in the sun at noon on December 21."}}, {"@type": "Question", "name": "Why does an overhang shade the same in April and August?", "acceptedAnswer": {"@type": "Answer", "text": "The sun follows the same path on April 21 and on about August 22, so a fixed overhang gives the same shade on both dates, even though August is usually hotter. Awnings that retract and deciduous vines follow the weather instead of the sun."}}, {"@type": "Question", "name": "What is solar time?", "acceptedAnswer": {"@type": "Answer", "text": "Solar time sets noon at the moment the sun is highest. Clock time can differ by an hour or more because of daylight saving and your position in the time zone. With daylight saving, solar noon often falls close to 1 pm on the clock."}}, {"@type": "Question", "name": "How wide should the overhang be?", "acceptedAnswer": {"@type": "Answer", "text": "Wider than the window on both sides, because the sun moves across the wall. When the sun is 45° to one side of straight-on, the shadow of the overhang's end shifts sideways by its own depth, so extending it by one depth past each side covers that case."}}]}
+</script>
+<style>
+/* VOICE work tool for architects, builders and homeowners
+   IDEA a wall section at noon: hard sun, hard shadow
+   PICTURE the live section, overhang and sunbeam entering the room
+   COLOUR white ground, deep indigo ink and shade, sky blue, sun yellow
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: title, then section left and controls right, results under section; phone: title, section, results, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10142a);--panel:light-dark(#f0f3fb,#1a2040);--ink:light-dark(#1b2350,#eef1ff);--muted:light-dark(#545c82,#aab2d8);--line:light-dark(#c5cce4,#3a4372);
+--sky:light-dark(#bfe4f8,#1d3a63);--ground:light-dark(#8fa07a,#33452f);--wall:light-dark(#1b2350,#c9d0ee);--room:light-dark(#fbf6ea,#242846);--sun:#ffc21a;--shade:light-dark(#3a4a9c,#6f82e0);--off:light-dark(#dfe4f2,#272e55);--night:light-dark(#f4f6fb,#161b36);--field:light-dark(#fff,#10142a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,2.4vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:27px;margin:0 0 10px}
+.lede{margin:.35rem 0 0;color:var(--muted);max-width:68ch}
+.tool{display:grid;gap:18px;margin-top:16px}
+.fig{position:relative;height:clamp(250px,40vw,390px);border-radius:6px;overflow:hidden;background:var(--sky)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin-top:14px}
+.big b{display:block;font:800 clamp(22px,2.5vw,30px)/1.1 "Red Hat Display",system-ui,sans-serif;white-space:nowrap}
+.big span{color:var(--muted);font-size:14px;line-height:1.3;display:block}
+.verdict{margin:12px 0 0;font-weight:500;max-width:75ch}
+.panel{background:var(--panel);border-radius:6px;padding:16px;display:grid;gap:12px;align-content:start}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+label{display:grid;gap:3px;font-size:14px;font-weight:600}
+label:has(output){grid-template-columns:auto 1fr;column-gap:8px}label:has(output) input{grid-column:1/-1}
+.cols p+h2,.cols ol+h2{margin-top:28px}
+.row3 ~ .row select{padding-right:2px}
+label output{font-weight:500;color:var(--muted)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],select{width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:5px;background:var(--field)}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--shade)}
+:is(input,select,button,a,summary):focus-visible{outline:3px solid var(--shade);outline-offset:2px}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:transparent;font-weight:600;cursor:pointer}
+button:hover{background:var(--off)}
+button.main{background:var(--sun);border-color:var(--sun);color:#1b2350}
+button.main:hover{filter:brightness(.95)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex}
+.seg button{flex:1;border-radius:0;border-color:var(--line)}
+.seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#msg{margin:0;font-size:14px;color:var(--muted)}#msg:empty{display:none}
+.chart svg{display:block;width:100%;height:380px}
+.chart text{font:500 13px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}
+.chart rect[data-m]{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.cols{display:grid;gap:32px 56px}
+.cols p,.cols li{max-width:68ch}
+ol{padding-left:1.3em}
+.formula{background:var(--panel);border-radius:5px;padding:12px;overflow-x:auto;font:15px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+details{border-top:1px solid var(--line);padding:11px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:.5em 0 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.related a{background:var(--panel);border-radius:5px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{background:var(--off)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:9px 14px;border:1px solid var(--ink);border-radius:5px;text-decoration:none;font-weight:600}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 370px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.row3 label{font-size:13px}}
+</style>
+</head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Window Overhang Calculator</h1>
+<p class="lede">Find how deep an overhang, eave or awning must be to shade a window in summer and still let in winter sun.</p>
+<div class="tool">
+<div>
+  <div class="fig"><svg id="sec" role="img" aria-label="Section through the wall, overhang and window with the sun's rays"></svg></div>
+  <div class="big" aria-live="polite">
+    <div><b id="rNeed">–</b><span id="rNeedL">depth needed</span></div>
+    <div><b id="rNow">–</b><span id="rNowL">window shaded now</span></div>
+    <div><b id="rSum">–</b><span>of summer direct sun blocked</span></div>
+    <div><b id="rWin">–</b><span>of winter direct sun let in</span></div>
+  </div>
+  <p class="verdict" id="verdict"></p>
+</div>
+<form class="panel" id="form" autocomplete="off">
+  <div class="row">
+    <label>City<select id="city"></select></label>
+    <label>Latitude (south is −)<input type="number" id="lat" min="-66" max="66" step="0.1" value="40"></label>
+  </div>
+  <div class="row">
+    <label>Window faces<select id="face"></select></label>
+    <div class="seg" role="group" aria-label="Units" style="align-self:end"><button type="button" id="uin" aria-pressed="true">inch</button><button type="button" id="ucm" aria-pressed="false">cm</button></div>
+  </div>
+  <div class="row row3">
+    <label>Window height<input type="number" id="wh" min="1" step="any" value="60"></label>
+    <label>Gap above it<input type="number" id="gap" min="0" step="any" value="12"></label>
+    <label>Overhang<input type="number" id="dep" min="0" step="any" value="24"></label>
+  </div>
+  <div class="row">
+    <label>Keep fully shaded<select id="season"></select></label>
+    <label>At solar time<select id="th"></select></label>
+  </div>
+  <label>Date shown <output id="dayO"></output><input type="range" id="day" min="1" max="365" value="172"></label>
+  <label>Solar time shown <output id="hrO"></output><input type="range" id="hr" min="4" max="20" step="0.25" value="12"></label>
+  <div class="acts"><button type="button" class="main" id="use">Use needed depth</button><button type="button" id="copy">Copy</button><button type="button" id="btnReset">Reset</button></div>
+  <p id="msg" role="status"></p>
+</form>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>When the window is shaded, hour by hour</h2>
+<div class="chart"><svg id="map" role="img" aria-label="Chart of window shading for the 21st of each month by solar hour"></svg></div>
+<div class="key"><span><i style="background:var(--sun)"></i>Full sun on the glass</span><span><i style="background:var(--shade)"></i>Fully shaded by the overhang</span><span><i style="background:var(--off)"></i>Sun is behind the wall</span><span>The 21st of each month, solar time. Select a cell to see it in the section.</span></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick a city or type your latitude, then choose the direction the window faces. Use true north, not the compass reading.</li>
+<li>Enter the window height and the gap: the vertical distance from the top of the glass up to the underside of the overhang's outer edge.</li>
+<li>Choose the season to keep fully shaded, then select "Use needed depth".</li>
+<li>Check the chart. Good shading is blue in your hot months and yellow in your cold ones.</li>
+</ol>
+<h2>How overhang depth is calculated</h2>
+<p>Overhang depth equals the height to be shaded divided by the tangent of the sun's profile angle. The profile angle is the sun's height as seen in a section cut straight through the wall.</p>
+<div class="formula">tan(profile) = tan(altitude) ÷ cos(sun azimuth − wall azimuth)
+depth = (gap + window height) ÷ tan(profile)</div>
+<p>Worked example: at latitude 40° on June 21 the noon sun is 73.45° high. A south window 60 in tall with a 12 in gap needs 72 ÷ tan 73.45° = 21.4 in of overhang. On December 21 the sun is only 26.55° high, so any overhang up to 12 ÷ tan 26.55° = 24 in leaves the whole window in the sun.</p>
+<p>The calculator assumes an overhang that runs well past both sides of the window and a clear horizon. It counts direct sun only. The seasonal percentages weigh each hour by how squarely the sun strikes the glass, over the three months centred on each solstice.</p>
+</div>
+<div>
+<h2>Overhang depth by latitude</h2>
+<p>For a window facing the equator, multiply the first two columns by gap + window height, and the last by the gap alone.</p>
+<div class="scroll"><table><thead><tr><th>Latitude</th><th>Shade at summer solstice noon</th><th>Shade May 21–Jul 23 noon*</th><th>Most depth with full winter sun</th></tr></thead><tbody>
+<tr><td>28°</td><td>0.08</td><td>0.14</td><td>1.25</td></tr>
+<tr><td>32°</td><td>0.15</td><td>0.21</td><td>1.45</td></tr>
+<tr><td>36°</td><td>0.22</td><td>0.28</td><td>1.69</td></tr>
+<tr><td>40°</td><td>0.30</td><td>0.36</td><td>2.00</td></tr>
+<tr><td>44°</td><td>0.37</td><td>0.44</td><td>2.41</td></tr>
+<tr><td>48°</td><td>0.46</td><td>0.53</td><td>2.98</td></tr>
+<tr><td>52°</td><td>0.54</td><td>0.62</td><td>3.85</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">*Nov 21–Jan 21 in the southern hemisphere. Based on solar declinations of 23.45° and 20.1°.</p>
+<h2>Questions</h2>
+<details open><summary>How deep should a window overhang be?</summary><p>For full summer solstice shade on an equator-facing window, overhang depth is (gap + window height) multiplied by about 0.15 at latitude 32°, 0.30 at 40° and 0.46 at 48°. A 60 in window with a 12 in gap at 40° needs about 21.4 in. For shade from late May to late July, use about 0.36 at 40°, or 26 in.</p></details>
+<details><summary>Do overhangs work on east and west windows?</summary><p>Not well. Morning and afternoon sun is low, so it slips under the overhang. On June 21 at latitude 40°, the 3 pm sun is about 49° high, and a 60 in west window with a 12 in gap would need about 62 in of overhang. Vertical fins, shutters, screens or trees usually work better.</p></details>
+<details><summary>What is the gap between the window and the overhang for?</summary><p>The gap lets low winter sun reach the top of the glass. With no gap, the top of the window is shaded all year. At latitude 40°, the overhang can be up to twice as deep as the gap and still leave the whole window in the sun at noon on December 21.</p></details>
+<details><summary>Why does an overhang shade the same in April and August?</summary><p>The sun follows the same path on April 21 and on about August 22, so a fixed overhang gives the same shade on both dates, even though August is usually hotter. Awnings that retract and deciduous vines follow the weather instead of the sun.</p></details>
+<details><summary>What is solar time?</summary><p>Solar time sets noon at the moment the sun is highest. Clock time can differ by an hour or more because of daylight saving and your position in the time zone. With daylight saving, solar noon often falls close to 1 pm on the clock.</p></details>
+<details><summary>How wide should the overhang be?</summary><p>Wider than the window on both sides, because the sun moves across the wall. When the sun is 45° to one side of straight-on, the shadow of the overhang's end shifts sideways by its own depth, so extending it by one depth past each side covers that case.</p></details>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Related tools</h2>
+<div class="related">
+<a href="../lrv-calculator/">LRV Calculator<span>Light reflectance and contrast of wall colours</span></a>
+<a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+<a href="../architectural-scale-converter/">Architectural Scale Converter<span>Read real sizes off a scaled drawing</span></a>
+</div>
+</div></section>
+</main>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Geometry for early design; confirm structure, wind and snow loads before you build.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),LEN=[31,28,31,30,31,30,31,31,30,31,30,31];
+const doy=(m,d)=>LEN.slice(0,m).reduce((a,b)=>a+b,0)+d;
+const dname=n=>{let m=0;while(n>LEN[m]){n-=LEN[m];m++}return MON[m]+' '+n};
+const hname=h=>{const t=Math.round(h*60),H=Math.floor(t/60),M=t%60;return ((H+11)%12+1)+':'+String(M).padStart(2,'0')+(H<12?' am':' pm')};
+const CITY=[['Amsterdam',52.4],['Atlanta',33.7],['Austin',30.3],['Auckland',-36.8],['Bengaluru',13],['Boston',42.4],['Cape Town',-33.9],['Chicago',41.9],['Delhi',28.6],['Denver',39.7],['Hanoi',21],['Ho Chi Minh City',10.8],['London',51.5],['Los Angeles',34.1],['Madrid',40.4],['Melbourne',-37.8],['Mexico City',19.4],['Miami',25.8],['New York',40.7],['Paris',48.9],['Phoenix',33.4],['Rome',41.9],['São Paulo',-23.6],['Seattle',47.6],['Singapore',1.4],['Sydney',-33.9],['Tokyo',35.7],['Toronto',43.7]];
+const DIRS=['North','North-northeast','Northeast','East-northeast','East','East-southeast','Southeast','South-southeast','South','South-southwest','Southwest','West-southwest','West','West-northwest','Northwest','North-northwest'];
+$('city').innerHTML='<option value="">Custom</option>'+CITY.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+$('face').innerHTML=DIRS.map((d,i)=>`<option value="${i*22.5}">${d} (${i*22.5}°)</option>`).join('');
+$('th').innerHTML=[7,8,9,10,11,12,13,14,15,16,17].map(h=>`<option value="${h}">${h===12?'Noon':hname(h)}</option>`).join('');
+let unit='in',hemi=0;
+
+/* sun position in solar time; azimuth clockwise from true north */
+const decl=n=>23.45*Math.sin(R*360*(284+n)/365);
+function sun(lat,n,h){
+  const f=lat*R,d=decl(n)*R,H=(h-12)*15*R;
+  const alt=Math.asin(clamp(Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H),-1,1));
+  const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(f)-Math.tan(d)*Math.cos(f))/R+180;
+  return {alt:alt/R,az};
+}
+/* tan of profile angle: null at night, Infinity stands for sun behind the wall */
+function prof(p,n,h){
+  const s=sun(p.lat,n,h);
+  if(s.alt<=0.3)return {...s,k:'night'};
+  const c=Math.cos((s.az-p.face)*R);
+  if(c<=0.005)return {...s,k:'behind'};
+  return {...s,k:'on',t:Math.tan(s.alt*R)/c,w:Math.cos(s.alt*R)*c};
+}
+const frac=(p,q)=>clamp((p.dep*q.t-p.gap)/p.wh,0,1);
+function read(){
+  const v=(i,d,a,b)=>{const x=parseFloat($(i).value);return Number.isFinite(x)?clamp(x,a,b):d};
+  return {lat:v('lat',40,-66,66),face:+$('face').value,wh:v('wh',60,1,2000),gap:v('gap',0,0,2000),dep:v('dep',0,0,2000),day:+$('day').value,hr:+$('hr').value,tn:+$('season').value,th:+$('th').value};
+}
+function seasons(south){
+  const o=south?[['Dec 21 only',355],['Nov 21–Jan 21',325],['Oct 21–Feb 20',294],['Sep 21–Mar 21',264]]:[['Jun 21 only',172],['May 21–Jul 23',141],['Apr 21–Aug 22',111],['Mar 21–Sep 22',80]];
+  const i=Math.max(0,$('season').selectedIndex);
+  $('season').innerHTML=o.map(a=>`<option value="${a[1]}">${a[0]}</option>`).join('');$('season').selectedIndex=i;
+}
+function setHemi(){
+  const s=parseFloat($('lat').value)<0?-1:1;
+  if(s===hemi)return;
+  const first=hemi===0;hemi=s;seasons(s<0);
+  if(!first){if(s<0&&$('face').value==='180')$('face').value='0';else if(s>0&&$('face').value==='0')$('face').value='180';$('day').value=s<0?355:172}
+}
+const num=(v,d=1)=>String(+v.toFixed(d)),U=v=>num(v)+' '+unit,pct=v=>v==null?'–':Math.round(v*100)+'%';
+function season(p,center){
+  let a=0,b=0;
+  for(let i=-45;i<=45;i+=5){const n=(center+i-1+365)%365+1;for(let h=4;h<=20;h+=.25){const q=prof(p,n,h);if(q.k==='on'){a+=q.w;b+=q.w*frac(p,q)}}}
+  return a>0.01?b/a:null;
+}
+let last='',need=null;
+function calc(){
+  const p=read(),q=prof(p,p.day,p.hr),t=prof(p,p.tn,p.th);
+  const sumN=hemi<0?355:172,winN=hemi<0?172:355;
+  need=t.k==='on'?(p.gap+p.wh)/t.t:null;
+  $('rNeed').textContent=need==null?'None':U(Math.ceil(need*10-1e-6)/10);
+  $('rNeedL').textContent=need==null?'needed: no sun on this wall then':'overhang needed for full shade';
+  $('rNow').textContent=q.k==='on'?pct(frac(p,q)):q.k==='night'?'Night':'No sun';
+  $('rNowL').textContent=q.k==='on'?'of window shaded, '+dname(p.day)+' '+hname(p.hr):dname(p.day)+', '+hname(p.hr);
+  const s=season(p,sumN),w=season(p,winN);
+  $('rSum').textContent=s==null?'No sun':pct(s);$('rWin').textContent=w==null?'No sun':pct(1-w);
+  const wi=prof(p,winN,12);
+  let m;
+  if(need==null)m='The sun does not reach this wall at that date and time. Pick another hour or direction to size the overhang.';
+  else if(t.t<1)m='The sun is too low here for an overhang to work well: it would have to be deeper than the window is tall. Vertical fins, shutters or trees shade better.';
+  else if(p.dep+.05<need)m='Your '+U(p.dep)+' overhang is '+U(Math.ceil((need-p.dep)*10)/10)+' too short for full shade at that time.';
+  else m='Your '+U(p.dep)+' overhang gives full shade at that time.';
+  if(need!=null&&wi.k==='on'&&p.dep>0){const f=frac(p,wi);m+=f<.005?' At winter solstice noon the whole window still gets sun.':' At winter solstice noon it also shades '+pct(f)+' of the window.'}
+  $('verdict').textContent=m;
+  $('dayO').textContent=dname(p.day);$('hrO').textContent=hname(p.hr);
+  $('use').disabled=need==null;
+  last=`Window overhang at latitude ${p.lat}°, facing ${DIRS[p.face/22.5].toLowerCase()}\nWindow ${U(p.wh)} high, gap ${U(p.gap)}, overhang ${U(p.dep)}\nNeeded for full shade (${$('season').selectedOptions[0].text}, ${hname(p.th)}): ${need==null?'none, no sun on wall':U(Math.ceil(need*10-1e-6)/10)}\nSummer direct sun blocked: ${pct(s)}; winter direct sun let in: ${w==null?'–':pct(1-w)}`;
+  section(p,q);map(p);
+}
+function section(p,q){
+  const el=$('sec'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const sill=p.wh*.28,slab=(p.gap+p.wh)*.06,tot=p.gap+p.wh+sill+slab;
+  const roomMin=W<520?.36:.4,gH=26,top=H*.2;
+  const k=Math.min((H-top-gH)/tot,(W*(1-roomMin)-60)/Math.max(p.dep,1));
+  const xw=Math.round(clamp(W*.54,p.dep*k+50,W*(1-roomMin))),yf=H-gH,yo=yf-(p.gap+p.wh+sill)*k,yt=yo+p.gap*k,yb=yt+p.wh*k,th=Math.max(8,W*.014),xt=xw-p.dep*k,hs=Math.max(6,slab*k);
+  let g=`<defs><clipPath id="cr"><rect x="${xw}" y="${yo}" width="${W-xw}" height="${yf-yo}"/></clipPath><clipPath id="co"><rect x="0" y="0" width="${xw}" height="${yf}"/></clipPath></defs>`;
+  g+=`<rect x="${xw}" y="${yo}" width="${W-xw}" height="${yf-yo}" fill="var(--room)"/><rect y="${yf}" width="${W}" height="${gH}" fill="var(--ground)"/>`;
+  if(q.k==='on'){
+    const sy=clamp(yo+p.dep*k*q.t,yt,yb),t=q.t;
+    if(sy<yb-.5){const fx=y=>xw+(yf-y)/t;g+=`<polygon clip-path="url(#cr)" points="${xw},${sy} ${fx(sy)},${yf} ${fx(yb)},${yf} ${xw},${yb}" fill="var(--sun)" opacity=".6"/>`}
+    const a=Math.atan(t),dx=Math.cos(a),dy=Math.sin(a),L=W+H;
+    /* outdoor rays, parallel to the shadow line through the overhang edge */
+    g+='<g clip-path="url(#co)" stroke="var(--sun)" stroke-width="2">';
+    for(let o=18;o<L;o+=36){const cx=xt-dy*o,cy=yo+dx*o;g+=`<line x1="${cx-dx*L}" y1="${cy-dy*L}" x2="${cx+dx*L}" y2="${cy+dy*L}"/>`}
+    g+='</g>';
+    const r=Math.min((xt-26)/dx,(yo-hs-24)/dy),sx=clamp(xt-dx*Math.max(r,0),24,xt),sY=clamp(yo-dy*Math.max(r,0),24,yf-30);
+    const ye=Math.min(yo+(xw-xt)*t,yf),xe=xt+(ye-yo)/t;
+    g+=`<line x1="${sx}" y1="${sY}" x2="${xe}" y2="${ye}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="${sx}" cy="${sY}" r="18" fill="var(--sun)"/>`;
+  }
+  g+=`<g fill="var(--wall)"><rect x="${xw}" y="${yo}" width="${th}" height="${yt-yo}"/><rect x="${xw}" y="${yb}" width="${th}" height="${yf-yb}"/><rect x="${xw}" y="${yo-hs}" width="${W-xw}" height="${hs}"/>${p.dep?`<rect x="${xt}" y="${yo-hs}" width="${xw-xt}" height="${hs}"/>`:''}<rect x="${xw}" y="${yf}" width="${W-xw}" height="5"/></g>`;
+  const f=q.k==='on'?frac(p,q):null,ym=f==null?yb:yt+(yb-yt)*f;
+  g+=`<rect x="${xw}" y="${yt}" width="${th}" height="${yb-yt}" fill="${f==null?'var(--off)':'var(--sun)'}" stroke="var(--wall)"/>`;
+  if(f)g+=`<rect x="${xw}" y="${yt}" width="${th}" height="${ym-yt}" fill="var(--shade)"/>`;
+  const tx=xw+th+10;
+  g+=`<text x="${tx}" y="${(yt+yb)/2+5}">${U(p.wh)}</text>`;
+  if(p.gap*k>18)g+=`<text x="${tx}" y="${yt-(p.gap*k)/2+5}">gap ${U(p.gap)}</text>`;
+  g+=`<text x="${xw+8}" y="${yo-hs-9}">overhang ${U(p.dep)}</text>`;
+  g+=`<text x="14" y="${H-8}">${q.k==='night'?'Sun is down':q.k==='behind'?'Sun is behind the wall':'Sun '+Math.round(q.alt)+'° high'}</text>`;
+  g+=`<text x="${W-14}" y="${yf-10}" text-anchor="end">Inside</text>`;
+  el.innerHTML=g;
+}
+function map(p){
+  const el=$('map'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const L=52,T=4,B=24,hs=[];for(let h=5;h<=19;h++)hs.push(h);
+  const cw=(W-L)/12,ch=(H-T-B)/hs.length;let g='',cur=0;
+  let mm=p.day,mi=0;while(mm>LEN[mi]){mm-=LEN[mi];mi++}
+  for(let m=0;m<12;m++){const n=doy(m,21);
+    hs.forEach((h,i)=>{const q=prof(p,n,h),x=L+m*cw,y=T+i*ch;let c='var(--night)',d='night';
+      if(q.k==='behind'){c='var(--off)';d='sun behind wall'}
+      if(q.k==='on'){const f=Math.round(frac(p,q)*100);c=`color-mix(in srgb,var(--shade) ${f}%,var(--sun))`;d=f+'% shaded'}
+      g+=`<rect data-m="${m}" data-h="${h}" x="${x+.75}" y="${y+.75}" width="${cw-1.5}" height="${ch-1.5}" style="fill:${c}"${m===mi&&h===Math.round(p.hr)?' stroke="var(--ink)" stroke-width="2.5"':''}><title>${MON[m]} 21, ${hname(h)}: ${d}</title></rect>`;
+    });
+    g+=`<text x="${L+(m+.5)*cw}" y="${H-6}" text-anchor="middle">${W<520?MON[m][0]:MON[m]}</text>`}
+  hs.forEach((h,i)=>{if(h%2===0)g+=`<text x="${L-8}" y="${T+(i+.5)*ch+5}" text-anchor="end">${h===12?'Noon':(h<12?h+' am':h-12+' pm')}</text>`});
+  el.innerHTML=g;
+}
+$('map').addEventListener('click',e=>{const r=e.target.closest('rect[data-m]');if(!r)return;$('day').value=doy(+r.dataset.m,21);$('hr').value=r.dataset.h;calc()});
+$('city').addEventListener('change',()=>{const c=CITY[$('city').value];if(c&&$('city').value!==''){$('lat').value=c[1];setHemi();calc()}});
+$('lat').addEventListener('input',()=>{$('city').value='';if(Number.isFinite(parseFloat($('lat').value))){setHemi();calc()}});
+$('lat').addEventListener('change',()=>{$('lat').value=read().lat;setHemi();calc()});
+$('face').addEventListener('change',()=>{
+  const f=+$('face').value;$('th').value=f>=45&&f<=100?9:f>100&&f<160?10:f>=260&&f<=315?15:f>200&&f<260?14:12;$('hr').value=$('th').value;calc()});
+for(const i of ['wh','gap','dep','day','hr'])$(i).addEventListener('input',calc);
+for(const i of ['season','th'])$(i).addEventListener('change',()=>{$('day').value=$('season').value;$('hr').value=$('th').value;calc()});
+function setUnit(u){
+  if(u===unit)return;const k=u==='cm'?2.54:1/2.54;unit=u;
+  for(const i of ['wh','gap','dep']){const v=parseFloat($(i).value);if(Number.isFinite(v))$(i).value=num(v*k)}
+  $('uin').setAttribute('aria-pressed',u==='in');$('ucm').setAttribute('aria-pressed',u==='cm');calc();
+}
+$('uin').onclick=()=>setUnit('in');$('ucm').onclick=()=>setUnit('cm');
+$('use').onclick=()=>{if(need!=null){$('dep').value=num(Math.ceil(Math.min(need,2000)*10-1e-6)/10);$('day').value=$('season').value;$('hr').value=$('th').value;calc()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copying is blocked in this browser.'}};
+$('btnReset').onclick=()=>{setUnit('in');$('form').reset();$('face').value='180';$('th').value='12';hemi=0;setHemi();$('season').selectedIndex=0;$('msg').textContent='';calc()};
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('face').value='180';$('th').value='12';setHemi();calc();
+const ro=new ResizeObserver(calc);ro.observe($('sec'));ro.observe($('map'));
+}
+</script>
+</body></html>
