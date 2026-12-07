@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Floor Plan Measuring Tool – Area &amp; Distance Online</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Measure a floor plan online for free. Open a PDF or image, set the scale from one known dimension, then get room areas and distances. No upload.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/floor-plan-measuring-tool/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Floor Plan Measuring Tool – Area &amp; Distance Online">
+<meta property="og:description" content="Measure a floor plan online for free. Open a PDF or image, set the scale from one known dimension, then get room areas and distances. No upload.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/floor-plan-measuring-tool/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Floor Plan Measuring Tool", "url": "https://sontugn15.github.io/studio-apps/floor-plan-measuring-tool/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (web browser)", "description": "Measure a floor plan online for free. Open a PDF or image, set the scale from one known dimension, then get room areas and distances. No upload.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure a floor plan that has no scale?", "acceptedAnswer": {"@type": "Answer", "text": "Find one thing on the plan whose real size you know, such as a printed dimension, or a wall you can measure on site. Draw the scale line over it and type the real length. Every other measurement follows from that line. Use the longest dimension you can find: being 2 pixels out on a 1,000-pixel line is a 0.2% error, but on a 100-pixel door it is 2%."}}, {"@type": "Question", "name": "How do I calculate square footage from a floor plan?", "acceptedAnswer": {"@type": "Answer", "text": "Set the scale, choose ft, then click the corners of each room with the Area tool. The tool adds the rooms up in square feet. For a plain rectangle the sum is length × width: a 12 ft × 15 ft room is 180 sq ft."}}, {"@type": "Question", "name": "Can I measure a PDF floor plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the PDF and choose a page. If the PDF was exported at full sheet size and you know its drawing scale, such as 1:100 or 1/4\" = 1'-0\", pick that scale and skip calibration. Then check one printed dimension, because a PDF that was shrunk to a smaller sheet will read wrong."}}, {"@type": "Question", "name": "How accurate is measuring from an image?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the scale line, the image resolution and whether the image is square-on. A clean plan exported from CAD and calibrated on a long dimension is usually good enough for estimating. A phone photo taken at an angle is not, because one side of the sheet is closer to the camera. Do not order made-to-measure items or set out a building from scaled drawings."}}, {"@type": "Question", "name": "Are my plans uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is opened and measured inside your browser and is never sent anywhere. Closing or reloading the page clears it, so download the CSV or the marked-up image first."}}, {"@type": "Question", "name": "What is the difference between gross and net floor area?", "acceptedAnswer": {"@type": "Answer", "text": "Net area is traced along the inside faces of the walls, room by room. Gross area is traced around the outside of the building and includes wall thickness. Standards such as RICS and ANSI Z765 define exactly what counts, so check which one your job asks for before you trace."}}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work tool for estimators, architects and home buyers
+   IDEA a paper takeoff: a black-line plan marked up with highlighter pens
+   PICTURE the plan itself, large, with rooms highlighted and labelled
+   COLOUR white paper, black ink, highlighter yellow lead; cyan, pink, green pens
+   TYPE Familjen Grotesk throughout
+   LAYOUT laptop: plan left, takeoff list right; phone: title, tools, plan, list */
+:root{color-scheme:light dark;--bg:light-dark(#FFF27A,#17170F);--panel:light-dark(#FFFFFF,#23231A);--ink:light-dark(#14140E,#F3F1E2);--muted:light-dark(#4D4B38,#B5B29C);--line:light-dark(#CFC98E,#45442F);--soft:light-dark(#FFFBD6,#2E2D20);--hi:#FFE600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,2.4vw,36px);padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2{letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:28px;margin-bottom:10px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.lede{margin:0;max-width:56ch}
+.tool{display:grid;gap:12px;margin-top:16px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 330px}}
+.board,.list{background:var(--panel);border:1.5px solid var(--ink);border-radius:6px}
+.board{display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1.5px solid var(--ink)}
+input,select,button{font:inherit;color:var(--ink)}
+button,.file{border:1.5px solid var(--ink);background:var(--panel);border-radius:5px;padding:7px 11px;min-height:42px;cursor:pointer;font-weight:600;font-size:15px;display:inline-flex;align-items:center}
+button:hover,.file:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],.file{background:var(--hi);color:#14140E}
+.file,.file:hover{background:var(--ink);color:var(--panel)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.file:focus-within{outline:3px solid #2767e8;outline-offset:1px}
+.sp{flex:1}
+.stage{position:relative;height:min(66vh,620px);min-height:360px;background:#E9E8E0}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:crosshair}
+.stage.pan canvas{cursor:grab}
+.stage.drop{outline:4px dashed #2767e8;outline-offset:-8px}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+.zoom button{background:#fff;color:#14140E;min-width:42px;justify-content:center}
+.ask{position:absolute;left:10px;right:10px;top:10px;margin:auto;max-width:430px;background:var(--panel);border:1.5px solid var(--ink);border-radius:6px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.ask label{flex:1 1 180px}
+.ask p{margin:0;flex:1 1 100%;font-size:14px;color:#b3261e}
+:root[data-theme=dark] .ask p{color:#ff9a90}
+label{display:grid;gap:3px;font-size:14px;font-weight:600}
+input[type=text],select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:5px;background:var(--soft);font-size:16px;min-height:42px}
+.hint{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 12px;border-top:1.5px solid var(--ink);min-height:60px;font-size:15px}
+.hint span{flex:1 1 220px}
+.list{display:flex;flex-direction:column;padding:14px;gap:12px}
+.tot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+.tot b{font-size:38px;line-height:1;letter-spacing:-.02em;font-weight:700}
+.tot small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.seg{display:flex}
+.seg button:first-child{border-radius:5px 0 0 5px;border-right:0}
+.seg button:last-child{border-radius:0 5px 5px 0}
+.rows{display:flex;flex-direction:column;overflow:auto;max-height:340px;border-block:1px solid var(--line)}
+.r{display:grid;grid-template-columns:14px minmax(0,1fr) auto 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border:0}
+.r i{width:14px;height:26px;border-radius:2px}
+.r input{border:1px solid transparent;background:transparent;width:100%;padding:3px 4px;font-weight:600;border-radius:4px;font-size:16px}
+.r input:hover,.r input:focus{border-color:var(--line);background:var(--soft)}
+.r div{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.r small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.r button{min-height:40px;width:40px;padding:0;justify-content:center;border-color:transparent;background:transparent}
+.empty{margin:0;padding:14px 0;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.scaleinfo{margin:0;font-size:14px;color:var(--muted)}
+#status{margin:0;font-size:14px;min-height:1.4em}
+.read{background:var(--panel)}
+.content{display:grid;gap:32px}
+@media(min-width:900px){.content{grid-template-columns:1fr 1fr;column-gap:56px}}
+.content p,.content li{max-width:68ch}
+.content h2:not(:first-child){margin-top:28px}
+.formula{background:var(--soft);border-left:0;border-radius:5px;padding:10px 12px;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+details{border-top:1px solid var(--line);padding:11px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;border:1.5px solid var(--ink);border-radius:5px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{background:var(--soft)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;font-size:14px}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:5px;text-decoration:none;font-weight:600}
+@media(max-width:600px){.lede{font-size:15px}.stage{height:44vh;min-height:310px}.bar button,.bar .file{padding:6px 9px;font-size:14px}.bar .sp{display:none}}
+</style>
+</head><body>
+<main class="band"><div class="wrap">
+<div class="top"><h1>Floor Plan Measuring Tool</h1><p class="lede">Open a PDF or picture of a plan, set the scale from one known length, and measure rooms and walls. Your file stays on your device.</p></div>
+<div class="tool">
+<section class="board" aria-label="Plan">
+  <div class="bar">
+    <label class="file">Open plan<input type="file" id="file" accept="image/*,application/pdf,.pdf"></label>
+    <span id="tools" role="group" aria-label="Tool" style="display:contents">
+    <button data-t="pan" aria-pressed="false">Move</button>
+    <button data-t="scale" aria-pressed="false">Set scale</button>
+    <button data-t="area" aria-pressed="true">Area</button>
+    <button data-t="rect" aria-pressed="false">Rectangle</button>
+    <button data-t="line" aria-pressed="false">Distance</button>
+    <button data-t="count" aria-pressed="false">Count</button></span>
+    <span class="sp"></span>
+    <button id="ortho" aria-pressed="false" title="Keep lines horizontal or vertical (or hold Shift)">Straight</button>
+    <button id="undo" disabled>Undo</button>
+  </div>
+  <div class="bar" id="pdfbar" hidden>
+    <label>Page<select id="page"></select></label>
+    <label>Drawing scale of this PDF<select id="pscale"></select></label>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" aria-label="Plan canvas. Click to place points."></canvas>
+    <form class="ask" id="ask" hidden>
+      <label>Real length of that line<input type="text" id="len" autocomplete="off" placeholder="4.5 m, 450 cm or 14' 9&quot;"></label>
+      <button type="submit" aria-pressed="true">Set scale</button><button type="button" id="askx">Cancel</button>
+      <p id="askerr" hidden></p>
+    </form>
+    <div class="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zf">Fit</button><button id="zi" aria-label="Zoom in">+</button></div>
+  </div>
+  <div class="hint"><span id="hint"></span><button id="fin" hidden>Finish</button><button id="can" hidden>Cancel</button></div>
+</section>
+<aside class="list" aria-label="Measurements">
+  <div class="tot"><div><b id="tA">0</b><small id="tS"></small></div><div class="seg" role="group" aria-label="Units"><button id="um" aria-pressed="true">m</button><button id="uf" aria-pressed="false">ft</button></div></div>
+  <p class="scaleinfo" id="si"></p>
+  <div class="rows" id="rows"></div>
+  <div class="acts"><button id="png">Save marked-up plan</button><button id="csv">CSV</button><button id="copy">Copy</button><button id="clear">Clear all</button></div>
+  <p id="status" role="status"></p>
+</aside>
+</div></div></main>
+
+<section class="band read"><div class="wrap content">
+<div>
+<h2>How to measure a floor plan</h2>
+<ol>
+<li><strong>Open the plan.</strong> Choose a PDF, PNG or JPG, drop it on the page, or paste a screenshot.</li>
+<li><strong>Set the scale.</strong> Click both ends of a dimension you know and type its real length. For a full-size PDF you can pick the drawing scale instead.</li>
+<li><strong>Trace rooms.</strong> Use Rectangle for square rooms (two opposite corners) and Area for other shapes: click each corner, then click the first one again.</li>
+<li><strong>Measure and count.</strong> Distance adds up walls or runs of pipe. Count tallies doors, sockets or lights.</li>
+<li><strong>Save it.</strong> Download the marked-up plan as a picture or the list as a CSV for Excel.</li>
+</ol>
+<p>Scroll or pinch to zoom, drag an empty spot to move, and drag any point to correct it. Hold Shift for straight lines.</p>
+<h2>How the area is calculated</h2>
+<p>The scale line gives the real length of one pixel:</p>
+<p class="formula">length per pixel = real length ÷ line length in pixels</p>
+<p>A 10 m wall drawn 1,000 pixels long makes each pixel 0.01 m. Areas use the shoelace formula on the corner points, so L-shapes and angled rooms work, and the result is multiplied by the length per pixel squared.</p>
+<p>That square matters: a scale that is 2% out makes lengths 2% wrong but areas about 4% wrong.</p>
+</div>
+<div>
+<h2>What to calibrate on</h2>
+<div class="scroll"><table><thead><tr><th>Reference</th><th>Use it?</th></tr></thead><tbody>
+<tr><td>Longest printed dimension on the plan</td><td>Best</td></tr>
+<tr><td>Graphic scale bar</td><td>Good, use its full length</td></tr>
+<tr><td>A wall you measured yourself</td><td>Good</td></tr>
+<tr><td>A door or a bed</td><td>Last resort, sizes vary</td></tr>
+</tbody></table></div>
+<h2>FAQ</h2>
+<details><summary>How do I measure a floor plan that has no scale?</summary><p>Find one thing on the plan whose real size you know, such as a printed dimension, or a wall you can measure on site. Draw the scale line over it and type the real length. Every other measurement follows from that line. Use the longest dimension you can find: being 2 pixels out on a 1,000-pixel line is a 0.2% error, but on a 100-pixel door it is 2%.</p></details>
+<details><summary>How do I calculate square footage from a floor plan?</summary><p>Set the scale, choose ft, then click the corners of each room with the Area tool. The tool adds the rooms up in square feet. For a plain rectangle the sum is length × width: a 12 ft × 15 ft room is 180 sq ft.</p></details>
+<details><summary>Can I measure a PDF floor plan?</summary><p>Yes. Open the PDF and choose a page. If the PDF was exported at full sheet size and you know its drawing scale, such as 1:100 or 1/4" = 1'-0", pick that scale and skip calibration. Then check one printed dimension, because a PDF that was shrunk to a smaller sheet will read wrong.</p></details>
+<details><summary>How accurate is measuring from an image?</summary><p>It depends on the scale line, the image resolution and whether the image is square-on. A clean plan exported from CAD and calibrated on a long dimension is usually good enough for estimating. A phone photo taken at an angle is not, because one side of the sheet is closer to the camera. Do not order made-to-measure items or set out a building from scaled drawings.</p></details>
+<details><summary>Are my plans uploaded to a server?</summary><p>No. The file is opened and measured inside your browser and is never sent anywhere. Closing or reloading the page clears it, so download the CSV or the marked-up image first.</p></details>
+<details><summary>What is the difference between gross and net floor area?</summary><p>Net area is traced along the inside faces of the walls, room by room. Gross area is traced around the outside of the building and includes wall thickness. Standards such as RICS and ANSI Z765 define exactly what counts, so check which one your job asks for before you trace.</p></details>
+</div>
+</div></section>
+<section class="band read" style="padding-top:0"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../roomcalc/">RoomCalc<span>Turn room sizes into paint, flooring and wallpaper</span></a>
+<a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing measurements to real size and back</span></a>
+<a href="../scale-bar-generator/">Scale Bar Generator<span>Add a graphic scale to your own plan</span></a>
+</div></div></section>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></footer>
+<script>
+{
+const $=id=>document.getElementById(id),cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
+const PENS=['#FFE600','#19C8F0','#FF6FB5','#6EDB4B','#FF9A3D','#A98BFF'];
+const FT=.3048,PDFV='3.11.174',PDFU='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/'+PDFV+'/';
+let unit='m',tool='area',img=null,view={s:1,x:0,y:0},shapes=[],mpp=null,draft=[],hover=null,hist=[],seq=0,ortho=false,shift=false,pend=null;
+let pdf=null,pageNo=1,pages={},paperM=0,fname='sample plan',loadId=0,fitted=true;
+/* geometry */
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const plen=(p,close)=>{let t=0;for(let i=1;i<p.length;i++)t+=dist(p[i-1],p[i]);return close?t+dist(p[p.length-1],p[0]):t};
+const parea=p=>{let t=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];t+=a[0]*b[1]-b[0]*a[1]});return Math.abs(t)/2};
+const orient=(a,b,c)=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+const crosses=p=>{const n=p.length;for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;const a=p[i],b=p[i+1],c=p[j],d=p[(j+1)%n];if(orient(a,b,c)*orient(a,b,d)<0&&orient(c,d,a)*orient(c,d,b)<0)return true}return false};
+const centre=p=>{let A=0,x=0,y=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length],k=a[0]*b[1]-b[0]*a[1];A+=k;x+=(a[0]+b[0])*k;y+=(a[1]+b[1])*k});return Math.abs(A)<1e-6?p[0]:[x/(3*A),y/(3*A)]};
+/* numbers */
+const num=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fl=m=>{if(unit==='m')return num(m,2)+' m';const t=Math.round(m/FT*12*2)/2,f=Math.floor(t/12),i=t-f*12;return f+"' "+Math.floor(i)+(i%1?'½':'')+'"'};
+const fa=a=>unit==='m'?num(a,2)+' m²':num(a/FT/FT,1)+' sq ft';
+function parseLen(s){
+  s=s.trim().toLowerCase().replace(/[’′]/g,"'").replace(/[”″]|''/g,'"');
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?(\D|$)/.test(s))s=s.replace(/,/g,'');else s=s.replace(/(\d),(\d)/g,'$1.$2');
+  const fr=t=>{const m=t.trim().match(/^(?:(\d+(?:\.\d+)?)(?:[\s-]+|$))?(?:(\d+)\/(\d+))?$/);return m&&(m[1]||m[2])&&m[3]!=='0'?(+m[1]||0)+(m[2]?m[2]/m[3]:0):NaN};
+  let m=s.match(/^(\d*\.?\d+)\s*(mm|cm|m|metres?|meters?)$/);
+  if(m)return m[1]*({mm:.001,cm:.01}[m[2]]||1);
+  m=s.match(/^(\d*\.?\d+)\s*(?:'|ft|feet|foot)\s*-?\s*(?:(.+?)\s*(?:"|in|inch|inches)?)?$/);
+  if(m)return(+m[1]+(m[2]?fr(m[2])/12:0))*FT;
+  m=s.match(/^(.+?)\s*(?:"|in|inch|inches)$/);
+  if(m)return fr(m[1])/12*FT;
+  return /^\d*\.?\d+$/.test(s)?s*(unit==='m'?1:FT):NaN;
+}
+/* sample */
+function sample(){
+  const c=document.createElement('canvas');c.width=1300;c.height=980;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,1300,980);g.translate(150,110);
+  g.fillStyle='#14140E';
+  const w=(x,y,a,b)=>g.fillRect(x,y,a,b);
+  w(-20,-20,1040,20);w(-20,700,1040,20);w(-20,0,20,700);w(1000,0,20,700);
+  w(600,0,10,700);w(610,350,390,10);w(0,480,600,10);w(380,490,10,210);
+  const gap=(x,y,a,b)=>{g.fillStyle='#fff';g.fillRect(x,y,a,b)};
+  const door=(x,y,r,a0,a1,lx,ly)=>{g.strokeStyle='#14140E';g.lineWidth=2;g.beginPath();g.arc(x,y,r,a0,a1);g.stroke();g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(lx,ly);g.stroke()};
+  const P=Math.PI;
+  gap(599,240,12,90);door(610,240,90,0,P/2,700,240);
+  gap(599,520,12,90);door(610,520,90,0,P/2,700,520);
+  gap(250,479,90,12);door(250,490,90,0,P/2,250,580);
+  gap(460,699,90,22);door(460,700,90,-P/2,0,460,610);
+  gap(450,479,110,12);
+  const win=(x,y,a,b)=>{gap(x,y,a,b);g.strokeStyle='#14140E';g.lineWidth=2;g.strokeRect(x+1,y+1,a-2,b-2);g.beginPath();if(a>b){g.moveTo(x,y+b/2);g.lineTo(x+a,y+b/2)}else{g.moveTo(x+a/2,y);g.lineTo(x+a/2,y+b)}g.stroke()};
+  win(180,-20,240,20);win(720,-20,160,20);win(1000,430,20,170);win(-20,160,20,180);win(130,700,120,20);
+  g.strokeStyle='#777';g.lineWidth=2;
+  g.strokeRect(40,90,90,260);g.strokeRect(220,160,170,90);g.strokeRect(750,40,170,200);g.strokeRect(765,50,65,40);g.strokeRect(840,50,65,40);g.strokeRect(790,560,170,120);g.strokeRect(10,500,120,60);
+  g.fillStyle='#14140E';g.textAlign='center';g.font='600 22px sans-serif';
+  [['Living room',300,415],['Bedroom 1',810,310],['Bedroom 2',810,480],['Bath',195,640],['Hall',480,590]].forEach(t=>g.fillText(...t));
+  g.strokeStyle='#14140E';g.lineWidth=2;g.beginPath();g.moveTo(0,-65);g.lineTo(1000,-65);g.moveTo(-65,0);g.lineTo(-65,700);
+  [0,1000].forEach(x=>{g.moveTo(x,-85);g.lineTo(x,-35);g.moveTo(x-9,-56);g.lineTo(x+9,-74)});[0,700].forEach(y=>{g.moveTo(-85,y);g.lineTo(-35,y);g.moveTo(-74,y+9);g.lineTo(-56,y-9)});g.stroke();
+  g.fillText('10.00 m',500,-75);g.save();g.translate(-75,350);g.rotate(-P/2);g.fillText('7.00 m',0,0);g.restore();
+  g.font='20px sans-serif';g.fillStyle='#555';g.fillText('Sample plan: open your own to replace it',500,790);
+  return c;
+}
+/* state */
+const snap=()=>JSON.stringify({shapes,mpp});
+const push=()=>{hist.push(snap());if(hist.length>60)hist.shift()};
+const add=(type,pts)=>{push();seq++;const n=shapes.filter(s=>s.type===type).length+1;
+  shapes.push({id:seq,type,pts,pen:(seq-1)%PENS.length,name:{area:'Room ',line:'Length ',count:'Count '}[type]+n})};
+function setDoc(c,m){img=c;mpp=m;shapes=[];hist=[];draft=[];pend=null;$('ask').hidden=true;fit();}
+function fit(){if(!img)return;const W=stage.clientWidth,H=stage.clientHeight,s=Math.min(W/img.width,H/img.height)*.97;view={s,x:(W-img.width*s)/2,y:(H-img.height*s)/2};fitted=true;draw()}
+function zoom(k,px,py){const s=Math.min(20,Math.max(.02,view.s*k));k=s/view.s;view.x=px-(px-view.x)*k;view.y=py-(py-view.y)*k;view.s=s;fitted=false;draw()}
+const toDoc=p=>[(p[0]-view.x)/view.s,(p[1]-view.y)/view.s];
+/* drawing */
+function label(g,lines,x,y,k){g.font=`600 ${14*k}px "Familjen Grotesk",sans-serif`;g.textAlign='center';g.textBaseline='middle';
+  const w=Math.max(...lines.map(l=>g.measureText(l).width))+12*k,h=(lines.length*18+6)*k;
+  g.fillStyle='#14140E';g.beginPath();g.rect(x-w/2,y-h/2,w,h);g.fill();g.fillStyle='#fff';lines.forEach((l,i)=>g.fillText(l,x,y-h/2+(12+i*18)*k))}
+function paint(g,s,ox,oy,k,live){
+  const P=p=>[p[0]*s+ox,p[1]*s+oy];
+  g.imageSmoothingQuality='high';g.drawImage(img,ox,oy,img.width*s,img.height*s);
+  const path=(pts,close)=>{g.beginPath();pts.forEach((p,i)=>{const q=P(p);i?g.lineTo(...q):g.moveTo(...q)});if(close)g.closePath()};
+  const dots=(pts,c)=>pts.forEach(p=>{const q=P(p);g.beginPath();g.arc(q[0],q[1],4.5*k,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=2*k;g.strokeStyle=c;g.stroke()});
+  g.lineJoin='round';
+  shapes.forEach(o=>{const c=PENS[o.pen];
+    if(o.type==='area'){path(o.pts,1);g.globalCompositeOperation='multiply';g.globalAlpha=.6;g.fillStyle=c;g.fill();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.lineWidth=2*k;g.strokeStyle='#14140E';g.stroke()}
+    if(o.type==='line'){path(o.pts);g.lineWidth=7*k;g.strokeStyle=c;g.stroke();g.lineWidth=1.5*k;g.strokeStyle='#14140E';g.stroke()}
+    if(o.type==='count')o.pts.forEach((p,i)=>{const q=P(p);g.beginPath();g.arc(q[0],q[1],11*k,0,7);g.fillStyle=c;g.fill();g.lineWidth=2*k;g.strokeStyle='#14140E';g.stroke();g.font=`700 ${12*k}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#14140E';g.fillText(i+1,q[0],q[1])});
+    else if(live)dots(o.pts,'#14140E')});
+  shapes.forEach(o=>{if(o.type==='area'){const q=P(centre(o.pts));label(g,[o.name,mpp?fa(parea(o.pts)*mpp*mpp):'no scale'],q[0],q[1],k)}
+    if(o.type==='line'){const i=Math.max(1,o.pts.length>>1),a=P(o.pts[i-1]),b=P(o.pts[i]);label(g,[mpp?fl(plen(o.pts)*mpp):'no scale'],(a[0]+b[0])/2,(a[1]+b[1])/2-18*k,k)}});
+  if(live&&draft.length){const pts=hover&&!pend?(tool==='rect'?null:draft.concat([hover])):draft;
+    g.setLineDash([7,5]);g.lineWidth=2.5;g.strokeStyle='#2767e8';
+    if(pts)path(pts);else{const[a,b]=[draft[0],hover];path([a,[b[0],a[1]],b,[a[0],b[1]]],1)}
+    g.stroke();g.setLineDash([]);dots(draft,'#2767e8');
+    if(hover&&mpp&&!pend&&tool!=='scale'){const a=draft[draft.length-1],q=P(hover);label(g,[tool==='rect'?fl(Math.abs(hover[0]-a[0])*mpp)+' × '+fl(Math.abs(hover[1]-a[1])*mpp):fl(dist(a,hover)*mpp)],q[0],q[1]-30,1)}}
+}
+function draw(){const d=devicePixelRatio||1,W=stage.clientWidth,H=stage.clientHeight;
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);if(img)paint(cx,view.s,view.x,view.y,1,true)}
+function hintText(){
+  if(pend)return 'Type the real length of the blue line.';
+  const n=draft.length;
+  return {pan:'Drag to move the plan. Scroll or pinch to zoom.',scale:n?'Now click the other end.':'Click one end of a dimension you know. Longer is more accurate.',
+   area:n>2?'Click the first point again to close the room.':n?'Click the next corner.':'Click each corner of a room.',rect:n?'Click the opposite corner.':'Click one corner of a rectangular room.',
+   line:n>1?'Keep clicking to add lengths, or press Finish.':n?'Click the next point.':'Click the start of a wall or run.',count:'Click each item to count. Press Finish to start a new group.'}[tool]}
+function ui(){
+  document.querySelectorAll('#tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
+  stage.classList.toggle('pan',tool==='pan');
+  $('hint').textContent=hintText();
+  const open=tool==='count'&&cur();
+  $('fin').hidden=!(open||(tool==='line'&&draft.length>1)||(tool==='area'&&draft.length>2));$('can').hidden=!draft.length;
+  $('undo').disabled=!hist.length&&!draft.length;
+  $('um').setAttribute('aria-pressed',unit==='m');$('uf').setAttribute('aria-pressed',unit==='ft');
+  const A=shapes.filter(o=>o.type==='area'),sum=A.reduce((t,o)=>t+parea(o.pts),0),L=shapes.filter(o=>o.type==='line').reduce((t,o)=>t+plen(o.pts),0);
+  $('tA').textContent=mpp?fa(sum*mpp*mpp):'No scale yet';
+  $('tS').textContent=mpp?A.length+(A.length===1?' room':' rooms')+(L?', '+fl(L*mpp)+' of lengths':''):'Use Set scale to see sizes';
+  $('si').textContent=!mpp?'':'Scale: 100 pixels = '+fl(100*mpp)+(pdf&&$('pscale').value?' (from the PDF, check one dimension)':'');
+  const R=$('rows');R.textContent='';
+  if(!shapes.length){const p=document.createElement('p');p.className='empty';p.textContent='Nothing measured yet. Pick Rectangle or Area and click on the plan.';R.append(p)}
+  shapes.forEach(o=>{const r=document.createElement('div');r.className='r';
+    const i=document.createElement('i');i.style.background=PENS[o.pen];
+    const n=document.createElement('input');n.value=o.name;n.id='n'+o.id;n.setAttribute('aria-label','Name');n.oninput=()=>{o.name=n.value;draw()};
+    const v=document.createElement('div'),sm=document.createElement('small');
+    if(o.type==='count')v.textContent=o.pts.length;else v.textContent=!mpp?'–':o.type==='area'?fa(parea(o.pts)*mpp*mpp):fl(plen(o.pts)*mpp);
+    if(o.type==='area')sm.textContent=crosses(o.pts)?'Lines cross, fix points':mpp?'perimeter '+fl(plen(o.pts,1)*mpp):'';
+    v.append(sm);
+    const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Delete '+o.name);x.onclick=()=>{push();shapes=shapes.filter(q=>q!==o);ui()};
+    r.append(i,n,v,x);R.append(r)});
+  draw();
+}
+let curId=null;const cur=()=>shapes.find(o=>o.id===curId);
+function setTool(t){tool=t;draft=[];hover=null;curId=null;pend=null;$('ask').hidden=true;ui()}
+function say(t){$('status').textContent=t}
+function cancel(){draft=[];hover=null;pend=null;$('ask').hidden=true;ui()}
+function finish(){if(tool==='line'&&draft.length>1)add('line',draft);if(tool==='area'&&draft.length>2)add('area',draft);curId=null;draft=[];hover=null;ui()}
+function straight(p){const a=draft[draft.length-1];if(!a||tool==='rect'||tool==='count'||!(ortho||shift))return p;return Math.abs(p[0]-a[0])>Math.abs(p[1]-a[1])?[p[0],a[1]]:[a[0],p[1]]}
+function tap(raw){
+  if(!img||tool==='pan'||pend)return;
+  const near=(a,r)=>dist(a,raw)*view.s<r;
+  if(tool==='count'){push();const c=cur();if(c)c.pts.push(raw);else{hist.pop();add('count',[raw]);curId=seq}return ui()}
+  if(draft.length&&tool==='area'&&draft.length>2&&near(draft[0],14))return finish();
+  if(draft.length&&near(draft[draft.length-1],6)){if(tool==='line'||tool==='area')finish();return}
+  const p=straight(raw);
+  if(tool==='rect'&&draft.length){const a=draft[0];if(Math.abs(p[0]-a[0])<1e-6||Math.abs(p[1]-a[1])<1e-6)return;add('area',[a,[p[0],a[1]],p,[a[0],p[1]]]);draft=[];hover=null;return ui()}
+  draft.push(p);
+  if(tool==='scale'&&draft.length===2){pend=dist(...draft);hover=null;$('ask').hidden=false;$('askerr').hidden=true;$('len').value='';ui();$('len').focus({preventScroll:true});return}
+  ui();
+}
+/* pointers */
+const ptr=new Map();let drag=null,pinch=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function vertexAt(p,r){for(let i=shapes.length-1;i>=0;i--){const o=shapes[i];for(let j=0;j<o.pts.length;j++){const q=o.pts[j];if(Math.hypot(q[0]*view.s+view.x-p[0],q[1]*view.s+view.y-p[1])<r)return{o,j}}}return null}
+cv.addEventListener('pointerdown',e=>{if(e.button>1)return;cv.setPointerCapture(e.pointerId);const p=pos(e);ptr.set(e.pointerId,p);
+  if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:dist(a,b),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};drag=null;return}
+  if(ptr.size>2)return;
+  const v=e.button===0&&!draft.length?vertexAt(p,e.pointerType==='mouse'?9:18):null;
+  drag={p0:p,last:p,moved:false,v,mid:e.button===1};if(e.button===1)e.preventDefault()});
+cv.addEventListener('pointermove',e=>{const p=pos(e);shift=e.shiftKey;
+  if(ptr.has(e.pointerId))ptr.set(e.pointerId,p);
+  if(pinch&&ptr.size>=2){const[a,b]=[...ptr.values()],d=dist(a,b),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];view.x+=m[0]-pinch.m[0];view.y+=m[1]-pinch.m[1];zoom(d/Math.max(1,pinch.d),m[0],m[1]);pinch={d,m};return}
+  if(drag){if(!drag.moved&&dist(p,drag.p0)>(e.pointerType==='mouse'?4:9)){drag.moved=true;if(drag.v)push()}
+    if(drag.moved){if(drag.v){drag.v.o.pts[drag.v.j]=toDoc(p);draw()}else{view.x+=p[0]-drag.last[0];view.y+=p[1]-drag.last[1];fitted=false;draw()}drag.last=p}return}
+  if(e.pointerType==='mouse'&&draft.length&&!pend){hover=straight(toDoc(p));draw()}});
+function up(e,ok){const had=ptr.delete(e.pointerId);if(pinch){if(!ptr.size)pinch=null;drag=null;return}
+  const d=drag;drag=null;if(!had||!d)return;if(d.moved){if(d.v)ui();return}if(ok&&!d.mid)tap(toDoc(d.p0))}
+cv.addEventListener('pointerup',e=>{shift=e.shiftKey;up(e,true)});cv.addEventListener('pointercancel',e=>up(e,false));
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);zoom(Math.exp(-e.deltaY*(e.deltaMode?.04:.0015)*(e.ctrlKey?4:1)),p[0],p[1])},{passive:false});
+/* controls */
+document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+$('ortho').onclick=()=>{ortho=!ortho;$('ortho').setAttribute('aria-pressed',ortho)};
+function undo(){if(pend)return cancel();if(draft.length){draft.pop();hover=null;return ui()}if(hist.length){const o=JSON.parse(hist.pop());shapes=o.shapes;mpp=o.mpp;ui()}}
+$('undo').onclick=undo;$('fin').onclick=finish;$('can').onclick=cancel;$('askx').onclick=cancel;
+$('zi').onclick=()=>zoom(1.4,stage.clientWidth/2,stage.clientHeight/2);$('zo').onclick=()=>zoom(1/1.4,stage.clientWidth/2,stage.clientHeight/2);$('zf').onclick=fit;
+$('um').onclick=()=>{unit='m';ui()};$('uf').onclick=()=>{unit='ft';ui()};
+$('clear').onclick=()=>{if(shapes.length){push();shapes=[];curId=null;draft=[];ui();say('Cleared. Undo brings it back.')}};
+$('ask').onsubmit=e=>{e.preventDefault();const m=parseLen($('len').value);if(!(m>0)){$('askerr').textContent="Enter a length such as 4.5 m, 450 cm or 14' 9\".";$('askerr').hidden=false;return}
+  push();mpp=m/pend;$('pscale').value='';setTool('rect');say('Scale set. Now measure a room.')};
+addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')cancel();return}
+  if(e.key==='Escape')cancel();else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')finish();else if(e.key==='Backspace'&&draft.length||(e.key.toLowerCase()==='z'&&(e.ctrlKey||e.metaKey))){e.preventDefault();undo()}});
+/* files */
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.append(s)});
+const PS=[['','Not set'],...[10,20,25,50,75,100,200,250,500,1000].map(n=>[n,'1:'+n]),...[['1/8',96],['3/16',64],['1/4',48],['3/8',32],['1/2',24],['3/4',16],['1',12]].map(a=>[a[1]+'.0',a[0]+'" = 1\'-0"']),...[10,20,30,40].map(n=>[n*12+'.00','1" = '+n+"'"])];
+PS.forEach(a=>$('pscale').add(new Option(a[1],a[0])));
+$('pscale').onchange=()=>{const f=+$('pscale').value;push();mpp=f?paperM*f:null;setTool(f?'rect':'scale')};
+const save=()=>{if(pdf)pages[pageNo]={shapes,mpp,ps:$('pscale').value}};
+async function showPage(n,id){const pg=await pdf.getPage(n),b=pg.getViewport({scale:1}),k=Math.min(6,3200/Math.max(b.width,b.height)),vp=pg.getViewport({scale:k});
+  const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  if(id!==loadId)return;pageNo=n;paperM=.0254*(pg.userUnit||1)/72/k;const o=pages[n];setDoc(c,o?o.mpp:null);if(o)shapes=o.shapes;$('pscale').value=o?o.ps:'';$('page').value=n;setTool(o&&o.mpp?'rect':'scale')}
+$('page').onchange=async()=>{save();const id=++loadId;say('Opening page…');try{await showPage(+$('page').value,id);say('')}catch(e){$('page').value=pageNo;say('That page could not be opened.')}};
+async function open(f){if(!f)return;const id=++loadId;say('Opening '+f.name+'…');
+  try{
+    if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+      if(!window.pdfjsLib){await load(PDFU+'pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=PDFU+'pdf.worker.min.js'}
+      const d=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;if(id!==loadId)return;
+      pdf=d;pages={};$('page').textContent='';for(let i=1;i<=d.numPages;i++)$('page').add(new Option(i+' of '+d.numPages,i));
+      $('pdfbar').hidden=false;await showPage(1,id);
+    }else{
+      const u=URL.createObjectURL(f),im=new Image();
+      try{im.src=u;await im.decode()}finally{URL.revokeObjectURL(u)}
+      if(id!==loadId)return;if(!im.naturalWidth)throw new Error('size');
+      const k=Math.min(1,3600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      pdf=null;$('pdfbar').hidden=true;$('pscale').value='';setDoc(c,null);setTool('scale');
+    }
+    fname=f.name||'plan';say('Opened '+fname+'. First set the scale.');
+  }catch(e){if(id===loadId)say(e.message==='lib'?'The PDF reader could not load. Check your connection, or open a PNG or JPG.':e.name==='PasswordException'?'That PDF is password protected. Save an unlocked copy first.':'That file could not be opened. Try a PDF, PNG or JPG.')}
+}
+$('file').onchange=e=>{open(e.target.files[0]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('drop')});addEventListener('dragleave',e=>{if(!e.relatedTarget)stage.classList.remove('drop')});
+addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drop');open(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f){e.preventDefault();open(f)}});
+/* export */
+const dl=(blob,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const base=()=>fname.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} _.-]/gu,'')||'plan';
+function table(){save();const U=unit==='m'?['m2','m',1]:['sq ft','ft',FT],out=[['Page','Name','Type','Area ('+U[0]+')','Length or perimeter ('+U[1]+')','Count']];
+  const all=pdf?Object.entries(pages).sort((a,b)=>a[0]-b[0]):[[1,{shapes,mpp}]];
+  all.forEach(([n,g])=>g.shapes.forEach(o=>out.push([n,o.name,o.type,o.type==='area'&&g.mpp?(parea(o.pts)*g.mpp**2/U[2]**2).toFixed(2):'',o.type!=='count'&&g.mpp?(plen(o.pts,o.type==='area')*g.mpp/U[2]).toFixed(2):'',o.type==='count'?o.pts.length:''])));return out}
+$('csv').onclick=()=>{dl(new Blob(['﻿'+table().map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),base()+' measurements.csv');say('CSV saved.')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(table().map(r=>r.join('\t')).join('\n'));say('Copied. Paste it into a spreadsheet.')}catch(e){say('Copying is blocked here. Use CSV instead.')}};
+$('png').onclick=()=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;paint(c.getContext('2d'),1,0,0,Math.max(.8,Math.max(img.width,img.height)/1100),false);c.toBlob(b=>{if(b){dl(b,base()+' measured.png');say('Marked-up plan saved.')}else say('The picture was too large to save.')})};
+/* start */
+setDoc(sample(),.01);
+add('area',[[150,110],[750,110],[750,590],[150,590]]);shapes[0].name='Living room';
+add('area',[[760,110],[1150,110],[1150,460],[760,460]]);shapes[1].name='Bedroom 1';
+hist=[];setTool('rect');
+const ro=new ResizeObserver(()=>fitted?fit():draw());ro.observe(stage);
+document.fonts?.ready.then(draw);
+}
+</script>
+</body></html>

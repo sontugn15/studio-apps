@@ -9,5 +9,6 @@
   {"slug": "reverberation-time-calculator", "name": "Reverberation Time Calculator", "desc": "Pick the finish of each surface to get RT60 from 125 Hz to 4 kHz with Sabine and Eyring, a check against the room-type target and the acoustic panels needed.", "date": "2026-12-04"},
   {"slug": "decimal-feet-to-feet-and-inches", "name": "Decimal Feet to Feet and Inches Converter", "desc": "Convert decimal feet to feet, inches and fractions down to 1/64\" and back, with batch mode and a tenths-to-inches chart.", "date": "2026-12-05"},
   {"slug": "scale-bar-generator", "name": "Scale Bar Generator", "desc": "Make a graphic scale bar for any metric, architectural or engineering drawing scale and download it as a true-size SVG or 300 dpi PNG.", "date": "2026-12-06"},
-  {"slug": "window-overhang-calculator", "name": "Window Overhang Calculator", "desc": "Find the overhang or awning depth that shades a window in summer and lets in winter sun, for any latitude and wall direction.", "date": "2026-12-07"}
+  {"slug": "window-overhang-calculator", "name": "Window Overhang Calculator", "desc": "Find the overhang or awning depth that shades a window in summer and lets in winter sun, for any latitude and wall direction.", "date": "2026-12-07"},
+  {"slug": "floor-plan-measuring-tool", "name": "Floor Plan Measuring Tool", "desc": "Open a PDF or image of a floor plan, set the scale from one known length, and measure room areas, distances and counts in your browser.", "date": "2026-12-08"}
 ]
