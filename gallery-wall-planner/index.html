@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gallery Wall Planner – Layout & Nail Positions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free gallery wall planner. Enter your wall and frame sizes, pick a layout or drag frames, and get the exact spot for every nail in inches or cm.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/gallery-wall-planner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery Wall Planner – Layout & Nail Positions">
+<meta property="og:description" content="Arrange your frames on a wall drawn to scale and get a nail chart: how far from the wall edge and the floor to put every nail.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/gallery-wall-planner/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gallery Wall Planner","url":"https://sontugn15.github.io/studio-apps/gallery-wall-planner/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Plan a gallery wall to scale: arrange picture frames automatically or by dragging, and get nail positions measured from the wall edge and floor.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How high should a gallery wall be?","acceptedAnswer":{"@type":"Answer","text":"Put the center of the whole group, not of each frame, about 57 inches (145 cm) from the floor. That is a common gallery rule of thumb for average eye level; many people use up to 60 inches. Above a sofa, keep the lowest frame about 6 to 10 inches above the back instead."}},
+{"@type":"Question","name":"How far apart should frames be on a gallery wall?","acceptedAnswer":{"@type":"Answer","text":"2 to 3 inches (5 to 8 cm) between frames suits most walls. Use the same gap everywhere. Small frames look better closer together, around 1.5 to 2 inches; very large frames can take 3 to 4 inches."}},
+{"@type":"Question","name":"How wide should a gallery wall be above a sofa?","acceptedAnswer":{"@type":"Answer","text":"About two thirds to three quarters of the sofa width. For an 84 inch sofa, that is a group 56 to 63 inches wide, centered on the sofa rather than on the wall."}},
+{"@type":"Question","name":"How do I work out where the nail goes?","acceptedAnswer":{"@type":"Answer","text":"Nail height = height of the frame's center from the floor + half the frame height − hook drop. The hook drop is the distance from the top of the frame down to the hanger, or to the wire when you pull it up tight. A 20 inch tall frame centered at 57 inches with a 2 inch drop needs its nail at 57 + 10 − 2 = 65 inches."}},
+{"@type":"Question","name":"Should I enter the picture size or the frame size?","acceptedAnswer":{"@type":"Answer","text":"The outside size of the frame. A frame sold as 8 × 10 holds an 8 × 10 picture and is usually 1 to 3 inches larger on the outside, and more with a mat window. Measure the outer edges with a tape before you drill."}},
+{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Photos you put in the frames stay in your browser and are never sent anywhere. Your wall and frame sizes are remembered on this device; photos are cleared when you close the page."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project
+   IDEA hanging day: the painted wall itself, with blue painter's tape marking every nail
+   PICTURE the wall drawn to scale, frames and sofa on it, live
+   COLOUR white ground, deep green wall, tape blue for action and nails, warm red sofa
+   TYPE Familjen Grotesk
+   LAYOUT laptop: title, wall wide left, settings right, nail chart below; phone: title, wall, layouts, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201b);--panel:light-dark(#eef4f0,#1a2e27);--ink:light-dark(#10241c,#edf5f0);--muted:light-dark(#4a5f55,#a9bfb3);--line:light-dark(#b9cabf,#3a5449);--field:light-dark(#fff,#10201b);--tape:light-dark(#0b5fc4,#7db8ff);--ontape:light-dark(#fff,#08203f);--bad:light-dark(#a3240f,#ff9d86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:66ch}
+.tool{display:grid;gap:18px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 350px;align-items:start}.left{position:sticky;top:12px}}
+#wall{display:block;width:100%;border-radius:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#wall .f{cursor:grab;touch-action:none;outline:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button,.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--tape)}
+button[aria-pressed=true],.pri{background:var(--tape);border-color:var(--tape);color:var(--ontape)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.status{margin:10px 0 0;min-height:3em}
+.status .bad{color:var(--bad);font-weight:600}
+.panel{display:grid;gap:18px;background:var(--panel);border-radius:4px;padding:16px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+input[type=color]{padding:3px}
+.seg{display:flex}.seg button{border-radius:0;min-height:40px;padding:6px 12px}
+.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}
+.add{display:grid;grid-template-columns:1fr 64px auto;gap:8px;align-items:end}
+#list{display:grid;gap:4px;max-height:270px;overflow:auto;margin:0;padding:0;list-style:none}
+#list button{width:100%;text-align:left;display:flex;gap:10px;background:var(--field);font-weight:500;align-items:center}
+#list button[aria-pressed=true]{background:var(--tape)}
+#list b{min-width:1.6em}
+#edit{border-top:1px solid var(--line);padding-top:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.k{font-weight:700;font-size:18px;white-space:nowrap}
+.refs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.refs label{width:170px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--tape)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+a{color:var(--tape)}
+footer{color:var(--muted);font-size:15px}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--tape);color:var(--ontape);padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){th,td{padding-right:8px;font-size:14px}td.k{font-size:16px}.seg button{padding:6px 10px}}
+@media print{.panel,.bar,.read,.more,footer,.lede,.refs,.noprint{display:none!important}.tool{display:block}.left{position:static}body{background:#fff;color:#000}}
+</style></head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Gallery Wall Planner</h1>
+<p class="lede">Arrange your frames on your wall, to scale, and get the exact spot for every nail.</p>
+<div class="tool">
+<div class="left">
+<svg id="wall" role="group" aria-label="Wall drawn to scale with your frames. Drag a frame, or select one and use the arrow keys."></svg>
+<div class="bar" id="layouts" aria-label="Layout">
+<button data-l="salon">Salon</button><button data-l="grid">Grid</button><button data-l="line">Center line</button><button data-l="row">Row</button>
+<button id="shuffle">Shuffle</button><button id="recenter">Center group</button><button id="undo" disabled>Undo</button></div>
+<p class="status" id="status" aria-live="polite"></p>
+</div>
+<div class="panel">
+<div class="grp"><div class="head"><h2 style="font-size:20px">Wall</h2><div class="seg" id="unit" aria-label="Units"><button data-u="in">inches</button><button data-u="cm">cm</button></div></div>
+<div class="two"><label>Wall width<input id="W" type="number" inputmode="decimal" step="any" min="1"></label><label>Wall height<input id="H" type="number" inputmode="decimal" step="any" min="1"></label>
+<label>Gap between frames<input id="gap" type="number" inputmode="decimal" step="any" min="0"></label><label>Group center height<input id="eye" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Furniture below<select id="furn"><option value="none">None</option><option value="sofa">Sofa</option><option value="console">Console table</option><option value="bed">Bed headboard</option></select></label><label>Wall color<input id="color" type="color"></label>
+<label class="fu">Furniture width<input id="fw" type="number" inputmode="decimal" step="any" min="1"></label><label class="fu">Furniture height<input id="fh" type="number" inputmode="decimal" step="any" min="1"></label></div></div>
+<div class="grp"><div class="head"><h2 style="font-size:20px">Frames</h2><button id="reset">Start empty</button></div>
+<div class="add"><label>Outside size<select id="preset"></select></label><label>Qty<input id="qty" type="number" min="1" max="20" value="1"></label><button class="pri" id="add">Add</button></div>
+<ul id="list"></ul>
+<div class="grp" id="edit" hidden><h3 id="etitle"></h3>
+<div class="two"><label>Width<input id="ew" type="number" inputmode="decimal" step="any" min="1"></label><label>Height<input id="eh" type="number" inputmode="decimal" step="any" min="1"></label>
+<label>Hook drop from top<input id="ed" type="number" inputmode="decimal" step="any" min="0"></label><label>Nails<select id="en"><option value="1">1</option><option value="2">2</option></select></label>
+<label id="esl">Distance between nails<input id="es" type="number" inputmode="decimal" step="any" min="0"></label></div>
+<div class="bar" style="margin:0"><button id="rot">Turn</button><button id="dup">Copy</button><button id="pic">Add photo</button><button id="del">Remove</button></div>
+<button id="alldrop">Use this hook drop on all frames</button><input type="file" id="file" accept="image/*" hidden></div>
+</div></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="head" style="flex-wrap:wrap"><h2>Nail chart</h2><div class="bar noprint" style="margin:0"><button class="pri" id="png">Download plan (PNG)</button><button id="csv">Download CSV</button><button id="print">Print</button></div></div>
+<div class="refs"><label>Measure across from<select id="rx"><option value="l">Left wall edge</option><option value="r">Right wall edge</option></select></label><label>Measure height from<select id="ry"><option value="f">Floor</option><option value="c">Ceiling</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Nail</th><th id="thx"></th><th id="thy"></th><th>Frame</th><th>Hook drop</th></tr></thead><tbody id="chart"></tbody></table></div>
+</div></section>
+<section class="band read"><div class="wrap"><div class="cols">
+<div><h2>How to use</h2><ol><li>Measure your wall and enter its width and height. Add the sofa, bed or console if one sits below.</li><li>Add your frames by their <b>outside</b> size. Tap a frame to change its size or put your own photo in it.</li><li>Pick Salon, Grid, Center line or Row, then drag frames to adjust. They snap to your gap and to each other's edges.</li><li>Turn each frame over and measure its hook drop: from the top edge down to the hanger, or to the wire pulled tight.</li><li>Mark each nail from the chart with painter's tape, check with a level, then hammer.</li></ol></div>
+<div><h2>How nail positions are worked out</h2><p class="eq">Nail height = frame center height + half the frame height − hook drop</p><p>A 16 × 20 in frame centered 57 in from the floor, with a 2 in hook drop, needs its nail at 57 + 10 − 2 = <b>65 in</b>. Across the wall, one nail goes at the frame's center; two nails sit equally either side of it. Inch results are rounded to the nearest 1/8 in, and centimeters to 0.1 cm.</p><p>The layouts center the whole group at your chosen height. If that would bring it closer than 8 in (20 cm) to the furniture, the group moves up.</p></div></div></div></section>
+<section class="band read" style="padding-top:0"><div class="wrap cols"><div><h2>Which layout to choose</h2><div class="scroll"><table><thead><tr><th>Layout</th><th>Best for</th><th>Typical gap</th></tr></thead><tbody><tr><td><b>Salon</b></td><td>Mixed sizes, collected over time</td><td>2–3 in (5–8 cm)</td></tr><tr><td><b>Grid</b></td><td>Matching frames, a series of photos</td><td>1.5–3 in (4–8 cm)</td></tr><tr><td><b>Center line</b></td><td>Mixed sizes with some order, two rows above a sofa</td><td>2–3 in (5–8 cm)</td></tr><tr><td><b>Row</b></td><td>Hallways, two to five frames</td><td>2–4 in (5–10 cm)</td></tr></tbody></table></div></div>
+<div><h2>Common questions</h2>
+<details open><summary>How high should a gallery wall be?</summary><p>Put the center of the whole group, not of each frame, about 57 inches (145 cm) from the floor. That is a common gallery rule of thumb for average eye level; many people use up to 60 inches. Above a sofa, keep the lowest frame about 6 to 10 inches above the back instead.</p></details>
+<details><summary>How far apart should frames be on a gallery wall?</summary><p>2 to 3 inches (5 to 8 cm) between frames suits most walls. Use the same gap everywhere. Small frames look better closer together, around 1.5 to 2 inches; very large frames can take 3 to 4 inches.</p></details>
+<details><summary>How wide should a gallery wall be above a sofa?</summary><p>About two thirds to three quarters of the sofa width. For an 84 inch sofa, that is a group 56 to 63 inches wide, centered on the sofa rather than on the wall.</p></details>
+<details><summary>How do I work out where the nail goes?</summary><p>Nail height = height of the frame's center from the floor + half the frame height − hook drop. The hook drop is the distance from the top of the frame down to the hanger, or to the wire when you pull it up tight. A 20 inch tall frame centered at 57 inches with a 2 inch drop needs its nail at 57 + 10 − 2 = 65 inches.</p></details>
+<details><summary>Should I enter the picture size or the frame size?</summary><p>The outside size of the frame. A frame sold as 8 × 10 holds an 8 × 10 picture and is usually 1 to 3 inches larger on the outside, and more with a mat window. Measure the outer edges with a tape before you drill.</p></details>
+<details><summary>Are my photos uploaded?</summary><p>No. Photos you put in the frames stay in your browser and are never sent anywhere. Your wall and frame sizes are remembered on this device; photos are cleared when you close the page.</p></details></div></div></section>
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../roomcalc/">RoomCalc<span>Paint, wallpaper and flooring for the same room</span></a>
+<a href="../lrv-calculator/">LRV Calculator<span>See how light or dark a wall color is</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure walls from a PDF or photo of a plan</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),svg=$('wall'),KEY='gallery-wall-planner';
+const PRE={in:[[4,6],[5,7],[8,8],[8,10],[9,12],[11,14],[12,12],[12,16],[16,20],[18,24],[20,24],[20,30],[24,36]],cm:[[10,15],[13,18],[20,20],[21,30],[30,30],[30,40],[40,50],[50,50],[50,70],[60,80],[70,100]]};
+const FD={sofa:[84,34],console:[54,32],bed:[64,48]};
+let uid=1;
+const mk=(w,h)=>({id:uid++,w,h,x:0,y:0,drop:2,n:1,sp:w/2});
+const start=()=>({W:144,H:96,gap:2.5,eye:57,furn:'sofa',fw:84,fh:34,color:'#2f6150',unit:'in',layout:'salon',rx:'l',ry:'f',frames:[[18,24],[16,20],[16,20],[11,14],[11,14],[8,10],[8,10]].map(a=>mk(...a))});
+let S=start(),sel=null,hist=[],guides=[],seed=0;
+const photos={};
+const num=(v,d,lo,hi)=>{v=+v;return Number.isFinite(v)&&v>=lo&&v<=hi?v:d};
+let restored=false;
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.frames)){const d=start();
+  S={W:num(j.W,d.W,12,1200),H:num(j.H,d.H,12,600),gap:num(j.gap,2.5,0,60),eye:num(j.eye,57,0,600),furn:FD[j.furn]?j.furn:'none',fw:num(j.fw,84,1,1200),fh:num(j.fh,34,1,600),color:/^#[0-9a-f]{6}$/i.test(j.color)?j.color:d.color,unit:j.unit==='cm'?'cm':'in',layout:['salon','grid','line','row','custom'].includes(j.layout)?j.layout:'custom',rx:j.rx==='r'?'r':'l',ry:j.ry==='c'?'c':'f',
+  frames:j.frames.slice(0,60).map(f=>({id:uid++,w:num(f.w,8,1,240),h:num(f.h,10,1,240),x:num(f.x,0,-999,1200),y:num(f.y,0,-999,1200),drop:num(f.drop,2,0,240),n:f.n==2?2:1,sp:num(f.sp,4,0,240)}))};restored=true}}catch(e){}
+const k=()=>S.unit==='cm'?2.54:1;
+const val=v=>+(v*k()).toFixed(S.unit==='cm'?1:3);
+const fmt=v=>{if(S.unit==='cm')return (Math.round(v*25.4)/10).toFixed(1)+' cm';
+  const t=Math.round(v*8),s=t<0?'−':'',a=Math.abs(t),w=Math.floor(a/8);let n=a%8,d=8;while(n&&n%2===0){n/=2;d/=2}
+  return s+(w||!n?w:'')+(n?(w?' ':'')+n+'/'+d:'')+' in'};
+const size=f=>val(f.w)+' × '+val(f.h)+' '+S.unit;
+const snap=()=>JSON.stringify({S,uid});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function push(){const s=snap();if(hist[hist.length-1]!==s){hist.push(s);if(hist.length>60)hist.shift()}}
+/* layouts, in inches, y down from the ceiling */
+const EPS=1e-6;
+const hit=(a,b,g)=>a.x<b.x+b.w+g-EPS&&b.x<a.x+a.w+g-EPS&&a.y<b.y+b.h+g-EPS&&b.y<a.y+a.h+g-EPS;
+const box=fs=>{const x=Math.min(...fs.map(f=>f.x)),y=Math.min(...fs.map(f=>f.y));return{x,y,w:Math.max(...fs.map(f=>f.x+f.w))-x,h:Math.max(...fs.map(f=>f.y+f.h))-y}};
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+function near(placed,f,cx,cy,jit){let best=null;const g=S.gap;
+  for(const p of placed){const xs=[p.x,p.x+p.w/2-f.w/2,p.x+p.w-f.w],ys=[p.y,p.y+p.h/2-f.h/2,p.y+p.h-f.h];
+    const c=[...xs.flatMap(x=>[[x,p.y-g-f.h],[x,p.y+p.h+g]]),...ys.flatMap(y=>[[p.x-g-f.w,y],[p.x+p.w+g,y]])];
+    for(const[x,y]of c){const t={x,y,w:f.w,h:f.h};if(placed.some(o=>hit(t,o,g)))continue;
+      const all=box([...placed,t]),touch=placed.filter(o=>hit(t,o,g+.6)).length;
+      const s=Math.hypot((x+f.w/2-cx)/1.7,y+f.h/2-cy)+.35*(all.w/1.7+all.h)-touch*3+jit*rnd()*6;
+      if(!best||s<best.s)best={s,x,y}}}
+  f.x=best.x;f.y=best.y}
+function rowOut(fs){let x=0;for(const f of fs){f.x=x;x+=f.w+S.gap}return x-S.gap}
+const middle=a=>{const o=[];a.forEach((f,i)=>i%2?o.push(f):o.unshift(f));return o};
+function arrange(l){const fs=S.frames;S.layout=l;if(!fs.length)return;const by=[...fs].sort((a,b)=>b.w*b.h-a.w*a.h);
+  if(l==='row'){const o=seed?[...by].sort(()=>rnd()-.5):middle(by);rowOut(o);o.forEach(f=>f.y=-f.h/2)}
+  if(l==='grid'){const n=fs.length,cw=Math.max(...fs.map(f=>f.w))+S.gap,ch=Math.max(...fs.map(f=>f.h))+S.gap;let best=1,bs=1e9;
+    for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=c*cw-S.gap,h=r*ch-S.gap,s=Math.abs(Math.log(w/h/1.4))+(c*r-n)*.35+(w>S.W?9:0)+(h>S.H?9:0);if(s<bs){bs=s;best=c}}
+    const o=seed?[...fs].sort(()=>rnd()-.5):fs;o.forEach((f,i)=>{const r=Math.floor(i/best),inRow=Math.min(best,n-r*best),c=i%best+(best-inRow)/2;f.x=c*cw+(cw-S.gap-f.w)/2;f.y=r*ch+(ch-S.gap-f.h)/2})}
+  if(l==='line'){const a=[],b=[];let wa=0,wb=0;for(const f of by){if(wa<=wb){a.push(f);wa+=f.w+S.gap}else{b.push(f);wb+=f.w+S.gap}}
+    const sh=q=>seed?[...q].sort(()=>rnd()-.5):middle(q);
+    for(const[q,up]of[[sh(a),1],[sh(b),0]]){if(!q.length)continue;const w=rowOut(q);q.forEach(f=>{f.x-=w/2;f.y=up?-S.gap/2-f.h:S.gap/2})}}
+  if(l==='salon'){const o=[...by];if(seed)for(let i=1;i<o.length;i++)if(rnd()<.4)[o[i-1],o[i]]=[o[i],o[i-1]];
+    o[0].x=-o[0].w/2;o[0].y=-o[0].h/2;const p=[o[0]];for(const f of o.slice(1)){near(p,f,0,0,seed?1:0);p.push(f)}}
+  center()}
+function center(){if(!S.frames.length)return;const b=box(S.frames);let top=S.H-S.eye-b.h/2;
+  if(S.furn!=='none')top=Math.min(top,S.H-S.fh-8-b.h);
+  const dx=S.W/2-b.x-b.w/2,dy=top-b.y;for(const f of S.frames){f.x+=dx;f.y+=dy}}
+const relay=()=>{if(S.layout!=='custom')arrange(S.layout)};
+const nailsOf=f=>(f.n===2?[f.x+f.w/2-f.sp/2,f.x+f.w/2+f.sp/2]:[f.x+f.w/2]).map(x=>({x,y:f.y+f.drop}));
+/* drawing */
+const ART=[['#f2b84b','#d9482b','#fff3dd'],['#204e8a','#f3d9c4','#e8775a'],['#f7f1e6','#1d1d1d','#d9482b'],['#f0a7a0','#7b2136','#fbe9e4'],['#9cc5d3','#17384a','#f2c14e'],['#efe6d2','#3c7a5f','#e39a3b']];
+function art(f,i){const p=ART[i%6],w=f.w,h=f.h,m=Math.min(w,h),t=m*.07,q=m*.09,x=f.x+t+q,y=f.y+t+q,a=w-2*(t+q),b=h-2*(t+q),c=Math.min(a,b);
+  let s=`<rect x="${f.x+m*.03}" y="${f.y+m*.05}" width="${w}" height="${h}" fill="#000" opacity=".25"/><rect x="${f.x}" y="${f.y}" width="${w}" height="${h}" fill="${['#1b1b1b','#c79a5b','#f6f4ef'][i%3]}"/><rect x="${f.x+t}" y="${f.y+t}" width="${w-2*t}" height="${h-2*t}" fill="#fdfcf9" stroke="#000" stroke-opacity=".25" stroke-width="${m*.01}"/>`;
+  if(photos[f.id])return s+`<image href="${photos[f.id]}" x="${f.x+t}" y="${f.y+t}" width="${w-2*t}" height="${h-2*t}" preserveAspectRatio="xMidYMid slice"/>`;
+  s+=`<svg x="${x}" y="${y}" width="${a}" height="${b}" viewBox="0 0 ${a} ${b}"><rect width="${a}" height="${b}" fill="${p[0]}"/>`;
+  const v=i%4;
+  if(v===0)s+=`<circle cx="${a*.6}" cy="${b*.36}" r="${c*.24}" fill="${p[2]}"/><path d="M0 ${b*.7}Q${a*.3} ${b*.45} ${a*.6} ${b*.68}T${a} ${b*.62}V${b}H0Z" fill="${p[1]}"/>`;
+  if(v===1)s+=`<path d="M${a*.2} ${b}V${b*.5}a${a*.3} ${a*.3} 0 0 1 ${a*.6} 0V${b}Z" fill="${p[1]}"/><path d="M${a*.36} ${b}V${b*.54}a${a*.14} ${a*.14} 0 0 1 ${a*.28} 0V${b}Z" fill="${p[2]}"/>`;
+  if(v===2)s+=`<path d="M${a*.5} ${b}Q${a*.46} ${b*.5} ${a*.5} ${b*.15}" stroke="${p[1]}" stroke-width="${c*.03}" fill="none"/>`+[.3,.48,.66].map(r=>`<ellipse cx="${a*.5-c*.2}" cy="${b*r}" rx="${c*.2}" ry="${c*.08}" fill="${p[2]}" transform="rotate(25 ${a*.5-c*.2} ${b*r})"/><ellipse cx="${a*.5+c*.2}" cy="${b*r+b*.05}" rx="${c*.2}" ry="${c*.08}" fill="${p[1]}" transform="rotate(-25 ${a*.5+c*.2} ${b*r+b*.05})"/>`).join('');
+  if(v===3)s+=`<rect width="${a*.55}" height="${b*.6}" fill="${p[1]}"/><rect x="${a*.35}" y="${b*.4}" width="${a*.65}" height="${b*.35}" fill="${p[2]}" opacity=".92"/><circle cx="${a*.3}" cy="${b*.78}" r="${c*.12}" fill="${p[1]}"/>`;
+  return s+'</svg>'}
+function furniture(){const w=S.fw,h=S.fh,x=S.W/2-w/2,y=S.H-h,r=(a,b,c,d,f,o=2)=>`<rect x="${x+a*w}" y="${y+b*h}" width="${c*w}" height="${d*h}" rx="${o}" fill="${f}"/>`;
+  if(S.furn==='sofa')return r(.04,.9,.025,.1,'#3a2417',0)+r(.935,.9,.025,.1,'#3a2417',0)+r(.05,0,.9,.8,'#c8553d',3)+r(.499,.03,.003,.5,'#96392a',0)+r(.08,.48,.84,.24,'#d96a50',2)+r(.499,.48,.003,.24,'#96392a',0)+r(0,.28,.1,.64,'#b34631',3)+r(.9,.28,.1,.64,'#b34631',3)+r(.08,.7,.84,.2,'#a83f2b',2)+r(.13,.14,.14,.36,'#f2c14e',3);
+  if(S.furn==='console')return r(0,0,1,.1,'#b98148',1)+r(.03,.1,.94,.22,'#9c6a39',0)+r(.499,.1,.003,.22,'#6d4824',0)+r(.04,.3,.03,.7,'#8a5c30',0)+r(.93,.3,.03,.7,'#8a5c30',0)+r(.04,.82,.92,.05,'#9c6a39',0);
+  if(S.furn==='bed')return r(0,0,1,.95,'#b98148',3)+[.25,.5,.75].map(q=>r(q,.03,.004,.5,'#8a5c30',0)).join('')+r(.07,.36,.4,.3,'#f6f1e8',3)+r(.53,.36,.4,.3,'#f6f1e8',3)+r(-.01,.58,1.02,.42,'#d9e2ea',2)+r(-.01,.7,1.02,.3,'#4b7396',2);
+  return''}
+const FL=()=>S.H*.06;
+function draw(forExport){const px=forExport?1600:svg.clientWidth||700,u=S.W/px,fl=FL();
+  let s=`<rect width="${S.W}" height="${S.H}" fill="${S.color}"/><rect y="${S.H}" width="${S.W}" height="${fl}" fill="#b5834f"/>`;
+  for(let i=1;i<7;i++)s+=`<line x1="${S.W*i/7}" x2="${S.W*(.5+(i/7-.5)*1.15)}" y1="${S.H}" y2="${S.H+fl}" stroke="#8d6337" stroke-width="${u}"/>`;
+  s+=`<rect y="${S.H-3.5}" width="${S.W}" height="3.5" fill="#fff" opacity=".9"/><rect y="${S.H-3.5}" width="${S.W}" height="${u}" fill="#000" opacity=".2"/>`+furniture();
+  if(!S.frames.length)s+=`<text x="${S.W/2}" y="${S.H*.4}" font-size="${18*u}" fill="#fff" stroke="#000" stroke-opacity=".5" stroke-width="${3*u}" paint-order="stroke" text-anchor="middle" font-family="sans-serif">Add a frame to start</text>`;
+  let num=0;const fsz=12*u,tags=[];
+  S.frames.forEach((f,i)=>{s+=`<g class="f" data-id="${f.id}" ${forExport?'':`tabindex="0" role="button" aria-label="Frame ${i+1}, ${size(f)}"`}>${art(f,f.id)}<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="transparent"/>`;
+    if(f.id===sel&&!forExport)s+=`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="none" stroke="#fff" stroke-width="${5*u}"/><rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="none" stroke="#0b5fc4" stroke-width="${3*u}"/>`;
+    for(const n of nailsOf(f)){num++;const tw=(num>9?22:17)*u,th=15*u;tags.push(`<g pointer-events="none"><rect x="${n.x-tw/2}" y="${n.y-th/2}" width="${tw}" height="${th}" fill="#0b5fc4" stroke="#fff" stroke-width="${u}"/><text x="${n.x}" y="${n.y+fsz*.36}" font-size="${fsz}" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">${num}</text></g>`)}
+    s+='</g>'});
+  s+=tags.join('');
+  const f=S.frames.find(q=>q.id===sel);
+  if(f&&!forExport){const n=nailsOf(f)[0],L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="${1.5*u}" stroke-dasharray="${5*u} ${4*u}"/>`;
+    const T=(x,y,t)=>{const w=(t.length*7.4+12)*u;x=Math.max(w/2,Math.min(S.W-w/2,x));return`<rect x="${x-w/2}" y="${y-10*u}" width="${w}" height="${20*u}" fill="#fff"/><text x="${x}" y="${y+5*u}" font-size="${13*u}" font-weight="600" fill="#10241c" text-anchor="middle" font-family="sans-serif">${t}</text>`};
+    const xe=S.rx==='l'?0:S.W,ye=S.ry==='f'?S.H:0;
+    s+=`<g pointer-events="none">${L(xe,n.y,n.x,n.y)}${L(n.x,n.y,n.x,ye)}${T((xe+Math.min(Math.max(n.x,0),S.W))/2,n.y,fmt(Math.abs(n.x-xe)))}${T(n.x,ye?S.H-16*u:12*u,fmt(Math.abs(ye-n.y)))}</g>`}
+  if(!forExport)s+=guides.map(g=>g.v?`<line x1="${g.p}" x2="${g.p}" y1="0" y2="${S.H}" stroke="#ffe14d" stroke-width="${u}"/>`:`<line y1="${g.p}" y2="${g.p}" x1="0" x2="${S.W}" stroke="#ffe14d" stroke-width="${u}"/>`).join('');
+  if(forExport)return s;
+  svg.setAttribute('viewBox',`0 0 ${S.W} ${S.H+fl}`);svg.innerHTML=s}
+function rows(){const out=[];let n=0;S.frames.forEach((f,i)=>nailsOf(f).forEach(p=>out.push({n:++n,i,f,x:S.rx==='l'?p.x:S.W-p.x,y:S.ry==='f'?S.H-p.y:p.y})));return out}
+function status(){const m=[],fs=S.frames;
+  if(!fs.length){$('status').textContent='No frames yet. Choose a size and press Add.';return}
+  const b=box(fs),bad=[];
+  for(let i=0;i<fs.length;i++)for(let j=i+1;j<fs.length;j++)if(hit(fs[i],fs[j],0))bad.push(`Frames ${i+1} and ${j+1} overlap.`);
+  if(b.x<-EPS||b.y<-EPS||b.x+b.w>S.W+EPS||b.y+b.h>S.H+EPS)bad.push('Some frames go past the edge of the wall. Use fewer frames, a smaller gap or another layout.');
+  if(S.furn!=='none'&&fs.some(f=>f.y+f.h>S.H-S.fh+EPS&&f.x<S.W/2+S.fw/2&&f.x+f.w>S.W/2-S.fw/2))bad.push('A frame is behind the furniture.');
+  fs.forEach((f,i)=>{if(f.drop>=f.h||f.n===2&&f.sp>=f.w)bad.push(`Frame ${i+1}: the nail falls outside the frame. Check its hook settings.`)});
+  let t=`Group: ${fmt(b.w)} wide × ${fmt(b.h)} high, center ${fmt(S.H-b.y-b.h/2)} from the floor.`;
+  if(S.furn!=='none'){const r=Math.round(b.w/S.fw*100);t+=` That is ${r}% of the furniture width${r<60?' (a bit narrow; 67–75% is usual)':r>100?' (wider than the furniture; 67–75% is usual)':''}.`}
+  $('status').innerHTML=(bad.length?`<span class="bad">${bad.slice(0,2).join(' ')}${bad.length>2?` (${bad.length-2} more)`:''}</span> `:'')+t}
+const setv=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};
+function panel(){for(const q of['W','H','gap','eye','fw','fh'])setv(q,val(S[q]));
+  $('furn').value=S.furn;$('color').value=S.color;$('rx').value=S.rx;$('ry').value=S.ry;
+  document.querySelectorAll('.fu').forEach(e=>e.hidden=S.furn==='none');
+  document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.unit));
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.layout));
+  if($('preset').dataset.u!==S.unit){$('preset').dataset.u=S.unit;$('preset').innerHTML=PRE[S.unit].map((p,i)=>`<option value="${i}">${p[0]} × ${p[1]} ${S.unit}</option>`).join('');$('preset').value=S.unit==='in'?'3':'3'}
+  $('shuffle').disabled=S.layout==='custom'||S.frames.length<2;$('undo').disabled=!hist.length;
+  let n=0;$('list').innerHTML=S.frames.map((f,i)=>{const a=n+1;n+=f.n;return`<li><button data-id="${f.id}" aria-pressed="${f.id===sel}"><b>${i+1}</b><span>${size(f)}</span><span style="margin-left:auto">${f.n===2?`nails ${a}, ${n}`:`nail ${a}`}</span></button></li>`}).join('');
+  const f=S.frames.find(q=>q.id===sel);$('edit').hidden=!f;
+  if(f){$('etitle').textContent='Frame '+(S.frames.indexOf(f)+1);setv('ew',val(f.w));setv('eh',val(f.h));setv('ed',val(f.drop));setv('es',val(f.sp));$('en').value=f.n;$('esl').hidden=f.n!==2;$('pic').textContent=photos[f.id]?'Remove photo':'Add photo'}
+  $('thx').textContent=S.rx==='l'?'From left edge':'From right edge';$('thy').textContent=S.ry==='f'?'Up from floor':'Down from ceiling';
+  $('chart').innerHTML=rows().map(r=>`<tr><td><b>${r.n}</b></td><td class="k">${fmt(r.x)}</td><td class="k">${fmt(r.y)}</td><td>${r.i+1}: ${size(r.f)}</td><td>${fmt(r.f.drop)}</td></tr>`).join('')||'<tr><td colspan="5">Add a frame to see where its nail goes.</td></tr>';
+  for(const q of['png','csv','print'])$(q).disabled=!S.frames.length}
+function all(){draw();status();panel();save()}
+/* wall settings */
+for(const q of['W','H','gap','eye','fw','fh'])$(q).addEventListener('input',e=>{const v=parseFloat(e.target.value)/k(),lo=q==='gap'||q==='eye'?0:q==='W'||q==='H'?12:1;
+  if(!Number.isFinite(v)||v<lo||v>1200){e.target.setAttribute('aria-invalid','true');return}e.target.removeAttribute('aria-invalid');push();
+  const od=S.H;const ow=S.W;S[q]=v;if(S.layout==='custom'){if(q==='H')S.frames.forEach(f=>f.y+=v-od);if(q==='W')S.frames.forEach(f=>f.x+=(v-ow)/2);if(q==='eye')center()}else relay();all()});
+$('furn').onchange=e=>{push();S.furn=e.target.value;if(FD[S.furn])[S.fw,S.fh]=FD[S.furn];relay();all()};
+$('color').oninput=e=>{S.color=e.target.value;draw();save()};
+$('unit').onclick=e=>{const u=e.target.dataset.u;if(u&&u!==S.unit){push();S.unit=u;all()}};
+$('rx').onchange=e=>{S.rx=e.target.value;all()};$('ry').onchange=e=>{S.ry=e.target.value;all()};
+$('layouts').onclick=e=>{const l=e.target.dataset.l;if(l){push();seed=0;arrange(l);all()}};
+$('shuffle').onclick=()=>{push();seed=1+Math.floor(Math.random()*2147483000);arrange(S.layout);all()};
+$('recenter').onclick=()=>{push();center();all()};
+function undo(){const s=hist.pop();if(!s)return;const o=JSON.parse(s);S=o.S;uid=Math.max(uid,o.uid);if(!S.frames.some(f=>f.id===sel))sel=null;all()}
+$('undo').onclick=undo;
+$('reset').onclick=()=>{push();S.frames=[];S.layout='salon';sel=null;all()};
+function addFrames(a){S.frames.push(...a);if(S.layout!=='custom'){relay();return}
+  a.forEach(f=>{const o=S.frames.filter(q=>q!==f&&!a.slice(a.indexOf(f)).includes(q));if(o.length){const b=box(o);near(o,f,b.x+b.w/2,b.y+b.h/2,0)}else{f.x=S.W/2-f.w/2;f.y=S.H-S.eye-f.h/2}})}
+$('add').onclick=()=>{const p=PRE[S.unit][$('preset').value],n=Math.max(1,Math.min(20,Math.round(+$('qty').value)||1),0);if(S.frames.length+n>60){$('status').textContent='This planner holds up to 60 frames.';return}
+  push();const a=Array.from({length:n},()=>mk(p[0]/k(),p[1]/k()));addFrames(a);all()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.id;draw();panel();$('list').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
+/* selected frame */
+const cur=()=>S.frames.find(f=>f.id===sel);
+const EF={ew:'w',eh:'h',ed:'drop',es:'sp'};
+for(const id in EF)$(id).addEventListener('input',e=>{const f=cur(),v=parseFloat(e.target.value)/k();if(!f||!Number.isFinite(v)||v<(id==='ew'||id==='eh'?1:0)||v>240)return;push();
+  const c=[f.x+f.w/2,f.y+f.h/2];f[EF[id]]=v;if(id==='ew'){f.x=c[0]-f.w/2;f.sp=f.w/2}if(id==='eh')f.y=c[1]-f.h/2;if(id==='ew'||id==='eh')relay();all()});
+$('en').onchange=e=>{push();cur().n=+e.target.value;all()};
+$('rot').onclick=()=>{const f=cur();push();const cx=f.x+f.w/2,cy=f.y+f.h/2;[f.w,f.h]=[f.h,f.w];f.sp=f.w/2;f.x=cx-f.w/2;f.y=cy-f.h/2;relay();all()};
+$('dup').onclick=()=>{const f=cur();if(S.frames.length>=60)return;push();const c={...f,id:uid++};addFrames([c]);sel=c.id;all()};
+function del(){if(!cur())return;push();S.frames=S.frames.filter(f=>f.id!==sel);sel=null;relay();all()}
+$('del').onclick=del;
+$('alldrop').onclick=()=>{push();const d=cur().drop;S.frames.forEach(f=>f.drop=d);all()};
+$('pic').onclick=()=>{if(photos[sel]){delete photos[sel];all()}else $('file').click()};
+$('file').onchange=e=>{const file=e.target.files[0],id=sel;e.target.value='';if(!file)return;const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const r=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photos[id]=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);all()};
+  im.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='That file could not be opened as an image. Try a JPG or PNG.'};im.src=url};
+/* drag */
+let dr=null;
+const pt=e=>{const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*S.W,y:(e.clientY-r.top)/r.height*(S.H+FL())}};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.f');if(!g){if(sel){sel=null;draw();panel()}return}
+  if(e.button)return;const f=S.frames.find(q=>q.id===+g.dataset.id),p=pt(e);sel=f.id;dr={f,dx:p.x-f.x,dy:p.y-f.y,sx:e.clientX,sy:e.clientY,moved:false,before:snap(),pid:e.pointerId};try{svg.setPointerCapture(e.pointerId)}catch(_){}draw();panel();e.preventDefault();svg.querySelector(`[data-id="${sel}"]`)?.focus({preventScroll:true})});
+svg.addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.pid)return;if(!dr.moved&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<4)return;
+  dr.moved=true;const p=pt(e),f=dr.f,th=8*S.W/svg.clientWidth;let x=p.x-dr.dx,y=p.y-dr.dy;guides=[];
+  if(!e.altKey){const X=[[S.W/2-f.w/2,S.W/2]],Y=[[S.H-S.eye-f.h/2,S.H-S.eye]];
+    for(const o of S.frames){if(o===f)continue;X.push([o.x,o.x],[o.x+o.w-f.w,o.x+o.w],[o.x+o.w/2-f.w/2,o.x+o.w/2]);Y.push([o.y,o.y],[o.y+o.h-f.h,o.y+o.h],[o.y+o.h/2-f.h/2,o.y+o.h/2]);
+      if(y<o.y+o.h+S.gap&&y+f.h>o.y-S.gap)X.push([o.x-S.gap-f.w,o.x-S.gap],[o.x+o.w+S.gap,o.x+o.w+S.gap]);
+      if(x<o.x+o.w+S.gap&&x+f.w>o.x-S.gap)Y.push([o.y-S.gap-f.h,o.y-S.gap],[o.y+o.h+S.gap,o.y+o.h+S.gap])}
+    const bst=(a,v)=>a.reduce((m,c)=>Math.abs(c[0]-v)<Math.abs((m?m[0]:1e9)-v)?c:m,null);
+    const bx=bst(X,x),by=bst(Y,y);if(Math.abs(bx[0]-x)<th){x=bx[0];guides.push({v:1,p:bx[1]})}if(Math.abs(by[0]-y)<th){y=by[0];guides.push({v:0,p:by[1]})}}
+  f.x=Math.max(0,Math.min(Math.max(0,S.W-f.w),x));f.y=Math.max(0,Math.min(Math.max(0,S.H-f.h),y));S.layout='custom';draw();status()});
+const end=()=>{if(!dr)return;guides=[];if(dr.moved){hist.push(dr.before)}dr=null;all();svg.querySelector(`[data-id="${sel}"]`)?.focus({preventScroll:true})};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.f');if(!g)return;const f=S.frames.find(q=>q.id===+g.dataset.id),d=(e.shiftKey?1:.25),m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];
+  if(m){push();sel=f.id;f.x+=m[0];f.y+=m[1];S.layout='custom';all()}else if(e.key==='Enter'||e.key===' '){sel=f.id;all()}else if(e.key==='Delete'||e.key==='Backspace'){sel=f.id;del();e.preventDefault();return}else return;
+  e.preventDefault();svg.querySelector(`[data-id="${sel}"]`)?.focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();undo()}});
+/* export */
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('csv').onclick=()=>dl(new Blob(['﻿Nail,'+$('thx').textContent+','+$('thy').textContent+',Frame,Size,Hook drop\n'+rows().map(r=>[r.n,fmt(r.x),fmt(r.y),r.i+1,size(r.f),fmt(r.f.drop)].join(',')).join('\n')],{type:'text/csv'}),'nail-chart.csv');
+$('print').onclick=()=>window.print();
+$('png').onclick=()=>{const w=1600,h=Math.round(w*(S.H+FL())/S.W),src=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${S.W} ${S.H+FL()}">${draw(true)}</svg>`,im=new Image();
+  im.onload=()=>{const R=rows(),lh=34,c=document.createElement('canvas');c.width=w;c.height=h+110+R.length*lh;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,c.height);x.drawImage(im,0,0,w,h);
+    x.fillStyle='#10241c';x.font='700 24px sans-serif';const C=[40,160,440,740,1120];['Nail',$('thx').textContent,$('thy').textContent,'Frame','Hook drop'].forEach((t,i)=>x.fillText(t,C[i],h+50));
+    x.font='24px sans-serif';R.forEach((r,j)=>[r.n,fmt(r.x),fmt(r.y),`${r.i+1}: ${size(r.f)}`,fmt(r.f.drop)].forEach((t,i)=>x.fillText(t,C[i],h+90+j*lh)));
+    c.toBlob(b=>dl(b,'gallery-wall-plan.png'),'image/png')};
+  im.onerror=()=>{$('status').textContent='The image could not be made. Try Print instead.'};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)};
+if(!restored)arrange('salon');
+all();
+let lw=svg.clientWidth;const ro=new ResizeObserver(()=>{if(svg.clientWidth!==lw&&!dr){lw=svg.clientWidth;draw()}});ro.observe(svg);
+}
+</script>
+</body></html>
