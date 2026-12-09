@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rug Size Calculator – Living Room, Bedroom & Dining</title>
+<meta name="claude:search" content="A rug size calculator that recommends the right standard rug size for a living room, bedroom or dining room. Enter the room, sofa, bed or table and see the rug drawn on a top-down floor plan with wall borders. Also called a rug size guide or area rug sizing chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free rug size calculator: enter your room and sofa, bed or table to get the right standard rug size, drawn on a floor plan with the border to each wall.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/rug-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rug Size Calculator – Living Room, Bedroom & Dining">
+<meta property="og:description" content="Find the rug size that fits your room and furniture. See it drawn to scale from above, in feet or metric sizes.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/rug-size-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Rug Size Calculator","url":"https://sontugn15.github.io/studio-apps/rug-size-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Recommends a standard area rug size for a living room, bedroom, dining room or whole room from the room and furniture dimensions, and draws the rug on a top-down plan.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size rug do I need for my living room?","acceptedAnswer":{"@type":"Answer","text":"Pick a rug at least 6 inches (15 cm) wider than your sofa on each end, so the front legs of the sofa and chairs can sit on it. For an 84 inch sofa that means a rug at least 96 inches (8 ft) wide; 8 × 10 ft is the most common living room size, and 9 × 12 ft suits larger seating groups."}},
+{"@type":"Question","name":"What size rug goes under a queen bed?","acceptedAnswer":{"@type":"Answer","text":"An 8 × 10 ft rug (about 240 × 300 cm), placed with the 10 ft side across the bed. It shows about 2 feet of rug on each side and at the foot, with the top third of the bed and the nightstands off the rug. A king bed needs a 9 × 12 ft rug for the same look."}},
+{"@type":"Question","name":"How big should a dining room rug be?","acceptedAnswer":{"@type":"Answer","text":"Add at least 24 inches (60 cm) to every side of the table, and 30 inches (75 cm) if you can, so chairs stay on the rug when pulled out. A 72 × 40 inch table needs a rug of at least 120 × 88 inches: an 8 × 10 ft rug works, a 9 × 12 ft rug is better."}},
+{"@type":"Question","name":"How much floor should show around a rug?","acceptedAnswer":{"@type":"Answer","text":"Leave about 12 to 18 inches (30 to 45 cm) of bare floor between the rug and the walls in most rooms, and at least 8 inches (20 cm) in a small room. The border should be roughly even on opposite sides."}},
+{"@type":"Question","name":"Is it better for a rug to be too big or too small?","acceptedAnswer":{"@type":"Answer","text":"Too big, within reason. A rug that is too small floats in the middle of the furniture and makes the room look smaller. If you are between two standard sizes and the larger one still leaves at least 8 to 12 inches of floor at the walls, choose the larger one."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project
+   IDEA the room as an interior designer's floor plan, the rug laid in it as a woven madder-red textile with fringe
+   PICTURE the room drawn to scale from above: floorboards, furniture, the rug, and the floor border to each wall
+   COLOUR white ground, ink near-black indigo, madder red rug, indigo for action, oak floor tint
+   TYPE Schibsted Grotesk
+   LAYOUT laptop: title, plan wide left, settings right, standard sizes table below; phone: title, plan, result, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161f);--panel:light-dark(#f2f0ec,#1f2230);--ink:light-dark(#161a2b,#eeeef4);--muted:light-dark(#555a6b,#aab0c2);--line:light-dark(#c9c5bd,#3d4256);--field:light-dark(#fff,#14161f);--act:light-dark(#2840a0,#9fb2ff);--onact:light-dark(#fff,#0d1433);--rug:#a8402c;--rug2:#e6c79a;--floor:light-dark(#efe2cc,#3a3226);--board:light-dark(#e0cfb2,#2f281e);--wall:light-dark(#161a2b,#d8dbe8);--furn:light-dark(#fff,#2a2e40);--good:light-dark(#1e6b3a,#7ddc9c);--bad:light-dark(#a3240f,#ff9d86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:66ch}
+.tool{display:grid;gap:18px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.left{position:sticky;top:12px}}
+.fig{position:relative;height:clamp(300px,52vw,520px);background:var(--panel);border-radius:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;font-family:inherit}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px 18px;margin-top:12px;align-items:end}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:var(--rug)}
+.k{font-size:14px;color:var(--muted);display:block}
+.v{font-size:20px;font-weight:700;white-space:nowrap}
+.note{margin:10px 0 0;max-width:70ch}
+.note .bad{color:var(--bad);font-weight:600}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rooms button{border-radius:4px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td b{white-space:nowrap}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.t-ideal{background:var(--rug);color:#fff}.t-ok{border:1px solid var(--good);color:var(--good)}.t-small,.t-big{color:var(--muted)}
+tr.pick td{background:color-mix(in srgb,var(--rug) 10%,transparent)}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+a{color:var(--act)}
+footer{color:var(--muted);font-size:15px}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--act);color:var(--onact);padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){th,td{padding-right:8px;font-size:14px}.seg button{padding:6px 10px}.v{font-size:18px}}
+</style></head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Rug Size Calculator</h1>
+<p class="lede">Enter your room and the sofa, bed or table the rug goes with. See the right standard rug size drawn in your room, with the floor left at each wall.</p>
+<div class="tool">
+<div class="left">
+<div class="fig" id="fig"><svg id="plan" role="img" aria-label="Top-down plan of the room with the recommended rug"></svg></div>
+<div class="res" aria-live="polite">
+<div><span class="k">Recommended rug</span><span class="big" id="rec"></span></div>
+<div><span class="k">Ideal exact size</span><span class="v" id="exact"></span></div>
+<div><span class="k">Smallest that works</span><span class="v" id="minsz"></span></div>
+<div><span class="k">Floor at walls</span><span class="v" id="border"></span></div>
+</div>
+<p class="note" id="note"></p>
+</div>
+<div class="panel">
+<div class="grp"><div class="head"><h2 style="font-size:20px">Room</h2><div class="seg" id="unit" aria-label="Units"><button data-u="ft">feet</button><button data-u="m">metric</button></div></div>
+<div class="rooms" id="type"><button data-t="living">Living room</button><button data-t="bedroom">Bedroom</button><button data-t="dining">Dining room</button><button data-t="room">Whole room</button></div>
+<div class="two"><label><span>Room length <span class="ub"></span></span><input id="L" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Room width <span class="ub"></span></span><input id="W" type="number" inputmode="decimal" step="any" min="1"></label></div></div>
+<div class="grp" data-for="living"><h3>Seating</h3>
+<label>Layout<select id="lay"><option value="front">Front legs on the rug</option><option value="all">All furniture on the rug</option><option value="float">Rug under coffee table only</option></select></label>
+<div class="two"><label><span>Sofa length <span class="us"></span></span><input id="sofa" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Seating area depth <span class="ub"></span></span><input id="D" type="number" inputmode="decimal" step="any" min="1"></label></div>
+<p class="hint">Seating area depth: from the back of the sofa to the back of the chairs facing it.</p></div>
+<div class="grp" data-for="bedroom"><h3>Bed</h3>
+<label>Bed size<select id="bed"><option value="twin">Twin (38 × 75 in)</option><option value="txl">Twin XL (38 × 80 in)</option><option value="full">Full / double (54 × 75 in)</option><option value="queen">Queen (60 × 80 in)</option><option value="king">King (76 × 80 in)</option><option value="cal">California king (72 × 84 in)</option></select></label></div>
+<div class="grp" data-for="dining"><h3>Table</h3>
+<div class="two"><label><span>Table length <span class="us"></span></span><input id="tl" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Table width <span class="us"></span></span><input id="tw" type="number" inputmode="decimal" step="any" min="1"></label></div></div>
+<div class="grp" data-for="room"><p class="hint">The rug is sized to leave an even band of floor all round: 18 in (45 cm) ideally, 24 in (60 cm) at most.</p></div>
+<button id="reset">Reset to example</button>
+</div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="sizesH">Standard rug sizes for this room</h2>
+<div class="scroll"><table><thead><tr><th>Rug size</th><th>Lay it</th><th>Fit</th><th>Floor at walls (ends / sides)</th></tr></thead><tbody id="sizes"></tbody></table></div>
+</div></section>
+<section class="band read"><div class="wrap"><div class="cols">
+<div><h2>How to use</h2><ol><li>Choose feet or metric. Metric uses European rug sizes such as 160 × 230 and 200 × 300 cm.</li><li>Pick the room and enter its length and width, wall to wall.</li><li>Enter the sofa and seating area, the bed size, or the table. For a hallway, kitchen or empty room, use Whole room.</li><li>Read the recommended rug and check the plan. The table lists every standard size, which way to lay it, and whether it fits.</li></ol>
+<p>Your sizes are remembered on this device. Nothing is sent anywhere.</p></div>
+<div><h2>How the size is worked out</h2>
+<p class="eq">Living room, front legs: width = sofa + 6–12 in each end; depth = seating area − about 26–30 in under each side</p>
+<p><b>Living room.</b> With front legs on, the rug runs 6 in (min) to 12 in (ideal) past each end of the sofa and tucks 6–10 in under the front of the seats. With all furniture on, it runs 6–12 in beyond the furniture on every side. A floating rug under the coffee table is at least two thirds of the sofa length.</p>
+<p><b>Bedroom.</b> The rug shows 18–24 in each side of a queen or king bed and at the foot (12–18 in for twin and full beds), and starts about a third of the way down the bed, so nightstands stay off it. <b>Dining.</b> The rug extends 24–30 in past every table edge so chairs stay on when pulled out.</p>
+<p>A size counts as <b>ideal</b> if it meets the larger figures, <b>works</b> if it meets the smaller ones, and it must leave at least 8 in (20 cm) of floor at every wall.</p></div>
+</div></div></section>
+<section class="band read" style="padding-top:0"><div class="wrap cols">
+<div><h2>Common rug sizes by room</h2><div class="scroll"><table><thead><tr><th>Room or furniture</th><th>Usual size (ft)</th><th>Metric</th></tr></thead><tbody>
+<tr><td>Small living room, 72 in loveseat</td><td><b>5 × 8</b> or <b>6 × 9</b></td><td><b>160 × 230</b></td></tr>
+<tr><td>Living room, 84 in sofa</td><td><b>8 × 10</b></td><td><b>200 × 300</b></td></tr>
+<tr><td>Large or sectional seating</td><td><b>9 × 12</b> or <b>10 × 14</b></td><td><b>250 × 350</b></td></tr>
+<tr><td>Twin or full bed</td><td><b>5 × 8</b> or <b>6 × 9</b></td><td><b>160 × 230</b></td></tr>
+<tr><td>Queen bed</td><td><b>8 × 10</b></td><td><b>200 × 300</b></td></tr>
+<tr><td>King bed</td><td><b>9 × 12</b></td><td><b>250 × 350</b></td></tr>
+<tr><td>4-seat dining table</td><td><b>6 × 9</b> or <b>8 × 10</b></td><td><b>200 × 300</b></td></tr>
+<tr><td>6–8 seat dining table</td><td><b>9 × 12</b></td><td><b>250 × 350</b></td></tr>
+</tbody></table></div><p class="hint">Typical guidance; check against your room with the calculator.</p></div>
+<div><h2>Common questions</h2>
+<details open><summary>What size rug do I need for my living room?</summary><p>Pick a rug at least 6 inches (15 cm) wider than your sofa on each end, so the front legs of the sofa and chairs can sit on it. For an 84 inch sofa that means a rug at least 96 inches (8 ft) wide; 8 × 10 ft is the most common living room size, and 9 × 12 ft suits larger seating groups.</p></details>
+<details><summary>What size rug goes under a queen bed?</summary><p>An 8 × 10 ft rug (about 240 × 300 cm), placed with the 10 ft side across the bed. It shows about 2 feet of rug on each side and at the foot, with the top third of the bed and the nightstands off the rug. A king bed needs a 9 × 12 ft rug for the same look.</p></details>
+<details><summary>How big should a dining room rug be?</summary><p>Add at least 24 inches (60 cm) to every side of the table, and 30 inches (75 cm) if you can, so chairs stay on the rug when pulled out. A 72 × 40 inch table needs a rug of at least 120 × 88 inches: an 8 × 10 ft rug works, a 9 × 12 ft rug is better.</p></details>
+<details><summary>How much floor should show around a rug?</summary><p>Leave about 12 to 18 inches (30 to 45 cm) of bare floor between the rug and the walls in most rooms, and at least 8 inches (20 cm) in a small room. The border should be roughly even on opposite sides.</p></details>
+<details><summary>Is it better for a rug to be too big or too small?</summary><p>Too big, within reason. A rug that is too small floats in the middle of the furniture and makes the room look smaller. If you are between two standard sizes and the larger one still leaves at least 8 to 12 inches of floor at the walls, choose the larger one.</p></details>
+</div></div></section>
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../gallery-wall-planner/">Gallery Wall Planner<span>Hang frames above the sofa, with nail positions</span></a>
+<a href="../roomcalc/">RoomCalc<span>Paint, wallpaper and flooring for the same room</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure room sizes from a PDF or photo of a plan</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),svg=$('plan'),KEY='rug-size-calculator';
+const BEDS={twin:[38,75],txl:[38,80],full:[54,75],queen:[60,80],king:[76,80],cal:[72,84]};
+const STD={ft:[[2,3],[3,5],[4,6],[5,7],[5,8],[6,9],[8,10],[9,12],[10,14],[12,15]].map(([a,b])=>({a:a*12,b:b*12,n:a+"' × "+b+"'"})),
+m:[[60,90],[80,150],[120,170],[140,200],[160,230],[200,290],[200,300],[240,340],[250,350],[300,400]].map(([a,b])=>({a:a/2.54,b:b/2.54,n:a+' × '+b+' cm'}))};
+const FIELDS={L:'b',W:'b',D:'b',sofa:'s',tl:'s',tw:'s'};
+const start=()=>({u:'ft',t:'living',L:168,W:144,lay:'front',sofa:84,D:132,bed:'queen',tl:72,tw:40});
+let S=start();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.L)S=Object.assign(start(),o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fac=k=>S.u==='ft'?(k==='b'?12:1):(k==='b'?100/2.54:1/2.54);
+const rnd=x=>Math.round(x*100)/100;
+function len(i){if(S.u==='m')return Math.round(i*2.54)+' cm';let t=Math.round(i),f=Math.floor(t/12),n=t%12;return f?(n?f+"' "+n+'"':f+"'"):n+'"'}
+function pair(x,y){if(S.u==='m')return Math.round(x*2.54)+' × '+Math.round(y*2.54)+' cm';return len(x)+' × '+len(y)}
+function fillInputs(){for(const k in FIELDS)$(k).value=+(S[k]/fac(FIELDS[k])).toFixed(S.u==='m'&&FIELDS[k]==='s'?0:FIELDS[k]==='b'?2:1);$('lay').value=S.lay;$('bed').value=S.bed;
+document.querySelectorAll('.ub').forEach(e=>e.textContent=S.u==='ft'?'(ft)':'(m)');document.querySelectorAll('.us').forEach(e=>e.textContent=S.u==='ft'?'(in)':'(cm)');
+document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.u));
+document.querySelectorAll('#type button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
+document.querySelectorAll('[data-for]').forEach(g=>g.hidden=g.dataset.for!==S.t)}
+// need: x = along room length, y = along room width. returns {mx,my,ix,iy,rule}
+function need(){const L=S.L,W=S.W;
+if(S.t==='living'){const s=S.sofa,D=S.D;
+if(S.lay==='all')return{mx:s+12,my:D+12,ix:s+24,iy:D+24};
+if(S.lay==='front')return{mx:s+12,my:Math.max(D-60,36),ix:s+24,iy:Math.max(D-52,40)};
+const fx=s*2/3,ix=Math.max(s-12,fx);return{mx:fx,my:fx*.6,ix,iy:ix*.6,float:1}}
+if(S.t==='bedroom'){const[bw,bl]=BEDS[S.bed],a=bw<60?12:18,b=bw<60?18:24;return{mx:bw+2*a,my:bl*2/3+a,ix:bw+2*b,iy:bl*2/3+b}}
+if(S.t==='dining')return{mx:S.tl+48,my:S.tw+48,ix:S.tl+60,iy:S.tw+60};
+return{mx:L-48,my:W-48,ix:L-36,iy:W-36}}
+function rate(x,y,n){const fits=x<=S.L-16&&y<=S.W-16;let r=x>=n.ix-.01&&y>=n.iy-.01?'ideal':x>=n.mx-.01&&y>=n.my-.01?'ok':'small';
+if(n.float&&x>S.sofa)r='small';if(!fits)r='big';return r}
+const RANK={ideal:3,ok:2,small:1,big:0};
+function evalSizes(n){return STD[S.u].map(z=>{const o1={x:z.b,y:z.a},o2={x:z.a,y:z.b};
+const r1=rate(o1.x,o1.y,n),r2=rate(o2.x,o2.y,n);const o=RANK[r2]>RANK[r1]?Object.assign(o2,{r:r2}):Object.assign(o1,{r:r1});return Object.assign({n:z.n,area:z.a*z.b},o)})}
+function pick(list,n){const by=r=>list.filter(z=>z.r===r).sort((a,b)=>a.area-b.area);
+if(S.t==='room'){const ok=list.filter(z=>z.r==='ideal'||z.r==='ok').sort((a,b)=>b.area-a.area);if(ok.length)return ok[0]}
+return by('ideal')[0]||by('ok')[0]||list.filter(z=>z.r==='small').sort((a,b)=>b.area-a.area)[0]||null}
+function layout(rug){const L=S.L,W=S.W,f=[];let rx=(L-rug.x)/2,ry=(W-rug.y)/2;
+if(S.t==='living'){const s=S.sofa,D=Math.min(S.D,W-4),cy=W/2,top=cy-D/2,bot=cy+D/2,sd=36;
+f.push({x:L/2-s/2,y:bot-sd,w:s,h:sd,t:'Sofa'});const cw=32;f.push({x:L/2-s/2+4,y:top,w:cw,h:cw,t:'Chair'},{x:L/2+s/2-4-cw,y:top,w:cw,h:cw,t:'Chair'});
+const ct=Math.min(48,s*.55);f.push({x:L/2-ct/2,y:cy-12,w:ct,h:24,t:'Table'})}
+else if(S.t==='bedroom'){const[bw,bl]=BEDS[S.bed];f.push({x:L/2-bw/2,y:0,w:bw,h:bl,t:'Bed'},{x:L/2-bw/2-26,y:2,w:22,h:18,t:''},{x:L/2+bw/2+4,y:2,w:22,h:18,t:''});ry=bl/3}
+else if(S.t==='dining'){const tl=S.tl,tw=S.tw,x0=L/2-tl/2,y0=W/2-tw/2,k=Math.max(1,Math.floor(tl/26));
+for(let i=0;i<k;i++){const cx=x0+tl*(i+.5)/k-9;f.push({x:cx,y:y0-22,w:18,h:18,t:''},{x:cx,y:y0+tw+4,w:18,h:18,t:''})}
+if(tw>=34)f.push({x:x0-22,y:W/2-9,w:18,h:18,t:''},{x:x0+tl+4,y:W/2-9,w:18,h:18,t:''});f.push({x:x0,y:y0,w:tl,h:tw,t:'Table'})}
+return{rx,ry,f}}
+function calc(){const n=need(),list=evalSizes(n),p=pick(list,n);return{n,list,p}}
+function render(){const{n,list,p}=calc();
+$('exact').textContent=pair(Math.max(n.ix,n.iy),Math.min(n.ix,n.iy));$('minsz').textContent=pair(Math.max(n.mx,n.my),Math.min(n.mx,n.my));
+let note='';
+if(S.L<36||S.W<36||(S.t==='room'&&(n.mx<24||n.my<24))){note='<span class="bad">This room is very small for a rug. Check the room size.</span>'}
+if(!p){$('rec').textContent='—';$('border').textContent='—';note=note||'<span class="bad">No standard size fits. Check that the room is larger than the furniture.</span>'}
+else{$('rec').textContent=p.n;const lay=S.t==='bedroom'?' across the bed':S.t==='room'?'':' along the room';
+$('border').textContent=len((S.L-p.x)/2)+' / '+len((S.W-p.y)/2);
+if(p.r==='ideal')note=note||'This size meets the ideal rule for '+label()+'. Lay the '+len(Math.max(p.x,p.y))+' side '+(S.t==='bedroom'?'across the bed':p.x>=p.y?'along the room length':'across the room')+'.';
+else if(p.r==='ok')note=note||'This size works. The ideal is '+pair(Math.max(n.ix,n.iy),Math.min(n.ix,n.iy))+', but no standard size that large fits your room with 8 in (20 cm) of floor at the walls.'+(list.some(z=>z.r==='ideal')?'':' A custom rug could be.');
+else note='<span class="bad">No standard size fits both the furniture and the room.</span> This is the largest that fits the room; consider a custom rug of '+pair(Math.max(n.mx,n.my),Math.min(n.mx,n.my))+' or a smaller furniture group.';
+const L=S.L,W=S.W;if(S.t==='living'&&S.D>W-4)note+=' The seating area is deeper than the room, so it is drawn at the room width.';
+if(S.t==='bedroom'&&BEDS[S.bed][1]>W)note+=' The bed is longer than the room is wide.'}
+$('note').innerHTML=note;
+$('sizesH').textContent='Standard rug sizes for '+{living:'your living room',bedroom:'your bedroom',dining:'your dining room',room:'your room'}[S.t];
+const T={ideal:'Ideal',ok:'Works',small:'Too small',big:'Too big for room'};
+$('sizes').innerHTML=list.map(z=>'<tr'+(p&&z.n===p.n?' class="pick"':'')+'><td><b>'+z.n+'</b></td><td>'+(z.x>=z.y?'Long side along room':'Long side across room')+'</td><td><span class="tag t-'+z.r+'">'+T[z.r]+'</span></td><td>'+(z.r==='big'?'—':'<b>'+len((S.L-z.x)/2)+'</b> / <b>'+len((S.W-z.y)/2)+'</b>')+'</td></tr>').join('');
+draw(p)}
+function label(){return{living:'a living room',bedroom:'a '+$('bed').selectedOptions[0].text.split(' (')[0].toLowerCase()+' bed',dining:'a dining table',room:'this room'}[S.t]}
+function draw(p){const Wd=svg.clientWidth,Hd=svg.clientHeight;if(!Wd)return;
+const L=S.L,W=S.W,m=Wd<520?30:44,sc=Math.min((Wd-2*m)/L,(Hd-2*m)/W),ox=(Wd-L*sc)/2,oy=(Hd-W*sc)/2,X=v=>ox+v*sc,Y=v=>oy+v*sc;
+let h='<defs><clipPath id="rc"><rect x="'+X(0)+'" y="'+Y(0)+'" width="'+L*sc+'" height="'+W*sc+'"/></clipPath></defs>';
+h+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+L*sc+'" height="'+W*sc+'" fill="var(--floor)"/><g clip-path="url(#rc)" stroke="var(--board)" stroke-width="1">';
+for(let y=6;y<W;y+=6)h+='<line x1="'+X(0)+'" x2="'+X(L)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/>';h+='</g>';
+let lay=p?layout(p):{f:[]};
+if(p){const x=X(lay.rx),y=Y(lay.ry),w=p.x*sc,hh=p.y*sc,i=Math.min(w,hh)*.08;
+const fr=p.x>=p.y;let fringe='';const fl=Math.max(3,4*sc);
+if(fr){for(let t=y+2;t<y+hh-1;t+=4)fringe+='<line x1="'+(x-fl)+'" x2="'+x+'" y1="'+t+'" y2="'+t+'"/><line x1="'+(x+w)+'" x2="'+(x+w+fl)+'" y1="'+t+'" y2="'+t+'"/>'}
+else{for(let t=x+2;t<x+w-1;t+=4)fringe+='<line y1="'+(y-fl)+'" y2="'+y+'" x1="'+t+'" x2="'+t+'"/><line y1="'+(y+hh)+'" y2="'+(y+hh+fl)+'" x1="'+t+'" x2="'+t+'"/>'}
+h+='<g stroke="var(--rug2)" stroke-width="1.2">'+fringe+'</g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="var(--rug)"/>';
+h+='<rect x="'+(x+i)+'" y="'+(y+i)+'" width="'+(w-2*i)+'" height="'+(hh-2*i)+'" fill="none" stroke="var(--rug2)" stroke-width="2"/><rect x="'+(x+i*1.6)+'" y="'+(y+i*1.6)+'" width="'+Math.max(0,w-3.2*i)+'" height="'+Math.max(0,hh-3.2*i)+'" fill="none" stroke="var(--rug2)" stroke-width="1" stroke-dasharray="3 3"/>';
+}
+lay.f.forEach(o=>{h+='<rect x="'+X(o.x)+'" y="'+Y(o.y)+'" width="'+o.w*sc+'" height="'+o.h*sc+'" rx="3" fill="var(--furn)" fill-opacity=".92" stroke="var(--wall)" stroke-width="1.5"/>';
+if(o.t&&o.w*sc>46&&o.h*sc>18)h+='<text x="'+X(o.x+o.w/2)+'" y="'+(Y(o.y+o.h/2)+5)+'" text-anchor="middle" font-size="14" fill="var(--ink)" style="stroke:var(--furn)">'+o.t+'</text>'});
+if(p){const x=X(lay.rx),y=Y(lay.ry),w=p.x*sc,hh=p.y*sc;const i=Math.min(w,hh)*.08,ly=S.t==='bedroom'?y+hh-i*2.2:y+hh/2+6;
+if(w>90&&(S.t==='bedroom'||S.t==='room'))h+='<text x="'+(x+w/2)+'" y="'+ly+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" style="stroke:var(--rug)">'+p.n+'</text>';
+const bx=(S.L-p.x)/2,byT=lay.ry,byB=S.W-lay.ry-p.y;
+h+='<g stroke="var(--wall)" stroke-width="1" fill="var(--ink)" font-size="13">';
+const ym=y+hh*.75;h+='<line x1="'+X(0)+'" x2="'+x+'" y1="'+ym+'" y2="'+ym+'" stroke-dasharray="3 2"/>';if(bx*sc>34)h+='<text x="'+(X(0)+bx*sc/2)+'" y="'+(ym-5)+'" text-anchor="middle" stroke="var(--floor)">'+len(bx)+'</text>';
+const xm=x+w*.82;h+='<line y1="'+(y+hh)+'" y2="'+Y(S.W)+'" x1="'+xm+'" x2="'+xm+'" stroke-dasharray="3 2"/>';if(byB*sc>18)h+='<text x="'+(xm+5)+'" y="'+(y+hh+byB*sc/2+4)+'" stroke="var(--floor)">'+len(byB)+'</text>';
+h+='</g>'}
+h+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+L*sc+'" height="'+W*sc+'" fill="none" stroke="var(--wall)" stroke-width="5"/>';
+h+='<text x="'+(X(L/2))+'" y="'+(Y(0)-9)+'" text-anchor="middle" font-size="13" fill="var(--muted)" style="stroke:var(--panel)">'+len(L)+'</text>';
+h+='<text transform="translate('+(X(0)-10)+' '+Y(W/2)+') rotate(-90)" text-anchor="middle" font-size="13" fill="var(--muted)" style="stroke:var(--panel)">'+len(W)+'</text>';
+svg.innerHTML=h}
+function readInputs(e){const k=e.target.id;if(k in FIELDS){const v=parseFloat(e.target.value);if(!(v>0))return;S[k]=v*fac(FIELDS[k])}
+else if(k==='lay'||k==='bed')S[k]=e.target.value;save();render()}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',readInputs));
+$('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.u=b.dataset.u;save();fillInputs();render()});
+$('type').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.t=b.dataset.t;save();fillInputs();render()});
+$('reset').addEventListener('click',()=>{const u=S.u;S=start();S.u=u;save();fillInputs();render()});
+fillInputs();render();
+let lw=0;const ro=new ResizeObserver(()=>{if(svg.clientWidth!==lw){lw=svg.clientWidth;render()}});ro.observe(svg);
+window.__rug={calc:()=>calc(),S:()=>S};
+}
+</script>
+</body></html>

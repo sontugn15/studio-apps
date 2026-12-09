@@ -11,5 +11,6 @@
   {"slug": "scale-bar-generator", "name": "Scale Bar Generator", "desc": "Make a graphic scale bar for any metric, architectural or engineering drawing scale and download it as a true-size SVG or 300 dpi PNG.", "date": "2026-12-06"},
   {"slug": "window-overhang-calculator", "name": "Window Overhang Calculator", "desc": "Find the overhang or awning depth that shades a window in summer and lets in winter sun, for any latitude and wall direction.", "date": "2026-12-07"},
   {"slug": "floor-plan-measuring-tool", "name": "Floor Plan Measuring Tool", "desc": "Open a PDF or image of a floor plan, set the scale from one known length, and measure room areas, distances and counts in your browser.", "date": "2026-12-08"},
-  {"slug": "gallery-wall-planner", "name": "Gallery Wall Planner", "desc": "Arrange picture frames on your wall to scale, by layout or by dragging, and get the exact nail position for each one in inches or cm.", "date": "2026-12-09"}
+  {"slug": "gallery-wall-planner", "name": "Gallery Wall Planner", "desc": "Arrange picture frames on your wall to scale, by layout or by dragging, and get the exact nail position for each one in inches or cm.", "date": "2026-12-09"},
+  {"slug": "rug-size-calculator", "name": "Rug Size Calculator", "desc": "Enter your room and sofa, bed or dining table to get the right standard rug size, drawn to scale with the floor left at each wall.", "date": "2026-12-10"}
 ]
