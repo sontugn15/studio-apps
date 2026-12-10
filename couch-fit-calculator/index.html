@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Couch Fit Calculator – Will My Sofa Fit Through the Door?</title>
+<meta name="claude:search" content="A couch fit calculator that checks whether a sofa will fit through a door and turn a hallway corner. Enter the sofa's width, depth, height and diagonal depth and the door and hallway sizes; it tests every way of carrying the sofa and draws the door and the corner to scale. Also called a will-my-couch-fit tool or furniture delivery checker.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Will my couch fit through the door? Enter sofa and door sizes to test it upright, on its back, tilted and on end, plus the hallway corner, drawn to scale.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/couch-fit-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Couch Fit Calculator – Will My Sofa Fit Through the Door?">
+<meta property="og:description" content="Check a sofa against your door and hallway corner before you buy. Tests every carrying position and draws it to scale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/couch-fit-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Couch Fit Calculator","url":"https://sontugn15.github.io/studio-apps/couch-fit-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Checks whether a sofa will fit through a doorway and around a 90 degree hallway corner, testing upright, on its back, tilted by diagonal depth and stood on end, with scale drawings.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I know if my couch will fit through my door?","acceptedAnswer":{"@type":"Answer","text":"Measure the door width jamb to jamb and the sofa's depth, height and diagonal depth. If the door is wider than the sofa's depth or its height, it goes through arm first. If not, but the door is wider than the diagonal depth, tilt the sofa back and it fits. A sofa 38 in deep, 34 in tall with a 31 in diagonal depth only gets through a 32 in door tilted, with 1 in to spare."}},
+{"@type":"Question","name":"What is the diagonal depth of a sofa and how do I measure it?","acceptedAnswer":{"@type":"Answer","text":"It is the thinnest the sofa gets when tilted back. Lay a yardstick from the top back edge of the sofa to the top front of the arm. Then measure from the bottom back corner of the sofa, straight up at a right angle, to the yardstick. That distance is the diagonal depth, usually 4 to 8 in less than the depth."}},
+{"@type":"Question","name":"Will an 84 inch sofa fit around a corner in a 36 inch hallway?","acceptedAnswer":{"@type":"Answer","text":"Usually not if it is carried flat. Where two 36 in hallways meet at a right angle, the longest piece 34 in thick that can turn flat is about 34 in long, and a piece 30 in thick about 42 in. Movers get longer sofas round by lifting one end up toward the ceiling at the corner, so measure the ceiling height too."}},
+{"@type":"Question","name":"How wide does a door need to be for a sofa?","acceptedAnswer":{"@type":"Answer","text":"Wider than the sofa's height or depth, or failing that its diagonal depth. Most sofas are about 32 to 40 in deep and 30 to 36 in tall, so a 36 in exterior door takes most of them arm first, while 30 to 32 in interior doors often need the sofa tilted back."}},
+{"@type":"Question","name":"How can I get a couch through a door that is too small?","acceptedAnswer":{"@type":"Answer","text":"Take the door off its hinges, which gains about 1.5 to 2 in. Unscrew the legs, often 3 to 6 in of height. Pry off the door stop moulding for about half an inch each side. Remove the back cushions or bolt-on arms. If it still does not fit, a sectional or a sofa with removable arms is the safer buy."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project, moving day
+   IDEA a mover's measuring sheet: the doorway seen face-on and the hallway corner seen from above, both drawn to scale with the sofa in them
+   PICTURE two scale drawings side by side: door elevation with the sofa's end silhouette in the opening, and the hallway corner plan with the sofa at its tightest angle
+   COLOUR white ground, near-black ink, packing-tape orange for the sofa, green yes / red no, cardboard tint panels
+   TYPE Schibsted Grotesk throughout
+   LAYOUT laptop: title, verdict, two drawings wide left, inputs right; phone: title, verdict, drawings, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--panel:light-dark(#f3efe7,#23242b);--ink:light-dark(#17181c,#efeff3);--muted:light-dark(#57585f,#a9abb5);--line:light-dark(#cdc6b8,#43454f);--field:light-dark(#fff,#15161a);--act:light-dark(#1f45b8,#9fb6ff);--onact:light-dark(#fff,#0c1638);--sofa:#e8742a;--sofa2:light-dark(#c4561a,#ffa166);--wall:light-dark(#3b3c42,#8b8d98);--floor:light-dark(#fbf8f2,#1b1c21);--good:light-dark(#176b36,#7ddc9c);--bad:light-dark(#b3220e,#ff9d86);--warn:light-dark(#8a5a00,#ffcf6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.tool{display:grid;gap:18px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.ta{grid-area:a}.tb{grid-area:b}.tc{grid-area:c}
+.tool{grid-template-areas:"a" "b" "c"}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 370px;grid-template-areas:"a b" "c b";align-items:start}}
+.verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--muted)}
+.verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--bad)}.verdict.tight{border-color:var(--warn)}
+.big{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.yes .big{color:var(--good)}.no .big{color:var(--bad)}.tight .big{color:var(--warn)}
+.how{flex:1 1 22em;margin:0;font-size:17px}
+.figs{display:grid;gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.figbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.figbox h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.figbox h3 small{font-size:14px;font-weight:600}
+.fig{position:relative;height:clamp(260px,34vw,380px);margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;font-family:inherit;font-size:14px;fill:var(--ink)}
+.ok{color:var(--good)}.no-t{color:var(--bad)}.tt{color:var(--warn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap}
+.res{margin-top:14px}
+.res h3{margin-bottom:4px}
+.pill{display:inline-block;font-size:14px;font-weight:700;padding:1px 8px;border-radius:3px;white-space:nowrap}
+.p-yes{background:var(--good);color:var(--bg)}.p-no{border:1px solid var(--bad);color:var(--bad)}.p-tight{background:var(--warn);color:var(--bg)}.p-na{color:var(--muted);border:1px solid var(--line)}
+tr.best td{background:color-mix(in srgb,var(--sofa) 12%,transparent)}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+label.chk{display:flex;align-items:center;gap:8px;font-size:15px}
+label.chk input{width:20px;height:20px;min-height:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:4px 10px;font-size:14px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+a{color:var(--act)}
+footer{color:var(--muted);font-size:15px}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--act);color:var(--onact);padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){th,td{padding-right:8px;font-size:14px}.how{font-size:16px}}
+</style></head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Couch Fit Calculator</h1>
+<p class="lede">Will your sofa fit through the door and round the hallway corner? Enter its measurements and your doorway. Every way of carrying it is tested and drawn to scale.</p>
+<div class="tool">
+<div class="ta">
+<div class="verdict" id="verdict" aria-live="polite"><span class="big" id="vbig"></span><p class="how" id="vhow"></p></div>
+<div class="figs">
+<div class="figbox"><h3>Doorway, face on <small id="dsum"></small></h3><div class="fig"><svg id="door" role="img" aria-label="Doorway elevation with the end of the sofa in the opening"></svg></div></div>
+<div class="figbox" id="hallBox"><h3>Hallway corner, from above <small id="hsum"></small></h3><div class="fig"><svg id="hall" role="img" aria-label="Plan of the hallway corner with the sofa at its tightest angle"></svg></div></div>
+</div>
+</div>
+<div class="tc">
+<div class="res" style="margin-top:0"><h3>Doorway: every way to carry it</h3><div class="scroll"><table><thead><tr><th>Position</th><th>Across the door</th><th>Height needed</th><th>Result</th></tr></thead><tbody id="dtab"></tbody></table></div></div>
+<div class="res" id="hres"><h3>Hallway corner: every way to carry it</h3><div class="scroll"><table><thead><tr><th>Position</th><th>Length × thickness</th><th>Longest that turns</th><th>Result</th></tr></thead><tbody id="htab"></tbody></table></div></div>
+</div>
+<div class="panel tb">
+<div class="grp"><div class="head"><h2 style="font-size:20px">Sofa</h2><div class="seg" id="unit" aria-label="Units"><button data-u="in">inches</button><button data-u="cm">cm</button></div></div>
+<div class="chips" id="sofaP"><button data-p="0">Loveseat</button><button data-p="1">3-seat sofa</button><button data-p="2">Large sofa</button><button data-p="3">Armchair</button></div>
+<div class="two"><label><span>Width, arm to arm <span class="u"></span></span><input id="sW" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Depth, front to back <span class="u"></span></span><input id="sD" type="number" inputmode="decimal" step="any" min="1"></label>
+<label><span>Height, floor to top <span class="u"></span></span><input id="sH" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Diagonal depth <span class="u"></span></span><input id="sDD" type="number" inputmode="decimal" step="any" min="0" placeholder="optional"></label></div>
+<p class="hint">Diagonal depth is on most product pages. To measure it, see <a href="#measure">how to measure</a>. Leave it blank if you don't know it.</p></div>
+<div class="grp"><h3>Door</h3>
+<div class="chips" id="doorP"><button data-p="30">30 in interior</button><button data-p="32">32 in interior</button><button data-p="36">36 in exterior</button></div>
+<div class="two"><label><span>Width, jamb to jamb <span class="u"></span></span><input id="dW" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Height <span class="u"></span></span><input id="dH" type="number" inputmode="decimal" step="any" min="1"></label></div>
+<label class="chk"><input type="checkbox" id="leaf"> Door stays on its hinges (takes about 1¾ in)</label></div>
+<div class="grp"><div class="head"><h3>Hallway corner</h3><label class="chk"><input type="checkbox" id="hallOn" checked> Check a 90° turn</label></div>
+<div class="two" id="hallIn"><label><span>Width before turn <span class="u"></span></span><input id="hA" type="number" inputmode="decimal" step="any" min="1"></label><label><span>Width after turn <span class="u"></span></span><input id="hB" type="number" inputmode="decimal" step="any" min="1"></label>
+<label><span>Ceiling height <span class="u"></span></span><input id="hC" type="number" inputmode="decimal" step="any" min="1"></label></div>
+<p class="hint">If the door opens straight onto a hallway, use the door width as the width before the turn.</p></div>
+<button id="reset">Reset to example</button>
+</div>
+</div>
+</div></section>
+<section class="band read"><div class="wrap"><div class="cols">
+<div><h2>How to use</h2><ol><li>Choose inches or cm, then enter the sofa's width, depth and height from the product page or a tape measure. Add the diagonal depth if you have it.</li><li>Measure the door opening jamb to jamb, at its narrowest point. Tick the box if the door will stay on its hinges.</li><li>If there is a right-angle turn after the door, enter both hallway widths and the ceiling height. Untick it if not.</li><li>Read the verdict. It names the easiest way to carry the sofa through each tight spot, and the tables show every position with how much room is left.</li></ol>
+<h2 id="measure" style="margin-top:24px">How to measure diagonal depth</h2>
+<p>Lay a yardstick across the sofa's end from the top back edge to the top front of the arm. Then measure from the bottom back corner of the sofa, at a right angle, up to the yardstick. That is the diagonal depth: the thinnest the sofa gets when it is tilted back. It is usually 4 to 8 in (10 to 20 cm) less than the depth.</p></div>
+<div><h2>How it works</h2>
+<p><b>Doorway.</b> The sofa goes through the door along one of its measurements; the other two must fit inside the opening. Arm first, upright needs the depth across the door and the height under the head. On its back swaps them. Tilted needs the diagonal depth across the door. Stood on one arm needs the width under the door head, which only short sofas and chairs manage.</p>
+<p><b>Hallway corner.</b> A sofa carried flat round a right-angle corner is a rectangle turning between two walls. At angle θ, the longest piece of thickness w that fits between hallways of width a and b is:</p>
+<p class="eq">L(θ) = a / sin θ + b / cos θ − w / (sin θ · cos θ)</p>
+<p>The longest sofa that turns is the smallest L over all angles, which the drawing shows at its tightest angle. A sofa no longer than the far hallway is wide can slide round without turning. The check is flat and conservative: movers who lift one end toward the ceiling at the corner gain a little more, so a sofa within a few inches may still make it.</p>
+<p class="hint">Leave at least ½ in (1 cm) spare: walls and frames are rarely perfectly square, and fabric compresses only a little.</p></div>
+</div></div></section>
+<section class="band read" style="padding-top:0"><div class="wrap cols">
+<div><h2>Typical sizes</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Usual size</th><th>Metric</th></tr></thead><tbody>
+<tr><td>Interior door</td><td class="n">28–32 in wide, 80 in tall</td><td class="n">70–80 × 200 cm</td></tr>
+<tr><td>Exterior front door</td><td class="n">36 in wide, 80 in tall</td><td class="n">90 × 200 cm</td></tr>
+<tr><td>Hallway</td><td class="n">36–42 in wide</td><td class="n">90–110 cm</td></tr>
+<tr><td>Sofa depth</td><td class="n">32–40 in</td><td class="n">80–100 cm</td></tr>
+<tr><td>Sofa height</td><td class="n">30–36 in</td><td class="n">75–90 cm</td></tr>
+<tr><td>3-seat sofa width</td><td class="n">78–90 in</td><td class="n">200–230 cm</td></tr>
+</tbody></table></div><p class="hint">Typical ranges, about; always measure your own door and sofa.</p></div>
+<div><h2>Common questions</h2>
+<details open><summary>How do I know if my couch will fit through my door?</summary><p>Measure the door width jamb to jamb and the sofa's depth, height and diagonal depth. If the door is wider than the sofa's depth or its height, it goes through arm first. If not, but the door is wider than the diagonal depth, tilt the sofa back and it fits. A sofa 38 in deep, 34 in tall with a 31 in diagonal depth only gets through a 32 in door tilted, with 1 in to spare.</p></details>
+<details><summary>What is the diagonal depth of a sofa and how do I measure it?</summary><p>It is the thinnest the sofa gets when tilted back. Lay a yardstick from the top back edge of the sofa to the top front of the arm. Then measure from the bottom back corner of the sofa, straight up at a right angle, to the yardstick. That distance is the diagonal depth, usually 4 to 8 in less than the depth.</p></details>
+<details><summary>Will an 84 inch sofa fit around a corner in a 36 inch hallway?</summary><p>Usually not if it is carried flat. Where two 36 in hallways meet at a right angle, the longest piece 34 in thick that can turn flat is about 34 in long, and a piece 30 in thick about 42 in. Movers get longer sofas round by lifting one end up toward the ceiling at the corner, so measure the ceiling height too.</p></details>
+<details><summary>How wide does a door need to be for a sofa?</summary><p>Wider than the sofa's height or depth, or failing that its diagonal depth. Most sofas are about 32 to 40 in deep and 30 to 36 in tall, so a 36 in exterior door takes most of them arm first, while 30 to 32 in interior doors often need the sofa tilted back.</p></details>
+<details><summary>How can I get a couch through a door that is too small?</summary><p>Take the door off its hinges, which gains about 1.5 to 2 in. Unscrew the legs, often 3 to 6 in of height. Pry off the door stop moulding for about half an inch each side. Remove the back cushions or bolt-on arms. If it still does not fit, a sectional or a sofa with removable arms is the safer buy.</p></details>
+</div></div></section>
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Pick the rug that goes with the new sofa</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure doors and halls from a PDF or photo of a plan</span></a>
+<a href="../roomcalc/">RoomCalc<span>Paint, flooring and baseboard for the same room</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='couch-fit-calculator';
+const SOFAS=[[64,36,34,30],[84,38,34,31],[96,40,36,34],[34,36,36,32]];
+const DEF={u:'in',sW:84,sD:38,sH:34,sDD:31,dW:32,dH:80,leaf:false,hallOn:true,hA:42,hB:48,hC:96};
+let S={...DEF};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&typeof j==='object')S={...DEF,...j}}catch(e){}
+const F=()=>S.u==='cm'?2.54:1;
+const fmt=x=>{const v=x*F();return (Math.abs(v)>=100||S.u==='cm'?Math.round(v):Math.round(v*10)/10)+' '+S.u};
+const fmtS=x=>(x>=0?'':'−')+fmt(Math.abs(x));
+const NUM=['sW','sD','sH','sDD','dW','dH','hA','hB','hC'];
+function fill(){NUM.forEach(k=>{const v=S[k];$(k).value=(v===''||v==null)?'':+(v*F()).toFixed(S.u==='cm'?0:2)});$('leaf').checked=S.leaf;$('hallOn').checked=S.hallOn;
+document.querySelectorAll('.u').forEach(e=>e.textContent='('+S.u+')');document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.u));}
+function read(){NUM.forEach(k=>{const t=$(k).value.trim();const v=parseFloat(t);S[k]=t===''||!(v>0)?(k==='sDD'?'':S[k]):v/F()});S.leaf=$('leaf').checked;S.hallOn=$('hallOn').checked;}
+const SPARE=0.5;
+const status=sp=>sp==null?'na':sp<0?'no':sp<SPARE?'tight':'yes';
+const PILL={yes:'Fits',tight:'Very tight',no:"Won't fit",na:'Not tested'};
+/* longest rectangle of thickness w that turns a right-angle corner between halls a and b */
+function turnLen(w,a,b){if(w>=a||w>=b)return {L:-1,phi:Math.PI/4};let best=1e9,phi=Math.PI/4;for(let i=1;i<1800;i++){const t=i/1800*Math.PI/2,s=Math.sin(t),c=Math.cos(t);const L=a/s+b/c-w/(s*c);if(L<best){best=L;phi=t}}return {L:best,phi};}
+function doorRows(){const W=S.sW,D=S.sD,H=S.sH,DD=S.sDD,dw=S.dW-(S.leaf?1.75:0),dh=S.dH;const r=[
+{n:'Arm first, upright',h:D,v:H},{n:'Arm first, on its back',h:H,v:D}];
+if(DD)r.push({n:'Arm first, tilted back',h:DD,v:Math.max(D,H),tilt:1});
+r.push({n:'Stood on one arm',h:Math.min(D,H),v:W,end:1},{n:'Front first',h:W,v:H});
+r.forEach(o=>{o.sp=Math.min(dw-o.h,dh-o.v)});return {r,dw,dh};}
+function hallRows(){const W=S.sW,D=S.sD,H=S.sH,DD=S.sDD,a=S.hA,b=S.hB,C=S.hC;const r=[
+{n:'Flat, upright',L:W,w:D,v:H},{n:'Flat, on its back',L:W,w:H,v:D}];
+if(DD)r.push({n:'Flat, tilted back',L:W,w:DD,v:Math.hypot(D,H)*0.9});
+r.push({n:'Stood on one arm',L:Math.max(D,H),w:Math.min(D,H),v:W});
+r.forEach(o=>{const t=turnLen(o.w,a,b);o.max=t.L;o.phi=t.phi;o.slide=o.w<=Math.min(a,b)&&(o.L<=b?1:o.L<=a?2:0);
+let sp=o.w>=Math.min(a,b)?Math.min(a,b)-o.w:o.max-o.L;if(o.slide)sp=Math.max(sp,o.slide===1?b-o.L:a-o.L,0);
+if(o.v>C){o.ceil=1;sp=Math.min(sp,C-o.v)}o.sp=sp});return r;}
+const best=r=>r.reduce((m,o)=>o.sp>m.sp?o:m,r[0]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function profile(D,H){const bt=Math.min(D*0.28,11),ah=Math.min(H*0.72,26);return [[0,0],[D,0],[D,ah],[bt,ah],[bt,H],[0,H]];}
+function drawDoor(o,dw0,dw,dh){const s=$('door'),Wp=s.clientWidth,Hp=s.clientHeight;if(!Wp)return;
+const wallT=8,spanW=Math.max(dw0,o.h)+wallT*2+16,spanH=Math.max(dh,o.v)+10;const k=Math.min((Wp-20)/spanW,(Hp-40)/spanH);
+const cx=Wp/2,fy=Hp-26,X=x=>cx+x*k,Y=y=>fy-y*k;let g='';
+g+=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--wall)" stroke-width="2"/></pattern></defs>`;
+const L=-dw0/2,R=dw0/2,top=Math.max(dh,o.v)+6;
+g+=`<rect x="${X(L-wallT-8)}" y="${Y(top)}" width="${(wallT+8)*k}" height="${top*k}" fill="url(#hat)" stroke="var(--wall)"/>`;
+g+=`<rect x="${X(R)}" y="${Y(top)}" width="${(wallT+8)*k}" height="${top*k}" fill="url(#hat)" stroke="var(--wall)"/>`;
+g+=`<rect x="${X(L)}" y="${Y(top)}" width="${dw0*k}" height="${(top-dh)*k}" fill="url(#hat)" stroke="var(--wall)"/>`;
+if(dw<dw0)g+=`<rect x="${X(R-1.75)}" y="${Y(dh)}" width="${1.75*k}" height="${dh*k}" fill="var(--wall)" opacity=".55"/>`;
+g+=`<line x1="0" x2="${Wp}" y1="${fy}" y2="${fy}" stroke="var(--ink)" stroke-width="2"/>`;
+/* sofa end silhouette */
+let P=profile(S.sD,S.sH);let pts;
+if(o.end){pts=[[-o.h/2,0],[o.h/2,0],[o.h/2,o.v],[-o.h/2,o.v]]}
+else if(o.n==='Front first'){pts=[[-o.h/2,0],[o.h/2,0],[o.h/2,o.v],[-o.h/2,o.v]]}
+else{let ang=0;if(o.n.includes('back'))ang=Math.PI/2;if(o.tilt)ang=-0.7;
+const rp=P.map(([x,y])=>[x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)]);const xs=rp.map(p=>p[0]),ys=rp.map(p=>p[1]);const mx=(Math.max(...xs)+Math.min(...xs))/2,my=Math.min(...ys);
+const sx=o.tilt?o.h/(Math.max(...xs)-Math.min(...xs)):1;pts=rp.map(([x,y])=>[(x-mx)*sx,y-my+(o.tilt?2:0)]);}
+const st=status(o.sp);g+=`<polygon points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${st==='no'?'var(--bad)':'var(--sofa)'}" fill-opacity=".85" stroke="var(--sofa2)" stroke-width="2"/>`;
+g+=`<text x="${cx}" y="${Y(dh)+20}" text-anchor="middle">door ${fmt(dw)}${dw<dw0?' clear':''} × ${fmt(dh)}</text>`;
+const w0=Math.min(...pts.map(p=>p[0])),w1=Math.max(...pts.map(p=>p[0]));
+g+=`<line x1="${X(w0)}" x2="${X(w1)}" y1="${fy+10}" y2="${fy+10}" stroke="var(--ink)"/><text x="${cx}" y="${fy+22}" text-anchor="middle" font-weight="600">${fmt(o.h)} across</text>`;
+s.innerHTML=g;}
+function drawHall(o){const s=$('hall'),Wp=s.clientWidth,Hp=s.clientHeight;if(!Wp)return;const a=S.hA,b=S.hB,L=o.L,w=o.w;
+const ext=Math.max(L*0.8,a,b)+6,T=7;const minx=-ext-T,maxx=b+T,miny=-T,maxy=a+ext;const k=Math.min((Wp-16)/(maxx-minx),(Hp-16)/(maxy-miny));
+const ox=(Wp-(maxx-minx)*k)/2-minx*k,oy=Hp-(Hp-(maxy-miny)*k)/2+miny*k;const X=x=>ox+x*k,Y=y=>oy-y*k;let g='';
+g+=`<polygon points="${[[-ext,0],[b,0],[b,a+ext],[0,a+ext],[0,a],[-ext,a]].map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="var(--floor)"/>`;
+const wall=(x,y,w2,h2)=>`<rect x="${X(x)}" y="${Y(y+h2)}" width="${w2*k}" height="${h2*k}" fill="var(--wall)"/>`;
+g+=wall(-ext,-T,b+ext+T,T)+wall(b,-T,T,a+ext+T)+wall(-ext,a,ext,T)+wall(-T,a,T,ext);
+let pts;
+if(o.sp>=0&&o.slide&&!(o.w<Math.min(a,b)&&o.max>=L)){pts=o.slide===1?[[b-L,0],[b,0],[b,w],[b-L,w]]:[[b-w,0],[b,0],[b,L],[b-w,L]]}
+else{const phi=o.phi,c=Math.cos(phi),sn=Math.sin(phi);const p=(w-a*c)/sn;const t=(b-p)/c;const s0=(t-L)/2;const u=[c,sn],n=[-sn,c];const P0=[p+u[0]*s0,u[1]*s0];
+pts=[P0,[P0[0]+u[0]*L,P0[1]+u[1]*L],[P0[0]+u[0]*L+n[0]*w,P0[1]+u[1]*L+n[1]*w],[P0[0]+n[0]*w,P0[1]+n[1]*w]];}
+const st=status(o.sp);
+g+=`<rect x="${X(-ext+2)}" y="${Y(a/2+w/2)}" width="${Math.min(L,ext-4)*k}" height="${w*k}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+g+=`<polygon points="${pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="${st==='no'?'var(--bad)':'var(--sofa)'}" fill-opacity=".85" stroke="var(--sofa2)" stroke-width="2"/>`;
+g+=`<text x="${X(-ext/2)}" y="${Y(-T)+18}" text-anchor="middle">${fmt(a)} hall</text>`;
+g+=`<text x="${X(b/2)}" y="${Y(a+ext)+20}" text-anchor="middle">${fmt(b)} hall</text>`;
+s.innerHTML=g;}
+function run(){read();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+$('hallIn').hidden=!S.hallOn;$('hallBox').hidden=!S.hallOn;$('hres').hidden=!S.hallOn;
+const D=doorRows(),db=best(D.r);const dst=status(db.sp);
+$('dtab').innerHTML=D.r.map(o=>{const st=status(o.sp);return `<tr class="${o===db&&st!=='no'?'best':''}"><td>${esc(o.n)}</td><td class="n">${fmt(o.h)} of ${fmt(D.dw)}</td><td class="n">${fmt(o.v)} of ${fmt(D.dh)}</td><td><span class="pill p-${st}">${PILL[st]}</span> <span class="n">${fmtS(o.sp)} spare</span></td></tr>`}).join('');
+$('dsum').innerHTML=`<span class="${dst==='yes'?'ok':dst==='no'?'no-t':'tt'}">${PILL[dst]}</span>`;
+drawDoor(db,S.dW,D.dw,D.dh);
+let hst='na',hb=null;
+if(S.hallOn){const H=hallRows();hb=best(H);hst=status(hb.sp);
+$('htab').innerHTML=H.map(o=>{const st=status(o.sp);const mx=o.w>=Math.min(S.hA,S.hB)?'too thick':fmt(Math.max(o.max,o.slide?(o.slide===1?S.hB:S.hA):0));return `<tr class="${o===hb&&st!=='no'?'best':''}"><td>${esc(o.n)}${o.ceil?'<br><span class="hint">taller than the ceiling</span>':''}</td><td class="n">${fmt(o.L)} × ${fmt(o.w)}</td><td class="n">${mx}</td><td><span class="pill p-${st}">${PILL[st]}</span> <span class="n">${fmtS(o.sp)} spare</span></td></tr>`}).join('');
+$('hsum').innerHTML=`<span class="${hst==='yes'?'ok':hst==='no'?'no-t':'tt'}">${PILL[hst]}</span>`;drawHall(hb);}
+const all=[dst,hst].filter(x=>x!=='na');const ov=all.includes('no')?'no':all.includes('tight')?'tight':'yes';
+$('verdict').className='verdict '+ov;$('vbig').textContent=ov==='yes'?'Yes, it fits':ov==='tight'?'Only just':"No, it won't fit";
+const low=n=>n.charAt(0).toLowerCase()+n.slice(1);let how=[];
+how.push(dst==='no'?`It is ${fmt(-db.sp)} too big for the door even ${low(db.n)}.`:`Through the door: ${low(db.n)}, ${fmt(db.sp)} spare.`);
+if(S.hallOn)how.push(hst==='no'?`It can't turn the hallway corner: ${fmt(-hb.sp)} short at best (${low(hb.n)}).`:`Round the corner: ${low(hb.n)}, ${fmt(hb.sp)} spare.`);
+if(ov!=='yes')how.push(ov==='no'?'Try taking the legs or the door off, or see the tips below.':'Under ½ in spare: protect the frame and take the legs off.');
+$('vhow').textContent=how.join(' ');}
+document.querySelector('.panel').addEventListener('input',run);
+$('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;read();S.u=b.dataset.u;fill();run();});
+$('sofaP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=SOFAS[+b.dataset.p];[S.sW,S.sD,S.sH,S.sDD]=p;fill();run();});
+$('doorP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dW=+b.dataset.p;S.dH=80;fill();run();});
+$('reset').addEventListener('click',()=>{S={...DEF,u:S.u};fill();run();});
+fill();run();
+const ro=new ResizeObserver(()=>run());ro.observe($('door'));
+}
+</script>
+</body></html>
