@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>60-30-10 Color Rule Generator – Room Palette Maker</title>
+<meta name="claude:search" content="A free 60-30-10 colour rule generator for interiors. Pick or lock a colour, choose a scheme such as analogous or complementary, and see a living room painted with a dominant, secondary and accent colour. Shows hex codes, LRV and where each colour goes in the room; works like a room colour palette maker.">
+<meta name="description" content="Free 60-30-10 color rule generator: build a dominant, secondary and accent palette, see it painted on a room, lock colours and copy hex codes and LRVs.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/60-30-10-color-rule-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="60-30-10 Color Rule Generator – Room Palette Maker">
+<meta property="og:description" content="Pick one colour you love and get a balanced 60-30-10 room palette, shown live on a painted living room, with hex codes, LRV and where each colour goes.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/60-30-10-color-rule-generator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"60-30-10 Color Rule Generator","url":"https://sontugn15.github.io/studio-apps/60-30-10-color-rule-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Generate interior colour palettes that follow the 60-30-10 rule: a dominant colour for about 60% of the room, a secondary for 30% and an accent for 10%, previewed live on a painted room with hex codes and LRV.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the 60-30-10 color rule?","acceptedAnswer":{"@type":"Answer","text":"The 60-30-10 rule is an interior design guideline that splits a room's colour into three shares: a dominant colour on about 60% of the visible surface (walls, large rugs), a secondary colour on about 30% (sofa, curtains, cabinets) and an accent on about 10% (cushions, art, lamps). The uneven split gives one clear lead colour, so the room feels balanced rather than busy."}},
+{"@type":"Question","name":"Which colour should be the 60 percent?","acceptedAnswer":{"@type":"Answer","text":"Usually the quietest one. A soft, low-saturation colour with an LRV of roughly 55 to 85 works well on walls because it reflects daylight and lets furniture stand out. A dark dominant colour (LRV under 25) can work in a cosy room with good lighting."}},
+{"@type":"Question","name":"Does the 60-30-10 rule include white walls and wood floors?","acceptedAnswer":{"@type":"Answer","text":"Neutrals count toward whichever share they play. White walls are often the 60. Wood floors, ceilings and natural materials are usually treated as a neutral base outside the three colours, so the percentages describe the coloured surfaces you choose."}},
+{"@type":"Question","name":"Can I use more than three colours with the 60-30-10 rule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each share can hold tints and shades of its colour, and the 10% can be split between two small accents. Keep one dominant colour clearly in charge and the balance still reads."}},
+{"@type":"Question","name":"Is 60-30-10 used outside interior design?","acceptedAnswer":{"@type":"Answer","text":"Yes. Web and graphic designers use the same split: 60% background, 30% surfaces and text blocks, 10% buttons and highlights. The hex codes from this generator can be copied as CSS variables for that purpose."}}
+]}
+</script>
+<style>
+/* VOICE everyday: a homeowner's or decorator's colour tool, calm and exact
+   IDEA the paint fan deck and the sample board: three chips taped on a wall, then the room painted in them
+   PICTURE a living room drawn large, walls, sofa, curtains and accents repainted live with the three colours
+   COLOUR pure white ground, ink, one working blue for controls (site family); the palette itself is the colour
+   TYPE Public Sans 800 + Public Sans
+   LAYOUT laptop: title row, room scene left (wide) and swatch board right; phone: title, room, proportion bar, swatches, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1318);--ink:light-dark(#11161d,#e8edf3);--muted:light-dark(#56606c,#9aa5b1);--line:light-dark(#d9dde2,#2a323c);--panel:light-dark(#f4f6f8,#151c24);--blue:light-dark(#1450b4,#7fb0ff);--blue-soft:light-dark(#e6eefb,#16253d);--ok:light-dark(#1d7a3c,#61c98a);--warn:light-dark(#a8540c,#f3a462);--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f);letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 24px/1.15 var(--f);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:600 17px/1.3 var(--f);margin:18px 0 4px}
+.lede{margin:0;color:var(--muted);max-width:70ch}
+.tool{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:861px){.stick{position:sticky;top:12px}}
+.scene{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.scene svg{display:block;width:100%;height:auto}
+.prop{display:flex;height:44px;border-radius:10px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.prop div{display:flex;align-items:center;padding:0 10px;font:600 14px var(--f);white-space:nowrap;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sw{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0}
+.sw+.sw{border-top:1px solid var(--line)}
+.chipin{position:relative;width:64px;height:64px;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.chipin input{position:absolute;inset:-8px;width:80px;height:80px;border:0;padding:0;cursor:pointer;opacity:0}
+.sw b{display:block;font-size:16px}
+.sw .meta{font-size:14px;color:var(--muted)}
+.hexin{font:500 16px var(--f);width:100%;max-width:9em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 8px;margin-top:4px;text-transform:uppercase}
+.icon{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.icon[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.icon svg{width:20px;height:20px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+select{width:100%;font:500 16px var(--f);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:600 15px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:42px}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.icon:focus-visible,select:focus-visible,.hexin:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pre{display:flex;align-items:center;gap:6px;font:500 14px var(--f);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:5px 10px 5px 6px;cursor:pointer;min-height:36px}
+.pre i{display:flex;border-radius:99px;overflow:hidden}
+.pre i span{width:10px;height:18px}
+.pre:hover{border-color:var(--blue)}
+.notes{display:grid;gap:8px;margin-top:14px}
+.note{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.4}
+.note .dot{width:12px;height:12px;border-radius:50%;margin-top:4px;background:var(--ok)}
+.note.w .dot{background:var(--warn)}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.where div{border-top:6px solid var(--c);padding-top:8px;font-size:15px}
+.where b{display:block}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.copyok{font-size:14px;color:var(--ok);min-height:1.4em;margin:6px 0 0}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.info p,.info li{max-width:68ch}
+.info ol{padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+code{font-size:15px;background:var(--panel);padding:1px 5px;border-radius:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{margin:8px 0 0;max-width:72ch}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related a{display:block;padding:14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+.related a:hover{border-color:var(--blue)}
+.related b{display:block}.related span{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--blue)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.where{grid-template-columns:minmax(0,1fr)}.prop div{font-size:13px;padding:0 6px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>60-30-10 Color Rule Generator</h1>
+<p class="lede">Build a room palette with one dominant colour (60%), one secondary (30%) and one accent (10%). Change or lock any colour and the room repaints itself.</p>
+</div></header>
+
+<section class="band" style="padding-top:12px"><div class="wrap tool">
+<div class="stick">
+<div class="scene" id="scene" role="img" aria-label="Living room painted with the current palette"></div>
+<div class="prop" id="prop"></div>
+<div class="where" id="where"></div>
+</div>
+<div class="panel">
+<div id="sws"></div>
+<div class="btns">
+<button class="btn pri" id="gen" type="button">Generate new palette</button>
+<button class="btn" id="undo" type="button" disabled>Undo</button>
+<button class="btn" id="rot" type="button" title="Move each colour to the next role">Rotate roles</button>
+</div>
+<p class="hint">Tap a chip or type a hex code to set a colour; it locks automatically. Unlocked colours are regenerated around the locked ones.</p>
+<label for="scheme">Colour scheme</label>
+<select id="scheme">
+<option value="analogous">Analogous (neighbours on the wheel)</option>
+<option value="mono">Monochromatic (one hue)</option>
+<option value="comp">Complementary accent</option>
+<option value="split">Split-complementary</option>
+<option value="triad">Triadic</option>
+<option value="neutral">Neutrals + one accent</option>
+</select>
+<label for="room">Room</label>
+<select id="room">
+<option value="living">Living room</option>
+<option value="bedroom">Bedroom</option>
+<option value="kitchen">Kitchen</option>
+<option value="office">Home office</option>
+<option value="bath">Bathroom</option>
+</select>
+<label>Starting palettes</label>
+<div class="presets" id="presets"></div>
+<div class="notes" id="notes"></div>
+<div class="btns">
+<button class="btn" id="cpHex" type="button">Copy hex codes</button>
+<button class="btn" id="cpCss" type="button">Copy as CSS</button>
+</div>
+<p class="copyok" id="copyok" aria-live="polite"></p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap info">
+<div>
+<h2>How to use the 60-30-10 generator</h2>
+<ol>
+<li>Start from a colour you already have, such as a sofa or a paint chip: tap its chip in the role it plays (60, 30 or 10) and enter the hex code. That colour locks.</li>
+<li>Pick a colour scheme and the room, then press <b>Generate new palette</b> until the other two colours feel right. Lock any you like.</li>
+<li>Check the notes: wall LRV, how much the furniture stands out from the walls, and whether the accent is strong enough.</li>
+<li>Copy the hex codes and match them to real paint and fabric samples. Always test a sample pot on the wall in daylight and lamplight.</li>
+</ol>
+<h3>Where each share goes</h3>
+<div class="scroll"><table><thead><tr><th>Share</th><th>Typical surfaces</th></tr></thead><tbody>
+<tr><td>60% dominant</td><td>Walls, large rugs, wall-to-wall carpet, big built-ins</td></tr>
+<tr><td>30% secondary</td><td>Sofa, bed, curtains, cabinets, an accent wall, upholstered chairs</td></tr>
+<tr><td>10% accent</td><td>Cushions, throws, art, lamps, vases, door or hardware details</td></tr>
+</tbody></table></div>
+<p class="hint">Floors, ceilings and natural wood are treated as a neutral base outside the three shares.</p>
+</div>
+<div>
+<h2>How the palette is worked out</h2>
+<p><b>The 60-30-10 rule in one sentence:</b> about 60% of what you see is one quiet colour, 30% is a contrasting supporting colour and 10% is a small, stronger accent, so the eye has one lead colour and a few points of interest.</p>
+<p><b>Hues.</b> Each scheme sets the hue of the secondary and accent relative to the dominant: analogous uses neighbours about 30° and 60° round the colour wheel, complementary puts the accent 180° away, split-complementary uses 150° and 210°, triadic 120° and 240°, and monochromatic keeps one hue. A few degrees of random variation keep results natural. If you lock a colour, the other hues are placed around it.</p>
+<p><b>Strength.</b> Roles get different saturation and lightness (HSL): the dominant is soft and light (saturation about 8–30%, lightness 78–92%), the secondary deeper (lightness 28–55%), and the accent the most saturated (45–75%). That is why a generated wall colour reads as a paint colour, not a bright screen colour.</p>
+<p><b>LRV.</b> Light reflectance value is worked out from the hex code: each sRGB channel is linearised and <code>LRV = 100 × (0.2126 R + 0.7152 G + 0.0722 B)</code>. White is 100, black 0. A gap of 20 points or more between walls and furniture makes the furniture stand out clearly. For accessibility checks use the <a href="../lrv-calculator/">LRV Calculator</a>.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details open><summary>What is the 60-30-10 color rule?</summary><p>It is an interior design guideline that splits a room's colour into three shares: a dominant colour on about 60% of the visible surface (walls, large rugs), a secondary colour on about 30% (sofa, curtains, cabinets) and an accent on about 10% (cushions, art, lamps). The uneven split gives one clear lead colour, so the room feels balanced rather than busy.</p></details>
+<details><summary>Which colour should be the 60 percent?</summary><p>Usually the quietest one. A soft, low-saturation colour with an LRV of roughly 55 to 85 works well on walls because it reflects daylight and lets furniture stand out. A dark dominant colour (LRV under 25) can work in a cosy room with good lighting.</p></details>
+<details><summary>Does the rule include white walls and wood floors?</summary><p>Neutrals count toward whichever share they play. White walls are often the 60. Wood floors, ceilings and natural materials are usually treated as a neutral base outside the three colours, so the percentages describe the coloured surfaces you choose.</p></details>
+<details><summary>Can I use more than three colours?</summary><p>Yes. Each share can hold tints and shades of its colour, and the 10% can be split between two small accents. Keep one dominant colour clearly in charge and the balance still reads.</p></details>
+<details><summary>Is 60-30-10 used outside interior design?</summary><p>Yes. Web and graphic designers use the same split: 60% background, 30% surfaces and text blocks, 10% buttons and highlights. Use <b>Copy as CSS</b> to take the palette into a stylesheet.</p></details>
+<details><summary>Will the paint look like the screen?</summary><p>Not exactly. Screens are not calibrated and paint changes with light, sheen and the size of the wall. Use the hex codes to shortlist paint colours, then compare real samples, ideally a sheet of at least 30 × 30 cm, on more than one wall.</p></details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Related tools</h2>
+<div class="related">
+<a href="../lrv-calculator/"><b>LRV Calculator</b><span>Light reflectance value and contrast between two colours.</span></a>
+<a href="../roomcalc/"><b>RoomCalc</b><span>Paint, flooring and baseboard quantities for a room.</span></a>
+<a href="../rug-size-calculator/"><b>Rug Size Calculator</b><span>The right rug size for living room, bedroom and dining.</span></a>
+</div>
+</div></section>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Screen colours are approximate; test real paint samples before buying.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ROLES=[{k:'d',n:'Dominant',p:60},{k:'s',n:'Secondary',p:30},{k:'a',n:'Accent',p:10}];
+const OFF={mono:[0,0,0],analogous:[0,30,60],comp:[0,15,180],split:[0,150,210],triad:[0,120,240],neutral:[0,0,0]};
+const PRESETS=[
+ {n:'Sage, linen and terracotta',c:['#dfe3d6','#7c8b6f','#c0623b'],s:'comp'},
+ {n:'Warm white, navy and brass',c:['#f1ece2','#25365a','#c39a3e'],s:'comp'},
+ {n:'Greige, charcoal and ochre',c:['#e4ded5','#3d3b39','#c8902a'],s:'neutral'},
+ {n:'Blush, grey and forest',c:['#f0dcd6','#8b8f94','#2f5d46'],s:'split'},
+ {n:'Soft blue, slate and coral',c:['#d9e4ec','#4c6377','#e0735a'],s:'comp'}];
+const WHERE={living:['Walls, large rug','Sofa, curtains, armchair','Cushions, art, lamp, vase'],bedroom:['Walls, carpet or large rug','Bed linen, headboard, curtains','Throw, cushions, bedside lamp'],kitchen:['Walls, worktops or splashback','Cabinets, island, bar stools','Hardware, pendant lights, tea towels'],office:['Walls, desk surface','Shelving, chair, blinds','Desk lamp, plant pot, notice board'],bath:['Walls, main tiles','Vanity unit, floor tiles, towels','Accessories, soap dispensers, mat']};
+let pal=['#dfe3d6','#7c8b6f','#c0623b'],locks=[false,false,false],hist=[];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const hexOk=h=>/^#?[0-9a-f]{6}$/i.test(h.trim());
+const norm=h=>'#'+h.trim().replace('#','').toLowerCase();
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toHex=(r,g,b)=>'#'+[r,g,b].map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+function hsl(h){let[r,g,b]=rgb(h).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S*100,l*100]}
+function fromHsl(H,S,L){H=((H%360)+360)%360;S/=100;L/=100;const k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return toHex(f(0)*255,f(8)*255,f(4)*255)}
+const lin=c=>{c/=255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4};
+const lrv=h=>{const[r,g,b]=rgb(h).map(lin);return 100*(.2126*r+.7152*g+.0722*b)};
+const textOn=h=>lrv(h)>40?'#11161d':'#ffffff';
+const shade=(h,t)=>{const[r,g,b]=rgb(h);return t<0?toHex(r*(1+t),g*(1+t),b*(1+t)):toHex(r+(255-r)*t,g+(255-g)*t,b+(255-b)*t)};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function generate(){
+ const sc=$('scheme').value,off=OFF[sc].slice();
+ if(sc==='analogous'&&Math.random()<.5){off[1]=-30;off[2]=-60}
+ const li=locks.indexOf(true);
+ let baseH=li<0?rnd(0,360):hsl(pal[li])[0]-off[li];
+ if(sc==='neutral'&&li===2)baseH=rnd(20,60);
+ const out=pal.slice();
+ for(let i=0;i<3;i++){
+  if(locks[i])continue;
+  let H=baseH+off[i]+rnd(-8,8),S,L;
+  if(sc==='neutral'){
+   if(i===0){H=rnd(25,60);S=rnd(5,14);L=rnd(84,92)}
+   else if(i===1){H=rnd(20,220);S=rnd(3,10);L=rnd(22,40)}
+   else{H=li===2?hsl(pal[2])[0]:baseH+rnd(-10,10);S=rnd(55,75);L=rnd(40,55)}
+  }else if(i===0){S=rnd(8,30);L=rnd(80,92)}
+  else if(i===1){S=rnd(14,40);L=rnd(28,52);if(sc==='mono')L=rnd(30,45)}
+  else{S=rnd(48,75);L=rnd(40,58);if(sc==='mono'){S=rnd(40,60);L=rnd(22,35)}}
+  out[i]=fromHsl(H,S,L);
+ }
+ return out;
+}
+function push(){hist.push(pal.slice());if(hist.length>40)hist.shift();$('undo').disabled=false}
+const lockSvg=on=>on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+function renderSw(){
+ $('sws').innerHTML=ROLES.map((r,i)=>`<div class="sw"><div class="chipin" style="background:${pal[i]}"><input type="color" id="c${i}" value="${pal[i]}" aria-label="${r.n} colour"></div><div><b>${r.p}% ${r.n}</b><input class="hexin" id="h${i}" value="${pal[i].toUpperCase()}" aria-label="${r.n} hex code" spellcheck="false" maxlength="7"><div class="meta">LRV ${lrv(pal[i]).toFixed(0)}</div></div><button class="icon" type="button" id="l${i}" aria-pressed="${locks[i]}" aria-label="Lock ${r.n.toLowerCase()} colour" title="${locks[i]?'Locked':'Unlocked'}">${lockSvg(locks[i])}</button></div>`).join('');
+ ROLES.forEach((r,i)=>{
+  $('c'+i).addEventListener('change',e=>{push();pal[i]=e.target.value;locks[i]=true;render()});
+  $('c'+i).addEventListener('input',e=>{pal[i]=e.target.value;locks[i]=true;paint()});
+  $('h'+i).addEventListener('change',e=>{const v=e.target.value;if(hexOk(v)){push();pal[i]=norm(v);locks[i]=true;render()}else{e.target.value=pal[i].toUpperCase()}});
+  $('l'+i).addEventListener('click',()=>{locks[i]=!locks[i];renderSw()});
+ });
+}
+function scene(){
+ const[D,S,A]=pal,Dd=shade(D,-.12),Dl=shade(D,.25),Sd=shade(S,-.25),Sl=shade(S,.15),Ad=shade(A,-.2),rug=shade(S,.55);
+ return `<svg viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="wl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${Dd}"/><stop offset=".35" stop-color="${D}"/></linearGradient>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#bcd7ec"/><stop offset="1" stop-color="#eef5f8"/></linearGradient></defs>
+<rect width="800" height="340" fill="url(#wl)"/>
+<rect x="0" y="0" width="60" height="340" fill="${Dd}"/>
+<rect y="330" width="800" height="10" fill="${Dl}"/>
+<rect y="340" width="800" height="130" fill="#b88d5e"/>
+${[0,1,2,3,4,5].map(i=>`<line x1="0" x2="800" y1="${358+i*20}" y2="${358+i*20}" stroke="#9c744a" stroke-width="1.5"/>`).join('')}
+<rect y="340" width="800" height="18" fill="#000" opacity=".12"/>
+<rect x="560" y="60" width="150" height="190" fill="#f7f5f0"/><rect x="568" y="68" width="134" height="174" fill="url(#sky)"/><line x1="635" x2="635" y1="68" y2="242" stroke="#f7f5f0" stroke-width="6"/>
+<path d="M548 46 Q560 150 546 300 L586 300 Q578 150 588 46Z" fill="${S}"/><path d="M548 46 Q560 150 546 300 L560 300 Q568 150 560 46Z" fill="${Sd}" opacity=".5"/>
+<path d="M722 46 Q712 150 724 300 L684 300 Q694 150 682 46Z" fill="${S}"/><path d="M722 46 Q712 150 724 300 L710 300 Q702 150 712 46Z" fill="${Sd}" opacity=".5"/>
+<rect x="540" y="40" width="194" height="7" rx="3" fill="#3a3a3a"/>
+<rect x="160" y="70" width="230" height="140" fill="#fbfaf7" stroke="#2c2a28" stroke-width="7"/>
+<rect x="180" y="90" width="190" height="100" fill="${D}"/><circle cx="245" cy="140" r="34" fill="${A}"/><rect x="270" y="112" width="80" height="58" fill="${S}"/><rect x="180" y="168" width="190" height="22" fill="${Sl}"/>
+<ellipse cx="320" cy="420" rx="300" ry="40" fill="${rug}"/><ellipse cx="320" cy="420" rx="300" ry="40" fill="none" stroke="${Sd}" stroke-width="3" opacity=".5"/>
+<ellipse cx="300" cy="388" rx="250" ry="12" fill="#000" opacity=".18"/>
+<rect x="88" y="250" width="420" height="110" rx="22" fill="${S}"/>
+<rect x="88" y="232" width="420" height="82" rx="26" fill="${Sl}"/>
+<rect x="70" y="262" width="52" height="108" rx="20" fill="${S}"/><rect x="474" y="262" width="52" height="108" rx="20" fill="${S}"/>
+<rect x="110" y="300" width="376" height="56" rx="14" fill="${Sd}" opacity=".35"/>
+<rect x="100" y="370" width="14" height="16" fill="#3a3027"/><rect x="482" y="370" width="14" height="16" fill="#3a3027"/>
+<rect x="132" y="248" width="76" height="62" rx="16" fill="${A}" transform="rotate(-8 170 279)"/><rect x="390" y="250" width="72" height="58" rx="16" fill="${D}" stroke="${Sd}" stroke-width="2" transform="rotate(7 426 279)"/>
+<rect x="320" y="256" width="62" height="52" rx="14" fill="${A}" opacity=".85" transform="rotate(4 351 282)"/>
+
+<rect x="230" y="398" width="200" height="9" rx="3" fill="#3a3027"/><rect x="244" y="407" width="7" height="30" fill="#3a3027"/><rect x="409" y="407" width="7" height="30" fill="#3a3027"/><rect x="262" y="388" width="62" height="10" rx="2" fill="${A}"/><rect x="270" y="380" width="50" height="8" rx="2" fill="${Sl}"/><circle cx="380" cy="390" r="9" fill="${Ad}"/>
+<rect x="600" y="310" width="90" height="10" rx="3" fill="#3a3027"/><rect x="608" y="320" width="8" height="54" fill="#3a3027"/><rect x="674" y="320" width="8" height="54" fill="#3a3027"/>
+<path d="M628 310 Q620 280 634 262 L654 262 Q668 280 660 310Z" fill="${A}"/><path d="M628 310 Q620 280 634 262 L642 262 Q632 285 640 310Z" fill="${Ad}" opacity=".5"/>
+<path d="M640 262 q-14 -40 -2 -70 M646 262 q10 -36 26 -54 M643 262 q2 -30 -16 -58" stroke="#2f6b3e" stroke-width="3" fill="none"/>
+<ellipse cx="638" cy="194" rx="7" ry="13" fill="#3f8a4f" transform="rotate(-10 638 194)"/><ellipse cx="672" cy="208" rx="7" ry="13" fill="#3f8a4f" transform="rotate(40 672 208)"/><ellipse cx="627" cy="206" rx="6" ry="12" fill="#3f8a4f" transform="rotate(-40 627 206)"/>
+<line x1="760" y1="150" x2="760" y2="380" stroke="#2c2a28" stroke-width="5"/><ellipse cx="760" cy="382" rx="26" ry="6" fill="#2c2a28"/>
+<path d="M728 150 L792 150 L780 100 L740 100Z" fill="${A}"/><path d="M728 150 L792 150 L788 136 L732 136Z" fill="${Ad}" opacity=".4"/>
+</svg>`;
+}
+function paint(){
+ $('scene').innerHTML=scene();
+ $('prop').innerHTML=ROLES.map((r,i)=>`<div style="flex:${r.p};background:${pal[i]};color:${textOn(pal[i])}">${r.p}%${r.p>10?' '+pal[i].toUpperCase():''}</div>`).join('');
+ const w=WHERE[$('room').value];
+ $('where').innerHTML=ROLES.map((r,i)=>`<div style="--c:${pal[i]}"><b>${r.p}% ${r.n}</b>${w[i]}</div>`).join('');
+ const L=pal.map(lrv),Ss=pal.map(h=>hsl(h)[1]),n=[];
+ if(L[0]>=55)n.push(['','Walls (LRV '+L[0].toFixed(0)+') are light and reflect daylight well.']);
+ else if(L[0]>=25)n.push(['w','Mid-tone walls (LRV '+L[0].toFixed(0)+'): good with plenty of daylight; can feel dim in a north-facing room.']);
+ else n.push(['w','Dark walls (LRV '+L[0].toFixed(0)+'): cosy and dramatic, plan for strong lighting.']);
+ const g=Math.abs(L[0]-L[1]);
+ n.push(g>=20?['','Furniture stands out from the walls ('+g.toFixed(0)+' LRV points apart).']:['w','Walls and furniture are only '+g.toFixed(0)+' LRV points apart, a soft tonal look. For more definition aim for 20+.']);
+ n.push(Ss[2]>=Math.max(Ss[0],Ss[1])?['','The accent is the strongest colour, so it draws the eye as a 10% should.']:['w','The accent is quieter than the main colours. Try a more saturated accent.']);
+ $('notes').innerHTML=n.map(([c,t])=>`<div class="note ${c}"><span class="dot"></span><span>${t}</span></div>`).join('');
+}
+function render(){renderSw();paint();try{history.replaceState(null,'','#p-'+pal.map(h=>h.slice(1)).join('-')+'-'+$('scheme').value)}catch(e){}}
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button class="pre" type="button" data-i="${i}"><i>${p.c.map(c=>`<span style="background:${c}"></span>`).join('')}</i>${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('.pre');if(!b)return;const p=PRESETS[+b.dataset.i];push();pal=p.c.slice();locks=[false,false,false];$('scheme').value=p.s;render()});
+$('gen').addEventListener('click',()=>{push();pal=generate();render()});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;pal=hist.pop();$('undo').disabled=!hist.length;render()});
+$('rot').addEventListener('click',()=>{push();pal=[pal[2],pal[0],pal[1]];locks=[locks[2],locks[0],locks[1]];render()});
+$('scheme').addEventListener('change',render);
+$('room').addEventListener('change',paint);
+function copy(t,msg){const ok=()=>{$('copyok').textContent=msg},bad=()=>{$('copyok').textContent=t};try{navigator.clipboard.writeText(t).then(ok,bad)}catch(e){bad()}}
+$('cpHex').addEventListener('click',()=>copy(ROLES.map((r,i)=>`${r.p}% ${r.n}: ${pal[i].toUpperCase()}`).join('\n'),'Hex codes copied.'));
+$('cpCss').addEventListener('click',()=>copy(`:root{\n  --color-dominant: ${pal[0]}; /* 60% */\n  --color-secondary: ${pal[1]}; /* 30% */\n  --color-accent: ${pal[2]}; /* 10% */\n}`,'CSS variables copied.'));
+const m=/^#p-([0-9a-f]{6})-([0-9a-f]{6})-([0-9a-f]{6})(?:-([a-z]+))?$/i.exec(location.hash);
+if(m){pal=[m[1],m[2],m[3]].map(h=>'#'+h.toLowerCase());if(m[4]&&OFF[m[4]])$('scheme').value=m[4]}
+else $('scheme').value='comp';
+render();
+}
+</script>
+</body></html>
