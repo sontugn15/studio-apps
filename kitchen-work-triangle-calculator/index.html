@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kitchen Work Triangle Calculator – Check Your Layout</title>
+<meta name="claude:search" content="A kitchen work triangle calculator. Drag the sink, cooktop and refrigerator around a scale kitchen plan, or type the three distances, and it checks each leg against the 4 to 9 ft guideline, the 13 to 26 ft total and whether an island cuts through the triangle. Presets for L-shaped, U-shaped, galley, island and one-wall kitchens, in feet or meters.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Drag the sink, stove and fridge on a kitchen plan and check the work triangle: each leg 4–9 ft, total 13–26 ft, island clearance. Feet or meters, free.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/kitchen-work-triangle-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitchen Work Triangle Calculator – Check Your Layout">
+<meta property="og:description" content="Place the sink, cooktop and fridge on a scale plan and see at once if your kitchen work triangle meets the 4–9 ft leg and 26 ft total guideline.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/kitchen-work-triangle-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Kitchen Work Triangle Calculator","url":"https://sontugn15.github.io/studio-apps/kitchen-work-triangle-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Interactive kitchen plan that measures the work triangle between sink, cooktop and refrigerator and checks it against the NKBA guideline: each leg 4 to 9 ft, total 13 to 26 ft, and no island cutting a leg by more than 12 in.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the kitchen work triangle?","acceptedAnswer":{"@type":"Answer","text":"It is the three imaginary lines that join the sink, the cooktop and the refrigerator, the three places a cook moves between most. The idea came out of 1940s research at the University of Illinois School of Architecture and is still the quickest check that a kitchen layout will be easy to cook in."}},
+{"@type":"Question","name":"What are the ideal kitchen work triangle dimensions?","acceptedAnswer":{"@type":"Answer","text":"The NKBA guideline is that each leg of the triangle should be 4 to 9 ft (1.2 to 2.7 m) and the three legs together 13 to 26 ft (4.0 to 7.9 m). A triangle of 6, 7 and 8 ft, 21 ft in total, is comfortably inside the range."}},
+{"@type":"Question","name":"Where do you measure the work triangle from?","acceptedAnswer":{"@type":"Answer","text":"Measure from the center of the front edge of each fixture: the middle of the sink bowl at the counter edge, the middle of the cooktop or range front, and the middle of the refrigerator door. Measure the straight line between those points, not the path around the counters."}},
+{"@type":"Question","name":"Can a kitchen island be inside the work triangle?","acceptedAnswer":{"@type":"Answer","text":"Yes, but it should not cut into any leg of the triangle by more than 12 in (30 cm). If an island sits squarely across the line from sink to fridge, the cook has to walk around it every trip. Putting the sink or the cooktop on the island avoids the problem."}},
+{"@type":"Question","name":"Does the work triangle work for galley and one-wall kitchens?","acceptedAnswer":{"@type":"Answer","text":"A galley kitchen with the sink on one side and the cooktop opposite usually makes a very efficient triangle. In a one-wall kitchen the triangle flattens into a line; keep the sink between the cooktop and the fridge and the total under about 26 ft, and each pair at least 4 ft apart for counter space."}},
+{"@type":"Question","name":"Is the kitchen work triangle still relevant?","acceptedAnswer":{"@type":"Answer","text":"For one main cook it is still a good test. Larger kitchens are often planned as work zones for prep, cooking, cleanup and storage instead. If two people cook at once, give each a triangle; the NKBA says two triangles may share one leg but should not cross each other."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project, kitchen remodel
+   IDEA a kitchen designer's plan sheet: counters, island and fixtures drawn to scale, the triangle stretched between them like string
+   PICTURE the live kitchen plan, draggable sink, cooktop and fridge, legs labelled and coloured pass or fail
+   COLOUR white ground, near-black ink, stone panel, butcher-block island, sink blue, burner red, fridge green
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: title, then plan wide left with verdict, legs and checks right; phone: title, verdict, plan, legs, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--panel:light-dark(#f2efe9,#20232a);--ink:light-dark(#16171b,#eeeff2);--muted:light-dark(#56585f,#a8abb5);--line:light-dark(#cfc9bd,#41444e);--field:light-dark(#fff,#141619);--act:light-dark(#1c4fc4,#9db7ff);--onact:light-dark(#fff,#0b1636);--floor:light-dark(#fbfaf7,#181a1f);--counter:light-dark(#e3dccf,#353840);--wall:light-dark(#2b2c31,#9a9ca6);--wood:light-dark(#d8b685,#6e5434);--wood2:light-dark(#c29a63,#87683f);--sink:light-dark(#2563d0,#7aa7ff);--stove:light-dark(#d0391f,#ff8a6d);--fridge:light-dark(#18804f,#6fd59f);--good:light-dark(#16703a,#7ddc9c);--bad:light-dark(#b8210d,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.tool{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "a" "b"}
+.ta{grid-area:a}.tv{grid-area:v}.tb{grid-area:b}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"a v" "a b";align-items:start}}
+.verdict{display:grid;gap:4px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--muted)}
+.verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--bad)}
+.vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.big{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.yes .big{color:var(--good)}.no .big{color:var(--bad)}
+.tot{font-size:17px;font-weight:600;white-space:nowrap}
+.verdict p{margin:0}
+.planbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.planhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.fig{position:relative;height:clamp(340px,46vw,560px);margin-top:8px;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;font-family:inherit;font-size:14px;fill:var(--ink)}
+.drag{cursor:grab}.drag:focus{outline:none}.drag:focus-visible .hl{stroke:var(--act);stroke-width:3}
+.dragging{cursor:grabbing}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap}
+.legs input{width:6.2em;min-height:40px;padding:6px 8px}
+.st{font-weight:700;font-size:14px;white-space:nowrap}
+.st.ok{color:var(--good)}.st.bad{color:var(--bad)}.st.na{color:var(--muted);font-weight:500}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.checks b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;color:var(--bg)}
+.checks .ok b{background:var(--good)}.checks .bad b{background:var(--bad)}.checks .na b{background:var(--muted)}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+label.chk{display:flex;align-items:center;gap:8px;font-size:15px}
+label.chk input{width:20px;height:20px;min-height:0}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:38px;padding:4px 10px;font-size:14px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--bad);font-size:14px;margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{font-size:15px;color:var(--muted);text-align:center}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Kitchen Work Triangle Calculator</h1>
+<p class="lede">Drag the sink, cooktop and fridge around the plan, or type the distances. Each leg should be 4 to 9 ft and the total 13 to 26 ft, with no island blocking the way.</p>
+<div class="tool">
+<div class="tv verdict" id="verdict" aria-live="polite">
+<div class="vrow"><span class="big" id="vBig">Works</span><span class="tot" id="vTot">Total 19′ 9″</span></div>
+<p id="vText">All three legs and the total are inside the guideline.</p>
+</div>
+<div class="ta planbox">
+<div class="planhead"><h3>Plan view <span class="hint" id="scaleNote"></span></h3>
+<div class="chips" id="presets" role="group" aria-label="Kitchen layout presets"></div></div>
+<div class="fig" id="fig"><svg id="plan" role="img" aria-label="Kitchen plan with the work triangle between sink, cooktop and refrigerator"></svg></div>
+<ul class="legend"><li><i style="background:var(--sink)"></i>Sink</li><li><i style="background:var(--stove)"></i>Cooktop</li><li><i style="background:var(--fridge)"></i>Fridge</li><li><i style="background:var(--wood)"></i>Island</li><li class="hint">Drag, or focus one with Tab and use the arrow keys</li></ul>
+</div>
+<div class="tb panel">
+<div class="grp">
+<div class="head"><h3>Legs</h3><div class="seg" role="group" aria-label="Units"><button id="uFt" aria-pressed="true">ft</button><button id="uM" aria-pressed="false">m</button></div></div>
+<div class="scroll"><table class="legs"><thead><tr><th>Between</th><th id="thLen">Length (ft)</th><th>4–9 ft</th></tr></thead><tbody id="legRows"></tbody></table></div>
+<p class="err" id="legErr" hidden></p>
+</div>
+<div class="grp"><h3>Checks</h3><ul class="checks" id="checks"></ul><p class="hint" id="outNote" hidden>A fixture is outside the room outline. Make the room bigger or drag it back in.</p></div>
+<div class="grp">
+<h3>Room and island</h3>
+<div class="two"><label for="roomW"><span id="lbW">Room width (ft)</span><input id="roomW" type="number" inputmode="decimal" step="0.1" min="4"></label><label for="roomD"><span id="lbD">Room depth (ft)</span><input id="roomD" type="number" inputmode="decimal" step="0.1" min="4"></label></div>
+<label class="chk" for="isOn"><input id="isOn" type="checkbox">Island or peninsula</label>
+<div class="two" id="isSize"><label for="isW"><span id="lbIW">Island length (ft)</span><input id="isW" type="number" inputmode="decimal" step="0.1" min="1"></label><label for="isD"><span id="lbID">Island depth (ft)</span><input id="isD" type="number" inputmode="decimal" step="0.1" min="1"></label></div>
+</div>
+<div class="acts"><button id="copy">Copy summary</button><button id="reset">Reset layout</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band read"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick the preset closest to your kitchen: L-shaped, U-shaped, galley, island or one-wall.</li>
+<li>Set the room width and depth so the counters line up with your walls.</li>
+<li>Drag the sink, cooktop and fridge to where they are, or will be. Place each one at the middle of its front edge.</li>
+<li>If you already measured, type the three distances into the Legs table instead. The plan redraws the triangle from them.</li>
+<li>Read the checks. Green legs are inside 4 to 9 ft; red ones need moving. Turn on the island to see whether it blocks a leg.</li>
+</ol>
+</div>
+<div>
+<h2>How the work triangle is measured</h2>
+<p>Each leg is the straight-line distance between the center-fronts of two fixtures, measured on the plan:</p>
+<p class="eq">leg = √((x₂ − x₁)² + (y₂ − y₁)²)</p>
+<p>The guideline from the National Kitchen &amp; Bath Association (NKBA) has three parts:</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Imperial</th><th>Metric</th></tr></thead><tbody>
+<tr><td>Each leg</td><td class="n">4 – 9 ft</td><td class="n">1.2 – 2.7 m</td></tr>
+<tr><td>Sum of the three legs</td><td class="n">13 – 26 ft</td><td class="n">4.0 – 7.9 m</td></tr>
+<tr><td>Island or peninsula cutting a leg</td><td class="n">≤ 12 in</td><td class="n">≤ 30 cm</td></tr>
+</tbody></table></div>
+<p>Legs shorter than 4 ft leave too little counter between fixtures; legs longer than 9 ft add steps to every meal. The island check measures how much of each leg runs through the island; a leg that starts at a fixture on the island is not counted, because the cook is already there.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Kitchen work triangle FAQ</h2>
+<details open><summary>What is the kitchen work triangle?</summary><p>It is the three imaginary lines that join the sink, the cooktop and the refrigerator, the three places a cook moves between most. The idea came out of 1940s research at the University of Illinois School of Architecture and is still the quickest check that a kitchen layout will be easy to cook in.</p></details>
+<details><summary>What are the ideal kitchen work triangle dimensions?</summary><p>The NKBA guideline is that each leg of the triangle should be 4 to 9 ft (1.2 to 2.7 m) and the three legs together 13 to 26 ft (4.0 to 7.9 m). A triangle of 6, 7 and 8 ft, 21 ft in total, is comfortably inside the range.</p></details>
+<details><summary>Where do you measure the work triangle from?</summary><p>Measure from the center of the front edge of each fixture: the middle of the sink bowl at the counter edge, the middle of the cooktop or range front, and the middle of the refrigerator door. Measure the straight line between those points, not the path around the counters.</p></details>
+<details><summary>Can a kitchen island be inside the work triangle?</summary><p>Yes, but it should not cut into any leg of the triangle by more than 12 in (30 cm). If an island sits squarely across the line from sink to fridge, the cook has to walk around it every trip. Putting the sink or the cooktop on the island avoids the problem.</p></details>
+<details><summary>Does the work triangle work for galley and one-wall kitchens?</summary><p>A galley kitchen with the sink on one side and the cooktop opposite usually makes a very efficient triangle. In a one-wall kitchen the triangle flattens into a line; keep the sink between the cooktop and the fridge and the total under about 26 ft, and each pair at least 4 ft apart for counter space.</p></details>
+<details><summary>Is the kitchen work triangle still relevant?</summary><p>For one main cook it is still a good test. Larger kitchens are often planned as work zones for prep, cooking, cleanup and storage instead. If two people cook at once, give each a triangle; the NKBA says two triangles may share one leg but should not cross each other.</p></details>
+</div></section>
+
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure your kitchen from a PDF or photo of the plan</span></a>
+<a href="../roomcalc/">RoomCalc<span>Paint, flooring and baseboard for the new kitchen</span></a>
+<a href="../60-30-10-color-rule-generator/">60-30-10 Color Rule Generator<span>Pick cabinet, wall and accent colours that balance</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='kitchen-work-triangle-calculator',NS='http://www.w3.org/2000/svg';
+const CD=25,LMIN=48,LMAX=108,TMIN=156,TMAX=312,ISMAX=12;
+const PRE={
+island:{n:'Island',W:168,D:144,runs:['top','left'],is:{on:true,x:96,y:92,w:72,d:36},P:{sink:{x:90,y:13},stove:{x:96,y:80},fridge:{x:17,y:40}}},
+l:{n:'L-shaped',W:144,D:120,runs:['top','left'],is:{on:false,x:84,y:80,w:60,d:30},P:{sink:{x:72,y:13},stove:{x:13,y:84},fridge:{x:20,y:15}}},
+u:{n:'U-shaped',W:120,D:132,runs:['top','left','right'],is:{on:false,x:60,y:90,w:48,d:24},P:{sink:{x:60,y:13},stove:{x:13,y:70},fridge:{x:103,y:75}}},
+galley:{n:'Galley',W:156,D:96,runs:['top','bottom'],is:{on:false,x:78,y:48,w:48,d:24},P:{sink:{x:70,y:13},stove:{x:60,y:83},fridge:{x:130,y:13}}},
+one:{n:'One-wall',W:144,D:96,runs:['top'],is:{on:false,x:72,y:62,w:72,d:30},P:{fridge:{x:18,y:13},sink:{x:72,y:13},stove:{x:120,y:13}}}
+};
+const FX={sink:{n:'Sink',c:'--sink',w:30,h:22},stove:{n:'Cooktop',c:'--stove',w:30,h:24},fridge:{n:'Fridge',c:'--fridge',w:34,h:30}};
+const LEGS=[['sink','stove'],['stove','fridge'],['fridge','sink']];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+function fromPreset(k){const p=clone(PRE[k]);return{u:S?S.u:'ft',preset:k,W:p.W,D:p.D,runs:p.runs,is:p.is,P:p.P}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.P&&s.P.sink&&PRE[s.preset])S=s}catch(e){}
+if(!S)S=fromPreset('island');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const M=()=>S.u==='m';
+const toU=i=>M()?i*0.0254:i/12, fromU=v=>M()?v/0.0254:v*12;
+const fmtIn=i=>{let t=Math.round(i),f=Math.floor(t/12),r=t-f*12;return f+'′ '+r+'″'};
+const fmt=i=>M()?(i*0.0254).toFixed(2)+' m':fmtIn(i);
+const fmtNum=i=>M()?(i*0.0254).toFixed(2):(i/12).toFixed(1);
+const dist=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+function clip(a,b,r){let t0=0,t1=1;const dx=b.x-a.x,dy=b.y-a.y,p=[-dx,dx,-dy,dy],q=[a.x-r.x0,r.x1-a.x,a.y-r.y0,r.y1-a.y];for(let i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return 0}else{const t=q[i]/p[i];if(p[i]<0){if(t>t1)return 0;if(t>t0)t0=t}else{if(t<t0)return 0;if(t<t1)t1=t}}}return t1>t0?(t1-t0)*Math.hypot(dx,dy):0}
+const isRect=(g=0)=>({x0:S.is.x-S.is.w/2-g,x1:S.is.x+S.is.w/2+g,y0:S.is.y-S.is.d/2-g,y1:S.is.y+S.is.d/2+g});
+const inR=(p,r)=>p.x>=r.x0&&p.x<=r.x1&&p.y>=r.y0&&p.y<=r.y1;
+function analyse(){
+const legs=LEGS.map(([a,b])=>{const L=dist(S.P[a],S.P[b]);let cut=null;if(S.is.on){const r=isRect(),r2=isRect(2);cut=(inR(S.P[a],r2)||inR(S.P[b],r2))?-1:clip(S.P[a],S.P[b],r)}return{a,b,L,ok:L>=LMIN-0.01&&L<=LMAX+0.01,cut}});
+const tot=legs.reduce((s,l)=>s+l.L,0);
+return{legs,tot,totOk:tot>=TMIN-0.01&&tot<=TMAX+0.01,isOk:!S.is.on||legs.every(l=>l.cut<=ISMAX)}}
+const lim=()=>M()?['1.2–2.7 m','4.0–7.9 m','30 cm']:['4–9 ft','13–26 ft','12 in'];
+function renderPanel(A){
+const lm=lim();
+$('legErr').hidden=true;
+$('thLen').textContent='Length ('+(M()?'m':'ft')+')';
+document.querySelector('.legs thead th:last-child').textContent=lm[0];
+$('legRows').innerHTML=A.legs.map((l,i)=>`<tr><td>${FX[l.a].n} – ${FX[l.b].n}</td><td class="n"><input id="leg${i}" type="number" inputmode="decimal" step="${M()?0.01:0.1}" min="0.1" aria-label="${FX[l.a].n} to ${FX[l.b].n} distance" value="${fmtNum(l.L)}"> <span class="hint">${M()?'':fmtIn(l.L)}</span></td><td class="st ${l.ok?'ok':'bad'}">${l.ok?'OK':l.L<LMIN?'Too short':'Too long'}</td></tr>`).join('');
+A.legs.forEach((l,i)=>$('leg'+i).addEventListener('change',legEdit));
+const ck=[];
+A.legs.forEach(l=>ck.push([l.ok?'ok':'bad',`${FX[l.a].n} to ${FX[l.b].n}: ${fmt(l.L)} ${l.ok?'is within':l.L<LMIN?'is under':'is over'} ${lm[0]}`]));
+ck.push([A.totOk?'ok':'bad',`Total ${fmt(A.tot)} ${A.totOk?'is within':A.tot<TMIN?'is under':'is over'} ${lm[1]}`]);
+if(!S.is.on)ck.push(['na','No island in the plan']);
+else{const worst=A.legs.filter(l=>l.cut>0).sort((x,y)=>y.cut-x.cut)[0];
+ck.push(A.isOk?['ok',worst?`Island cuts a leg by ${fmt(worst.cut)}, within ${lm[2]}`:'Island does not block any leg']:['bad',`Island cuts ${FX[worst.a].n} to ${FX[worst.b].n} by ${fmt(worst.cut)}, over ${lm[2]}`])}
+$('checks').innerHTML=ck.map(([c,t])=>`<li class="${c}"><b aria-hidden="true">${c==='ok'?'✓':c==='bad'?'!':'–'}</b><span>${t}</span></li>`).join('');
+const bad=ck.filter(c=>c[0]==='bad').length;
+$('verdict').className='tv verdict '+(bad?'no':'yes');
+$('vBig').textContent=bad?(bad===1?'1 thing to fix':bad+' things to fix'):'Works';
+$('vTot').textContent='Total '+fmt(A.tot);
+$('vText').textContent=bad?'Move the fixtures marked red, or type new distances, until every check is green.':'All three legs and the total are inside the NKBA guideline'+(S.is.on?', and the island stays clear.':'.');
+const out=Object.values(S.P).some(p=>p.x<0||p.y<0||p.x>S.W||p.y>S.D);$('outNote').hidden=!out;
+const u=M()?'m':'ft';
+$('lbW').textContent=`Room width (${u})`;$('lbD').textContent=`Room depth (${u})`;$('lbIW').textContent=`Island length (${u})`;$('lbID').textContent=`Island depth (${u})`;
+[['roomW',S.W],['roomD',S.D],['isW',S.is.w],['isD',S.is.d]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=fmtNum(v)});
+['roomW','roomD','isW','isD'].forEach(id=>$(id).step=M()?0.01:0.1);
+$('isOn').checked=S.is.on;$('isSize').hidden=!S.is.on;
+$('uFt').setAttribute('aria-pressed',!M());$('uM').setAttribute('aria-pressed',M());
+document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.preset));
+}
+const svg=$('plan');let V={k:1,ox:0,oy:0};
+function draw(A){
+const Wp=svg.clientWidth,Hp=svg.clientHeight;if(!Wp||!Hp)return;
+const pts=Object.values(S.P);let x0=Math.min(0,...pts.map(p=>p.x-20)),y0=Math.min(0,...pts.map(p=>p.y-20)),x1=Math.max(S.W,...pts.map(p=>p.x+20)),y1=Math.max(S.D,...pts.map(p=>p.y+20));
+const m=26,k=Math.min((Wp-2*m)/(x1-x0),(Hp-2*m)/(y1-y0));
+V={k,ox:(Wp-(x1-x0)*k)/2-x0*k,oy:(Hp-(y1-y0)*k)/2-y0*k};
+const X=x=>V.ox+x*k,Y=y=>V.oy+y*k;let h='';
+h+=`<defs><pattern id="wood" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--wood)"/><path d="M0 2H8M0 6H8" stroke="var(--wood2)" stroke-width="1"/></pattern></defs>`;
+h+=`<rect x="${X(0)}" y="${Y(0)}" width="${S.W*k}" height="${S.D*k}" fill="var(--floor)"/>`;
+const ft=12*k;if(ft>6){for(let x=12;x<S.W;x+=12)h+=`<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(S.D)}" stroke="var(--line)" stroke-width=".5" opacity=".6"/>`;for(let y=12;y<S.D;y+=12)h+=`<line x1="${X(0)}" y1="${Y(y)}" x2="${X(S.W)}" y2="${Y(y)}" stroke="var(--line)" stroke-width=".5" opacity=".6"/>`}
+const R={top:[0,0,S.W,CD],bottom:[0,S.D-CD,S.W,CD],left:[0,0,CD,S.D],right:[S.W-CD,0,CD,S.D]};
+S.runs.forEach(r=>{const [a,b,c,d]=R[r];h+=`<rect x="${X(a)}" y="${Y(b)}" width="${c*k}" height="${d*k}" fill="var(--counter)" stroke="var(--line)"/>`});
+h+=`<rect x="${X(0)}" y="${Y(0)}" width="${S.W*k}" height="${S.D*k}" fill="none" stroke="var(--wall)" stroke-width="4"/>`;
+if(S.is.on){const r=isRect();h+=`<g class="drag" data-k="island" tabindex="0" role="button" aria-label="Island, drag to move"><rect class="hl" x="${X(r.x0)}" y="${Y(r.y0)}" width="${S.is.w*k}" height="${S.is.d*k}" fill="url(#wood)" stroke="var(--wood2)" stroke-width="1.5" rx="2"/></g>`}
+const P=S.P,cx=(P.sink.x+P.stove.x+P.fridge.x)/3,cy=(P.sink.y+P.stove.y+P.fridge.y)/3;
+h+=`<polygon points="${pts.map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="${A.legs.every(l=>l.ok)&&A.totOk?'var(--good)':'var(--bad)'}" fill-opacity=".1"/>`;
+A.legs.forEach(l=>{const a=P[l.a],b=P[l.b];h+=`<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}" stroke="var(${l.ok?'--good':'--bad'})" stroke-width="3" stroke-dasharray="${l.ok?'none':'8 5'}" stroke-linecap="round"/>`});
+Object.entries(FX).forEach(([key,f])=>{const p=P[key],w=f.w*k,hh=f.h*k,x=X(p.x)-w/2,y=Y(p.y)-hh/2;let g=`<rect class="hl" x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="var(${f.c})" stroke="var(--bg)" stroke-width="1.5"/>`;
+if(key==='sink')g+=`<rect x="${x+w*.15}" y="${y+hh*.18}" width="${w*.7}" height="${hh*.64}" rx="${Math.min(w,hh)*.15}" fill="none" stroke="var(--bg)" stroke-width="1.5"/>`;
+if(key==='stove')[[.3,.3],[.7,.3],[.3,.7],[.7,.7]].forEach(([u,v])=>g+=`<circle cx="${x+w*u}" cy="${y+hh*v}" r="${Math.min(w,hh)*.15}" fill="none" stroke="var(--bg)" stroke-width="1.5"/>`);
+if(key==='fridge')g+=`<line x1="${x+w*.5}" y1="${y+3}" x2="${x+w*.5}" y2="${y+hh-3}" stroke="var(--bg)" stroke-width="1.5"/>`;
+g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/>`;
+h+=`<g class="drag" data-k="${key}" tabindex="0" role="button" aria-label="${f.n}, drag or use arrow keys to move">${g}<rect x="${x-10}" y="${y-10}" width="${w+20}" height="${hh+20}" fill="transparent"/></g>`});
+A.legs.forEach(l=>{const a=P[l.a],b=P[l.b];let mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}
+const tx=X(mx)+nx*16,ty=Y(my)+ny*16;h+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-weight="700" fill="var(${l.ok?'--good':'--bad'})">${fmt(l.L)}</text>`});
+Object.entries(FX).forEach(([key,f])=>{const p=P[key],up=p.y<cy;const ty=Y(p.y)+(up?-(f.h*k/2+8):(f.h*k/2+18));h+=`<text x="${X(p.x)}" y="${ty}" text-anchor="middle" font-weight="600">${f.n}</text>`});
+const sb=M()?100/2.54:24,sbx=X(0),sby=Y(S.D)+18;if(sby<Hp-2)h+=`<line x1="${sbx}" y1="${sby}" x2="${sbx+sb*k}" y2="${sby}" stroke="var(--ink)" stroke-width="2"/><text x="${sbx+sb*k+6}" y="${sby+5}" font-size="13">${M()?'1 m':'2 ft'}</text>`;
+svg.innerHTML=h;
+$('scaleNote').textContent='· '+fmtNum(S.W)+' × '+fmtNum(S.D)+' '+(M()?'m':'ft')+' room';
+}
+function update(){const A=analyse();renderPanel(A);draw(A);save()}
+function redraw(){draw(analyse())}
+const ro=new ResizeObserver(redraw);ro.observe($('fig'));
+$('presets').innerHTML=Object.entries(PRE).map(([k,p])=>`<button data-k="${k}" aria-pressed="false">${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S=fromPreset(b.dataset.k);update()});
+$('reset').addEventListener('click',()=>{S=fromPreset(S.preset);update()});
+$('uFt').addEventListener('click',()=>{S.u='ft';update()});$('uM').addEventListener('click',()=>{S.u='m';update()});
+function clampAll(){Object.values(S.P).forEach(p=>{p.x=Math.max(0,Math.min(S.W,p.x));p.y=Math.max(0,Math.min(S.D,p.y))});clampIs()}
+function clampIs(){S.is.w=Math.min(S.is.w,S.W);S.is.d=Math.min(S.is.d,S.D);S.is.x=Math.max(S.is.w/2,Math.min(S.W-S.is.w/2,S.is.x));S.is.y=Math.max(S.is.d/2,Math.min(S.D-S.is.d/2,S.is.y))}
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?fromU(v):null};
+$('roomW').addEventListener('change',()=>{const v=num('roomW');if(v&&v>=36){S.W=v;clampAll()}update()});
+$('roomD').addEventListener('change',()=>{const v=num('roomD');if(v&&v>=36){S.D=v;clampAll()}update()});
+$('isW').addEventListener('change',()=>{const v=num('isW');if(v&&v>=12){S.is.w=v;clampIs()}update()});
+$('isD').addEventListener('change',()=>{const v=num('isD');if(v&&v>=12){S.is.d=v;clampIs()}update()});
+$('isOn').addEventListener('change',e=>{S.is.on=e.target.checked;clampIs();update()});
+function legEdit(){
+const c=num('leg0'),a=num('leg1'),b=num('leg2');const er=$('legErr');
+if(!c||!a||!b){er.textContent='Enter three distances greater than zero.';er.hidden=false;return}
+if(a+b<c-0.01||a+c<b-0.01||b+c<a-0.01){er.textContent='These three distances cannot form a triangle: each one must be no longer than the other two added together.';er.hidden=false;return}
+er.hidden=true;
+const A=S.P.sink,B=S.P.stove,C=S.P.fridge;let ux=B.x-A.x,uy=B.y-A.y,ul=Math.hypot(ux,uy);if(ul<1e-6){ux=1;uy=0;ul=1}ux/=ul;uy/=ul;
+const side=Math.sign(ux*(C.y-A.y)-uy*(C.x-A.x))||1,x=(b*b+c*c-a*a)/(2*c),hh=Math.sqrt(Math.max(0,b*b-x*x));
+S.P.stove={x:A.x+c*ux,y:A.y+c*uy};S.P.fridge={x:A.x+x*ux-side*hh*uy,y:A.y+x*uy+side*hh*ux};update()}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.drag');if(!g)return;const k=g.dataset.k,r=svg.getBoundingClientRect(),px=(e.clientX-r.left-V.ox)/V.k,py=(e.clientY-r.top-V.oy)/V.k,o=k==='island'?S.is:S.P[k];drag={k,dx:o.x-px,dy:o.y-py};svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();let x=(e.clientX-r.left-V.ox)/V.k+drag.dx,y=(e.clientY-r.top-V.oy)/V.k+drag.dy;move(drag.k,x,y,false)});
+const end=()=>{if(drag){drag=null;svg.classList.remove('dragging');update()}};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+function move(k,x,y,full){if(k==='island'){S.is.x=x;S.is.y=y;clampIs()}else{S.P[k]={x:Math.max(0,Math.min(S.W,x)),y:Math.max(0,Math.min(S.D,y))}}const A=analyse();draw(A);if(full)renderPanel(A);else lightPanel(A)}
+function lightPanel(A){renderPanel(A)}
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.drag');if(!g)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const k=g.dataset.k,st=e.shiftKey?6:1,o=k==='island'?S.is:S.P[k];move(k,o.x+d[0]*st,o.y+d[1]*st,true);save();const n=svg.querySelector(`[data-k="${k}"]`);if(n)n.focus()});
+$('copy').addEventListener('click',async()=>{const A=analyse();const t=['Kitchen work triangle',...A.legs.map(l=>`${FX[l.a].n} to ${FX[l.b].n}: ${fmt(l.L)}${l.ok?'':' (outside '+lim()[0]+')'}`),`Total: ${fmt(A.tot)}${A.totOk?'':' (outside '+lim()[1]+')'}`,S.is.on?(A.isOk?'Island: clear':'Island: blocks a leg'):'',location.href.split('#')[0]].filter(Boolean).join('\n');
+try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Summary copied.'}catch(err){$('copyMsg').textContent='Copy is blocked here. Select the Legs table to copy it by hand.'}});
+update();
+}
+</script>
+</body></html>
