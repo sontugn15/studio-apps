@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chandelier Size Calculator – Diameter & Hanging Height</title>
+<meta name="claude:search" content="A chandelier size calculator. Pick dining room, living room, entryway, bedroom or kitchen island, enter the room, ceiling and table size, and it gives the chandelier diameter, fixture height, hanging height and chain length, drawn to scale in an elevation and a plan. You can also check a fixture you are thinking of buying, or plan pendants over an island, in inches or centimeters.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find the right chandelier size for your room and table: diameter, height, hanging height and chain length, drawn to scale. Check a fixture before you buy.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/chandelier-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chandelier Size Calculator – Diameter & Hanging Height">
+<meta property="og:description" content="Enter your room, ceiling and table to get the chandelier diameter, height and how low to hang it, drawn to scale. Works for dining rooms, foyers and kitchen islands.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/chandelier-size-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Chandelier Size Calculator","url":"https://sontugn15.github.io/studio-apps/chandelier-size-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Works out chandelier diameter, fixture height, hanging height and chain length from room size, ceiling height and table size, draws them to scale, checks a chosen fixture and plans pendant lights over a kitchen island.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I calculate what size chandelier I need?","acceptedAnswer":{"@type":"Answer","text":"Add the room's length and width in feet and read the total as inches. A 12 by 14 ft room adds up to 26, so a chandelier about 26 in wide suits it. In metric, a diameter of about one twelfth of length plus width gives the same result: 3.7 m + 4.3 m = 8 m, so roughly 66 cm."}},
+{"@type":"Question","name":"What size chandelier goes over a dining table?","acceptedAnswer":{"@type":"Answer","text":"Choose a chandelier between one half and two thirds of the table's width, and keep it at least 6 in (15 cm) inside the table edge on each side. For a 40 in wide table that means 20 to 26 in. For a linear fixture, use one half to two thirds of the table's length."}},
+{"@type":"Question","name":"How high should a chandelier hang over a dining table?","acceptedAnswer":{"@type":"Answer","text":"With an 8 ft ceiling, hang the bottom of the chandelier 30 to 36 in (76 to 91 cm) above the tabletop. Add about 3 in (7.5 cm) for each foot of ceiling above 8 ft, so with a 10 ft ceiling aim for 36 to 42 in."}},
+{"@type":"Question","name":"How high should a chandelier hang in a living room or entryway?","acceptedAnswer":{"@type":"Answer","text":"Where people walk underneath, keep the bottom at least 7 ft (2.13 m) above the floor. With an 8 ft ceiling that leaves only 12 in for the fixture and its mount, so a flush or semi-flush fixture is the usual choice. In a two-story foyer, hang it higher, about 3 in more for every foot of ceiling above 8 ft."}},
+{"@type":"Question","name":"How tall should a chandelier be?","acceptedAnswer":{"@type":"Answer","text":"A common rule is 2.5 to 3 in of fixture height for every foot of ceiling height. A 9 ft ceiling suits a chandelier 22 to 27 in tall; a 12 ft ceiling suits one 30 to 36 in tall."}},
+{"@type":"Question","name":"How many pendant lights over a kitchen island?","acceptedAnswer":{"@type":"Answer","text":"Divide the island into equal sections of about 30 in (24 to 36 in) and hang one pendant over the middle of each, so an 8 ft island usually takes three. Keep each pendant at least 6 in in from the island ends and hang the bottoms 30 to 36 in above the counter."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project, choosing a light for a room
+   IDEA a lighting showroom spec sheet: the fixture drawn hanging in the room, dimensioned like a shop drawing
+   PICTURE a live elevation (ceiling, chain, chandelier, table, a person for scale) beside a plan with the fixture's footprint
+   COLOUR white ground, near-black ink, polished brass fixture with a warm glow, oak table, green/red for pass and fail
+   TYPE Archivo 800 titles + Archivo text (same family as the sibling Studio App tools)
+   LAYOUT laptop: title, then drawing wide left with result and inputs right; phone: title, result, drawing, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--panel:light-dark(#f4f1ea,#20232a);--ink:light-dark(#16171b,#eeeff2);--muted:light-dark(#56585f,#a8abb5);--line:light-dark(#d3ccbd,#41444e);--field:light-dark(#fff,#141619);--act:light-dark(#1c4fc4,#9db7ff);--onact:light-dark(#fff,#0b1636);--floor:light-dark(#fcfbf8,#181a1f);--wall:light-dark(#2b2c31,#9a9ca6);--brass:light-dark(#a8741a,#e2b458);--brass2:light-dark(#7a520c,#f5d48e);--glow:light-dark(#ffd36b,#ffcf5c);--wood:light-dark(#d8b685,#6e5434);--wood2:light-dark(#b98d55,#8c6b40);--person:light-dark(#b9bcc4,#4a4e58);--good:light-dark(#16703a,#7ddc9c);--bad:light-dark(#b8210d,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tool{display:grid;gap:16px;margin-top:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "a" "b"}
+.ta{grid-area:a}.tv{grid-area:v}.tb{grid-area:b}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 390px;grid-template-areas:"a v" "a b";align-items:start}}
+.verdict{display:grid;gap:4px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--brass)}
+.verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--bad)}
+.vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.big{font-size:clamp(30px,3.8vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.yes .big{color:var(--good)}.no .big{color:var(--bad)}
+.tot{font-size:17px;font-weight:600}
+.verdict p{margin:0}
+.planbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.fig{position:relative;height:clamp(440px,40vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;font-family:inherit;font-size:14px;fill:var(--ink)}
+svg text.cap{font-weight:700;font-size:13px;fill:var(--muted)}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap;font-weight:700}
+td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.checks b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;color:var(--bg)}
+.checks .ok b{background:var(--good)}.checks .bad b{background:var(--bad)}.checks .na b{background:var(--muted)}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500;align-content:end}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips button{min-height:40px;padding:6px 12px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--bad);font-size:14px;margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600;overflow-wrap:anywhere;margin:8px 0}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{font-size:15px;color:var(--muted);text-align:center}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:600px){table{font-size:14px}.three{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Chandelier Size Calculator</h1>
+<p class="lede">Choose the room, enter its size, the ceiling height and the table. You get the chandelier diameter, its height and how low to hang it, drawn to scale. Add the size of a fixture you like to check it before you buy.</p>
+<div class="chips" id="types" role="group" aria-label="Room type"></div>
+<div class="tool">
+<div class="tv verdict" id="verdict" aria-live="polite">
+<div class="vrow"><span class="big" id="vBig">26″ wide</span><span class="tot" id="vTot"></span></div>
+<p id="vText"></p>
+</div>
+<div class="ta planbox">
+<div class="fig" id="fig"><svg id="draw" role="img" aria-label="Elevation and plan of the room with the chandelier drawn to scale"></svg></div>
+<p class="hint" id="figNote">Drawn to scale.</p>
+</div>
+<div class="tb panel">
+<div class="grp">
+<div class="head"><h3>Your room</h3><div class="seg" role="group" aria-label="Units"><button id="uFt" aria-pressed="true">ft / in</button><button id="uM" aria-pressed="false">m / cm</button></div></div>
+<div class="three"><label for="rL"><span class="lb" data-k="L">Length (ft)</span><input id="rL" type="number" inputmode="decimal" step="0.1" min="1"></label><label for="rW"><span class="lb" data-k="W">Width (ft)</span><input id="rW" type="number" inputmode="decimal" step="0.1" min="1"></label><label for="rH"><span class="lb" data-k="H">Ceiling (ft)</span><input id="rH" type="number" inputmode="decimal" step="0.1" min="6"></label></div>
+</div>
+<div class="grp" id="tblGrp">
+<div class="head"><h3 id="tblHead">Dining table</h3><div class="seg" id="shapeSeg" role="group" aria-label="Fixture shape"><button id="sRound" aria-pressed="true">Round</button><button id="sLin" aria-pressed="false">Linear</button></div></div>
+<div class="two"><label for="tL"><span class="lb" data-k="tL">Table length (in)</span><input id="tL" type="number" inputmode="decimal" step="1" min="12"></label><label for="tW"><span class="lb" data-k="tW">Table width (in)</span><input id="tW" type="number" inputmode="decimal" step="1" min="12"></label></div>
+<label for="pD" id="pDl"><span class="lb" data-k="pD">Pendant diameter (in)</span><input id="pD" type="number" inputmode="decimal" step="1" min="4"></label>
+</div>
+<div class="grp">
+<h3>Check a fixture <span class="hint">(optional)</span></h3>
+<div class="two"><label for="fD"><span class="lb" data-k="fD">Its width (in)</span><input id="fD" type="number" inputmode="decimal" step="1" min="4" placeholder="e.g. 28"></label><label for="fH"><span class="lb" data-k="fH">Its height (in)</span><input id="fH" type="number" inputmode="decimal" step="1" min="2" placeholder="e.g. 24"></label></div>
+</div>
+<p class="err" id="err" hidden></p>
+<div class="grp"><h3>Sizes</h3><div class="scroll"><table><tbody id="rows"></tbody></table></div></div>
+<div class="grp"><h3>Checks</h3><ul class="checks" id="checks"></ul></div>
+<div class="acts"><button id="copy">Copy summary</button><button id="reset">Reset</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band read"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick the room: dining room, living room, entryway, bedroom or kitchen island.</li>
+<li>Enter the room's length and width and the ceiling height, in feet or meters.</li>
+<li>For a dining room, enter the table size and choose a round or linear fixture. For an island, enter the island size and the pendant you like.</li>
+<li>Read the diameter, fixture height, hanging height and chain length. The drawing shows the result in the room, with a person for scale.</li>
+<li>Found a fixture online? Type its width and height under Check a fixture to see whether it is too small, too big or right, and how much chain it needs.</li>
+</ol>
+</div>
+<div>
+<h2>The sizing rules</h2>
+<p>There is no building code for chandelier size; these are the rules of thumb lighting showrooms and designers use.</p>
+<p class="eq">Diameter (in) ≈ room length (ft) + room width (ft)</p>
+<p class="eq">Over a table: ½ to ⅔ of the table width, and at least 6″ inside each edge</p>
+<p class="eq">Fixture height ≈ 2.5 to 3 in per foot of ceiling</p>
+<div class="scroll"><table><thead><tr><th>Where</th><th>Bottom of the fixture</th></tr></thead><tbody>
+<tr><td>Over a dining table</td><td>30–36″ (76–91 cm) above the top, +3″ per foot of ceiling over 8 ft</td></tr>
+<tr><td>Over a kitchen island</td><td>30–36″ above the counter, same +3″ per extra foot</td></tr>
+<tr><td>Where people walk</td><td>at least 7 ft (2.13 m) above the floor, +3″ per foot of ceiling over 8 ft</td></tr>
+</tbody></table></div>
+<p>The chain or downrod is whatever is left: ceiling height minus the bottom height minus the fixture's own height. If that comes out below zero, the fixture is too tall to hang there; choose a flush or semi-flush one.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Chandelier size FAQ</h2>
+<details open><summary>How do I calculate what size chandelier I need?</summary><p>Add the room's length and width in feet and read the total as inches. A 12 by 14 ft room adds up to 26, so a chandelier about 26 in wide suits it. In metric, a diameter of about one twelfth of length plus width gives the same result: 3.7 m + 4.3 m = 8 m, so roughly 66 cm.</p></details>
+<details><summary>What size chandelier goes over a dining table?</summary><p>Choose a chandelier between one half and two thirds of the table's width, and keep it at least 6 in (15 cm) inside the table edge on each side. For a 40 in wide table that means 20 to 26 in. For a linear fixture, use one half to two thirds of the table's length.</p></details>
+<details><summary>How high should a chandelier hang over a dining table?</summary><p>With an 8 ft ceiling, hang the bottom of the chandelier 30 to 36 in (76 to 91 cm) above the tabletop. Add about 3 in (7.5 cm) for each foot of ceiling above 8 ft, so with a 10 ft ceiling aim for 36 to 42 in.</p></details>
+<details><summary>How high should a chandelier hang in a living room or entryway?</summary><p>Where people walk underneath, keep the bottom at least 7 ft (2.13 m) above the floor. With an 8 ft ceiling that leaves only 12 in for the fixture and its mount, so a flush or semi-flush fixture is the usual choice. In a two-story foyer, hang it higher, about 3 in more for every foot of ceiling above 8 ft.</p></details>
+<details><summary>How tall should a chandelier be?</summary><p>A common rule is 2.5 to 3 in of fixture height for every foot of ceiling height. A 9 ft ceiling suits a chandelier 22 to 27 in tall; a 12 ft ceiling suits one 30 to 36 in tall.</p></details>
+<details><summary>How many pendant lights over a kitchen island?</summary><p>Divide the island into equal sections of about 30 in (24 to 36 in) and hang one pendant over the middle of each, so an 8 ft island usually takes three. Keep each pendant at least 6 in in from the island ends and hang the bottoms 30 to 36 in above the counter.</p></details>
+</div></section>
+
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Size the rug under the same dining table</span></a>
+<a href="../kitchen-work-triangle-calculator/">Kitchen Work Triangle Calculator<span>Plan the island the pendants hang over</span></a>
+<a href="../60-30-10-color-rule-generator/">60-30-10 Color Rule Generator<span>Pick a brass, black or chrome accent that fits the room</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TYPES={
+dining:{n:'Dining room',L:12,W:14,H:9,tL:72,tW:40,top:30,table:true},
+living:{n:'Living room',L:14,W:18,H:9},
+foyer:{n:'Entryway',L:10,W:12,H:18},
+bedroom:{n:'Bedroom',L:12,W:14,H:8},
+island:{n:'Kitchen island',L:14,W:16,H:9,tL:96,tW:42,pD:12,top:36,table:true}};
+let type='dining',metric=false,linear=false;
+const ids=['rL','rW','rH','tL','tW','pD','fD','fH'];
+const big=k=>['rL','rW','rH'].includes(k);
+const toIn=(k,v)=>big(k)?(metric?v/0.0254:v*12):(metric?v/2.54:v);
+const fromIn=(k,x)=>big(k)?(metric?+(x*0.0254).toFixed(2):+(x/12).toFixed(2)):(metric?Math.round(x*2.54):Math.round(x));
+const r=x=>Math.round(x);
+const fd=x=>metric?`${r(x*2.54)} cm`:`${r(x)}″`;
+const fdr=(a,b)=>metric?`${r(a*2.54)}–${r(b*2.54)} cm`:`${r(a)}–${r(b)}″`;
+const fh=x=>{if(metric)return x*2.54>=100?`${(x*0.0254).toFixed(2)} m`:`${r(x*2.54)} cm`;const t=r(x);return t>=12?`${Math.floor(t/12)}′ ${t%12}″`:`${t}″`};
+const val=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?toIn(id,v):null};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('types').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===type}">${t.n}</button>`).join('');
+function preset(k){type=k;const t=TYPES[k];for(const id of ids){const kk=big(id)?id.slice(1):id;const d=t[kk]!=null?t[kk]:null;$(id).value=d==null?'':(big(id)?fromIn(id,d*12):fromIn(id,d))}$('fD').value='';$('fH').value='';
+ document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));calc()}
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(b)preset(b.dataset.t)});
+function setUnits(m){if(m===metric)return;const vals=ids.map(id=>{const v=parseFloat($(id).value);return isFinite(v)?toIn(id,v):null});metric=m;ids.forEach((id,i)=>{if(vals[i]!=null)$(id).value=fromIn(id,vals[i])});$('uFt').setAttribute('aria-pressed',!m);$('uM').setAttribute('aria-pressed',m);calc()}
+$('uFt').onclick=()=>setUnits(false);$('uM').onclick=()=>setUnits(true);
+$('sRound').onclick=()=>{linear=false;calc()};$('sLin').onclick=()=>{linear=true;calc()};
+ids.forEach(id=>$(id).addEventListener('input',calc));
+$('reset').onclick=()=>{linear=false;preset(type)};
+
+let R=null;
+function calc(){
+ const t=TYPES[type],isl=type==='island',din=type==='dining';
+ const LB={L:'Length',W:'Width',H:'Ceiling',tL:isl?'Island length':'Table length',tW:isl?'Island depth':'Table width',pD:'Pendant diameter',fD:isl?'Pendant width':'Its width',fH:'Its height'};
+ document.querySelectorAll('.lb').forEach(s=>{const k=s.dataset.k;s.textContent=`${LB[k]} (${big('r'+k)?(metric?'m':'ft'):(metric?'cm':'in')})`});
+ $('tblGrp').hidden=!t.table;$('shapeSeg').hidden=!din;$('pDl').hidden=!isl;$('tblHead').textContent=isl?'Kitchen island':'Dining table';
+ $('sRound').setAttribute('aria-pressed',!linear);$('sLin').setAttribute('aria-pressed',linear);
+ const L=val('rL'),W=val('rW'),H=val('rH'),tL=t.table?val('tL'):null,tW=t.table?val('tW'):null,pD=isl?val('pD'):null,fD=val('fD'),fH=val('fH');
+ let e='';
+ if(!L||!W||!H)e='Enter the room length, width and ceiling height.';
+ else if(H<84)e='A ceiling under 7 ft (2.13 m) is too low for a hanging fixture.';
+ else if(t.table&&(!tL||!tW))e=isl?'Enter the island length and depth.':'Enter the table length and width.';
+ else if(t.table&&tL>L-12)e=(isl?'The island':'The table')+' is longer than the room length allows.';
+ else if(isl&&!pD)e='Enter the pendant diameter.';
+ $('err').hidden=!e;$('err').textContent=e;if(e){R=null;draw();$('vBig').textContent='—';$('vTot').textContent='';$('vText').textContent=e;$('verdict').className='tv verdict';$('rows').innerHTML='';$('checks').innerHTML='';return}
+ const Hft=H/12,extra=Math.max(0,3*(Hft-8));
+ const roomD=(L+W)/12;
+ const hLo=2.5*Hft,hHi=3*Hft;
+ let dLo,dHi,dT,kind='Diameter',n=1,space=0;
+ if(din&&!linear){const cap=tW-12;dLo=Math.min(tW/2,cap);dHi=Math.min(tW*2/3,cap);dT=Math.min(Math.max(roomD,dLo),dHi)}
+ else if(din){kind='Length';const cap=tL-24;dLo=Math.min(tL/2,cap);dHi=Math.min(tL*2/3,cap);dT=(dLo+dHi)/2}
+ else if(isl){kind='Pendants';n=Math.max(1,Math.min(8,Math.round(tL/30)));while(n>1&&tL/n<pD+12)n--;space=tL/n;dLo=dHi=dT=pD}
+ else{dLo=roomD*0.9;dHi=roomD*1.1;dT=roomD}
+ let bLo,bHi,bT,ref;
+ if(t.table){ref=t.top;bLo=t.top+30+extra;bHi=t.top+36+extra;bT=(bLo+bHi)/2}
+ else{ref=0;bLo=84+extra;bHi=null;bT=84+extra}
+ const useD=fD||dT;let useH=fH||(isl?Math.max(8,pD):(din&&linear?Math.max(10,hLo*0.6):(hLo+hHi)/2));
+ const maxH=H-bLo-(isl?6:4);
+ if(!fH&&useH>maxH)useH=Math.max(6,maxH);
+ const drop=H-bT-useH;
+ R={L,W,H,tL,tW,isl,din,lin:din&&linear,dT,useD,useH,bT,ref,n,space,pD:isl?(fD||pD):0,top:t.top||0};
+ // checks
+ const ck=[];let vYes=null;
+ if(fD){const lo=isl?0:dLo,hi=isl?space-12:dHi;
+  const s=fD<lo-1?'bad':fD>hi+1?'bad':'ok';
+  ck.push([s,isl?`${fd(fD)} pendants ${s==='ok'?'leave':'leave only'} ${fd(Math.max(0,space-fD))} between them${s==='ok'?'.':'; aim for 12″ (30 cm) or more.'}`:`Your ${fd(fD)} fixture is ${fD<lo-1?'too small':fD>hi+1?'too big':'the right size'} for ${din?(linear?'a '+fh(tL)+' table':'a '+fd(tW)+' wide table'):'this room'} (${fdr(lo,hi)}).`]);vYes=s==='ok'}
+ if(fH&&!isl){const s=fH<hLo*0.8?'na':fH>H-bLo?'bad':'ok';ck.push([s,s==='bad'?`At ${fd(fH)} tall it would hang below the ${fh(bLo)} minimum. Look for one under ${fd(Math.max(0,H-bLo-4))} tall.`:`At ${fd(fH)} tall it ${s==='ok'?'suits':'is short for'} a ${fh(H)} ceiling (${fdr(hLo,hHi)}).`]);if(s==='bad')vYes=false}
+ if(isl&&fD&&fD>tW-12)ck.push(['bad',`Pendants wider than ${fd(tW-12)} overhang the island depth.`]);
+ if(drop<0)ck.push(['bad',`No room for a chain: the fixture is ${fd(-drop)} too tall to keep the bottom at ${fh(bT)}. Choose a flush or semi-flush fixture.`]);
+ else ck.push(['ok',`Chain or downrod about ${fd(drop)} with the canopy, from a ${fh(H)} ceiling.`]);
+ if(!t.table)ck.push([H-useH-4>=bLo?'ok':'bad',`Bottom at least ${fh(bLo)} above the floor so nobody walks into it.`]);
+ if((type==='living'||type==='bedroom')&&Hft<=8.5)ck.push(['na','With an 8 ft ceiling most people use a flush or semi-flush fixture here.']);
+ if(type==='foyer'&&Hft>=14)ck.push(['na','Two-story foyer: center it in the window above the door if there is one, so it reads from outside.']);
+ $('checks').innerHTML=ck.map(([s,txt])=>`<li class="${s}"><b>${s==='ok'?'✓':s==='bad'?'✕':'i'}</b><span>${esc(txt)}</span></li>`).join('');
+ // rows
+ const rows=[];
+ if(isl){rows.push(['Pendants',`${n} × ${fd(R.pD)}`,`one per ${fd(space)} of island`]);rows.push(['Spacing',`${fd(space)}`,`center to center, ${fd(space/2)} from each end`])}
+ else rows.push([kind,fdr(dLo,dHi),din?(linear?`½–⅔ of the ${fh(tL)} table, ${fd(12)} in from each end`:`½–⅔ of the ${fd(tW)} table width`):(metric?`(room ${(L*0.0254).toFixed(1)} + ${(W*0.0254).toFixed(1)} m) ÷ 12`:`room ${(L/12).toFixed(1)} + ${(W/12).toFixed(1)} ft = ${roomD.toFixed(0)} in`)]);
+ if(!isl&&!R.lin)rows.push(['Fixture height',fdr(hLo,hHi),metric?`21–25 cm per meter of a ${fh(H)} ceiling`:`2.5–3 in per foot of a ${fh(H)} ceiling`]);
+ rows.push(['Bottom of fixture',t.table?fdr(bLo-ref,bHi-ref)+(isl?' above counter':' above table'):`≥ ${fh(bLo)}`,t.table?`${fh(bLo)}–${fh(bHi)} above the floor`:'above the floor where people walk']);
+ rows.push(['Chain / downrod',drop>=0?fd(drop):'none fits',`for a ${fd(useH)} tall ${fH?'fixture':'example fixture'}`]);
+ $('rows').innerHTML=rows.map(([a,b,c])=>`<tr><th scope="row">${esc(a)}</th><td class="n">${esc(b)}<small>${esc(c)}</small></td></tr>`).join('');
+ // verdict
+ const v=$('verdict');v.className='tv verdict'+(vYes===true?' yes':vYes===false?' no':'');
+ if(fD&&vYes!=null){$('vBig').textContent=vYes?'It fits':'Not quite';}
+ else $('vBig').textContent=isl?`${n} pendants`:din&&linear?`${fd(dT)} long`:`${fd(dT)} wide`;
+ $('vTot').textContent=isl?`${fd(space)} apart`:R.lin?`over a ${fh(tL)} table`:`${fdr(hLo,hHi)} tall`;
+ $('vText').textContent=t.table?`Hang the bottom ${fdr(bLo-ref,bHi-ref)} above the ${isl?'counter':'tabletop'}${drop>=0?`, about ${fd(drop)} of chain`:''}.`:`Keep the bottom at least ${fh(bLo)} above the floor${drop>=0?`, about ${fd(drop)} of chain`:''}.`;
+ R.summary=`Chandelier for a ${t.n.toLowerCase()} (${fh(L)} × ${fh(W)}, ${fh(H)} ceiling): `+rows.map(([a,b])=>`${a} ${b}`).join('; ')+'.';
+ draw();
+}
+
+const svg=$('draw'),fig=$('fig');
+function draw(){
+ const Wp=fig.clientWidth,Hp=fig.clientHeight;if(!Wp||!Hp)return;
+ if(!R){svg.innerHTML='';return}
+ const side=Wp>=600,g=24;
+ const eb=side?{x:8,y:24,w:Wp*0.6-g,h:Hp-40}:{x:8,y:24,w:Wp-16,h:Hp*0.6-30};
+ const pb=side?{x:Wp*0.6+8,y:24,w:Wp*0.4-16,h:Hp-40}:{x:8,y:Hp*0.6+18,w:Wp-16,h:Hp*0.4-30};
+ let o='<defs><radialGradient id="gl"><stop offset="0" stop-color="var(--glow)" stop-opacity=".55"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient></defs>';
+ // elevation
+ const span=R.L,s=Math.min((eb.w-70)/span,(eb.h-44)/R.H);
+ const x0=eb.x+(eb.w-70-span*s)/2,fy=eb.y+22+(eb.h-36+R.H*s)/2,cy=fy-R.H*s,cx=x0+span*s/2;
+ const Y=h=>fy-h*s;
+ o+=`<text class="cap" x="${x0}" y="${cy-26}">Elevation</text>`;
+ o+=`<rect x="${x0}" y="${cy}" width="${span*s}" height="${R.H*s}" fill="var(--floor)"/>`;
+ o+=`<path d="M${x0-6},${fy}H${x0+span*s+6}M${x0-6},${cy}H${x0+span*s+6}M${x0},${cy}V${fy}M${x0+span*s},${cy}V${fy}" stroke="var(--wall)" stroke-width="3" fill="none"/>`;
+ if(R.isl){const w=R.tL*s,xl=cx-w/2;o+=`<rect x="${xl}" y="${Y(R.top)}" width="${w}" height="${R.top*s}" fill="var(--wood2)"/><rect x="${xl-2}" y="${Y(R.top)-3}" width="${w+4}" height="4" fill="var(--wood)"/>`}
+ else if(R.din){const w=R.tL*s,xl=cx-w/2,ty=Y(R.top);o+=`<rect x="${xl}" y="${ty}" width="${w}" height="${Math.max(3,1.6*s)}" fill="var(--wood2)"/><rect x="${xl+4*s}" y="${ty}" width="${Math.max(2,2.5*s)}" height="${R.top*s}" fill="var(--wood)"/><rect x="${xl+w-6.5*s}" y="${ty}" width="${Math.max(2,2.5*s)}" height="${R.top*s}" fill="var(--wood)"/>`}
+ else{const px=x0+span*s*0.18,hh=69*s;o+=`<g fill="var(--person)"><circle cx="${px}" cy="${fy-hh+4.5*s}" r="${4.5*s}"/><rect x="${px-7*s}" y="${fy-hh+10.5*s}" width="${14*s}" height="${26*s}" rx="${5*s}"/><rect x="${px-6*s}" y="${fy-hh+33*s}" width="${5*s}" height="${36*s}" rx="${2*s}"/><rect x="${px+1*s}" y="${fy-hh+33*s}" width="${5*s}" height="${36*s}" rx="${2*s}"/></g>`}
+ const bot=Y(R.bT),fh2=R.useH*s,topY=bot-fh2,D=R.useD*s;
+ const fixAt=(x,w)=>{
+  if(R.isl){const d=w;return `<line x1="${x}" y1="${cy}" x2="${x}" y2="${topY}" stroke="var(--wall)" stroke-width="1.5"/><ellipse cx="${x}" cy="${bot}" rx="${d*0.9}" ry="${d*0.35}" fill="url(#gl)"/><path d="M${x-d/2},${bot}C${x-d/2},${topY+fh2*0.15} ${x+d/2},${topY+fh2*0.15} ${x+d/2},${bot}Z" fill="var(--brass)"/><path d="M${x-d/2},${bot}H${x+d/2}" stroke="var(--brass2)" stroke-width="2"/>`}
+  return ''};
+ if(R.isl){for(let i=0;i<R.n;i++){const x=cx-R.tL*s/2+R.space*s*(i+0.5);o+=fixAt(x,R.pD*s)}}
+ else if(R.lin){const by=topY+fh2*0.6,k=Math.max(3,Math.round(R.useD/12));o+=`<ellipse cx="${cx}" cy="${by}" rx="${D*0.75}" ry="${fh2*1.4}" fill="url(#gl)"/>`;
+  o+=`<path d="M${cx-D*0.35},${cy}L${cx-D*0.35},${by}M${cx+D*0.35},${cy}L${cx+D*0.35},${by}" stroke="var(--wall)" stroke-width="1.2"/>`;
+  for(let i=0;i<k;i++){const x=cx-D/2+D*(i+0.5)/k;o+=`<rect x="${x-1.5}" y="${topY+fh2*0.15}" width="3" height="${fh2*0.45}" fill="var(--brass2)"/><ellipse cx="${x}" cy="${topY+fh2*0.08}" rx="2.5" ry="4" fill="var(--glow)"/>`}
+  o+=`<rect x="${cx-D/2}" y="${by}" width="${D}" height="${Math.max(4,fh2*0.25)}" rx="2" fill="var(--brass)"/>`}
+ else{const k=D>70?5:3;o+=`<ellipse cx="${cx}" cy="${topY+fh2*0.5}" rx="${D*0.8}" ry="${fh2*0.9}" fill="url(#gl)"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${topY+fh2*0.95}" stroke="var(--wall)" stroke-width="1.5"/><rect x="${cx-2.5}" y="${topY}" width="5" height="${fh2*0.95}" fill="var(--brass2)"/>`;
+  for(let i=0;i<k;i++){const x=cx+(i/(k-1)-0.5)*D,cupY=topY+fh2*0.5;o+=`<path d="M${cx},${topY+fh2*0.62}Q${x},${topY+fh2*1.0} ${x},${cupY}" stroke="var(--brass)" stroke-width="3" fill="none"/><rect x="${x-4}" y="${cupY-3}" width="8" height="4" fill="var(--brass)"/><rect x="${x-2}" y="${topY+fh2*0.22}" width="4" height="${fh2*0.28}" fill="var(--brass2)"/><ellipse cx="${x}" cy="${topY+fh2*0.14}" rx="2.6" ry="4.4" fill="var(--glow)"/>`}
+  o+=`<circle cx="${cx}" cy="${topY+fh2*0.96}" r="${Math.max(3,fh2*0.05)}" fill="var(--brass)"/>`}
+ if(!R.isl)o+=`<rect x="${cx-7}" y="${cy}" width="14" height="4" fill="var(--wall)"/>`;
+ // dimensions
+ const dx=x0+span*s+16,dx2=x0+span*s+46,base=R.ref?Y(R.ref):fy;
+ const dim=(x,y1,y2,lab)=>`<path d="M${x},${y1}V${y2}M${x-5},${y1}H${x+5}M${x-5},${y2}H${x+5}" stroke="var(--muted)" stroke-width="1.2"/><text x="${x+6}" y="${(y1+y2)/2+5}">${esc(lab)}</text>`;
+ o+=dim(dx,base,bot,R.ref?fd(R.bT-R.ref):fh(R.bT));
+ $('figNote').textContent='Drawn to scale'+(R.din||R.isl?'.':'. The figure is 5′ 9″ (175 cm) tall.');
+ o+=`<path d="M${cx+(R.isl?R.tL*s/2:D/2)},${bot}H${dx+5}" stroke="var(--muted)" stroke-dasharray="3 3"/>`;
+ o+=`<text x="${x0+span*s}" y="${cy-8}" text-anchor="end" class="cap">${esc(fh(R.H))} ceiling</text>`;
+ if(!R.isl)o+=`<text x="${cx}" y="${topY-8}" text-anchor="middle" font-weight="700">${esc(fd(R.useD))}</text>`;
+ // plan
+ const ps=Math.min((pb.w-20)/R.L,(pb.h-30)/R.W),pw=R.L*ps,ph=R.W*ps,px0=pb.x+(pb.w-pw)/2,py0=pb.y+8+(pb.h-30-ph)/2,pcx=px0+pw/2,pcy=py0+ph/2;
+ o+=`<text class="cap" x="${px0}" y="${py0-10}">Plan</text><rect x="${px0}" y="${py0}" width="${pw}" height="${ph}" fill="var(--floor)" stroke="var(--wall)" stroke-width="3"/>`;
+ if(R.din||R.isl){const tw=R.tL*ps,td=R.tW*ps;o+=`<rect x="${pcx-tw/2}" y="${pcy-td/2}" width="${tw}" height="${td}" rx="${R.isl?1:3}" fill="var(--wood)" stroke="var(--wood2)"/>`}
+ if(R.isl){for(let i=0;i<R.n;i++){const x=pcx-R.tL*ps/2+R.space*ps*(i+0.5);o+=`<circle cx="${x}" cy="${pcy}" r="${R.pD*ps/2}" fill="var(--glow)" fill-opacity=".5" stroke="var(--brass)" stroke-width="2"/>`}}
+ else if(R.lin){const lw=R.useD*ps,lh=Math.max(4,6*ps);o+=`<rect x="${pcx-lw/2}" y="${pcy-lh/2}" width="${lw}" height="${lh}" fill="var(--glow)" fill-opacity=".6" stroke="var(--brass)" stroke-width="2"/>`}
+ else o+=`<circle cx="${pcx}" cy="${pcy}" r="${R.useD*ps/2}" fill="var(--glow)" fill-opacity=".45" stroke="var(--brass)" stroke-width="2"/>`;
+ o+=`<text x="${pcx}" y="${py0+ph+18}" text-anchor="middle">${esc(fh(R.L))}</text><text x="${px0+6}" y="${py0+16}">${esc(fh(R.W))}</text>`;
+ svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+$('copy').onclick=async()=>{if(!R)return;try{await navigator.clipboard.writeText(R.summary);$('copyMsg').textContent='Summary copied.'}catch(_){$('copyMsg').textContent=R.summary}};
+preset('dining');
+}
+</script>
+</body></html>
