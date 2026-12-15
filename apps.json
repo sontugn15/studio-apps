@@ -16,5 +16,6 @@
   {"slug": "couch-fit-calculator", "name": "Couch Fit Calculator", "desc": "Check whether a sofa will fit through your door and round a hallway corner, upright, on its back, tilted or on end, drawn to scale.", "date": "2026-12-11"},
   {"slug": "60-30-10-color-rule-generator", "name": "60-30-10 Color Rule Generator", "desc": "Build a dominant, secondary and accent room palette with the 60-30-10 rule and see it painted live on a living room, with hex codes and LRV.", "date": "2026-12-13"},
   {"slug": "kitchen-work-triangle-calculator", "name": "Kitchen Work Triangle Calculator", "desc": "Drag the sink, cooktop and fridge on a scale kitchen plan and check each leg of the work triangle, the total and island clearance against the NKBA guideline.", "date": "2026-12-14"},
-  {"slug": "chandelier-size-calculator", "name": "Chandelier Size Calculator", "desc": "Enter your room, ceiling and table to get the chandelier diameter, height, hanging height and chain length, drawn to scale, or check a fixture before you buy.", "date": "2026-12-15"}
+  {"slug": "chandelier-size-calculator", "name": "Chandelier Size Calculator", "desc": "Enter your room, ceiling and table to get the chandelier diameter, height, hanging height and chain length, drawn to scale, or check a fixture before you buy.", "date": "2026-12-15"},
+  {"slug": "isometric-graph-paper", "name": "Isometric Graph Paper Generator", "desc": "Make printable isometric line or dot paper at any spacing in mm or inches and download a true-scale PDF, SVG or PNG.", "date": "2026-12-16"}
 ]

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isometric Graph Paper Generator – Printable PDF</title>
+<meta name="claude:search" content="A printable isometric graph paper maker. Choose triangle line or dot grids, spacing in millimetres or inches, line colour and weight, paper size and margins, and see the sheet update live. Download a true-scale vector PDF, an SVG or a 300 dpi PNG. Also known as isometric dot paper, triangle grid paper or iso grid template.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free isometric graph paper generator: lines or dots, any spacing in mm or inches, custom colour, A4, Letter or A3. Download a true-scale PDF, SVG or PNG.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/isometric-graph-paper/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isometric Graph Paper Generator – Printable PDF">
+<meta property="og:description" content="Make isometric line or dot paper at the exact spacing you need and download a true-scale vector PDF, SVG or PNG for A4, Letter, A3 and more.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/isometric-graph-paper/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Isometric Graph Paper Generator","url":"https://sontugn15.github.io/studio-apps/isometric-graph-paper/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Generate printable isometric graph paper with triangle lines or dots at any spacing in millimetres or inches, custom colours, bold major lines, and A4, Letter, Legal, Tabloid, A3 or A5 sheets. Downloads as a true-scale vector PDF, SVG or 300 dpi PNG.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is isometric graph paper?","acceptedAnswer":{"@type":"Answer","text":"Isometric graph paper is a grid of equilateral triangles made by three sets of lines: one vertical and two at 30 degrees above the horizontal, one rising left and one rising right. The three directions match the three axes of an isometric drawing, so a cube drawn along the lines has edges of equal length and looks three-dimensional."}},
+{"@type":"Question","name":"What spacing should I use for isometric paper?","acceptedAnswer":{"@type":"Answer","text":"5 mm or 1/4 inch suits sketching objects and small rooms on A4 or Letter. 1 cm or 1/2 inch is easier for children, classroom cube drawings and beginners. 3 mm or less is for detailed technical isometrics and dense pixel-style art. The spacing here is the length of each triangle side."}},
+{"@type":"Question","name":"How far apart are the vertical lines on isometric paper?","acceptedAnswer":{"@type":"Answer","text":"The vertical lines are spaced at the triangle side multiplied by cos 30°, which is about 0.866. On 5 mm paper the vertical lines are 4.33 mm apart, and on 1/4 inch paper they are about 0.217 inch apart. Measured along the vertical lines, points are exactly one side length apart."}},
+{"@type":"Question","name":"Should I choose isometric lines or isometric dots?","acceptedAnswer":{"@type":"Answer","text":"Dot paper keeps the page quiet, so your own lines stand out and the finished drawing looks clean when scanned. Line paper is faster for beginners because every edge direction is already drawn. Lines plus dots gives faint lines with a marked vertex at every corner."}},
+{"@type":"Question","name":"How do I print isometric paper at the exact size?","acceptedAnswer":{"@type":"Answer","text":"Download the PDF, which is drawn in millimetres at true size, and print it with the scale set to 100% or Actual size, not Fit to page. Check by measuring ten triangle sides along a vertical line: on 5 mm paper they should measure 50 mm."}}
+]}
+</script>
+<style>
+/* VOICE practical drafting tool
+   IDEA a sheet of triangle grid paper lying on a deep blue drafting board
+   PICTURE the live sheet itself, large
+   TYPE Archivo + Source Sans 3 (same family as the other Studio App tools) */
+:root{
+  --bg:#F4F6F8; --card:#FFFFFF; --ink:#15202B; --muted:#5A6672; --line:#D3DAE1;
+  --board:#17324D; --board2:#1E3E5E; --accent:#D8452B; --accent-ink:#FFFFFF; --soft:#E7EEF5;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1218; --card:#151C24; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2A3542;
+  --board:#0B1A29; --board2:#11253A; --soft:#1B2633; --accent:#F0644A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1218; --card:#151C24; --ink:#E3E9EF; --muted:#9AA7B4; --line:#2A3542;
+  --board:#0B1A29; --board2:#11253A; --soft:#1B2633; --accent:#F0644A; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(30px,4.4vw,46px)/1.05 var(--f-display);letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 24px/1.2 var(--f-display);letter-spacing:-.01em;margin:0 0 12px}
+h3{font:700 17px/1.3 var(--f-display);margin:18px 0 6px}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 18px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.board{background:var(--board);border-radius:14px;position:relative;height:clamp(420px,78vh,800px);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:22px;background-image:radial-gradient(circle at 1px 1px,var(--board2) 1px,transparent 1.4px);background-size:18px 18px}
+.sheet{background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.25);position:relative}
+.sheet svg{display:block;width:100%;height:100%}
+.tag{position:absolute;left:12px;bottom:10px;color:#C9D6E3;font-size:13px;pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{margin-bottom:14px}
+.lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
+.lab output{font-weight:400;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg button{font:600 15px var(--f-body);padding:10px 4px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+select,input[type=number]{font:16px var(--f-body);width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);min-height:44px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatches button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.swatches input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:2px;cursor:pointer}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{font:600 15px var(--f-body);padding:11px 6px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button{font:600 14px var(--f-body);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:38px}
+.presets button:hover{border-color:var(--accent)}
+.readout{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+.readout b{font-variant-numeric:tabular-nums}
+.status{font-size:14px;color:var(--muted);min-height:1.4em;margin-top:8px}
+details.more summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.content section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.content .full{grid-column:1/-1}
+.content p,.content li{max-width:70ch}
+.content ol{padding-left:22px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.related a span{display:block;color:var(--muted);font-size:14px}
+.related a:hover{border-color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-top:28px}
+footer a{color:var(--accent)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--accent-ink)!important;text-decoration:none;font-weight:600}
+#printArea{display:none}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.board{height:clamp(360px,64vh,600px);padding:16px}.content{grid-template-columns:minmax(0,1fr)}}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea svg{display:block;width:100%;height:100%}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Isometric Graph Paper Generator</h1>
+    <p class="lede">Make printable isometric paper with lines or dots at exactly the spacing you need, in millimetres or inches. Pick the paper, colour and margins, then download a true-scale PDF, SVG or PNG.</p>
+  </header>
+
+  <div class="app">
+    <div class="board" id="board">
+      <div class="sheet" id="sheet"><svg id="preview" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Preview of the isometric graph paper sheet"></svg></div>
+      <span class="tag" id="tag"></span>
+    </div>
+
+    <div class="panel">
+      <div class="presets" aria-label="Presets">
+        <button type="button" data-p="5mm">5 mm lines</button>
+        <button type="button" data-p="1cm">1 cm dots</button>
+        <button type="button" data-p="q">1/4 in lines</button>
+        <button type="button" data-p="h">1/2 in dots</button>
+      </div>
+
+      <div class="row">
+        <div class="lab">Grid style</div>
+        <div class="seg" id="style">
+          <button type="button" data-v="lines" aria-pressed="true">Lines</button>
+          <button type="button" data-v="dots" aria-pressed="false">Dots</button>
+          <button type="button" data-v="both" aria-pressed="false">Lines + dots</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lab"><label for="spacing">Triangle side</label><output id="hOut"></output></div>
+        <div class="pair">
+          <input type="number" id="spacing" min="0.05" step="any" value="5" inputmode="decimal">
+          <select id="unit"><option value="mm">mm</option><option value="cm">cm</option><option value="in">inches</option></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lab">Paper</div>
+        <div class="pair">
+          <select id="paper" aria-label="Paper size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+            <option value="legal">Legal</option>
+            <option value="tabloid">Tabloid</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+          </select>
+          <div class="seg two" id="orient">
+            <button type="button" data-v="p" aria-pressed="true" aria-label="Portrait">Portrait</button>
+            <button type="button" data-v="l" aria-pressed="false" aria-label="Landscape">Landscape</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lab">Line colour</div>
+        <div class="swatches" id="colors">
+          <button type="button" data-c="#8FB8DE" style="background:#8FB8DE" aria-label="Non-photo blue" aria-pressed="true"></button>
+          <button type="button" data-c="#A9A9A9" style="background:#A9A9A9" aria-label="Light grey" aria-pressed="false"></button>
+          <button type="button" data-c="#222222" style="background:#222222" aria-label="Black" aria-pressed="false"></button>
+          <button type="button" data-c="#7FBF9A" style="background:#7FBF9A" aria-label="Green" aria-pressed="false"></button>
+          <button type="button" data-c="#E59A8C" style="background:#E59A8C" aria-label="Coral" aria-pressed="false"></button>
+          <input type="color" id="customColor" value="#8FB8DE" aria-label="Custom colour">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lab"><label for="weight">Line weight</label><output id="weightOut"></output></div>
+        <input type="range" id="weight" min="0.1" max="1.5" step="0.05" value="0.35">
+      </div>
+
+      <details class="more">
+        <summary>More options</summary>
+        <div class="row">
+          <div class="lab"><label for="major">Bold line every</label><output id="majorOut"></output></div>
+          <input type="range" id="major" min="0" max="10" step="1" value="0">
+        </div>
+        <div class="row">
+          <div class="lab"><label for="dot">Dot size</label><output id="dotOut"></output></div>
+          <input type="range" id="dot" min="0.2" max="2" step="0.05" value="0.6">
+        </div>
+        <div class="row">
+          <div class="lab"><label for="margin">Margin</label><output id="marginOut"></output></div>
+          <input type="range" id="margin" min="0" max="25" step="1" value="10">
+        </div>
+        <label class="chk"><input type="checkbox" id="vert" checked> Include vertical lines (horizontal when rotated)</label>
+        <label class="chk"><input type="checkbox" id="rot"> Rotate grid 90° (horizontal lines)</label>
+        <label class="chk"><input type="checkbox" id="label" checked> Print spacing in the bottom margin</label>
+      </details>
+
+      <div class="btns" style="margin-top:12px">
+        <button type="button" class="btn primary" id="pdfBtn">PDF</button>
+        <button type="button" class="btn" id="svgBtn">SVG</button>
+        <button type="button" class="btn" id="pngBtn">PNG</button>
+      </div>
+      <button type="button" class="btn" id="printBtn" style="width:100%;margin-top:8px">Print</button>
+      <div class="readout" id="readout"></div>
+      <div class="status" id="status" role="status"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <section>
+      <h2>How to use</h2>
+      <ol>
+        <li>Choose Lines, Dots or Lines + dots.</li>
+        <li>Type the triangle side length and pick mm, cm or inches. 5&nbsp;mm and 1/4&nbsp;in are the most common sizes.</li>
+        <li>Pick the paper size and orientation, and a line colour. Light blue or grey is easy to draw over in pencil or ink.</li>
+        <li>Open More options for bold major lines, dot size, margins, or a grid turned 90° so its lines run horizontally.</li>
+        <li>Press PDF and print it at 100% scale. SVG suits Illustrator, Inkscape, Figma or a laser cutter. PNG is 300&nbsp;dpi for Procreate or GoodNotes.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>How isometric graph paper works</h2>
+      <p>The grid is made of equilateral triangles. Three sets of lines cross at every point: verticals, and two families at 30° above the horizontal, one rising to the left and one to the right. Those are the three axes of an isometric drawing, where width, depth and height are all drawn at the same scale.</p>
+      <p>If <strong>s</strong> is the triangle side, the vertical lines are <strong>s × cos 30° ≈ 0.866 s</strong> apart, and along each vertical the intersections are exactly <strong>s</strong> apart, offset by s/2 from one column to the next. A 5&nbsp;mm grid therefore has verticals 4.33&nbsp;mm apart.</p>
+      <p>The grid starts at the top-left corner of the margin, and the PDF is drawn as real vector lines in millimetres, not a picture, so it stays sharp and true to size at any printer resolution.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Triangle side</th><th>Vertical line gap</th><th>Columns on A4 (10 mm margin)</th></tr></thead>
+        <tbody>
+          <tr><td>5 mm</td><td>4.33 mm</td><td>43</td></tr>
+          <tr><td>1 cm</td><td>8.66 mm</td><td>21</td></tr>
+          <tr><td>1/4 in (6.35 mm)</td><td>5.50 mm</td><td>34</td></tr>
+          <tr><td>1/2 in (12.7 mm)</td><td>11.00 mm</td><td>17</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="full">
+      <h2>Frequently asked questions</h2>
+      <h3>What is isometric graph paper?</h3>
+      <p>Isometric graph paper is a grid of equilateral triangles made by three sets of lines: one vertical and two at 30° above the horizontal. The three directions match the three axes of an isometric drawing, so a cube drawn along the lines has equal edges and looks three-dimensional.</p>
+      <h3>What spacing should I use for isometric paper?</h3>
+      <p>5&nbsp;mm or 1/4&nbsp;inch suits sketching objects and small rooms on A4 or Letter. 1&nbsp;cm or 1/2&nbsp;inch is easier for children, classroom cube drawings and beginners. 3&nbsp;mm or less is for detailed technical isometrics and dense pixel-style art. The spacing here is the length of each triangle side.</p>
+      <h3>How far apart are the vertical lines on isometric paper?</h3>
+      <p>The triangle side times cos&nbsp;30°, about 0.866. On 5&nbsp;mm paper the verticals are 4.33&nbsp;mm apart; on 1/4&nbsp;inch paper about 0.217&nbsp;inch. Measured along a vertical line, intersections are exactly one side length apart.</p>
+      <h3>Should I choose isometric lines or isometric dots?</h3>
+      <p>Dot paper keeps the page quiet, so your own lines stand out and a scanned drawing looks clean. Line paper is faster for beginners because every edge direction is already drawn. Lines + dots gives light lines with a marked point at every corner.</p>
+      <h3>How do I print isometric paper at the exact size?</h3>
+      <p>Download the PDF, which is drawn in millimetres at true size, and print it at 100% or Actual size, not Fit to page. To check, measure ten triangle sides along a vertical line: on 5&nbsp;mm paper they should measure 50&nbsp;mm.</p>
+    </section>
+    <section class="full">
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="../perspective-grid-generator/">Perspective Grid Generator<span>Printable 1, 2 and 3 point perspective grids</span></a>
+        <a href="../hatch-pattern-generator/">Hatch Pattern Generator<span>Brick, tile and herringbone .pat hatches for AutoCAD and Revit</span></a>
+        <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing size to real size at any scale</span></a>
+      </div>
+    </section>
+  </div>
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Free to print and share, personal or commercial.</footer>
+</div>
+<div id="printArea"></div>
+<style id="pageStyle"></style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PAPERS={a4:[210,297],letter:[215.9,279.4],legal:[215.9,355.6],tabloid:[279.4,431.8],a3:[297,420],a5:[148,210]};
+const UNIT={mm:1,cm:10,in:25.4};
+const PT=25.4/72; // mm per point
+const S={style:'lines',spacing:5,unit:'mm',paper:'a4',orient:'p',color:'#8FB8DE',weight:0.35,major:0,dot:0.6,margin:10,vert:true,rot:false,label:true};
+try{const saved=JSON.parse(localStorage.getItem('isoPaper')||'null');if(saved)Object.assign(S,saved);}catch(e){}
+
+function fmt(n,d){return (+n.toFixed(d)).toString();}
+function sideMM(){return Math.max(0.5,(+S.spacing||0)*UNIT[S.unit]);}
+
+// Liang–Barsky clip of segment p0->p1 to rect
+function clip(x0,y0,x1,y1,r){
+  let t0=0,t1=1;const dx=x1-x0,dy=y1-y0;
+  const p=[-dx,dx,-dy,dy],q=[x0-r.x0,r.x1-x0,y0-r.y0,r.y1-y0];
+  for(let i=0;i<4;i++){
+    if(p[i]===0){if(q[i]<0)return null;}
+    else{const t=q[i]/p[i];if(p[i]<0){if(t>t1)return null;if(t>t0)t0=t;}else{if(t<t0)return null;if(t<t1)t1=t;}}
+  }
+  if(t1-t0<1e-9)return null;
+  return [x0+t0*dx,y0+t0*dy,x0+t1*dx,y0+t1*dy];
+}
+
+// Build geometry in mm: {W,H,lines:[[x1,y1,x2,y2,major]],dots:[[x,y]]}
+function build(){
+  let [W,H]=PAPERS[S.paper];if(S.orient==='l')[W,H]=[H,W];
+  const s=sideMM(),m=Math.min(+S.margin,Math.min(W,H)/2-5),h=s*Math.sqrt(3)/2;
+  // work in "u" space; if rotated, u-space is transposed
+  const gw=S.rot?H-2*m:W-2*m, gh=S.rot?W-2*m:H-2*m;
+  const r={x0:0,y0:0,x1:gw,y1:gh};
+  const N=+S.major, isMaj=i=>N>1&&((i%N)+N)%N===0;
+  const L=[],D=[];
+  const wantLines=S.style!=='dots',wantDots=S.style!=='lines';
+  if(wantLines){
+    if(S.vert){for(let i=0;i*h<=gw+1e-9;i++)L.push([i*h,0,i*h,gh,isMaj(i)]);}
+    const t=1/Math.sqrt(3);
+    for(const sg of [1,-1]){
+      // y = sg*t*x + k*s ; k range from corners
+      const cs=[0,gh-sg*t*gw,gh,-sg*t*gw];
+      const kmin=Math.floor(Math.min(...cs)/s)-1,kmax=Math.ceil(Math.max(...cs)/s)+1;
+      for(let k=kmin;k<=kmax;k++){
+        const c=clip(0,k*s,gw,sg*t*gw+k*s,r);
+        if(c)L.push([...c,isMaj(k)]);
+      }
+    }
+  }
+  if(wantDots){
+    for(let i=0;i*h<=gw+1e-9;i++){
+      const off=(i%2)?s/2:0;
+      for(let y=off;y<=gh+1e-9;y+=s)D.push([i*h,y]);
+    }
+  }
+  const tr=S.rot?(x,y)=>[m+y,m+x]:(x,y)=>[m+x,m+y];
+  const lines=L.map(a=>{const p=tr(a[0],a[1]),q=tr(a[2],a[3]);return [p[0],p[1],q[0],q[1],a[4]];});
+  const dots=D.map(d=>tr(d[0],d[1]));
+  const cols=Math.floor(gw/h+1e-9),rows=Math.floor(gh/s+1e-9);
+  return {W,H,m,s,h,lines,dots,cols,rows};
+}
+
+function labelText(g){
+  const u=S.unit,sp=fmt(+S.spacing,3)+(u==='in'?' in':' '+u);
+  return 'Isometric grid · triangle side '+sp+' · print at 100%';
+}
+
+function svgString(g,forFile){
+  const lw=S.weight*PT, mw=lw*2.2, dr=S.dot/2;
+  const parts=[];
+  const norm=g.lines.filter(l=>!l[4]).map(l=>'M'+fmt(l[0],3)+' '+fmt(l[1],3)+'L'+fmt(l[2],3)+' '+fmt(l[3],3)).join('');
+  const maj=g.lines.filter(l=>l[4]).map(l=>'M'+fmt(l[0],3)+' '+fmt(l[1],3)+'L'+fmt(l[2],3)+' '+fmt(l[3],3)).join('');
+  if(norm)parts.push('<path d="'+norm+'" stroke="'+S.color+'" stroke-width="'+fmt(lw,3)+'" fill="none" stroke-linecap="round"/>');
+  if(maj)parts.push('<path d="'+maj+'" stroke="'+S.color+'" stroke-width="'+fmt(mw,3)+'" fill="none" stroke-linecap="round"/>');
+  if(g.dots.length){
+    parts.push('<g fill="'+S.color+'">'+g.dots.map(d=>'<circle cx="'+fmt(d[0],3)+'" cy="'+fmt(d[1],3)+'" r="'+fmt(dr,3)+'"/>').join('')+'</g>');
+  }
+  if(S.label&&g.m>=5)parts.push('<text x="'+fmt(g.W/2,2)+'" y="'+fmt(g.H-g.m/2+1,2)+'" font-family="Helvetica, Arial, sans-serif" font-size="2.6" fill="#8a8f96" text-anchor="middle">'+labelText(g)+'</text>');
+  const size=forFile?' width="'+fmt(g.W,2)+'mm" height="'+fmt(g.H,2)+'mm"':'';
+  return '<svg xmlns="http://www.w3.org/2000/svg"'+size+' viewBox="0 0 '+fmt(g.W,2)+' '+fmt(g.H,2)+'"><rect width="100%" height="100%" fill="#fff"/>'+parts.join('')+'</svg>';
+}
+
+let G=null;
+function fitSheet(){
+  if(!G)return;
+  const b=$('board'),cs=getComputedStyle(b);
+  const aw=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const ah=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-14;
+  const k=Math.min(aw/G.W,ah/G.H);
+  $('sheet').style.width=Math.floor(G.W*k)+'px';$('sheet').style.height=Math.floor(G.H*k)+'px';
+}
+
+function render(){
+  G=build();
+  $('sheet').innerHTML=svgString(G,false).replace('<svg ','<svg id="preview" role="img" aria-label="Preview of the isometric graph paper sheet" ');
+  fitSheet();
+  const s=G.s,h=G.h;
+  const inch=S.unit==='in';
+  const show=v=>inch?fmt(v/25.4,3)+' in':fmt(v,2)+' mm';
+  $('hOut').textContent='verticals '+show(h)+' apart';
+  $('weightOut').textContent=fmt(+S.weight,2)+' pt';
+  $('majorOut').textContent=+S.major>1?S.major+' lines':'off';
+  $('dotOut').textContent=fmt(+S.dot,2)+' mm';
+  $('marginOut').textContent=inch?fmt(S.margin/25.4,2)+' in':S.margin+' mm';
+  $('readout').innerHTML='Side <b>'+show(s)+'</b> · vertical gap <b>'+show(h)+'</b><br><b>'+G.cols+'</b> columns × <b>'+G.rows+'</b> rows of triangles · sheet '+fmt(G.W,1)+' × '+fmt(G.H,1)+' mm';
+  $('tag').textContent=($('paper').selectedOptions[0].text.split(' (')[0])+' · '+(S.orient==='p'?'portrait':'landscape');
+  try{localStorage.setItem('isoPaper',JSON.stringify(S));}catch(e){}
+  syncUI();
+}
+
+function syncUI(){
+  $('spacing').value=S.spacing;$('unit').value=S.unit;$('paper').value=S.paper;
+  $('weight').value=S.weight;$('major').value=S.major;$('dot').value=S.dot;$('margin').value=S.margin;
+  $('vert').checked=S.vert;$('rot').checked=S.rot;$('label').checked=S.label;
+  for(const b of $('style').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S.style);
+  for(const b of $('orient').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S.orient);
+  let found=false;
+  for(const b of $('colors').querySelectorAll('button')){const on=b.dataset.c.toLowerCase()===S.color.toLowerCase();found=found||on;b.setAttribute('aria-pressed',on);}
+  $('customColor').value=S.color;
+  $('vert').disabled=S.style==='dots';
+}
+
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;render();});}
+seg('style','style');seg('orient','orient');
+$('colors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.color=b.dataset.c;render();});
+$('customColor').addEventListener('input',e=>{S.color=e.target.value;render();});
+$('spacing').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!(v>0))return;
+  const mm=v*UNIT[S.unit];if(mm<2){status('Smallest side is 2 mm, so the sheet stays printable.');return;}
+  S.spacing=v;status('');render();});
+$('unit').addEventListener('change',e=>{const mm=sideMM();S.unit=e.target.value;S.spacing=+fmt(mm/UNIT[S.unit],S.unit==='mm'?2:4);render();});
+$('paper').addEventListener('change',e=>{S.paper=e.target.value;render();});
+for(const [id,key] of [['weight','weight'],['major','major'],['dot','dot'],['margin','margin']])
+  $(id).addEventListener('input',e=>{S[key]=+e.target.value;render();});
+for(const id of ['vert','rot','label'])$(id).addEventListener('change',e=>{S[id]=e.target.checked;render();});
+const PRE={'5mm':{style:'lines',spacing:5,unit:'mm',major:0},'1cm':{style:'dots',spacing:1,unit:'cm',dot:0.9},'q':{style:'lines',spacing:0.25,unit:'in',paper:'letter',major:0},'h':{style:'dots',spacing:0.5,unit:'in',paper:'letter',dot:1}};
+document.querySelector('.presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S,PRE[b.dataset.p]);render();status('Preset applied.');});
+
+function status(t){$('status').textContent=t;}
+function fname(ext){return 'isometric-paper-'+fmt(+S.spacing,3).replace('.','_')+S.unit+'-'+S.paper+'.'+ext;}
+function save(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);status('Saved '+name);
+}
+$('svgBtn').addEventListener('click',()=>save(new Blob([svgString(G,true)],{type:'image/svg+xml'}),fname('svg')));
+$('pngBtn').addEventListener('click',()=>{
+  const dpi=300,k=dpi/25.4,c=document.createElement('canvas');
+  c.width=Math.round(G.W*k);c.height=Math.round(G.H*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.scale(k,k);
+  x.strokeStyle=S.color;x.lineCap='round';
+  for(const maj of [false,true]){x.lineWidth=S.weight*PT*(maj?2.2:1);x.beginPath();
+    for(const l of G.lines)if(!!l[4]===maj){x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);}x.stroke();}
+  x.fillStyle=S.color;for(const d of G.dots){x.beginPath();x.arc(d[0],d[1],S.dot/2,0,Math.PI*2);x.fill();}
+  if(S.label&&G.m>=5){x.fillStyle='#8a8f96';x.font='2.6px Helvetica, Arial, sans-serif';x.textAlign='center';x.fillText(labelText(G),G.W/2,G.H-G.m/2+1);}
+  c.toBlob(b=>b?save(b,fname('png')):status('PNG could not be created in this browser.'),'image/png');
+});
+$('pdfBtn').addEventListener('click',()=>{
+  if(!window.jspdf){status('PDF library did not load. Use Print and choose Save as PDF instead.');return;}
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:[G.W,G.H],orientation:G.W>G.H?'landscape':'portrait'});
+  doc.setDrawColor(S.color);doc.setFillColor(S.color);doc.setLineCap('round');
+  for(const l of G.lines){doc.setLineWidth(S.weight*PT*(l[4]?2.2:1));doc.line(l[0],l[1],l[2],l[3]);}
+  for(const d of G.dots)doc.circle(d[0],d[1],S.dot/2,'F');
+  if(S.label&&G.m>=5){doc.setTextColor('#8a8f96');doc.setFontSize(7.4);doc.text(labelText(G),G.W/2,G.H-G.m/2+1,{align:'center'});}
+  doc.setProperties({title:'Isometric graph paper',creator:'Studio App'});
+  save(doc.output('blob'),fname('pdf'));
+});
+$('printBtn').addEventListener('click',()=>{
+  $('pageStyle').textContent='@page{size:'+fmt(G.W,2)+'mm '+fmt(G.H,2)+'mm;margin:0}';
+  $('printArea').innerHTML=svgString(G,true);
+  status('In the print dialog choose 100% / Actual size.');
+  window.print();
+});
+const ro=new ResizeObserver(fitSheet);ro.observe($('board'));
+render();
+}
+</script>
+</body></html>
