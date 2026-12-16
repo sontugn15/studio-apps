@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bathroom Clearance Checker – Toilet, Vanity &amp; Shower</title>
+<meta name="claude:search" content="A bathroom clearance checker. Drag a toilet, vanity, shower, tub and door around a scale bathroom plan and it measures the space beside and in front of each fixture against the IRC and IPC code minimums and the NKBA recommended clearances. Presets for a 5 by 8 full bath, a shower bath, a powder room and a primary bath, in inches or centimeters.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Drag fixtures on a bathroom plan and check toilet, vanity, shower and tub clearances against IRC code minimums and NKBA guidelines. Inches or cm, free.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/bathroom-clearance-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bathroom Clearance Checker – Toilet, Vanity &amp; Shower">
+<meta property="og:description" content="Place the toilet, vanity, shower and door on a scale plan and see every clearance measured against code (15 in, 21 in, 24 in) and NKBA recommendations.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/bathroom-clearance-checker/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bathroom Clearance Checker","url":"https://sontugn15.github.io/studio-apps/bathroom-clearance-checker/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Interactive bathroom plan that measures toilet, lavatory, shower and tub clearances and the door swing, and checks them against the IRC R307 and IPC 405.3.1 minimums and the NKBA bathroom planning recommendations.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much clearance do you need around a toilet?","acceptedAnswer":{"@type":"Answer","text":"US code (IRC R307.1 and IPC 405.3.1) requires at least 15 in (381 mm) from the center of the toilet to any side wall, partition, vanity or other fixture, and at least 21 in (533 mm) of clear floor in front of it. The NKBA recommends 18 in to the sides and 30 in in front."}},
+{"@type":"Question","name":"How far should a toilet be from a vanity?","acceptedAnswer":{"@type":"Answer","text":"Measure from the toilet centerline to the side of the vanity cabinet or counter. The code minimum is 15 in; 18 in is more comfortable. With a 20 in wide toilet that leaves about 5 to 8 in of open floor between the bowl and the cabinet."}},
+{"@type":"Question","name":"How much space do you need in front of a shower?","acceptedAnswer":{"@type":"Answer","text":"The IRC asks for at least 24 in (610 mm) of clear floor in front of the shower opening, and the NKBA recommends 30 in. The shower itself must be at least 30 by 30 in inside with 900 sq in of floor, and the door must give a clear opening of at least 22 in."}},
+{"@type":"Question","name":"What is the clearance in front of a vanity or bathtub?","acceptedAnswer":{"@type":"Answer","text":"Code requires at least 21 in (533 mm) of clear floor in front of a lavatory and in front of a bathtub. The NKBA recommends 30 in in front of both, which lets you bend at the sink or step out of the tub without hitting the opposite wall or fixture."}},
+{"@type":"Question","name":"How far apart should two sinks be in a double vanity?","acceptedAnswer":{"@type":"Answer","text":"The NKBA recommends at least 30 in between the centers of two sinks, and at least 20 in from each sink center to a side wall. A 60 in double vanity with the bowls a quarter of the way in from each end gives exactly 30 in between centers."}},
+{"@type":"Question","name":"Can the bathroom door swing into a fixture?","acceptedAnswer":{"@type":"Answer","text":"The door must be able to open fully without hitting a fixture. The NKBA also recommends that the door does not swing into the clear floor space of any fixture and that the doorway is at least 32 in wide. If space is tight, use a pocket door or hinge the door to swing out."}}
+]}
+</script>
+<style>
+/* VOICE everyday remodel, bathroom planning
+   IDEA a bathroom designer's plan sheet: walls, fixtures drawn to scale, clearances as dimension lines
+   PICTURE the live bathroom plan with draggable fixtures and coloured clearance dimensions
+   COLOUR white ground, near-black ink, tile-grey panel, porcelain fixtures, water blue for wet areas, pass green, warn amber, fail red
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: title, then plan left with verdict and checks right; phone: title, verdict, plan, checks, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131518);--panel:light-dark(#eef0f1,#1f2329);--ink:light-dark(#15171a,#eceef1);--muted:light-dark(#55595f,#a6abb4);--line:light-dark(#c9ced3,#3f444d);--field:light-dark(#fff,#131518);--act:light-dark(#1c4fc4,#9db7ff);--onact:light-dark(#fff,#0b1636);--floor:light-dark(#fbfbfa,#181b20);--tile:light-dark(#eceeef,#23272e);--wall:light-dark(#26282c,#a3a6af);--por:light-dark(#ffffff,#2d323a);--porl:light-dark(#8d949c,#8b929c);--wet:light-dark(#d7e9f7,#1f3448);--wetl:light-dark(#3d7fb8,#79b4e6);--wood:light-dark(#d9c4a3,#5e4b33);--good:light-dark(#16703a,#7ddc9c);--warn:light-dark(#9a5b00,#f2bd55);--bad:light-dark(#b8210d,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:72ch}
+.tool{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "a" "b"}
+.ta{grid-area:a}.tv{grid-area:v}.tb{grid-area:b}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"a v" "a b";align-items:start}}
+.verdict{display:grid;gap:4px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--muted)}
+.verdict.ok{border-color:var(--good)}.verdict.warn{border-color:var(--warn)}.verdict.bad{border-color:var(--bad)}
+.vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.big{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.ok .big{color:var(--good)}.warn .big{color:var(--warn)}.bad .big{color:var(--bad)}
+.tot{font-size:16px;font-weight:600}
+.verdict p{margin:0}
+.planbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.planhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.fig{position:relative;height:420px;margin-top:8px;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;font-family:inherit;font-size:13px;fill:var(--ink)}
+.fx{cursor:grab}.fx:focus{outline:none}.fx:focus-visible .hl,.fx.sel .hl{stroke:var(--act);stroke-width:3}
+.dragging{cursor:grabbing}
+.panel{display:grid;gap:18px;background:var(--panel);border-radius:4px;padding:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap}
+.st{font-weight:700;font-size:14px;white-space:nowrap}
+.st.ok{color:var(--good)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad)}
+button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+select{font-weight:500;font-size:16px;width:100%}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:38px;padding:4px 10px;font-size:14px}
+.hint{font-size:14px;color:var(--muted);margin:0;font-weight:400}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.sel-box{border-top:1px solid var(--line);padding-top:14px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{font-size:15px;color:var(--muted);text-align:center}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-weight:500}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Bathroom Clearance Checker</h1>
+<p class="lede">Drag the toilet, vanity, shower or tub and the door around a scale plan. Every clearance is measured as you move and checked against the US code minimum and the NKBA recommendation.</p>
+<div class="tool">
+<div class="tv verdict" id="verdict" aria-live="polite">
+<div class="vrow"><span class="big" id="vBig">Meets code</span><span class="tot" id="vTot"></span></div>
+<p id="vText"></p>
+</div>
+<div class="ta planbox">
+<div class="planhead"><h3>Plan view <span class="hint" id="scaleNote"></span></h3>
+<div class="chips" id="presets" role="group" aria-label="Bathroom presets"></div></div>
+<div class="fig" id="fig"><svg id="plan" role="img" aria-label="Bathroom plan with fixtures and clearance dimensions"></svg></div>
+<p class="hint">Drag a fixture; it snaps to the nearest wall. Click one to edit it, or Tab to it and use the arrow keys. Green meets the NKBA recommendation, amber meets code only, red fails code.</p>
+<div class="acts" style="margin-top:8px"><button id="addWC">+ Toilet</button><button id="addVan">+ Vanity</button><button id="addSh">+ Shower</button><button id="addTub">+ Tub</button></div>
+</div>
+<div class="tb panel">
+<div class="grp">
+<div class="head"><h3>Clearances</h3><div class="seg" role="group" aria-label="Units"><button id="uIn" aria-pressed="true">in</button><button id="uCm" aria-pressed="false">cm</button></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Measured</th><th>Code</th><th>NKBA</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div class="grp sel-box" id="selBox">
+<div class="head"><h3 id="selName">Selected</h3><button id="del">Remove</button></div>
+<div class="two">
+<label for="sWall">Wall<select id="sWall"><option value="N">Top</option><option value="S">Bottom</option><option value="W">Left</option><option value="E">Right</option></select></label>
+<label for="sOff"><span id="lbOff">From wall start (in)</span><input id="sOff" type="number" inputmode="decimal" step="1" min="0"></label>
+<label for="sW"><span id="lbW">Width (in)</span><input id="sW" type="number" inputmode="decimal" step="1" min="1"></label>
+<label for="sD" id="wrapD"><span id="lbD">Depth (in)</span><input id="sD" type="number" inputmode="decimal" step="1" min="1"></label>
+<label for="sSinks" id="wrapSinks">Sinks<select id="sSinks"><option value="1">1</option><option value="2">2</option></select></label>
+<label for="sAp" id="wrapAp"><span id="lbAp">Opening at</span><select id="sAp"><option value="s">Start</option><option value="c">Middle</option><option value="e">End</option></select></label>
+<label for="sAw" id="wrapAw"><span id="lbAw">Opening width (in)</span><input id="sAw" type="number" inputmode="decimal" step="1" min="1"></label>
+<label for="sHinge" id="wrapHinge">Hinge at<select id="sHinge"><option value="s">Start</option><option value="e">End</option></select></label>
+</div>
+<p class="hint">"Start" is the left end of the top and bottom walls and the top end of the side walls.</p>
+</div>
+<div class="grp">
+<h3>Room</h3>
+<div class="two"><label for="roomW"><span id="lbRW">Width (in)</span><input id="roomW" type="number" inputmode="decimal" step="1" min="24"></label><label for="roomD"><span id="lbRD">Depth (in)</span><input id="roomD" type="number" inputmode="decimal" step="1" min="24"></label></div>
+</div>
+<div class="acts"><button id="copy">Copy summary</button><button id="reset">Reset layout</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band read"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick the preset closest to your room: full bath with tub, shower bath, powder room or primary bath.</li>
+<li>Type the room width and depth, wall to wall, in inches or centimeters.</li>
+<li>Drag each fixture to where it is or will be. It snaps against the nearest wall and turns to face the room.</li>
+<li>Click a fixture to set its exact size, its distance from the wall corner, the number of sinks or where the shower or tub opening is.</li>
+<li>Read the table. Red rows fail the code minimum and must change; amber rows pass code but are tighter than the NKBA recommends.</li>
+</ol>
+<p>The plan assumes finished wall surfaces. Measure from the face of the tile or drywall, not from the studs.</p>
+</div>
+<div>
+<h2>Bathroom clearance requirements</h2>
+<p>The code minimums are from the International Residential Code (IRC R307.1 and P2708.1) and the International Plumbing Code (IPC 405.3.1), used across most of the US. The recommendations are from the National Kitchen &amp; Bath Association (NKBA) bathroom planning guidelines.</p>
+<div class="scroll"><table><thead><tr><th>Clearance</th><th>Code minimum</th><th>NKBA</th></tr></thead><tbody>
+<tr><td>Toilet centerline to side wall or fixture</td><td class="n">15 in (381 mm)</td><td class="n">18 in</td></tr>
+<tr><td>Clear floor in front of toilet</td><td class="n">21 in (533 mm)</td><td class="n">30 in</td></tr>
+<tr><td>Clear floor in front of lavatory</td><td class="n">21 in (533 mm)</td><td class="n">30 in</td></tr>
+<tr><td>Sink centerline to side wall</td><td class="n">—</td><td class="n">20 in</td></tr>
+<tr><td>Between two sink centers</td><td class="n">—</td><td class="n">30 in</td></tr>
+<tr><td>Clear floor in front of shower opening</td><td class="n">24 in (610 mm)</td><td class="n">30 in</td></tr>
+<tr><td>Shower inside size</td><td class="n">30 × 30 in, 900 sq in</td><td class="n">36 × 36 in</td></tr>
+<tr><td>Shower door clear opening</td><td class="n">22 in (559 mm)</td><td class="n">—</td></tr>
+<tr><td>Clear floor in front of bathtub</td><td class="n">21 in (533 mm)</td><td class="n">30 in</td></tr>
+<tr><td>Doorway clear width</td><td class="n">—</td><td class="n">32 in</td></tr>
+</tbody></table></div>
+<p>Each clearance is measured on the plan in a straight line: sideways from the toilet or sink centerline to the nearest wall or fixture alongside it, and forward from the front edge of a fixture to the first wall or fixture in front of it. The front zone is 30 in wide for a toilet, the full width of a vanity, and the opening width you set for a shower or tub. The door is checked separately: its swing must not hit any fixture. Local codes can differ, so confirm with your building department before you build.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Bathroom clearance FAQ</h2>
+<details open><summary>How much clearance do you need around a toilet?</summary><p>US code (IRC R307.1 and IPC 405.3.1) requires at least 15 in (381 mm) from the center of the toilet to any side wall, partition, vanity or other fixture, and at least 21 in (533 mm) of clear floor in front of it. The NKBA recommends 18 in to the sides and 30 in in front.</p></details>
+<details><summary>How far should a toilet be from a vanity?</summary><p>Measure from the toilet centerline to the side of the vanity cabinet or counter. The code minimum is 15 in; 18 in is more comfortable. With a 20 in wide toilet that leaves about 5 to 8 in of open floor between the bowl and the cabinet.</p></details>
+<details><summary>How much space do you need in front of a shower?</summary><p>The IRC asks for at least 24 in (610 mm) of clear floor in front of the shower opening, and the NKBA recommends 30 in. The shower itself must be at least 30 by 30 in inside with 900 sq in of floor, and the door must give a clear opening of at least 22 in.</p></details>
+<details><summary>What is the clearance in front of a vanity or bathtub?</summary><p>Code requires at least 21 in (533 mm) of clear floor in front of a lavatory and in front of a bathtub. The NKBA recommends 30 in in front of both, which lets you bend at the sink or step out of the tub without hitting the opposite wall or fixture.</p></details>
+<details><summary>How far apart should two sinks be in a double vanity?</summary><p>The NKBA recommends at least 30 in between the centers of two sinks, and at least 20 in from each sink center to a side wall. A 60 in double vanity with the bowls a quarter of the way in from each end gives exactly 30 in between centers.</p></details>
+<details><summary>Can the bathroom door swing into a fixture?</summary><p>The door must be able to open fully without hitting a fixture. The NKBA also recommends that the door does not swing into the clear floor space of any fixture and that the doorway is at least 32 in wide. If space is tight, use a pocket door or hinge the door to swing out.</p></details>
+</div></section>
+
+<section class="band read"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../kitchen-work-triangle-calculator/">Kitchen Work Triangle Calculator<span>Drag the sink, cooktop and fridge on a kitchen plan</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure your bathroom from a PDF or photo of the plan</span></a>
+<a href="../roomcalc/">RoomCalc<span>Paint and flooring for the finished bathroom</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),KEY='bathroom-clearance-checker';
+const T={wc:{n:'Toilet',w:20,d:28},van:{n:'Vanity',w:30,d:21},sh:{n:'Shower',w:36,d:36},tub:{n:'Tub',w:60,d:30},door:{n:'Door',w:30,d:0}};
+const R={wcSide:[15,18],wcFront:[21,30],vanFront:[21,30],sinkSide:[null,20],sinkGap:[null,30],shFront:[24,30],shSize:[30,36],tubFront:[21,30],door:[null,32]};
+const PRE={
+full:{n:'5×8 ft full bath',W:96,D:60,F:[{t:'tub',wall:'W',off:0,w:60,d:30,ap:'e',aw:30},{t:'wc',wall:'N',off:38},{t:'van',wall:'N',off:66,w:30,sinks:1},{t:'door',wall:'S',off:58,w:30,hinge:'e'}]},
+shower:{n:'5×8 ft shower bath',W:96,D:60,F:[{t:'sh',wall:'W',off:0,w:60,d:36,ap:'e',aw:24},{t:'wc',wall:'N',off:44},{t:'van',wall:'N',off:72,w:24,sinks:1},{t:'door',wall:'S',off:62,w:30,hinge:'e'}]},
+powder:{n:'Powder room',W:60,D:54,F:[{t:'wc',wall:'N',off:8},{t:'van',wall:'N',off:36,w:24,d:18,sinks:1},{t:'door',wall:'S',off:30,w:28,hinge:'e'}]},
+primary:{n:'Primary bath',W:144,D:108,F:[{t:'van',wall:'N',off:30,w:72,d:22,sinks:2},{t:'wc',wall:'W',off:34},{t:'sh',wall:'S',off:30,w:48,d:40,ap:'c',aw:26},{t:'tub',wall:'E',off:30,w:66,d:32,ap:'c',aw:30},{t:'door',wall:'S',off:78,w:34,hinge:'s'}]}
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S,sel=-1;
+function fill(f){const d=T[f.t];return Object.assign({w:d.w,d:d.d},f.t==='sh'?{ap:'c',aw:24}:{},f.t==='tub'?{ap:'c',aw:30}:{},f.t==='van'?{sinks:1}:{},f.t==='door'?{hinge:'s'}:{},f)}
+function fromPreset(k){const p=clone(PRE[k]);return{u:S?S.u:'in',preset:k,W:p.W,D:p.D,F:p.F.map(fill)}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.F)&&s.W>0&&s.D>0)S=s}catch(e){}
+if(!S)S=fromPreset('full');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const CM=()=>S.u==='cm';
+const fromU=v=>CM()?v/2.54:v, toU=i=>CM()?i*2.54:i;
+const num=i=>CM()?(Math.round(i*2.54)).toString():(Math.round(i*2)/2).toString();
+const fmt=i=>i==null?'—':CM()?Math.round(i*2.54)+' cm':(Math.round(i*2)/2)+' in';
+const fmtFt=i=>{const t=Math.round(i),f=Math.floor(t/12),r=t-f*12;return f+'′'+(r?' '+r+'″':'')};
+const wallLen=w=>w==='N'||w==='S'?S.W:S.D;
+function clampF(f){if(f.t==='door'){f.w=Math.min(f.w,wallLen(f.wall));}f.w=Math.min(f.w,wallLen(f.wall));if(f.t!=='door')f.d=Math.min(f.d,f.wall==='N'||f.wall==='S'?S.D:S.W);f.off=Math.max(0,Math.min(f.off,wallLen(f.wall)-f.w))}
+// rect in room coords + front direction
+function rect(f){const W=S.W,D=S.D;let x,y,w,h,dir;
+if(f.wall==='N'){x=f.off;y=0;w=f.w;h=f.d;dir=[0,1]}else if(f.wall==='S'){x=f.off;y=D-f.d;w=f.w;h=f.d;dir=[0,-1]}
+else if(f.wall==='W'){x=0;y=f.off;w=f.d;h=f.w;dir=[1,0]}else{x=W-f.d;y=f.off;w=f.d;h=f.w;dir=[-1,0]}
+return{x0:x,y0:y,x1:x+w,y1:y+h,dir}}
+const horizWall=f=>f.wall==='N'||f.wall==='S';
+// lateral interval [a,b] of rect along the fixture's wall axis; depth interval along front axis
+const lat=(r,f)=>horizWall(f)?[r.x0,r.x1]:[r.y0,r.y1];
+const dep=(r,f)=>horizWall(f)?[r.y0,r.y1]:[r.x0,r.x1];
+const ov=(a,b)=>Math.min(a[1],b[1])-Math.max(a[0],b[0]);
+function frontDist(f,i,zone){const r=rect(f),dir=r.dir,hz=horizWall(f);let front,best,hit=null;
+if(hz){front=dir[1]>0?r.y1:r.y0;best=dir[1]>0?S.D-front:front}else{front=dir[0]>0?r.x1:r.x0;best=dir[0]>0?S.W-front:front}
+S.F.forEach((g,j)=>{if(j===i||g.t==='door')return;const q=rect(g),ql=hz?[q.x0,q.x1]:[q.y0,q.y1];if(ov(ql,zone)<=0.01)return;
+const sgn=hz?dir[1]:dir[0];let d;if(sgn>0){d=(hz?q.y0:q.x0)-front}else{d=front-(hz?q.y1:q.x1)}
+if(d>=-0.01&&d<best){best=Math.max(0,d);hit=j}});return{d:best,front,hit}}
+function sideDist(f,i,c){const r=rect(f),band=dep(r,f),L=wallLen(f.wall);let a=c,b=L-c,ha=null,hb=null;
+S.F.forEach((g,j)=>{if(j===i||g.t==='door')return;const q=rect(g);const qb=horizWall(f)?[q.y0,q.y1]:[q.x0,q.x1];if(ov(qb,band)<=0.01)return;const ql=horizWall(f)?[q.x0,q.x1]:[q.y0,q.y1];
+if(ql[1]<=c+0.01&&c-ql[1]<a){a=Math.max(0,c-ql[1]);ha=j}if(ql[0]>=c-0.01&&ql[0]-c<b){b=Math.max(0,ql[0]-c);hb=j}});return{a,b,ha,hb}}
+function zoneOf(f){const r=rect(f),l=lat(r,f);if(f.t==='wc'){const c=(l[0]+l[1])/2;return[c-15,c+15]}
+if(f.t==='van')return l;const aw=Math.min(f.aw,f.w);if(f.ap==='s')return[l[0],l[0]+aw];if(f.ap==='e')return[l[1]-aw,l[1]];const c=(l[0]+l[1])/2;return[c-aw/2,c+aw/2]}
+function doorGeom(f){const hz=horizWall(f);let hx,hy,sx,sy;const a=f.off,b=f.off+f.w,h=f.hinge==='s'?a:b,o=f.hinge==='s'?b:a,inw=f.wall==='N'||f.wall==='W'?1:-1;
+const base=f.wall==='N'?0:f.wall==='S'?S.D:f.wall==='W'?0:S.W;
+if(hz){hx=h;hy=base;return{h:[hx,hy],o:[o,base],tip:[hx,hy+inw*f.w],box:{x0:Math.min(hx,o),x1:Math.max(hx,o),y0:Math.min(hy,hy+inw*f.w),y1:Math.max(hy,hy+inw*f.w)}}}
+hx=base;hy=h;return{h:[hx,hy],o:[base,o],tip:[hx+inw*f.w,hy],box:{x0:Math.min(hx,hx+inw*f.w),x1:Math.max(hx,hx+inw*f.w),y0:Math.min(hy,o),y1:Math.max(hy,o)}}}
+function doorHits(f,q){const g=doorGeom(f),b=g.box,x0=Math.max(b.x0,q.x0),x1=Math.min(b.x1,q.x1),y0=Math.max(b.y0,q.y0),y1=Math.min(b.y1,q.y1);if(x1-x0<=0.01||y1-y0<=0.01)return false;
+const cx=Math.min(Math.max(g.h[0],x0),x1),cy=Math.min(Math.max(g.h[1],y0),y1);return Math.hypot(cx-g.h[0],cy-g.h[1])<f.w-0.01}
+const name=i=>{const f=S.F[i],same=S.F.filter(g=>g.t===f.t);return T[f.t].n+(same.length>1?' '+(same.indexOf(f)+1):'')};
+const st=(v,r)=>v==null?'na':(r[0]!=null&&v<r[0]-0.01)?'bad':(r[1]!=null&&v<r[1]-0.01)?'warn':'ok';
+function analyse(){const C=[],dims=[];
+S.F.forEach((f,i)=>{if(f.t==='door')return;const r=rect(f),l=lat(r,f),hz=horizWall(f);
+const push=(label,v,rule,dim)=>{const s=st(v,rule);C.push({i,label,v,rule,s});if(dim)dims.push(Object.assign(dim,{s}))};
+const sideDims=(c,res,rule,lbl)=>{const dd=dep(r,f),m=f.t==='wc'?(dd[0]+dd[1])/2:(dd[0]+dd[1])/2;
+const P=(u,v)=>hz?[u,v]:[v,u];
+push(lbl+' (left side)'.replace('left',hz?'left':'upper'),res.a,rule,{p:P(c-res.a,m),q:P(c,m)});
+push(lbl+' (right side)'.replace('right',hz?'right':'lower'),res.b,rule,{p:P(c,m),q:P(c+res.b,m)})};
+if(f.t==='wc'){const c=(l[0]+l[1])/2;sideDims(c,sideDist(f,i,c),R.wcSide,name(i)+' centerline to wall/fixture');}
+if(f.t==='van'){const cs=f.sinks==2?[l[0]+f.w/4,l[0]+3*f.w/4]:[(l[0]+l[1])/2];
+cs.forEach((c,k)=>{const sd=sideDist(f,i,c),lab=name(i)+(cs.length>1?' sink '+(k+1):' sink')+' center to side';
+const dd=dep(r,f),m=(dd[0]+dd[1])/2,P=(u,v)=>hz?[u,v]:[v,u];
+if(cs.length===1){const v=Math.min(sd.a,sd.b),left=sd.a<=sd.b;push(lab,v,R.sinkSide,{p:P(left?c-sd.a:c,m),q:P(left?c:c+sd.b,m)})}
+else{const v=k===0?sd.a:sd.b;push(lab,v,R.sinkSide,{p:P(k===0?c-sd.a:c,m),q:P(k===0?c:c+sd.b,m)})}});
+if(cs.length>1)push(name(i)+' between sink centers',cs[1]-cs[0],R.sinkGap,null)}
+if(f.t==='sh'){push(name(i)+' inside size (smaller side)',Math.min(f.w,f.d),R.shSize,null)}
+const z=zoneOf(f),fd=frontDist(f,i,z),key=f.t==='wc'?'wcFront':f.t==='van'?'vanFront':f.t==='sh'?'shFront':'tubFront';
+const zc=(z[0]+z[1])/2,sg=hz?r.dir[1]:r.dir[0];const P=(u,v)=>hz?[u,v]:[v,u];
+push(name(i)+' clear floor in front'+(f.t==='sh'?' of opening':''),fd.d,R[key],{p:P(zc,fd.front),q:P(zc,fd.front+sg*fd.d),zone:{z,front:fd.front,sg,code:R[key][0],hz}});
+});
+// overlaps, door
+S.F.forEach((f,i)=>{if(f.t==='door'){const q0=doorGeom(f);C.push({i,label:name(i)+' clear width',v:f.w-2,rule:R.door,s:st(f.w-2,R.door)});
+const hits=[];S.F.forEach((g,j)=>{if(g.t==='door'||j===i)return;const q=rect(g);if(doorHits(f,q))hits.push(name(j));if(g.wall===f.wall&&ov([g.off,g.off+g.w],[f.off,f.off+f.w])>0.01&&!hits.includes(name(j)))hits.push(name(j))});
+C.push({i,label:hits.length?name(i)+' swing hits '+hits.join(', '):name(i)+' swings clear of fixtures',v:null,rule:[null,null],s:hits.length?'bad':'ok',txt:hits.length?'Blocked':'Clear'});return}
+S.F.forEach((g,j)=>{if(j<=i||g.t==='door')return;const a=rect(f),b=rect(g);if(Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>0.5&&Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>0.5)C.push({i,label:name(i)+' overlaps '+name(j),v:null,rule:[null,null],s:'bad',txt:'Overlap'})})});
+return{C,dims}}
+// ---------- panel
+function rule(v){return v==null?'—':fmt(v)}
+function render(){S.F.forEach(clampF);const A=analyse();
+const bad=A.C.filter(c=>c.s==='bad'),warn=A.C.filter(c=>c.s==='warn'),recTot=A.C.filter(c=>c.rule[1]!=null),recOk=recTot.filter(c=>c.s==='ok');
+$('verdict').className='tv verdict '+(bad.length?'bad':warn.length?'warn':'ok');
+$('vBig').textContent=bad.length?(bad.length===1?'1 problem':bad.length+' problems'):warn.length?'Meets code':'Meets code and NKBA';
+$('vTot').textContent=recOk.length+' of '+recTot.length+' NKBA recommendations met';
+$('vText').textContent=bad.length?'Fix first: '+bad[0].label.toLowerCase()+(bad[0].v!=null?' is '+fmt(bad[0].v)+', code needs '+fmt(bad[0].rule[0]):'')+'.':warn.length?'Every code minimum is met. Tightest spot: '+warn[0].label.toLowerCase()+' at '+fmt(warn[0].v)+' (NKBA '+fmt(warn[0].rule[1])+').':'Every clearance meets the code minimum and the NKBA recommendation.';
+const lab={ok:'OK',warn:'Tight',bad:'Fails',na:''};
+$('rows').innerHTML=A.C.map(c=>`<tr><td>${c.label}</td><td class="n">${c.v==null?'':fmt(c.v)}</td><td class="n">${c.v==null?'':rule(c.rule[0])}</td><td class="n">${c.v==null?'':rule(c.rule[1])}</td><td class="st ${c.s}">${c.txt||lab[c.s]}</td></tr>`).join('');
+document.querySelectorAll('#rows td').forEach(td=>{const i=td.cellIndex;td.dataset.l=['Check','Measured','Code','NKBA',''][i]});
+const u=CM()?'cm':'in';$('uIn').setAttribute('aria-pressed',!CM());$('uCm').setAttribute('aria-pressed',CM());
+[['lbRW','Width'],['lbRD','Depth'],['lbOff','From wall start'],['lbW','Width'],['lbD','Depth'],['lbAw','Opening width']].forEach(([id,t])=>$(id).textContent=t+' ('+u+')');
+[['roomW',S.W],['roomD',S.D]].forEach(([id,v])=>{if(document.activeElement!==$(id))$(id).value=num(v)});
+$('scaleNote').textContent=' · '+(CM()?Math.round(S.W*2.54)+' × '+Math.round(S.D*2.54)+' cm':fmtFt(S.W)+' × '+fmtFt(S.D));
+document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.preset));
+renderSel();draw(A);save();window.__A=A}
+function renderSel(){if(sel<0||!S.F[sel]){sel=-1;$('selBox').hidden=true;return}$('selBox').hidden=false;const f=S.F[sel];$('selName').textContent=name(sel);
+$('sWall').value=f.wall;const set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};set('sOff',num(f.off));set('sW',num(f.w));set('sD',num(f.d));
+$('wrapD').hidden=f.t==='door';$('wrapSinks').hidden=f.t!=='van';$('wrapAp').hidden=$('wrapAw').hidden=!(f.t==='sh'||f.t==='tub');$('wrapHinge').hidden=f.t!=='door';
+if(f.t==='van')$('sSinks').value=String(f.sinks);if(f.t==='sh'||f.t==='tub'){$('sAp').value=f.ap;set('sAw',num(f.aw))}if(f.t==='door')$('sHinge').value=f.hinge}
+// ---------- drawing
+const svg=$('plan');let G={s:1,ox:0,oy:0};
+function draw(A){A=A||analyse();const cw=svg.clientWidth;if(!cw)return;const m=40,want=Math.round(Math.min(560,Math.max(260,(cw-2*m)*S.D/S.W+2*m))),fig=$('fig');if(Math.abs(fig.clientHeight-want)>2)fig.style.height=want+'px';const ch=svg.clientHeight||want,s=Math.min((cw-2*m)/S.W,(ch-2*m)/S.D);const ox=(cw-S.W*s)/2,oy=(ch-S.D*s)/2;G={s,ox,oy};
+const X=x=>ox+x*s,Y=y=>oy+y*s;let h='';const wt=Math.min(14,Math.max(5,4*s));
+// floor tiles
+h+=`<defs><pattern id="tl" patternUnits="userSpaceOnUse" width="${12*s}" height="${12*s}" x="${ox}" y="${oy}"><rect width="${12*s}" height="${12*s}" fill="var(--floor)"/><path d="M${12*s} 0V${12*s}H0" fill="none" stroke="var(--tile)" stroke-width="1"/></pattern></defs>`;
+h+=`<rect x="${X(0)}" y="${Y(0)}" width="${S.W*s}" height="${S.D*s}" fill="url(#tl)"/>`;
+// code zones
+A.dims.forEach(d=>{if(!d.zone||d.zone.code==null)return;const z=d.zone,a=z.front,b=z.front+z.sg*z.code;let x0,x1,y0,y1;if(z.hz){x0=z.z[0];x1=z.z[1];y0=Math.min(a,b);y1=Math.max(a,b)}else{y0=z.z[0];y1=z.z[1];x0=Math.min(a,b);x1=Math.max(a,b)}
+x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(S.W,x1);y1=Math.min(S.D,y1);if(x1<=x0||y1<=y0)return;
+const col=d.s==='bad'?'var(--bad)':'var(--good)';h+=`<rect x="${X(x0)}" y="${Y(y0)}" width="${(x1-x0)*s}" height="${(y1-y0)*s}" fill="${col}" fill-opacity=".09" stroke="${col}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
+// walls
+h+=`<rect x="${X(0)-wt/2}" y="${Y(0)-wt/2}" width="${S.W*s+wt}" height="${S.D*s+wt}" fill="none" stroke="var(--wall)" stroke-width="${wt}"/>`;
+// doors
+S.F.forEach((f,i)=>{if(f.t!=='door')return;const g=doorGeom(f);const hz=horizWall(f);
+const outw=f.wall==='N'||f.wall==='W';const gx0=hz?X(f.off):X(g.h[0])-(outw?wt:0),gy0=hz?Y(g.h[1])-(outw?wt:0):Y(f.off),gw=hz?f.w*s:wt,gh=hz?wt:f.w*s;
+const sweep=(()=>{const v1=[g.o[0]-g.h[0],g.o[1]-g.h[1]],v2=[g.tip[0]-g.h[0],g.tip[1]-g.h[1]];return v1[0]*v2[1]-v1[1]*v2[0]>0?1:0})();
+h+=`<g class="fx${sel===i?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${name(i)}, drag to move"><rect x="${gx0}" y="${gy0}" width="${gw}" height="${gh}" fill="var(--floor)"/>`;
+h+=`<path d="M${X(g.o[0])} ${Y(g.o[1])}A${f.w*s} ${f.w*s} 0 0 ${sweep} ${X(g.tip[0])} ${Y(g.tip[1])}" fill="none" stroke="var(--porl)" stroke-dasharray="5 4"/>`;
+h+=`<line class="hl" x1="${X(g.h[0])}" y1="${Y(g.h[1])}" x2="${X(g.tip[0])}" y2="${Y(g.tip[1])}" stroke="var(--ink)" stroke-width="3"/><rect x="${gx0}" y="${gy0}" width="${gw}" height="${gh}" fill="transparent" stroke="none" class="hl"/></g>`});
+// fixtures
+S.F.forEach((f,i)=>{if(f.t==='door')return;const r=rect(f),x=X(r.x0),y=Y(r.y0),w=(r.x1-r.x0)*s,hh=(r.y1-r.y0)*s,dir=r.dir;
+let body='';const cx=x+w/2,cy=y+hh/2;
+const rot=f.wall==='N'?0:f.wall==='S'?180:f.wall==='W'?-90:90;
+// local frame: width along wall (lw), depth outward (ld); draw centered at 0,0 with back at -ld/2, front +ld/2
+const lw=f.w*s,ld=f.d*s;let g='';
+if(f.t==='wc'){const tw=lw,td=Math.min(ld*.3,8*s);g+=`<rect x="${-tw/2}" y="${-ld/2}" width="${tw}" height="${td}" rx="3" fill="var(--por)" stroke="var(--porl)" stroke-width="1.5"/>`;
+g+=`<ellipse cx="0" cy="${-ld/2+td+(ld-td)/2}" rx="${tw*.42}" ry="${(ld-td)/2-1}" fill="var(--por)" stroke="var(--porl)" stroke-width="1.5"/><ellipse cx="0" cy="${-ld/2+td+(ld-td)/2+2}" rx="${tw*.26}" ry="${(ld-td)/2-6}" fill="var(--wet)" stroke="var(--porl)"/>`}
+if(f.t==='van'){g+=`<rect x="${-lw/2}" y="${-ld/2}" width="${lw}" height="${ld}" fill="var(--wood)" stroke="var(--porl)" stroke-width="1.5"/>`;
+const cs=f.sinks==2?[-lw/4,lw/4]:[0];cs.forEach(c=>{g+=`<ellipse cx="${c}" cy="${ld*.06}" rx="${Math.min(lw/(cs.length*2)-4,9*s)}" ry="${ld*.3}" fill="var(--por)" stroke="var(--porl)" stroke-width="1.5"/><circle cx="${c}" cy="${-ld*.36}" r="2.5" fill="var(--porl)"/>`})}
+if(f.t==='sh'){g+=`<rect x="${-lw/2}" y="${-ld/2}" width="${lw}" height="${ld}" fill="var(--wet)" stroke="var(--wetl)" stroke-width="1.5"/><path d="M${-lw/2} ${-ld/2}L${lw/2} ${ld/2}M${lw/2} ${-ld/2}L${-lw/2} ${ld/2}" stroke="var(--wetl)" stroke-opacity=".4"/><circle r="4" fill="none" stroke="var(--wetl)" stroke-width="1.5"/>`;
+const z=zoneOf(f),l=lat(r,f);let a=z[0]-l[0],b=z[1]-l[0];if(f.wall==='S'||f.wall==='E'){}g+=`<line x1="${-lw/2+a*s}" x2="${-lw/2+b*s}" y1="${ld/2}" y2="${ld/2}" stroke="var(--bg)" stroke-width="4"/><line x1="${-lw/2+a*s}" x2="${-lw/2+b*s}" y1="${ld/2}" y2="${ld/2}" stroke="var(--wetl)" stroke-width="2" stroke-dasharray="3 3"/>`}
+if(f.t==='tub'){g+=`<rect x="${-lw/2}" y="${-ld/2}" width="${lw}" height="${ld}" rx="3" fill="var(--por)" stroke="var(--porl)" stroke-width="1.5"/><rect x="${-lw/2+3*s}" y="${-ld/2+3*s}" width="${lw-6*s}" height="${ld-6*s}" rx="${8*s}" fill="var(--wet)" stroke="var(--porl)"/>`}
+// local rotation: for S and E the local x axis runs backwards relative to the wall's start; mirror so 'start' maps correctly
+const mir=(f.wall==='S'||f.wall==='W')?' scale(-1,1)':'';
+body=`<g transform="translate(${cx} ${cy}) rotate(${rot})${mir}">${g}</g>`;
+h+=`<g class="fx${sel===i?' sel':''}" data-i="${i}" tabindex="0" role="button" aria-label="${name(i)}, drag to move">${body}<rect class="hl" x="${x}" y="${y}" width="${w}" height="${hh}" fill="transparent" stroke="transparent" stroke-width="2"/></g>`});
+// dims
+A.dims.forEach(d=>{if(d.v===0)return;const col=d.s==='bad'?'--bad':d.s==='warn'?'--warn':'--good';const x1=X(d.p[0]),y1=Y(d.p[1]),x2=X(d.q[0]),y2=Y(d.q[1]);const len=Math.hypot(x2-x1,y2-y1);if(len<2)return;
+const nx=(y2-y1)/len*4,ny=-(x2-x1)/len*4;
+h+=`<g pointer-events="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${col})" stroke-width="2"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x1+nx}" y2="${y1+ny}" stroke="var(${col})" stroke-width="2"/><line x1="${x2-nx}" y1="${y2-ny}" x2="${x2+nx}" y2="${y2+ny}" stroke="var(${col})" stroke-width="2"/>`;
+const v=Math.hypot(d.q[0]-d.p[0],d.q[1]-d.p[1]);h+=`<text x="${(x1+x2)/2+(Math.abs(nx)>Math.abs(ny)?0:0)}" y="${(y1+y2)/2+(Math.abs(y2-y1)<1?-6:4)}" text-anchor="middle" font-weight="700" fill="var(${col})">${CM()?Math.round(v*2.54):Math.round(v*2)/2}</text></g>`});
+// outer dims
+h+=`<text x="${X(S.W/2)}" y="${Y(0)-wt-6}" text-anchor="middle" fill="var(--muted)">${CM()?Math.round(S.W*2.54)+' cm':fmtFt(S.W)+' ('+S.W+'″)'}</text>`;
+h+=`<text x="${X(0)-wt-6}" y="${Y(S.D/2)}" text-anchor="middle" fill="var(--muted)" transform="rotate(-90 ${X(0)-wt-6} ${Y(S.D/2)})">${CM()?Math.round(S.D*2.54)+' cm':fmtFt(S.D)+' ('+S.D+'″)'}</text>`;
+svg.innerHTML=h}
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+// ---------- interaction
+function toRoom(e){const b=svg.getBoundingClientRect();return[(e.clientX-b.left-G.ox)/G.s,(e.clientY-b.top-G.oy)/G.s]}
+function placeAt(f,p){const[x,y]=p;const c=[['N',y],['S',S.D-y],['W',x],['E',S.W-x]];c.sort((a,b)=>a[1]-b[1]);const wall=c[0][0];f.wall=wall;const along=wall==='N'||wall==='S'?x:y;f.off=Math.round(along-f.w/2);clampF(f)}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.fx');if(!g)return;const i=+g.dataset.i;sel=i;drag={i,id:e.pointerId,moved:false};svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');e.preventDefault();render()});
+svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.moved=true;placeAt(S.F[drag.i],toRoom(e));S.preset='';render()});
+const end=e=>{if(!drag)return;drag=null;svg.classList.remove('dragging');render();const g=svg.querySelector(`.fx[data-i="${sel}"]`);};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.fx');if(!g)return;const i=+g.dataset.i,f=S.F[i];const st=e.shiftKey?6:1;
+const k={ArrowLeft:-st,ArrowUp:-st,ArrowRight:st,ArrowDown:st}[e.key];if(e.key==='Enter'||e.key===' '){sel=i;render();e.preventDefault();refocus(i);return}if(k==null)return;e.preventDefault();sel=i;f.off+=k;clampF(f);S.preset='';render();refocus(i)});
+const refocus=i=>{const g=svg.querySelector(`.fx[data-i="${i}"]`);if(g)g.focus()};
+// panel inputs
+const pv=id=>{const v=parseFloat($(id).value);return isFinite(v)?fromU(v):null};
+$('sWall').addEventListener('change',()=>{const f=S.F[sel];if(!f)return;f.wall=$('sWall').value;S.preset='';render()});
+[['sOff','off',0],['sW','w',1],['sD','d',1],['sAw','aw',1]].forEach(([id,k,mn])=>$(id).addEventListener('input',()=>{const f=S.F[sel],v=pv(id);if(!f||v==null||v<mn)return;f[k]=v;S.preset='';render()}));
+$('sSinks').addEventListener('change',()=>{S.F[sel].sinks=+$('sSinks').value;render()});
+$('sAp').addEventListener('change',()=>{S.F[sel].ap=$('sAp').value;render()});
+$('sHinge').addEventListener('change',()=>{S.F[sel].hinge=$('sHinge').value;render()});
+$('del').addEventListener('click',()=>{if(sel<0)return;S.F.splice(sel,1);sel=-1;S.preset='';render()});
+[['roomW','W'],['roomD','D']].forEach(([id,k])=>$(id).addEventListener('input',()=>{const v=pv(id);if(v==null||v<24||v>600)return;S[k]=v;S.preset='';render()}));
+[['addWC','wc'],['addVan','van'],['addSh','sh'],['addTub','tub']].forEach(([id,t])=>$(id).addEventListener('click',()=>{const f=fill({t,wall:'N',off:0});placeAt(f,[S.W/2,S.D/2]);S.F.push(f);sel=S.F.length-1;S.preset='';render()}));
+$('uIn').addEventListener('click',()=>{S.u='in';render()});$('uCm').addEventListener('click',()=>{S.u='cm';render()});
+$('presets').innerHTML=Object.entries(PRE).map(([k,p])=>`<button data-k="${k}" aria-pressed="false">${p.n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S=fromPreset(b.dataset.k);sel=-1;render()});
+$('reset').addEventListener('click',()=>{S=fromPreset(PRE[S.preset]?S.preset:'full');sel=-1;render()});
+$('copy').addEventListener('click',async()=>{const A=analyse();const t=['Bathroom clearance check ('+(CM()?Math.round(S.W*2.54)+' × '+Math.round(S.D*2.54)+' cm':fmtFt(S.W)+' × '+fmtFt(S.D))+')',...A.C.map(c=>({ok:'OK  ',warn:'TIGHT',bad:'FAIL'}[c.s]||'')+'  '+c.label+(c.v!=null?': '+fmt(c.v)+(c.rule[0]!=null?' (code '+fmt(c.rule[0])+')':'')+(c.rule[1]!=null?' (NKBA '+fmt(c.rule[1])+')':''):'')),'Checked with https://sontugn15.github.io/studio-apps/bathroom-clearance-checker/'].join('\n');
+try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Summary copied.'}catch(e){$('copyMsg').textContent='Copy is blocked here; select the table and copy it instead.'}});
+render();
+}
+</script>
+</body>
+</html>
