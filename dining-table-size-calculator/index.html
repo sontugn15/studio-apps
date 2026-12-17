@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dining Table Size Calculator – Room, Seats & Clearance</title>
+<meta name="claude:search" content="A dining table size calculator. Enter the room size to get the largest dining table that fits with clearance, enter the number of guests to get the table size they need, or check a table you already have. It draws the room, table, chairs and walkway to scale for rectangular, oval, round and square tables, in inches or centimeters.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find the right dining table size for your room and guests. See how many people it seats and the clearance around it, drawn to scale with chairs.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/dining-table-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dining Table Size Calculator – Room, Seats & Clearance">
+<meta property="og:description" content="Enter your room or your guest count to get the dining table size, how many it seats and the space around it, drawn to scale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/dining-table-size-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dining Table Size Calculator","url":"https://sontugn15.github.io/studio-apps/dining-table-size-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Works out the largest dining table that fits a room with walkway clearance, the table size needed for a number of guests, and how many people a given table seats, for rectangular, oval, round and square tables, drawn to scale with chairs.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size dining table do I need for 6 people?","acceptedAnswer":{"@type":"Answer","text":"For 6 people, choose a rectangular table 60 to 72 in (152 to 183 cm) long and 36 to 40 in (91 to 102 cm) wide, or a round table 54 to 60 in (137 to 152 cm) across. A 72 by 40 in table seats 6 with 30 in per person, or 8 if they squeeze to 24 in."}},
+{"@type":"Question","name":"How much space do you need around a dining table?","acceptedAnswer":{"@type":"Answer","text":"Leave at least 36 in (91 cm) from the table edge to the wall or nearest furniture so a chair can be pulled out and someone can sit down. 42 in (107 cm) is comfortable, and 48 in (122 cm) lets a person walk behind a seated diner."}},
+{"@type":"Question","name":"How many people can sit at a 72 inch table?","acceptedAnswer":{"@type":"Answer","text":"A 72 by 40 in rectangular table seats 6 comfortably: two people on each long side with 30 in each and one at each end. With 24 in per person it seats 8. A 72 in round table seats 7 comfortably or 9 snugly."}},
+{"@type":"Question","name":"What size room do I need for a table that seats 8?","acceptedAnswer":{"@type":"Answer","text":"A table that seats 8 comfortably is about 96 by 40 in. Add 42 in of clearance on every side and the room needs to be 180 by 124 in, about 15 ft by 10 ft 4 in (4.6 by 3.15 m). With the 36 in minimum, 14 ft by 9 ft 4 in is enough."}},
+{"@type":"Question","name":"Is a round or rectangular dining table better?","acceptedAnswer":{"@type":"Answer","text":"A round table suits square rooms and groups of up to 6, because everyone can see and talk to everyone; a 60 in round seats 6. A rectangular or oval table suits long rooms and groups of 8 or more, and it can be extended with leaves."}},
+{"@type":"Question","name":"How much table space does each person need?","acceptedAnswer":{"@type":"Answer","text":"Each diner needs about 24 in (61 cm) of table edge as a minimum and 30 in (76 cm) to be comfortable, plus about 12 in (30 cm) of depth for a place setting. That is why dining tables are usually 36 to 40 in (91 to 102 cm) wide."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project: buying a dining table for a real room
+   IDEA a furniture showroom floor plan: table and chairs drawn to scale in the room with the walkway zone around them
+   COLOUR white ground, near-black ink, oak table, grey chairs, green/amber/red clearance band
+   TYPE Archivo, same family as the sibling Studio App tools
+   LAYOUT laptop: plan wide left, result and inputs right; phone: result, plan, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--panel:light-dark(#f4f1ea,#20232a);--ink:light-dark(#16171b,#eeeff2);--muted:light-dark(#56585f,#a8abb5);--line:light-dark(#d3ccbd,#41444e);--field:light-dark(#fff,#141619);--act:light-dark(#1c4fc4,#9db7ff);--onact:light-dark(#fff,#0b1636);--floor:light-dark(#fcfbf8,#181a1f);--wall:light-dark(#2b2c31,#9a9ca6);--wood:light-dark(#d8b685,#7a5d38);--wood2:light-dark(#a87c45,#a7834f);--chair:light-dark(#8f939c,#6a6f7b);--chair2:light-dark(#5f636b,#9da1ab);--good:light-dark(#16703a,#7ddc9c);--warn:light-dark(#9a5b00,#ffc266);--bad:light-dark(#b8210d,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tool{display:grid;gap:16px;margin-top:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "a" "b"}
+.ta{grid-area:a}.tv{grid-area:v}.tb{grid-area:b}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 390px;grid-template-areas:"a v" "a b";align-items:start}}
+.verdict{display:grid;gap:4px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--good)}
+.verdict.tight{border-color:var(--warn)}.verdict.no{border-color:var(--bad)}
+.vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.big{font-size:clamp(30px,3.8vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.tot{font-size:17px;font-weight:600}
+.verdict p{margin:0}
+.st{font-weight:700}.ok .st,.verdict:not(.tight):not(.no) .st{color:var(--good)}.tight .st{color:var(--warn)}.no .st{color:var(--bad)}
+.planbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.fig{position:relative;aspect-ratio:4/3;max-height:540px;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;font-family:inherit;font-size:14px;fill:var(--ink)}
+svg text.cap{font-weight:700;font-size:13px;fill:var(--muted)}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap;font-weight:700}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500;align-content:end}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips button{min-height:40px;padding:6px 12px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--bad);font-size:14px;margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600;overflow-wrap:anywhere;margin:8px 0}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{font-size:15px;color:var(--muted);text-align:center}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Dining Table Size Calculator</h1>
+<p class="lede">Find the biggest table your dining room can take, the table your guests need, or check one you have in mind. The plan shows the table, the chairs and the space to walk around them, drawn to scale.</p>
+<div class="chips" id="modes" role="group" aria-label="What do you want to find?">
+<button id="mRoom" aria-pressed="true">Fit my room</button><button id="mGuests" aria-pressed="false">Seat my guests</button><button id="mTable" aria-pressed="false">Check a table</button>
+</div>
+<div class="tool">
+<div class="tv verdict" id="verdict" aria-live="polite">
+<div class="vrow"><span class="big" id="vBig">72 × 40 in</span><span class="tot" id="vTot">Seats 6</span></div>
+<p id="vText"></p>
+<p class="st" id="vSt"></p>
+</div>
+<div class="ta planbox">
+<div class="fig" id="fig"><svg id="draw" role="img" aria-label="Floor plan of the dining room with the table, chairs and clearance drawn to scale"></svg></div>
+<p class="hint" id="figNote">Drawn to scale. Shaded band: the clearance you chose around the table.</p>
+</div>
+<div class="tb panel">
+<div class="grp">
+<div class="head"><h3>Your room</h3><div class="seg" role="group" aria-label="Units"><button id="uFt" aria-pressed="true">ft / in</button><button id="uM" aria-pressed="false">m / cm</button></div></div>
+<div class="two"><label for="rL"><span class="lb" data-k="rL">Length (ft)</span><input id="rL" type="number" inputmode="decimal" step="0.1" min="4"></label><label for="rW"><span class="lb" data-k="rW">Width (ft)</span><input id="rW" type="number" inputmode="decimal" step="0.1" min="4"></label></div>
+<p class="hint">Measure the dining area wall to wall, or to the edge of a sideboard, island or sofa that bounds it.</p>
+</div>
+<div class="grp">
+<h3>Table shape</h3>
+<div class="seg" id="shapes" role="group" aria-label="Table shape"><button id="sRect" aria-pressed="true">Rectangle</button><button id="sOval" aria-pressed="false">Oval</button><button id="sRound" aria-pressed="false">Round</button><button id="sSq" aria-pressed="false">Square</button></div>
+</div>
+<div class="grp" id="gGuests" hidden>
+<label for="nG">Number of guests<input id="nG" type="number" inputmode="numeric" step="1" min="2" max="24"></label>
+</div>
+<div class="grp" id="gTable" hidden>
+<div class="two"><label for="tL"><span class="lb" data-k="tL">Table length (in)</span><input id="tL" type="number" inputmode="decimal" step="1" min="24"></label><label for="tW" id="tWl"><span class="lb" data-k="tW">Table width (in)</span><input id="tW" type="number" inputmode="decimal" step="1" min="24"></label></div>
+</div>
+<div class="grp">
+<h3>Space per person</h3>
+<div class="seg" id="sps" role="group" aria-label="Space per person"><button id="p30" aria-pressed="true">Comfortable 30″</button><button id="p24" aria-pressed="false">Snug 24″</button></div>
+</div>
+<div class="grp">
+<h3>Clearance around the table</h3>
+<div class="seg" id="cls" role="group" aria-label="Clearance"><button id="c36" aria-pressed="false">36″ minimum</button><button id="c42" aria-pressed="true">42″ comfortable</button><button id="c48" aria-pressed="false">48″ walk behind</button></div>
+</div>
+<p class="err" id="err" hidden></p>
+<div class="grp"><h3>Details</h3><div class="scroll"><table><tbody id="rows"></tbody></table></div></div>
+<div class="acts"><button id="copy">Copy summary</button><button id="reset">Reset</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band read"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick what you want to find: the biggest table for your room, the table your guests need, or whether a table you like will work.</li>
+<li>Enter the room's length and width, in feet or meters. If the dining area is part of an open plan, measure to the furniture or island that bounds it.</li>
+<li>Choose a shape, how much elbow room each person gets, and how much space you want between the table and the walls.</li>
+<li>Read the table size, how many it seats and the clearance left on each side. The plan shows it with the chairs in place; green means the clearance you asked for, amber means at least 36″ but less, red means less than 36″.</li>
+</ol>
+</div>
+<div>
+<h2>How the calculator works</h2>
+<p>These are the rules of thumb furniture makers and interior designers use. There is no building code for dining tables.</p>
+<p class="eq">Largest table = room length − 2 × clearance, by room width − 2 × clearance</p>
+<p class="eq">Rectangle or oval: seats = 2 × ⌊length ÷ space per person⌋ + 2 at the ends (ends need a table at least 30″ wide, 36″ for an oval)</p>
+<p class="eq">Round: seats = ⌊π × diameter ÷ space per person⌋ &nbsp;·&nbsp; Square: 4 × ⌊side ÷ space per person⌋</p>
+<p>The result is rounded to the nearest standard size: rectangles and ovals 48 to 144″ long and 30 to 42″ wide, rounds 30 to 84″, squares 30 to 72″. Table legs, a pedestal base or bench seating can change the count by one or two.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Dining table size chart</h2>
+<p class="hint">Seats at 30″ per person, with the snug 24″ count after it. Room size adds 42″ of clearance on every side.</p>
+<div class="scroll"><table>
+<thead><tr><th>Table</th><th>Size</th><th>Seats</th><th>Room needed</th></tr></thead>
+<tbody>
+<tr><td>Rectangle</td><td class="n">48 × 36″ (122 × 91 cm)</td><td>4 · up to 6</td><td>11′ × 10′</td></tr>
+<tr><td>Rectangle</td><td class="n">60 × 36″ (152 × 91 cm)</td><td>6</td><td>12′ × 10′</td></tr>
+<tr><td>Rectangle</td><td class="n">72 × 40″ (183 × 102 cm)</td><td>6 · up to 8</td><td>13′ × 10′4″</td></tr>
+<tr><td>Rectangle</td><td class="n">84 × 40″ (213 × 102 cm)</td><td>6 · up to 8</td><td>14′ × 10′4″</td></tr>
+<tr><td>Rectangle</td><td class="n">96 × 40″ (244 × 102 cm)</td><td>8 · up to 10</td><td>15′ × 10′4″</td></tr>
+<tr><td>Rectangle</td><td class="n">120 × 42″ (305 × 107 cm)</td><td>10 · up to 12</td><td>17′ × 10′6″</td></tr>
+<tr><td>Round</td><td class="n">42″ (107 cm)</td><td>4 · up to 5</td><td>10′6″ × 10′6″</td></tr>
+<tr><td>Round</td><td class="n">48″ (122 cm)</td><td>5 · up to 6</td><td>11′ × 11′</td></tr>
+<tr><td>Round</td><td class="n">60″ (152 cm)</td><td>6 · up to 7</td><td>12′ × 12′</td></tr>
+<tr><td>Round</td><td class="n">72″ (183 cm)</td><td>7 · up to 9</td><td>13′ × 13′</td></tr>
+<tr><td>Square</td><td class="n">36″ (91 cm)</td><td>4</td><td>10′ × 10′</td></tr>
+<tr><td>Square</td><td class="n">60″ (152 cm)</td><td>8</td><td>12′ × 12′</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band read"><div class="wrap">
+<h2>Dining table size FAQ</h2>
+<details open><summary>What size dining table do I need for 6 people?</summary><p>For 6 people, choose a rectangular table 60 to 72 in (152 to 183 cm) long and 36 to 40 in (91 to 102 cm) wide, or a round table 54 to 60 in (137 to 152 cm) across. A 72 by 40 in table seats 6 with 30 in per person, or 8 if they squeeze to 24 in.</p></details>
+<details><summary>How much space do you need around a dining table?</summary><p>Leave at least 36 in (91 cm) from the table edge to the wall or nearest furniture so a chair can be pulled out and someone can sit down. 42 in (107 cm) is comfortable, and 48 in (122 cm) lets a person walk behind a seated diner.</p></details>
+<details><summary>How many people can sit at a 72 inch table?</summary><p>A 72 by 40 in rectangular table seats 6 comfortably: two people on each long side with 30 in each and one at each end. With 24 in per person it seats 8. A 72 in round table seats 7 comfortably or 9 snugly.</p></details>
+<details><summary>What size room do I need for a table that seats 8?</summary><p>A table that seats 8 comfortably is about 96 by 40 in. Add 42 in of clearance on every side and the room needs to be 180 by 124 in, about 15 ft by 10 ft 4 in (4.6 by 3.15 m). With the 36 in minimum, 14 ft by 9 ft 4 in is enough.</p></details>
+<details><summary>Is a round or rectangular dining table better?</summary><p>A round table suits square rooms and groups of up to 6, because everyone can see and talk to everyone; a 60 in round seats 6. A rectangular or oval table suits long rooms and groups of 8 or more, and it can be extended with leaves.</p></details>
+<details><summary>How much table space does each person need?</summary><p>Each diner needs about 24 in (61 cm) of table edge as a minimum and 30 in (76 cm) to be comfortable, plus about 12 in (30 cm) of depth for a place setting. That is why dining tables are usually 36 to 40 in (91 to 102 cm) wide.</p></details>
+</div></section>
+
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Size the rug that goes under the table and chairs</span></a>
+<a href="../chandelier-size-calculator/">Chandelier Size Calculator<span>Size and hang the light over the table</span></a>
+<a href="../couch-fit-calculator/">Couch Fit Calculator<span>Check the table will get through the door</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const STD={
+rect:{L:[48,60,72,84,96,108,120,144],W:[30,36,40,42]},
+oval:{L:[48,60,72,84,96,108,120,144],W:[36,40,42]},
+round:{D:[30,36,42,48,54,60,66,72,84]},
+sq:{D:[30,36,42,48,54,60,72]}};
+const DEF={mode:'room',shape:'rect',metric:false,sp:30,cl:42,rL:13,rW:11,nG:6,tL:72,tW:40};
+let S={...DEF};
+const big=k=>k==='rL'||k==='rW';
+const toIn=(k,v)=>big(k)?(S.metric?v/0.0254:v*12):(S.metric?v/2.54:v);
+const fromIn=(k,x)=>big(k)?(S.metric?+(x*0.0254).toFixed(2):+(x/12).toFixed(2)):(S.metric?Math.round(x*2.54):Math.round(x));
+const ftin=x=>{let f=Math.floor(x/12+1e-9),i=Math.round(x-f*12);if(i===12){f++;i=0}return i?`${f}′${i}″`:`${f}′`};
+const room=x=>S.metric?(x*0.0254).toFixed(2)+' m':ftin(x);
+const len=x=>S.metric?Math.round(x*2.54)+' cm':Math.round(x)+'″';
+const unitT=()=>S.metric?'cm':'in';
+const isRnd=s=>s==='round'||s==='sq';
+
+function seats(shape,L,W,sp){
+ if(shape==='round')return Math.max(2,Math.floor(Math.PI*L/sp+1e-9));
+ if(shape==='sq')return 4*Math.max(1,Math.floor(L/sp+1e-9));
+ const per=Math.max(1,Math.floor(L/sp+1e-9));
+ const ends=W>=(shape==='oval'?36:30)?2:0;
+ return 2*per+ends;
+}
+const down=(arr,max)=>{let r=null;for(const v of arr)if(v<=max+1e-9)r=v;return r};
+const up=(arr,min)=>{for(const v of arr)if(v>=min-1e-9)return v;return null};
+
+function solve(){
+ const long=Math.max(S.rLi,S.rWi),short=Math.min(S.rLi,S.rWi);
+ const mL=long-2*S.cl,mW=short-2*S.cl;
+ let L,W,note='';
+ if(S.mode==='room'){
+  if(isRnd(S.shape)){const d=down(STD[S.shape].D,Math.min(mL,mW));if(!d)return{none:true,mL,mW,long,short};L=W=d;
+   if(d===STD[S.shape].D.at(-1)&&Math.min(mL,mW)>d+12)note='That is the largest standard size; the room could take a longer table too.'}
+  else{const w=down(STD[S.shape].W,mW);let l=w&&down(STD[S.shape].L,mL);if(!w||!l)return{none:true,mL,mW,long,short};
+   W=Math.min(w,40);if(W<w&&w===42&&mL>=120)W=42;
+   L=l;if(L===144&&mL>156)note='144″ is the longest standard table; for more seats use two tables or a custom one.'}
+ }else if(S.mode==='guests'){
+  const n=S.nG;
+  if(S.shape==='round'){const need=n*S.sp/Math.PI;L=up(STD.round.D,need)??Math.ceil(need/6)*6;W=L;if(n>10)note='Past 10 people a round table gets wide enough that talking across it is hard; a long table works better.'}
+  else if(S.shape==='sq'){const need=Math.max(30,Math.ceil(n/4)*S.sp);L=up(STD.sq.D,need)??Math.ceil(need/6)*6;W=L;if(n>8)note='Squares over 72″ are rare; a rectangle seats this many more easily.'}
+  else{const per=Math.max(1,Math.ceil((n-2)/2));const need=Math.max(48,per*S.sp);L=up(STD[S.shape].L,need)??Math.ceil(need/12)*12;W=n<=6?36:40;if(S.shape==='oval'&&W<40)W=40;if(L>=120)W=42}
+ }else{
+  L=S.tL;W=isRnd(S.shape)?S.tL:S.tW;if(!isRnd(S.shape)&&W>L){const t=L;L=W;W=t}
+ }
+ const n=seats(S.shape,L,W,S.sp),n24=seats(S.shape,L,W,24);
+ const cx=(long-L)/2,cy=(short-W)/2,minC=Math.min(cx,cy);
+ const st=minC>=S.cl-0.5?'ok':minC>=35.5?'tight':'no';
+ return{L,W,n,n24,cx,cy,minC,st,long,short,note,needL:L+2*S.cl,needW:W+2*S.cl};
+}
+
+const tsize=r=>isRnd(S.shape)?(S.shape==='round'?`${len(r.L)} round`:`${len(r.L)} square`):S.metric?`${Math.round(r.L*2.54)} × ${Math.round(r.W*2.54)} cm`:`${Math.round(r.L)} × ${Math.round(r.W)} in`;
+const NM={rect:'rectangular',oval:'oval',round:'round',sq:'square'};
+let last=null;
+function render(){
+ $('err').hidden=true;
+ if(!(S.rLi>=48&&S.rWi>=48)){$('err').textContent='Enter a room at least 4 ft (1.2 m) each way.';$('err').hidden=false;return}
+ if(S.mode==='guests'&&!(S.nG>=2&&S.nG<=24)){$('err').textContent='Enter between 2 and 24 guests.';$('err').hidden=false;return}
+ if(S.mode==='table'&&!(S.tL>=24&&(isRnd(S.shape)||S.tW>=24))){$('err').textContent='Enter a table at least 24″ (61 cm) each way.';$('err').hidden=false;return}
+ const r=solve();last=r;
+ const v=$('verdict');v.className='tv verdict';
+ if(r.none){
+  v.classList.add('no');$('vBig').textContent='No table fits';$('vTot').textContent='';
+  $('vText').textContent=`With ${len(S.cl)} of clearance all round, only ${len(Math.max(0,r.mL))} × ${len(Math.max(0,r.mW))} is left for a table.`;
+  $('vSt').textContent=S.cl>36?'Try the 36″ minimum clearance, a round table, or a bench against the wall.':'Try a round or square table, a drop-leaf table, or a bench against the wall.';
+  rows([]);draw(r);return}
+ $('vBig').textContent=tsize(r);
+ $('vTot').textContent=`Seats ${r.n}${r.n24>r.n?' · up to '+r.n24+' snug':''}`;
+ const lead=S.mode==='room'?`The largest standard ${NM[S.shape]} table for a ${room(r.long)} × ${room(r.short)} room with ${len(S.cl)} of clearance.`:
+  S.mode==='guests'?`A ${NM[S.shape]} table for ${S.nG} people at ${len(S.sp)} each needs a room of at least ${room(r.needL)} × ${room(r.needW)}.`:
+  `This table needs a room of at least ${room(r.needL)} × ${room(r.needW)} for ${len(S.cl)} of clearance.`;
+ $('vText').textContent=lead+(r.note?' '+r.note:'');
+ if(r.st!=='ok')v.classList.add(r.st);
+ $('vSt').textContent=r.st==='ok'?`Fits: ${len(r.minC)} or more on every side.`:
+  r.st==='tight'?`Tight: ${len(r.minC)} on the narrowest side. Chairs pull out, but nobody can pass behind.`:
+  r.minC<0?`Does not fit: the table is bigger than the room by ${len(-r.minC*2)}.`:`Does not fit: only ${len(r.minC)} on the narrowest side; you need 36″ (91 cm) to pull a chair out.`;
+ rows([
+  ['Table',tsize(r)],
+  ['Seats',`${r.n} at ${len(S.sp)} each${S.sp!==24?` · ${r.n24} at ${len(24)}`:''}`],
+  ['Clearance, ends',len(r.cx)],
+  ['Clearance, sides',len(r.cy)],
+  ['Room needed',`${room(r.needL)} × ${room(r.needW)}`],
+  ['Rug under it',isRnd(S.shape)?`${len(r.L+48)} across`:`${len(r.L+48)} × ${len(r.W+48)}`]
+ ]);
+ draw(r);
+}
+function rows(a){$('rows').innerHTML=a.map(([k,v])=>`<tr><th scope="row">${k}</th><td class="n">${v}</td></tr>`).join('')}
+
+const NS='http://www.w3.org/2000/svg';
+function draw(r){
+ const svg=$('draw'),w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
+ const long=Math.max(S.rLi,S.rWi),short=Math.min(S.rLi,S.rWi);
+ const pad=30,sc=Math.min((w-2*pad)/long,(h-2*pad)/short);
+ const ox=(w-long*sc)/2,oy=(h-short*sc)/2,X=x=>ox+x*sc,Y=y=>oy+y*sc;
+ let s=`<rect x="${X(0)}" y="${Y(0)}" width="${long*sc}" height="${short*sc}" fill="var(--floor)" stroke="var(--wall)" stroke-width="5"/>`;
+ if(!r.none){
+  const tx=r.cx,ty=r.cy,col=r.st==='ok'?'var(--good)':r.st==='tight'?'var(--warn)':'var(--bad)';
+  const c=S.cl,rr=isRnd(S.shape);
+  if(S.shape==='round')s+=`<circle cx="${X(long/2)}" cy="${Y(short/2)}" r="${(r.L/2+c)*sc}" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  else s+=`<rect x="${X(tx-c)}" y="${Y(ty-c)}" width="${(r.L+2*c)*sc}" height="${(r.W+2*c)*sc}" rx="${(S.shape==='oval'?r.W/2+c:c*0.3)*sc}" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  // chairs
+  const ch=[],cw=18,cd=19,off=4;
+  if(S.shape==='round'){for(let i=0;i<r.n;i++){const a=-Math.PI/2+i*2*Math.PI/r.n;ch.push([long/2+Math.cos(a)*(r.L/2+cd/2-off),short/2+Math.sin(a)*(r.L/2+cd/2-off),a*180/Math.PI+90])}}
+  else{
+   const per=S.shape==='sq'?r.n/4:Math.max(1,Math.floor(r.L/S.sp+1e-9)),ends=S.shape==='sq'?0:r.n-2*per;
+   for(let i=0;i<per;i++){const x=tx+r.L*(i+.5)/per;ch.push([x,ty-cd/2+off,0]);ch.push([x,ty+r.W+cd/2-off,180])}
+   if(S.shape==='sq')for(let i=0;i<per;i++){const y=ty+r.W*(i+.5)/per;ch.push([tx-cd/2+off,y,-90]);ch.push([tx+r.L+cd/2-off,y,90])}
+   if(ends){ch.push([tx-cd/2+off,short/2,-90]);ch.push([tx+r.L+cd/2-off,short/2,90])}
+  }
+  s+=ch.map(([x,y,a])=>`<g transform="translate(${X(x)} ${Y(y)}) rotate(${a})"><rect x="${-cw/2*sc}" y="${-cd/2*sc}" width="${cw*sc}" height="${cd*sc}" rx="${3*sc}" fill="var(--chair)"/><rect x="${-cw/2*sc}" y="${-cd/2*sc}" width="${cw*sc}" height="${3.5*sc}" rx="${1.5*sc}" fill="var(--chair2)"/></g>`).join('');
+  if(S.shape==='round')s+=`<circle cx="${X(long/2)}" cy="${Y(short/2)}" r="${r.L/2*sc}" fill="var(--wood)" stroke="var(--wood2)" stroke-width="2"/>`;
+  else s+=`<rect x="${X(tx)}" y="${Y(ty)}" width="${r.L*sc}" height="${r.W*sc}" rx="${(S.shape==='oval'?r.W/2:2)*sc}" fill="var(--wood)" stroke="var(--wood2)" stroke-width="2"/>`;
+  s+=`<text x="${X(long/2)}" y="${Y(short/2)+5}" text-anchor="middle" font-weight="700">${tsize(r)}</text>`;
+  // clearance dims
+  const dim=(x1,y1,x2,y2,t,tx2,ty2,anc)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="var(--ink)" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${tx2}" y="${ty2}" text-anchor="${anc}">${t}</text>`;
+  if(r.cx>2)s+=dim(0,short/2+(rr?0:r.W/2+cd+8),tx,short/2+(rr?0:r.W/2+cd+8),len(r.cx),X(tx/2),Y(short/2+(rr?0:r.W/2+cd+8))-6,'middle');
+  if(r.cy>2){const xx=rr?long/2:tx+r.L*0.5/(Math.max(1,Math.floor(r.L/S.sp)))+cw/2+6;s+=dim(xx,0,xx,ty,len(r.cy),X(xx)+6,Y(ty/2)+5,'start')}
+ }
+ s+=`<text class="cap" x="${X(long/2)}" y="${Y(short)+22}" text-anchor="middle">${room(long)}</text><text class="cap" x="${X(0)-10}" y="${Y(short/2)}" text-anchor="middle" transform="rotate(-90 ${X(0)-10} ${Y(short/2)})">${room(short)}</text>`;
+ svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="var(--ink)" stroke-width="1.6"/></marker></defs>`+s;
+}
+
+function syncInputs(){
+ for(const k of ['rL','rW'])$(k).value=fromIn(k,S[k+'i']);
+ $('tL').value=fromIn('tL',S.tL);$('tW').value=fromIn('tW',S.tW);$('nG').value=S.nG;
+ document.querySelectorAll('.lb').forEach(e=>{const k=e.dataset.k,u=big(k)?(S.metric?'m':'ft'):unitT();
+  e.textContent=({rL:'Length',rW:'Width',tL:isRnd(S.shape)?(S.shape==='round'?'Diameter':'Side'):'Table length',tW:'Table width'})[k]+` (${u})`});
+ $('tWl').hidden=isRnd(S.shape);
+ $('gGuests').hidden=S.mode!=='guests';$('gTable').hidden=S.mode!=='table';
+ const pr=(ids,on)=>ids.forEach(i=>$(i).setAttribute('aria-pressed',i===on));
+ pr(['mRoom','mGuests','mTable'],{room:'mRoom',guests:'mGuests',table:'mTable'}[S.mode]);
+ pr(['sRect','sOval','sRound','sSq'],{rect:'sRect',oval:'sOval',round:'sRound',sq:'sSq'}[S.shape]);
+ pr(['uFt','uM'],S.metric?'uM':'uFt');pr(['p30','p24'],'p'+S.sp);pr(['c36','c42','c48'],'c'+S.cl);
+ $('p30').textContent=`Comfortable ${len(30)}`;$('p24').textContent=`Snug ${len(24)}`;
+ $('c36').textContent=`${len(36)} minimum`;$('c42').textContent=`${len(42)} comfortable`;$('c48').textContent=`${len(48)} walk behind`;
+}
+function save(){try{localStorage.setItem('dtsc',JSON.stringify(S))}catch(e){}}
+function init(){S={...DEF,rLi:DEF.rL*12,rWi:DEF.rW*12};try{const j=JSON.parse(localStorage.getItem('dtsc')||'null');if(j&&j.rLi)S={...S,...j}}catch(e){}}
+init();
+const on=(id,f)=>$(id).addEventListener('click',()=>{f();syncInputs();render();save()});
+on('mRoom',()=>S.mode='room');on('mGuests',()=>S.mode='guests');
+on('mTable',()=>{if(S.mode!=='table'&&last&&!last.none){S.tL=last.L;S.tW=last.W}S.mode='table'});
+on('sRect',()=>S.shape='rect');on('sOval',()=>S.shape='oval');on('sRound',()=>S.shape='round');on('sSq',()=>S.shape='sq');
+on('uFt',()=>S.metric=false);on('uM',()=>S.metric=true);
+on('p30',()=>S.sp=30);on('p24',()=>S.sp=24);
+on('c36',()=>S.cl=36);on('c42',()=>S.cl=42);on('c48',()=>S.cl=48);
+on('reset',()=>{try{localStorage.removeItem('dtsc')}catch(e){}S={...DEF,rLi:DEF.rL*12,rWi:DEF.rW*12,metric:S.metric}});
+for(const k of ['rL','rW','tL','tW','nG'])$(k).addEventListener('input',()=>{const v=parseFloat($(k).value);
+ if(k==='nG')S.nG=Math.round(v);else if(big(k))S[k+'i']=v>0?toIn(k,v):NaN;else S[k]=v>0?toIn(k,v):NaN;render();save()});
+$('copy').addEventListener('click',async()=>{const t=`${$('vBig').textContent} — ${$('vTot').textContent}. ${$('vText').textContent} ${$('vSt').textContent}`;
+ try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Could not copy here; select the result text instead.'}});
+const ro=new ResizeObserver(()=>last&&draw(last));ro.observe($('draw'));
+syncInputs();render();
+}
+</script>
+</body></html>
