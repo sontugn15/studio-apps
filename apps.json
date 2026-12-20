@@ -20,5 +20,6 @@
   {"slug": "isometric-graph-paper", "name": "Isometric Graph Paper Generator", "desc": "Make printable isometric line or dot paper at any spacing in mm or inches and download a true-scale PDF, SVG or PNG.", "date": "2026-12-16"},
   {"slug": "bathroom-clearance-checker", "name": "Bathroom Clearance Checker", "desc": "Drag a toilet, vanity, shower, tub and door on a scale bathroom plan and check every clearance against IRC code minimums and NKBA guidelines.", "date": "2026-12-17"},
   {"slug": "dining-table-size-calculator", "name": "Dining Table Size Calculator", "desc": "Find the largest dining table that fits your room or the size your guests need, with seats, chairs and walkway clearance drawn to scale.", "date": "2026-12-18"},
-  {"slug": "printable-furniture-templates", "name": "Printable Furniture Templates", "desc": "Pick furniture, edit sizes and download true-to-scale cutouts in 1/4\", 1/8\", 1:50 or 1:100 on Letter or A4.", "date": "2026-12-20"}
+  {"slug": "printable-furniture-templates", "name": "Printable Furniture Templates", "desc": "Pick furniture, edit sizes and download true-to-scale cutouts in 1/4\", 1/8\", 1:50 or 1:100 on Letter or A4.", "date": "2026-12-20"},
+  {"slug": "roof-pitch-converter", "name": "Roof Pitch Converter", "desc": "Convert roof pitch like 6/12 to degrees, percent, 1:n ratio and mm/m and back, check minimum slope by roofing type, get rafter length and measure pitch from a photo.", "date": "2026-12-21"}
 ]

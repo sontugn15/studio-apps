@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roof Pitch Converter: Pitch to Degrees, Percent &amp; Ratio</title>
+<meta name="claude:search" content="A roof pitch converter that turns x-in-12 pitch into degrees, percent grade, 1:n ratio and mm per metre and back, with a to-scale roof drawing. It checks the pitch against minimum roof slopes for shingles, tile, metal and membranes, works out rafter length and ridge height, and measures a roof angle from a photo. Also called a roof slope calculator or roof angle calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Convert roof pitch (6/12) to degrees, percent and 1:n ratio and back. See it drawn to scale, check minimum slope by roofing type and measure pitch from a photo.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/roof-pitch-converter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roof Pitch Converter: Pitch to Degrees, Percent & Ratio">
+<meta property="og:description" content="Type any roof pitch, angle, percent or ratio and get all the others, a to-scale roof, minimum slope by material, rafter length and a photo pitch finder.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/roof-pitch-converter/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Archivo:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roof Pitch Converter","url":"https://sontugn15.github.io/studio-apps/roof-pitch-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Convert roof pitch in x/12 to degrees, percent grade, 1:n ratio and mm per metre and back. Draws the roof to scale, checks minimum slope by roofing material (IRC R905), works out rafter length and ridge height, and measures pitch from a photo.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I convert roof pitch to degrees?","acceptedAnswer":{"@type":"Answer","text":"Divide the rise by 12 and take the arctangent: degrees = atan(rise ÷ 12). A 6/12 pitch is atan(0.5) = 26.57°, a 4/12 pitch is 18.43° and a 12/12 pitch is exactly 45°."}},
+{"@type":"Question","name":"How do I convert degrees to roof pitch?","acceptedAnswer":{"@type":"Answer","text":"Take the tangent of the angle and multiply by 12: rise = 12 × tan(angle). A 30° roof is 12 × 0.5774 = 6.93, so about 7/12. A 35° roof is 8.4/12 and a 22.5° roof is about 5/12."}},
+{"@type":"Question","name":"What is a 6/12 roof pitch in percent?","acceptedAnswer":{"@type":"Answer","text":"A 6/12 pitch is a 50% slope: 6 ÷ 12 × 100. It is also 26.57°, a 1:2 ratio and 500 mm of rise per metre of run. Its rafter multiplier is 1.118, so each foot of run needs 1.118 ft of rafter."}},
+{"@type":"Question","name":"What is the minimum roof pitch for asphalt shingles?","acceptedAnswer":{"@type":"Answer","text":"Under the International Residential Code (section R905.2.2) asphalt shingles need at least 2/12 (9.46°), and slopes from 2/12 up to 4/12 need two layers of underlayment. Most shingle makers treat 4/12 (18.43°) and steeper as a normal installation."}},
+{"@type":"Question","name":"What is the difference between roof pitch and roof slope?","acceptedAnswer":{"@type":"Answer","text":"In everyday use both mean rise per 12 units of run, such as 6/12. Strictly, slope is rise over run (6 in 12) and pitch is rise over the whole span (6 over 24 = 1/4 pitch). This converter shows both, so a 6/12 slope is listed as 1/4 pitch."}},
+{"@type":"Question","name":"Can I measure roof pitch from a photo?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the photo looks straight at the gable end or the side of the roof slope with the camera level. Place the two points along the roof edge and the tool reads the angle. Photos taken at an angle to the wall make the pitch look wrong, so treat the result as an estimate and confirm with a level and tape."}}
+]}
+</script>
+<style>
+:root{color-scheme:light;--bg:#EEF1F2;--card:#FFFFFF;--ink:#172126;--muted:#56646B;--line:#CDD5D8;--slate:#2E3C44;--slate2:#45555E;--sky:#D7E6EC;--copper:#B8541F;--copper2:#D7773F;--ok:#1E7A4C;--no:#B42318;--soft:#FBEEE5;--focus:#1D4ED8;
+--fd:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--fb:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1518;--card:#182126;--ink:#E7ECEE;--muted:#9EABB1;--line:#2D3A40;--slate:#0A1013;--slate2:#22313A;--sky:#1C2A31;--copper:#E2814A;--copper2:#F09A62;--ok:#4CC38A;--no:#F2766B;--soft:#33231A;--focus:#93B4FF}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1518;--card:#182126;--ink:#E7ECEE;--muted:#9EABB1;--line:#2D3A40;--slate:#0A1013;--slate2:#22313A;--sky:#1C2A31;--copper:#E2814A;--copper2:#F09A62;--ok:#4CC38A;--no:#F2766B;--soft:#33231A;--focus:#93B4FF}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.top{background:var(--slate);color:#F1F4F5;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+.top a{color:#F1F4F5}
+.crumb{font-size:14px;opacity:.8;margin:0 0 6px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 var(--fd);margin:0;text-wrap:balance}
+.lede{margin:8px 0 0;max-width:68ch;opacity:.88}
+h2{font:700 clamp(24px,3vw,30px)/1.1 var(--fd);margin:0 0 12px}
+h3{font:700 20px/1.2 var(--fd);margin:20px 0 6px}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:-6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px}
+.fields .wide{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 5px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.inp:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.inp span{padding:0 10px;color:var(--muted);font-weight:600;white-space:nowrap}
+input,select{font:500 18px var(--fb);flex:1 1 auto;color:var(--ink);background:var(--card);border:0;padding:10px 12px;width:100%;font-variant-numeric:tabular-nums}
+input:focus{outline:none}
+select{border:1.5px solid var(--line);border-radius:8px;min-height:46px}
+select:focus-visible,button:focus-visible,.tr:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.big input{font:700 30px var(--fd);padding:6px 12px}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button,.btn{font:600 15px var(--fb);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn{border-radius:8px;min-height:44px}
+.btn.cu{background:var(--copper);border-color:var(--copper);color:#fff}
+.readout{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.res{padding:16px 18px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;border-bottom:1px solid var(--line)}
+.res .main{font:700 clamp(44px,7vw,70px)/1 var(--fd);white-space:nowrap}
+.res .eq{font:700 clamp(30px,4.5vw,44px)/1 var(--fd);color:var(--copper);white-space:nowrap}
+.res .cls{flex-basis:100%;color:var(--muted);font-weight:600}
+.pic{position:relative;min-height:260px;background:var(--sky)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.alts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.alts div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.alts b{display:block;font:700 22px var(--fd);color:var(--ink);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.mats{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mats li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.mats .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.mats .y .ic{background:var(--ok)}.mats .w .ic{background:var(--copper)}.mats .n .ic{background:var(--no)}
+.mats small{display:block;color:var(--muted);font-size:13px}
+.mats .mn{font:700 17px var(--fd);white-space:nowrap}
+.rf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.kv div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.kv b{display:block;font:700 24px var(--fd);color:var(--ink);white-space:nowrap}
+.photo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px;align-items:start}
+.cv{position:relative;border-radius:10px;overflow:hidden;background:var(--slate);touch-action:none;border:2px dashed transparent}
+.cv.drag{border-color:var(--copper)}
+.cv canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.ang{font:700 44px/1 var(--fd);margin:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:14px}
+.tr{cursor:pointer}
+.tr:hover td{background:var(--bg)}
+.tr.hi td{background:var(--soft);font-weight:700}
+.prose{max-width:76ch}
+.prose p,.prose li{margin:0 0 10px}
+.formula{font:600 17px var(--fb);background:var(--card);border-left:4px solid var(--copper);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.related a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+.related a:hover{border-color:var(--copper)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{background:var(--slate);color:#D7DEE1;font-size:15px;text-align:center;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+.kofi{display:inline-block;background:var(--copper);color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;margin-bottom:10px}
+@media(max-width:860px){.tool,.two,.photo{grid-template-columns:minmax(0,1fr)}.readout{order:-1}}
+@media(max-width:600px){.mats li{grid-template-columns:28px minmax(0,1fr)}.mats .mn{grid-column:2}.alts{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:6px 6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}.rf{grid-template-columns:repeat(2,minmax(0,1fr))}.rf .u{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header class="band top"><div class="wrap">
+<p class="crumb"><a href="../">Studio App</a> · Free tools for building and design</p>
+<h1>Roof Pitch Converter</h1>
+<p class="lede">Type a pitch like 6/12, an angle in degrees, a percent grade or a 1:n ratio. Every other unit updates at once, the roof is drawn to scale, and you can see which roofing materials the slope allows.</p>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:22px"><div class="wrap tool">
+<div class="panel">
+<div class="fields">
+<div class="wide big"><label for="fPitch">Pitch (rise in 12)</label><div class="inp"><input id="fPitch" inputmode="decimal" autocomplete="off" value="6"><span>/ 12</span></div></div>
+<div><label for="fDeg">Angle</label><div class="inp"><input id="fDeg" inputmode="decimal" autocomplete="off"><span>°</span></div></div>
+<div><label for="fPct">Grade</label><div class="inp"><input id="fPct" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+<div><label for="fRatio">Ratio</label><div class="inp"><span>1 :</span><input id="fRatio" inputmode="decimal" autocomplete="off"></div></div>
+<div><label for="fMm">Metric</label><div class="inp"><input id="fMm" inputmode="decimal" autocomplete="off"><span>mm/m</span></div></div>
+<div><label for="fRise">Measured rise</label><div class="inp"><input id="fRise" inputmode="decimal" autocomplete="off" placeholder="e.g. 9"></div></div>
+<div><label for="fRun">Over a run of</label><div class="inp"><input id="fRun" inputmode="decimal" autocomplete="off" placeholder="e.g. 24"></div></div>
+</div>
+<p class="hint" id="msg">Any unit works for rise and run, as long as both are the same. Fractions like 6 1/2 are fine.</p>
+<div class="chips" id="chips" aria-label="Common pitches"></div>
+</div>
+
+<div class="readout" aria-live="polite">
+<div class="res"><span class="main" id="rMain">6/12</span><span class="eq" id="rDeg">26.57°</span><span class="cls" id="rCls"></span></div>
+<div class="pic"><svg id="svg" role="img" aria-label="Roof slope drawn to scale"></svg></div>
+<div class="alts" id="alts"></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div class="panel">
+<h2>Minimum slope by roofing type</h2>
+<p class="hint" style="margin:-4px 0 12px">Checked against the International Residential Code 2021, section R905. Manufacturer instructions and local amendments can ask for more.</p>
+<ul class="mats" id="mats"></ul>
+</div>
+<div class="panel">
+<h2>Rafter length and ridge height</h2>
+<div class="rf">
+<div><label for="rRun">Run (wall to ridge)</label><div class="inp"><input id="rRun" inputmode="decimal" value="12"></div></div>
+<div><label for="rOh">Overhang</label><div class="inp"><input id="rOh" inputmode="decimal" value="1"></div></div>
+<div class="u"><label for="rUnit">Units</label><select id="rUnit"><option value="ft">feet</option><option value="m">metres</option></select></div>
+</div>
+<p class="hint">Run is half the building span for a simple gable, measured level. Overhang is measured level too.</p>
+<div class="kv" id="kv"></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="photo-tool"><div class="wrap panel">
+<h2>Find the pitch from a photo</h2>
+<div class="photo">
+<div class="cv" id="cv"><canvas id="cnv" width="900" height="560" aria-label="Photo with two draggable points along the roof edge"></canvas></div>
+<div>
+<p style="margin-top:0">Drop or open a photo taken square-on to the gable end, then drag the two copper points onto the roof edge.</p>
+<p class="ang" id="pAng">33.69°</p>
+<p class="hint" id="pPitch" style="margin-top:0"></p>
+<div class="chips"><label class="btn" for="file" style="margin:0;display:inline-flex;align-items:center">Open photo</label><input id="file" type="file" accept="image/*" hidden><button class="btn cu" id="use" type="button">Use this pitch</button></div>
+<p class="hint">The sample drawing shows an 8/12 roof. A level camera pointed straight at the wall gives the best reading; any sideways angle distorts the slope.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap panel">
+<h2>Roof pitch to degrees chart</h2>
+<p class="hint" style="margin:-4px 0 12px">Click a row to load it. The closest row to your current pitch is highlighted.</p>
+<div class="scroll"><table><thead><tr><th>Pitch</th><th>Degrees</th><th>Grade</th><th>Ratio</th><th>Rafter ×</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap prose">
+<h2>How to use the roof pitch converter</h2>
+<ol>
+<li>Type the value you know into its box: pitch as rise in 12 (6 or 6/12), the angle in degrees, the percent grade, the 1:n ratio, or millimetres of rise per metre.</li>
+<li>If you measured the roof yourself, enter the rise and the run in the same unit, for example 9 in over 24 in. The tool scales it to x in 12.</li>
+<li>Read the other units, the roof class and the to-scale drawing on the right. Check the material list to see which coverings the slope allows.</li>
+<li>Enter the run and overhang to get rafter length and ridge height, or measure the pitch from a photo of the gable.</li>
+</ol>
+
+<h2>How roof pitch conversion works</h2>
+<p>Roof pitch in North America is written as inches of rise for every 12 inches of level run. A 6/12 roof climbs 6 in over each foot. Every other unit comes from that one ratio, rise ÷ 12:</p>
+<div class="formula">Angle = atan(rise ÷ 12) · Grade % = rise ÷ 12 × 100 · Ratio = 1 : (12 ÷ rise) · mm/m = rise ÷ 12 × 1000</div>
+<p>To go back from an angle, use rise = 12 × tan(angle). 30° gives 6.93/12 and 45° gives exactly 12/12.</p>
+<p>The <b>rafter multiplier</b> is the sloped length per unit of run: √(1 + (rise ÷ 12)²). A 6/12 roof has a multiplier of 1.118, so a 12 ft run needs a 13.42 ft rafter before overhang and cuts. For a regular hip or valley at 45° in plan the factor is √(288 + rise²) ÷ 12, which is 1.5 for a 6/12 roof.</p>
+<p><b>Pitch as a fraction</b> is the older carpenters' measure: rise over the whole span. Because the span is twice the run, a 6/12 slope is 6 ÷ 24 = 1/4 pitch and 12/12 is 1/2 pitch.</p>
+
+<h3>Roof slope classes</h3>
+<p>Under 2/12 (9.5°) is treated as a low-slope or flat roof that needs a membrane such as built-up, modified bitumen, EPDM or TPO. From 2/12 to 4/12 (18.4°) is low slope, where shingles need doubled underlayment. 4/12 to 9/12 (36.9°) is a conventional pitch that is walkable with care. Above 9/12 is steep and usually needs roof jacks and harnesses to work on.</p>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+<h2>Frequently asked questions</h2>
+<details open><summary>How do I convert roof pitch to degrees?</summary><p>Divide the rise by 12 and take the arctangent: degrees = atan(rise ÷ 12). A 6/12 pitch is atan(0.5) = 26.57°, a 4/12 pitch is 18.43° and a 12/12 pitch is exactly 45°.</p></details>
+<details><summary>How do I convert degrees to roof pitch?</summary><p>Take the tangent of the angle and multiply by 12: rise = 12 × tan(angle). A 30° roof is 12 × 0.5774 = 6.93, so about 7/12. A 35° roof is 8.4/12 and a 22.5° roof is about 5/12.</p></details>
+<details><summary>What is a 6/12 roof pitch in percent?</summary><p>A 6/12 pitch is a 50% slope: 6 ÷ 12 × 100. It is also 26.57°, a 1:2 ratio and 500 mm of rise per metre of run. Its rafter multiplier is 1.118, so each foot of run needs 1.118 ft of rafter.</p></details>
+<details><summary>What is the minimum roof pitch for asphalt shingles?</summary><p>Under the International Residential Code (section R905.2.2) asphalt shingles need at least 2/12 (9.46°), and slopes from 2/12 up to 4/12 need two layers of underlayment. Most shingle makers treat 4/12 (18.43°) and steeper as a normal installation.</p></details>
+<details><summary>What is the difference between roof pitch and roof slope?</summary><p>In everyday use both mean rise per 12 units of run, such as 6/12. Strictly, slope is rise over run (6 in 12) and pitch is rise over the whole span (6 over 24 = 1/4 pitch). This converter shows both, so a 6/12 slope is listed as 1/4 pitch.</p></details>
+<details><summary>Can I measure roof pitch from a photo?</summary><p>Yes, if the photo looks straight at the gable end or the side of the roof slope with the camera level. Place the two points along the roof edge and the tool reads the angle. Photos taken at an angle to the wall make the pitch look wrong, so treat the result as an estimate and confirm with a level and tape.</p></details>
+
+<h2 style="margin-top:28px">Related tools</h2>
+<div class="related">
+<a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringer layout</span></a>
+<a href="../wheelchair-ramp-calculator/">Wheelchair Ramp Calculator<span>Ramp length and slope for ADA or UK rules</span></a>
+<a href="../window-overhang-calculator/">Window Overhang Calculator<span>Eave depth that shades summer sun</span></a>
+<a href="../decimal-feet-to-feet-and-inches/">Decimal Feet to Feet and Inches<span>Turn rafter lengths into tape readings</span></a>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Results are estimates; check the roofing maker's instructions and local code before you build.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F={fPitch:$('fPitch'),fDeg:$('fDeg'),fPct:$('fPct'),fRatio:$('fRatio'),fMm:$('fMm'),fRise:$('fRise'),fRun:$('fRun')};
+let P=6;
+const MATS=[
+ ['Membrane: built-up, modified bitumen, EPDM, TPO',.25,null,'R905.9, R905.11, R905.12, R905.13'],
+ ['Standing-seam metal panels',.25,null,'R905.10.2'],
+ ['Lapped metal panels with lap sealant',.5,3,'R905.10.2; 3/12 without sealant'],
+ ['Mineral-surfaced roll roofing',1,null,'R905.5.2'],
+ ['Asphalt shingles',2,4,'R905.2.2; double underlayment below 4/12'],
+ ['Clay or concrete tile',2.5,4,'R905.3.2; double underlayment below 4/12'],
+ ['Metal roof shingles',3,null,'R905.4.2'],
+ ['Wood shingles or shakes',3,null,'R905.7.2, R905.8.2'],
+ ['Slate',4,null,'R905.6.2']];
+const CHIPS=[2,3,4,5,6,7,8,9,10,12];
+const parse=s=>{s=String(s).trim().replace(/,/g,'.');if(!s)return NaN;
+ let m=s.match(/^(-?\d+(?:\.\d+)?)\s*(?:\/|:|in)\s*12$/i);if(m)return +m[1];
+ m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/);if(m)return +m[1]+ +m[2]/ +m[3];
+ m=s.match(/^(\d+)\/(\d+)$/);if(m)return +m[1]/ +m[2];
+ return /^-?\d*\.?\d+$/.test(s)?+s:NaN};
+const r=(x,d=2)=>{if(!isFinite(x))return '∞';const v=+x.toFixed(d);return String(v)};
+const deg=p=>Math.atan(p/12)*180/Math.PI;
+const frac8=p=>{const w=Math.floor(p),e=Math.round((p-w)*8);if(e===0)return String(w);if(e===8)return String(w+1);let n=e,d=8;while(n%2===0){n/=2;d/=2}return (w?w+' ':'')+n+'/'+d};
+const pitchTxt=p=>r(p)+'/12';
+const spanFrac=p=>{const x=p/24;const fr=[[1,12],[1,8],[1,6],[1,5],[1,4],[1,3],[3,8],[5,12],[1,2],[2,3],[3,4],[5,6],[1,1]];for(const [n,d] of fr)if(Math.abs(x-n/d)<1e-6)return n+'/'+d+' pitch';return r(x,3)+' of span'};
+const cls=p=>p<2?'Flat or low-slope roof: needs a membrane':p<4?'Low slope: shingles need double underlayment':p<=9?'Conventional pitch':'Steep roof: use roof jacks and fall protection';
+function fill(src){
+ const ok=isFinite(P)&&P>=0;
+ if(!ok)return;
+ const msg=$('msg');msg.style.color='';msg.textContent='Any unit works for rise and run, as long as both are the same. Fractions like 6 1/2 are fine.';
+ const set=(k,v)=>{if(k!==src)F[k].value=v};
+ set('fPitch',r(P,3));set('fDeg',r(deg(P),2));set('fPct',r(P/12*100,2));set('fRatio',P>0?r(12/P,3):'');set('fMm',r(P/12*1000,1));
+ if(src!=='fRise'&&src!=='fRun'){F.fRise.value='';F.fRun.value=''}
+ render();
+}
+function onIn(e){
+ const k=e.target.id,v=parse(e.target.value);let p=NaN;const msg=$('msg');
+ if(k==='fPitch')p=v;else if(k==='fDeg'){p=v>=0&&v<90?12*Math.tan(v*Math.PI/180):NaN}
+ else if(k==='fPct')p=v*12/100;else if(k==='fRatio')p=v>0?12/v:NaN;else if(k==='fMm')p=v*12/1000;
+ else{const a=parse(F.fRise.value),b=parse(F.fRun.value);if(a>=0&&b>0)p=a/b*12;else{msg.textContent='Enter both rise and run in the same unit.';return}}
+ if(!(p>=0)||!isFinite(p)||p>600){msg.textContent=k==='fDeg'?'Enter an angle from 0° up to (not including) 90°.':'Enter a number of zero or more.';msg.style.color='var(--no)';return}
+ msg.style.color='';msg.textContent='Any unit works for rise and run, as long as both are the same. Fractions like 6 1/2 are fine.';
+ P=p;fill(k);
+}
+Object.values(F).forEach(i=>i.addEventListener('input',onIn));
+function setP(p){P=p;fill(null)}
+$('chips').innerHTML=CHIPS.map(c=>`<button type="button" data-p="${c}">${c}/12</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setP(+b.dataset.p)});
+// table
+const ROWS=[.25,.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,13,14,15,16,17,18,20,22,24];
+$('tb').innerHTML=ROWS.map(p=>`<tr class="tr" tabindex="0" data-p="${p}"><td>${r(p)}/12</td><td>${deg(p).toFixed(2)}°</td><td>${r(p/12*100,1)}%</td><td>1:${r(12/p,2)}</td><td>${Math.sqrt(1+(p/12)**2).toFixed(3)}</td></tr>`).join('');
+const pick=e=>{const t=e.target.closest('tr[data-p]');if(t){setP(+t.dataset.p);window.scrollTo({top:0,behavior:'smooth'})}};
+$('tb').addEventListener('click',pick);$('tb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+// rafter
+['rRun','rOh','rUnit'].forEach(id=>$(id).addEventListener('input',rafter));
+const ftin=x=>{if(!isFinite(x))return '–';let t=Math.round(x*12*16);const ft=Math.floor(t/192);t-=ft*192;const inch=Math.floor(t/16);let s=t%16,d=16;while(s&&s%2===0){s/=2;d/=2}return `${ft}' ${inch}${s?'-'+s+'/'+d:''}"`};
+function rafter(){
+ const run=parse($('rRun').value),oh=parse($('rOh').value)||0,u=$('rUnit').value,m=Math.sqrt(1+(P/12)**2);
+ const show=x=>!(x>=0)?'–':u==='ft'?ftin(x):r(x,3)+' m';
+ const ok=run>0;
+ $('kv').innerHTML=[['Rafter length',ok?show((run+oh)*m):'–','incl. overhang, before cuts'],['Ridge rise',ok?show(run*P/12):'–','above top of wall plate'],['Common rafter to ridge',ok?show(run*m):'–','no overhang'],['Hip or valley rafter',ok?show(run*Math.sqrt(288+P*P)/12):'–','regular 45° hip, no overhang']]
+ .map(([a,b,c])=>`<div>${a}<b>${b}</b>${c}</div>`).join('');
+}
+function render(){
+ const d=deg(P),m=Math.sqrt(1+(P/12)**2);
+ $('rMain').textContent=pitchTxt(P);$('rDeg').textContent=r(d,2)+'°';$('rCls').textContent=cls(P);
+ $('alts').innerHTML=[['Grade',r(P/12*100,1)+'%'],['Ratio',P>0?'1 : '+r(12/P,2):'flat'],['Metric',r(P/12*1000,0)+' mm/m'],['Rafter multiplier',m.toFixed(3)],['Hip/valley factor',(Math.sqrt(288+P*P)/12).toFixed(3)],['Pitch (rise/span)',P>0?spanFrac(P):'0']]
+ .map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===P?'true':'false'));
+ let best=null,bd=1e9;document.querySelectorAll('#tb tr').forEach(t=>{t.classList.remove('hi');const x=Math.abs(+t.dataset.p-P);if(x<bd){bd=x;best=t}});if(best)best.classList.add('hi');
+ $('mats').innerHTML=MATS.map(([n,min,std,ref])=>{const c=P+1e-9<min?'n':std&&P+1e-9<std?'w':'y';const t=c==='n'?'Too shallow':c==='w'?'Allowed with extra underlayment or sealant':'Allowed';
+  return `<li class="${c}"><span class="ic" aria-hidden="true">${c==='n'?'✕':c==='w'?'!':'✓'}</span><span>${n}<small>${t} · IRC ${ref}</small></span><span class="mn">min ${r(min)} in 12</span></li>`}).join('');
+ rafter();draw();
+}
+// drawing
+const svg=$('svg');
+function draw(){
+ const W=svg.clientWidth||600,H=svg.clientHeight||280;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const pad=Math.max(28,W*.07),run=12,rise=Math.min(P,40);
+ const sc=Math.min((W-pad*2.6)/run,(H-pad*2.2)/Math.max(rise,.01)*1);
+ const x0=pad*1.2,y0=H-pad*0.95,x1=x0+run*sc,y1=y0-rise*sc;
+ const th=Math.max(8,Math.min(16,W/40)),a=Math.atan2(rise,run),nx=-Math.sin(a)*th,ny=-Math.cos(a)*th;
+ const ex=x0-sc*.8,ey=y0+sc*.8*rise/12;
+ const arcR=Math.min(70,run*sc*.32),ax=x0+arcR,ay=y0,bx=x0+arcR*Math.cos(a),by=y0-arcR*Math.sin(a);
+ // shingle courses
+ let lines='';const n=Math.max(3,Math.floor(Math.hypot(x1-ex,y1-ey)/22));
+ for(let i=1;i<n;i++){const t=i/n,px=ex+(x1-ex)*t,py=ey+(y1-ey)*t;lines+=`<line x1="${px}" y1="${py}" x2="${px+nx}" y2="${py+ny}" stroke="var(--slate2)" stroke-width="1.2"/>`}
+ svg.innerHTML=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#gs)"/>
+ <polygon points="${x0},${y0} ${x1},${y0} ${x1},${y1}" fill="var(--card)" opacity=".75"/>
+ <rect x="${x0+4}" y="${y0}" width="${x1-x0-4}" height="${H-y0}" fill="var(--card)" opacity=".9"/>
+ <line x1="${x1}" y1="${y1}" x2="${x1}" y2="${H}" stroke="var(--muted)" stroke-dasharray="5 5"/>
+ <polygon points="${ex},${ey} ${x1},${y1} ${x1+nx},${y1+ny} ${ex+nx},${ey+ny}" fill="var(--slate)"/>
+ ${lines}
+ <line x1="${ex}" y1="${ey}" x2="${x1}" y2="${y1}" stroke="var(--copper)" stroke-width="3"/>
+ <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="${x1}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--copper)" stroke-width="2.5"/>
+ <path d="M${ax},${ay} A${arcR},${arcR} 0 0 0 ${bx},${by}" fill="none" stroke="var(--copper)" stroke-width="2"/>
+ <text x="${(x0+x1)/2}" y="${y0+20}" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="700" font-size="15" fill="var(--ink)">run 12</text>
+ <text x="${x1+70<W?x1+8:x1-8}" text-anchor="${x1+70<W?'start':'end'}" y="${Math.max(16,(y0+y1)/2)}" font-family="Archivo,system-ui,sans-serif" font-weight="700" font-size="15" fill="var(--copper)">rise ${r(P,2)}</text>
+ <text x="${x0+arcR+8}" y="${y0-6}" font-family="Archivo,system-ui,sans-serif" font-weight="700" font-size="14" fill="var(--ink)">${r(deg(P),1)}°</text>
+ ${P>40?`<text x="${W-pad}" y="20" text-anchor="end" font-size="13" fill="var(--muted)" font-family="Archivo,system-ui,sans-serif">drawing capped at 40/12</text>`:''}`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+// photo tool
+const cnv=$('cnv'),ctx=cnv.getContext('2d');let img=null;let pts=[[215,392],[430,248.7]];let drag=-1;
+function sample(){const w=cnv.width,h=cnv.height;const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#9EC3D3');g.addColorStop(1,'#DCE9EE');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#7A9B6A';ctx.fillRect(0,h-60,w,60);
+ const L=230,R=670,b=400,mid=(L+R)/2,ph=(mid-L)*8/12;
+ ctx.fillStyle='#E9E3D6';ctx.fillRect(L,b,R-L,h-60-b);ctx.beginPath();ctx.moveTo(L,b);ctx.lineTo(mid,b-ph);ctx.lineTo(R,b);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#3B4A52';const o=30,t=18;ctx.beginPath();ctx.moveTo(L-o,b+o*8/12);ctx.lineTo(mid,b-ph);ctx.lineTo(mid,b-ph-t);ctx.lineTo(L-o,b+o*8/12-t);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(R+o,b+o*8/12);ctx.lineTo(mid,b-ph);ctx.lineTo(mid,b-ph-t);ctx.lineTo(R+o,b+o*8/12-t);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#5D4636';ctx.fillRect(mid-30,h-60-110,60,110);ctx.fillStyle='#BFD6E0';ctx.fillRect(L+50,b+40,70,60);ctx.fillRect(R-120,b+40,70,60);
+ ctx.fillStyle='#3B4A52';ctx.font='600 18px Archivo, system-ui, sans-serif';ctx.fillText('Sample gable, 8/12',20,32)}
+function paint(){if(img){ctx.drawImage(img,0,0,cnv.width,cnv.height)}else sample();
+const cu='#D7773F';
+ ctx.strokeStyle=cu;ctx.lineWidth=Math.max(3,cnv.width/300);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.stroke();
+ const y=Math.max(pts[0][1],pts[1][1]),lo=pts[0][1]>pts[1][1]?pts[0]:pts[1],hi=lo===pts[0]?pts[1]:pts[0];
+ ctx.setLineDash([8,6]);ctx.lineWidth=2;ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.moveTo(lo[0],lo[1]);ctx.lineTo(hi[0],lo[1]);ctx.lineTo(hi[0],hi[1]);ctx.stroke();ctx.setLineDash([]);
+ const rr=Math.max(10,cnv.width/70);pts.forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],rr,0,7);ctx.fillStyle=cu;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()});
+ const dx=Math.abs(pts[1][0]-pts[0][0]),dy=Math.abs(pts[1][1]-pts[0][1]);const a=Math.atan2(dy,dx)*180/Math.PI,p=dx>0?dy/dx*12:Infinity;
+ $('pAng').textContent=r(a,2)+'°';$('pPitch').textContent=isFinite(p)?`About ${r(p,1)}/12 (${r(p/12*100,0)}% grade)`:'Vertical line: move the points';cnv.dataset.p=isFinite(p)?p:'';}
+const pos=e=>{const b=cnv.getBoundingClientRect();return [(e.clientX-b.left)*cnv.width/b.width,(e.clientY-b.top)*cnv.height/b.height]};
+cnv.addEventListener('pointerdown',e=>{const q=pos(e),b=cnv.getBoundingClientRect(),hit=40*cnv.width/b.width;let i=pts.findIndex(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<hit);if(i<0){i=Math.hypot(pts[0][0]-q[0],pts[0][1]-q[1])<Math.hypot(pts[1][0]-q[0],pts[1][1]-q[1])?0:1;pts[i]=q;paint()}drag=i;cnv.setPointerCapture(e.pointerId)});
+cnv.addEventListener('pointermove',e=>{if(drag<0)return;const q=pos(e);pts[drag]=[Math.min(cnv.width,Math.max(0,q[0])),Math.min(cnv.height,Math.max(0,q[1]))];paint()});
+cnv.addEventListener('pointerup',()=>drag=-1);cnv.addEventListener('pointercancel',()=>drag=-1);
+function load(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height));cnv.width=Math.round(im.width*s);cnv.height=Math.round(im.height*s);img=im;const w=cnv.width,h=cnv.height;pts=[[w*.3,h*.6],[w*.6,h*.4]];paint()};im.src=u}
+$('file').addEventListener('change',e=>load(e.target.files[0]));
+const cv=$('cv');['dragenter','dragover'].forEach(t=>cv.addEventListener(t,e=>{e.preventDefault();cv.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>cv.addEventListener(t,e=>{e.preventDefault();cv.classList.remove('drag')}));
+cv.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+$('use').addEventListener('click',()=>{const p=parseFloat(cnv.dataset.p);if(isFinite(p)){setP(+p.toFixed(2));window.scrollTo({top:0,behavior:'smooth'})}});
+paint();
+fill(null);
+}
+</script>
+</body></html>
