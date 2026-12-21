@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tile Layout Planner – Cuts, Start Point &amp; Tile Count</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free tile layout planner: draw tiles on your floor to scale, pick the start point, see every edge cut, avoid thin slivers and get the tile count.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/tile-layout-planner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tile Layout Planner – Cuts, Start Point &amp; Tile Count">
+<meta property="og:description" content="See your tiles drawn to scale in the room, with the size of every wall cut, sliver warnings and how many tiles to buy.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/tile-layout-planner/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tile Layout Planner","url":"https://sontugn15.github.io/studio-apps/tile-layout-planner/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Plan a tile layout on a room to scale: choose tile size, grout, pattern and start point, see the size of every edge cut, get sliver warnings and the number of tiles to buy.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where should I start laying tile in a room?","acceptedAnswer":{"@type":"Answer","text":"Start from a centerline, not a wall, then check the cuts at every wall. Walls are rarely square, so a layout centered on the room gives equal cuts on both sides and hides the error. This planner flags any edge cut under 2 in (5 cm), because thin strips chip and are hard to set, and many installers also try to keep cuts at visible walls above half a tile."}},
+{"@type":"Question","name":"How much extra tile should I buy?","acceptedAnswer":{"@type":"Answer","text":"A common rule is 10% extra for straight layouts and 15% for diagonal layouts, to cover breakage, miscuts and a few spares for future repairs. The planner counts one tile for every cut piece and does not reuse offcuts, then adds your waste percentage."}},
+{"@type":"Question","name":"How do I avoid a thin sliver of tile at the wall?","acceptedAnswer":{"@type":"Answer","text":"Shift the start point. On a 109.5 in wide room with 12 in tiles and 1/8 in grout, starting at the wall leaves a 3/8 in sliver at the far wall. Centering a grout line on the room leaves cuts of about 6 3/16 in on both sides, and centering a tile leaves 1/8 in slivers. Use the shift sliders or Best fit to find a start with no small cuts."}},
+{"@type":"Question","name":"Why use a one-third offset instead of a half offset?","acceptedAnswer":{"@type":"Answer","text":"Long tiles are rarely perfectly flat and often bow slightly along the edge. A half offset lines the bowed center of one tile up with the corner of its neighbor, which can leave a raised edge. Many manufacturers recommend about a one-third offset for long tiles for that reason, so check your tile maker's installation guide."}},
+{"@type":"Question","name":"Does the planner include grout lines?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each tile repeats every tile size plus the grout width, so 12 in tiles with 1/8 in grout repeat every 12 1/8 in. The grout width you enter is drawn to scale and used in every cut size and count."}},
+{"@type":"Question","name":"Can I use it for a wall, backsplash or shower?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter the width and height of the wall as the room width and length, then read the cuts at the left, right, top and bottom edges. For a wall with windows or niches, plan the full wall and subtract openings from the count by hand."}}
+]}
+</script>
+<style>
+/* VOICE a tiler's pencil layout: plain, exact, a little stubborn about slivers
+   PICTURE the floor plan as the product: porcelain tiles on a grout-grey floor, cut pieces in amber, slivers in red
+   COLOUR near-white ground, ink blue-black, porcelain tile, amber cuts, red slivers, teal accent
+   TYPE Archivo for headings, IBM Plex Sans for text
+   LAYOUT laptop: plan and results left, controls right; phone: plan, results, controls */
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fa,#0f151b);--panel:light-dark(#e9eef2,#19222b);--ink:light-dark(#142029,#e8eef3);--muted:light-dark(#506170,#9fb0be);--line:light-dark(#c3ced8,#33424f);
+--grout:light-dark(#9aa7b2,#4a5864);--tile:light-dark(#eaf0f4,#2d3b47);--cut:light-dark(#f0b43c,#c98f1f);--bad:light-dark(#d8443b,#ee6a60);--acc:light-dark(#0b7a85,#4cc3cf);--field:light-dark(#fff,#0f151b);--off:light-dark(#dbe3ea,#26333e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,2.4vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:26px;margin:0 0 10px}
+.lede{margin:.35rem 0 0;color:var(--muted);max-width:68ch}
+.tool{display:grid;gap:18px;margin-top:16px}
+.fig{background:var(--panel);border-radius:6px;padding:8px}
+.fig svg{display:block;width:100%;height:auto;max-height:620px}
+.fig text{font:600 13px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
+.fig text.lab{fill:#142029;font-size:12px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;margin-top:14px}
+.big b{display:block;font:800 clamp(22px,2.5vw,30px)/1.1 Archivo,system-ui,sans-serif;white-space:nowrap}
+.big span{color:var(--muted);font-size:14px;line-height:1.3;display:block}
+.verdict{margin:12px 0 0;font-weight:500;max-width:75ch}
+.verdict.bad{color:var(--bad)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px;border:1px solid var(--grout)}
+.panel{background:var(--panel);border-radius:6px;padding:16px;display:grid;gap:12px;align-content:start}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;gap:3px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--muted)}
+label:has(output){grid-template-columns:auto 1fr;column-gap:8px}label:has(output) input{grid-column:1/-1}
+label output{font-weight:500;color:var(--muted)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],select{width:100%;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:5px;background:var(--field)}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--acc)}
+:is(input,select,button,a,summary):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:transparent;font-weight:600;cursor:pointer}
+button:hover{background:var(--off)}button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f151b)}
+button.main:hover{filter:brightness(.93)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex}.seg button{flex:1;border-radius:0;border-color:var(--line)}
+.seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#msg{margin:0;font-size:14px;color:var(--muted)}#msg:empty{display:none}
+.cols{display:grid;gap:32px 56px}.cols p,.cols li{max-width:68ch}
+.cols p+h2,.cols ol+h2,.cols pre+h2,.cols pre+p+h2{margin-top:28px}
+ol{padding-left:1.3em}
+.formula{background:var(--panel);border-radius:5px;padding:12px;overflow-x:auto;font:15px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;font-variant-numeric:tabular-nums}
+td.ok{color:var(--muted)}td.bad{color:var(--bad);font-weight:600}
+details{border-top:1px solid var(--line);padding:11px 0}summary{font-weight:600;cursor:pointer}details p{margin:.5em 0 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.related a{background:var(--panel);border-radius:5px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{background:var(--off)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px}footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:9px 14px;border:1px solid var(--ink);border-radius:5px;text-decoration:none;font-weight:600}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 370px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Tile Layout Planner</h1>
+<p class="lede">See your tiles drawn to scale in the room. Move the start point until every edge cut is a good size, then read off how many tiles to buy.</p>
+<div class="tool">
+<div>
+  <div class="fig"><svg id="plan" role="img" aria-label="Tile layout drawn to scale in the room"></svg></div>
+  <div class="key"><span><i style="background:var(--tile)"></i>Whole tile</span><span><i style="background:var(--cut)"></i>Cut tile</span><span><i style="background:var(--bad)"></i>Sliver under minimum</span><span><i style="background:var(--grout)"></i>Grout</span></div>
+  <div class="big" aria-live="polite">
+    <div><b id="rBuy">–</b><span>tiles to buy (with waste)</span></div>
+    <div><b id="rWhole">–</b><span>whole tiles</span></div>
+    <div><b id="rCut">–</b><span>cut tiles</span></div>
+    <div><b id="rMin">–</b><span id="rMinL">smallest edge cut</span></div>
+  </div>
+  <p class="verdict" id="verdict"></p>
+  <div class="scroll"><table id="walls"></table></div>
+</div>
+<form class="panel" id="form" autocomplete="off">
+  <div class="seg" role="group" aria-label="Units"><button type="button" id="uin" aria-pressed="true">inches</button><button type="button" id="ucm" aria-pressed="false">centimeters</button></div>
+  <div class="row">
+    <label>Room width <small id="fw"></small><input type="number" id="W" min="1" step="any" value="120"></label>
+    <label>Room length <small id="fl"></small><input type="number" id="H" min="1" step="any" value="96"></label>
+  </div>
+  <label>Tile size preset<select id="preset"></select></label>
+  <div class="row">
+    <label>Tile width<input type="number" id="tw" min="0.1" step="any" value="12"></label>
+    <label>Tile length<input type="number" id="th" min="0.1" step="any" value="24"></label>
+  </div>
+  <div class="row">
+    <label>Grout joint<input type="number" id="g" min="0" step="any" value="0.125"></label>
+    <button type="button" id="rot" style="align-self:end">Rotate tile 90°</button>
+  </div>
+  <div class="row">
+    <label>Pattern<select id="pat"><option value="stack">Straight stack</option><option value="bond2" selected>Running bond, ½ offset</option><option value="bond3">Offset, ⅓</option><option value="diag">Diagonal 45°</option></select></label>
+    <label>Start<select id="anc"><option value="tile" selected>Center a tile</option><option value="joint">Center a grout line</option><option value="corner">Start at the wall</option></select></label>
+  </div>
+  <label>Shift sideways <output id="sxO"></output><input type="range" id="sx" min="0" max="12" step="0.01" value="0"></label>
+  <label>Shift up and down <output id="syO"></output><input type="range" id="sy" min="0" max="12" step="0.01" value="0"></label>
+  <div class="row">
+    <label>Waste % <small>breakage and spares</small><input type="number" id="waste" min="0" max="50" step="1" value="10"></label>
+    <label>Tiles per box <small>optional</small><input type="number" id="box" min="0" step="1" value="0"></label>
+  </div>
+  <div class="acts"><button type="button" class="main" id="best">Best fit</button><button type="button" id="copy">Copy summary</button><button type="button" id="reset">Reset</button></div>
+  <p id="msg" role="status"></p>
+</form>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Choose inches or centimeters and enter the room width and length. For a wall or backsplash, enter the wall's width and height.</li>
+<li>Pick a tile size from the list or type your own, and enter the grout joint width.</li>
+<li>Choose a pattern and where to start. "Center a tile" puts one tile in the middle of the room, so the cuts at opposite walls match.</li>
+<li>Read the wall table. Any cut under 2 in (5 cm) is marked red. Use "Best fit" or the two shift sliders until every wall is clear.</li>
+<li>Enter your waste percentage and tiles per box to see how many tiles to buy.</li>
+</ol>
+<h2>How it works</h2>
+<pre class="formula">pitch = tile size + grout joint
+first tile edge = chosen start + shift
+edge cut = distance from the last full joint to the wall
+tiles to buy = ceil((whole tiles + cut pieces) × (1 + waste %))</pre>
+<p>Tiles repeat every tile size plus one grout joint. The planner lays out that grid, clips every tile to the room rectangle and measures each clipped piece. Every cut piece counts as one tile, and offcuts are not reused, so the count is on the safe side. Running bond shifts each row by half or a third of a pitch. Diagonal rotates the whole grid 45° about the room center.</p>
+<p>Check the result against your real room before you cut. Out-of-square walls, door openings and thresholds change what the best start point is.</p>
+</div>
+<div>
+<h2>Common questions</h2>
+<details><summary>Where should I start laying tile in a room?</summary><p>Start from a centerline, not a wall, then check the cuts at every wall. Walls are rarely square, so a layout centered on the room gives equal cuts on both sides and hides the error. This planner flags any edge cut under 2 in (5 cm), because thin strips chip and are hard to set, and many installers also try to keep cuts at visible walls above half a tile.</p></details>
+<details><summary>How much extra tile should I buy?</summary><p>A common rule is 10% extra for straight layouts and 15% for diagonal layouts, to cover breakage, miscuts and a few spares for future repairs. The planner counts one tile for every cut piece and does not reuse offcuts, then adds your waste percentage.</p></details>
+<details><summary>How do I avoid a thin sliver of tile at the wall?</summary><p>Shift the start point. On a 109.5 in wide room with 12 in tiles and 1/8 in grout, starting at the wall leaves a 3/8 in sliver at the far wall. Centering a grout line on the room leaves cuts of about 6 3/16 in on both sides, and centering a tile leaves 1/8 in slivers. Use the shift sliders or Best fit to find a start with no small cuts.</p></details>
+<details><summary>Why use a one-third offset instead of a half offset?</summary><p>Long tiles are rarely perfectly flat and often bow slightly along the edge. A half offset lines the bowed center of one tile up with the corner of its neighbor, which can leave a raised edge. Many manufacturers recommend about a one-third offset for long tiles for that reason, so check your tile maker's installation guide.</p></details>
+<details><summary>Does the planner include grout lines?</summary><p>Yes. Each tile repeats every tile size plus the grout width, so 12 in tiles with 1/8 in grout repeat every 12 1/8 in. The grout width you enter is drawn to scale and used in every cut size and count.</p></details>
+<details><summary>Can I use it for a wall, backsplash or shower?</summary><p>Yes. Enter the width and height of the wall as the room width and length, then read the cuts at the left, right, top and bottom edges. For a wall with windows or niches, plan the full wall and subtract openings from the count by hand.</p></details>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Related tools</h2>
+<div class="related">
+<a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Pick a rug that fits the room you just tiled</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure room sizes from a PDF or photo of a plan</span></a>
+</div>
+</div></section>
+</main>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Planning aid only; dry-lay a row and check your walls before you cut.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',EPS=1e-6;
+let unit='in';
+const PRE=[['Custom',0,0],['12 × 12 in',12,12],['12 × 24 in',12,24],['16 × 16 in',16,16],['18 × 18 in',18,18],['24 × 24 in',24,24],['6 × 24 in plank',6,24],['6 × 36 in plank',6,36],['3 × 12 in subway',3,12],['4 × 4 in',4,4]];
+const PREC=[['Custom',0,0],['30 × 30 cm',30,30],['30 × 60 cm',30,60],['60 × 60 cm',60,60],['20 × 120 cm',20,120],['15 × 90 cm plank',15,90],['10 × 30 cm subway',10,30]];
+function fillPresets(){const L=unit==='in'?PRE:PREC;$('preset').innerHTML=L.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')}
+function fmt(v){if(unit==='cm')return (Math.round(v*10)/10)+' cm';let t=Math.round(v*16),w=Math.floor(t/16),f=t%16;if(!f)return w+' in';let d=16;while(f%2===0){f/=2;d/=2}return (w?w+' ':'')+f+'/'+d+' in'}
+function ftin(v){if(unit==='cm')return '= '+(v/100).toFixed(2)+' m';const f=Math.floor(v/12+1e-9);return '= '+f+' ft '+(Math.round((v-f*12)*8)/8)+' in'}
+function params(){return{W:+$('W').value,H:+$('H').value,w:+$('tw').value,h:+$('th').value,g:+$('g').value,pat:$('pat').value,anchor:$('anc').value,sx:+$('sx').value,sy:+$('sy').value}}
+function clip(poly,W,H){let P=poly;const edges=[p=>p[0]>=0,p=>p[0]<=W,p=>p[1]>=0,p=>p[1]<=H];
+ const inter=(a,b,k)=>{const c=[0,W,0,H][k],ax=k<2;const t=ax?(c-a[0])/(b[0]-a[0]):(c-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]};
+ for(let k=0;k<4;k++){const out=[],inside=edges[k];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ia=inside(a),ib=inside(b);if(ia&&ib)out.push(b);else if(ia&&!ib)out.push(inter(a,b,k));else if(!ia&&ib){out.push(inter(a,b,k));out.push(b)}}P=out;if(!P.length)return[]}
+ return P}
+const area=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2};
+function layout(p){
+ const pw=p.w+p.g,ph=p.h+p.g,diag=p.pat==='diag',cx=p.W/2,cy=p.H/2,n=p.pat==='bond2'?2:p.pat==='bond3'?3:1;
+ let ox,oy;if(p.anchor==='tile'){ox=-p.w/2;oy=-p.h/2}else if(p.anchor==='joint'||diag){ox=p.g/2;oy=p.g/2}else{ox=-cx;oy=-cy}
+ ox+=p.sx;oy+=p.sy;
+ const R=Math.hypot(p.W,p.H)/2+Math.max(pw,ph)*2,U=diag?R:cx+pw*2,V=diag?R:cy+ph*2;
+ if((2*U/pw)*(2*V/ph)>9000)return{error:'Tiles are too small for this room size. Enter a larger tile or a smaller room.'};
+ const c=diag?Math.SQRT1_2:1,s=diag?Math.SQRT1_2:0,tileA=p.w*p.h,pieces=[];
+ const L=[],Rr=[],T=[],B=[];let whole=0,small=0;
+ const j0=Math.floor((-V-oy)/ph),j1=Math.ceil((V-oy)/ph);
+ for(let j=j0;j<=j1;j++){const sh=n>1?(((j%n)+n)%n)*pw/n:0,v0=oy+j*ph,i0=Math.floor((-U-ox-sh)/pw)-1,i1=Math.ceil((U-ox-sh)/pw)+1;
+  for(let i=i0;i<=i1;i++){const u0=ox+sh+i*pw;let poly;
+   if(!diag){const x0=cx+u0,y0=cy+v0,xa=Math.max(0,x0),xb=Math.min(p.W,x0+p.w),ya=Math.max(0,y0),yb=Math.min(p.H,y0+p.h);
+     if(xb-xa<EPS||yb-ya<EPS)continue;poly=[[xa,ya],[xb,ya],[xb,yb],[xa,yb]];
+     const bw=xb-xa,bh=yb-ya,isW=bw>=p.w-EPS&&bh>=p.h-EPS;
+     const pc={poly,whole:isW,narrow:false,bw,bh,x0,y0};
+     if(isW)whole++;else{if(x0<-EPS)L.push(pc);if(x0+p.w>p.W+EPS)Rr.push(pc);if(y0<-EPS)T.push(pc);if(y0+p.h>p.H+EPS)B.push(pc)}
+     pieces.push(pc);continue}
+   const q=[[u0,v0],[u0+p.w,v0],[u0+p.w,v0+p.h],[u0,v0+p.h]].map(([u,v])=>[cx+u*c-v*s,cy+u*s+v*c]);
+   const cl=clip(q,p.W,p.H);if(cl.length<3)continue;const a=area(cl);if(a<1e-4)continue;
+   const isW=a>=tileA*(1-1e-6);if(isW)whole++;pieces.push({poly:cl,whole:isW,a,narrow:false})}}
+ return{pieces,whole,cuts:pieces.length-whole,L,R:Rr,T,B,pw,ph,diag}}
+const dims=(a,k)=>a.map(p=>p[k]);
+function minOf(a){return a.length?Math.min(...a):Infinity}
+function evaluate(p){const r=layout(p);if(r.error)return r;const th=unit==='in'?2:5;
+ if(r.diag){let sm=0;const tileA=p.w*p.h;r.pieces.forEach(x=>{if(!x.whole&&x.a<tileA*.1){x.narrow=true;sm++}});r.small=sm;r.minCut=null}
+ else{const all=[...r.L.map(x=>[x,'bw']),...r.R.map(x=>[x,'bw']),...r.T.map(x=>[x,'bh']),...r.B.map(x=>[x,'bh'])];
+  let m=Infinity;all.forEach(([x,k])=>{if(x[k]<m)m=x[k];if(x[k]<th-EPS)x.narrow=true});r.minCut=m;r.small=new Set(all.filter(a=>a[0].narrow).map(a=>a[0])).size}
+ r.th=th;return r}
+function stat(list,k){return{min:minOf(dims(list,k)),max:list.length?Math.max(...dims(list,k)):Infinity,n:list.length}}
+function svgEl(t,a,par){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e}
+function draw(p,r){const svg=$('plan');svg.innerHTML='';if(r.error){svg.setAttribute('viewBox','0 0 400 80');const t=svgEl('text',{x:10,y:40},svg);t.textContent=r.error;return}
+ const m=56,s=Math.min((1000-2*m)/p.W,640/p.H),vw=p.W*s+2*m,vh=p.H*s+2*m;svg.setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+ const g=svgEl('g',{transform:`translate(${m},${m})`},svg);svgEl('rect',{x:0,y:0,width:p.W*s,height:p.H*s,fill:'var(--grout)'},g);
+ r.pieces.forEach(x=>{svgEl('polygon',{points:x.poly.map(q=>(q[0]*s).toFixed(2)+','+(q[1]*s).toFixed(2)).join(' '),fill:x.narrow?'var(--bad)':x.whole?'var(--tile)':'var(--cut)'},g)});
+ if(!r.diag){const lab=(pc,txt,horiz)=>{if(!pc)return;const px=(horiz?pc.bw:pc.bh)*s;if(px<46)return;const cx=(pc.poly[0][0]+pc.poly[2][0])/2*s,cy=(pc.poly[0][1]+pc.poly[2][1])/2*s;const t=svgEl('text',{x:cx,y:cy+4,'text-anchor':'middle',class:'lab'},g);t.textContent=txt};
+  const mid=(a,axis)=>a.find(x=>x.poly[0][axis]<=(axis?p.W:p.H)/2&&x.poly[2][axis]>=(axis?p.W:p.H)/2)||a[0];
+  const lm=a=>a.find(x=>x.poly[0][1]<=p.H/2&&x.poly[2][1]>=p.H/2)||a[0],tm=a=>a.find(x=>x.poly[0][0]<=p.W/2&&x.poly[2][0]>=p.W/2)||a[0];
+  const l=lm(r.L),rr=lm(r.R),t=tm(r.T),b=tm(r.B);lab(l,fmt(l&&l.bw),true);lab(rr,fmt(rr&&rr.bw),true);lab(t,fmt(t&&t.bh),false);lab(b,fmt(b&&b.bh),false)}
+ let t=svgEl('text',{x:m+p.W*s/2,y:m-22,'text-anchor':'middle'},svg);t.textContent=fmt(p.W);
+ t=svgEl('text',{x:0,y:0,'text-anchor':'middle',transform:`translate(${m-22},${m+p.H*s/2}) rotate(-90)`},svg);t.textContent=fmt(p.H)}
+let last=null;
+function update(){
+ const p=params();const err=!(p.W>0&&p.H>0&&p.w>0&&p.h>0&&p.g>=0);
+ const pw=p.w+p.g,ph=p.h+p.g;$('sx').max=(pw||1).toFixed(2);$('sy').max=(ph||1).toFixed(2);
+ $('sxO').textContent=fmt(+$('sx').value);$('syO').textContent=fmt(+$('sy').value);$('fw').textContent=ftin(p.W);$('fl').textContent=ftin(p.H);
+ $('best').disabled=p.pat==='diag';$('anc').querySelector('[value=corner]').disabled=p.pat==='diag';
+ if(err){$('verdict').textContent='Enter positive sizes for the room and tile.';return}
+ const r=evaluate(p);last={p,r};draw(p,r);if(r.error){$('verdict').textContent=r.error;$('verdict').className='verdict bad';return}
+ const waste=Math.max(0,+$('waste').value||0),buy=Math.ceil(r.pieces.length*(1+waste/100)-1e-9),box=Math.floor(+$('box').value||0);
+ $('rBuy').textContent=buy;$('rWhole').textContent=r.whole;$('rCut').textContent=r.cuts;
+ if(r.diag){$('rMin').textContent=r.small;$('rMinL').textContent='small pieces (under 10% of a tile)'}else{$('rMin').textContent=r.minCut===Infinity?'none':fmt(r.minCut);$('rMinL').textContent='smallest edge cut'}
+ const areaV=p.W*p.H,sq=unit==='in'?(areaV/144).toFixed(1)+' sq ft':(areaV/1e4).toFixed(2)+' m²';
+ let v=`Room ${sq}. ${r.pieces.length} tiles touch the room, plus ${waste}% waste = ${buy} to buy`+(box>0?` (${Math.ceil(buy/box)} boxes of ${box}).`:'.');
+ const bad=r.small>0;
+ if(bad)v+=r.diag?` ${r.small} very small piece${r.small>1?'s':''} at the edges. Try a different shift.`:` ${r.small} cut${r.small>1?'s are':' is'} under ${fmt(r.th)}. Shift the start or press Best fit.`;
+ else v+=r.diag?' No very small pieces.':` Every edge cut is at least ${fmt(r.th)}.`;
+ $('verdict').textContent=v;$('verdict').className='verdict'+(bad?' bad':'');
+ const tb=$('walls');
+ if(r.diag){tb.innerHTML='<tr><th>Diagonal layout</th></tr><tr><td class="ok">All four walls are cut at 45°, so every edge tile is a triangle or trapezoid. Plan on cutting every edge tile.</td></tr>'}
+ else{const rows=[['Left wall',stat(r.L,'bw')],['Right wall',stat(r.R,'bw')],['Top wall',stat(r.T,'bh')],['Bottom wall',stat(r.B,'bh')]];
+  tb.innerHTML='<tr><th>Wall</th><th>Edge cut</th><th>Cut tiles</th><th>Status</th></tr>'+rows.map(([n,s])=>{if(!s.n)return`<tr><td>${n}</td><td>full tiles</td><td>0</td><td class="ok">No cut</td></tr>`;
+   const sm=s.min<r.th-EPS;return`<tr><td>${n}</td><td>${s.min===s.max?fmt(s.min):fmt(s.min)+' to '+fmt(s.max)}</td><td>${s.n}</td><td class="${sm?'bad':'ok'}">${sm?'Sliver':'OK'}</td></tr>`}).join('')}
+}
+function bestFit(){const p=params();if(p.pat==='diag')return;const pw=p.w+p.g,ph=p.h+p.g,K=48;p.anchor='corner';
+ function sc(q,ks){const r=layout(q);if(r.error)return null;const a=[];ks.forEach(k=>{const l=k==='x'?[r.L,r.R]:[r.T,r.B],d=k==='x'?'bw':'bh';a.push(l.map(z=>z.map(c=>c[d])))});
+  const flat=a.flat(2);const m=flat.length?Math.min(...flat):1e9;const mm=a.map(([x,y])=>(x.length?Math.min(...x):1e9)).concat(a.map(([x,y])=>(y.length?Math.min(...y):1e9)));
+  const asym=a.reduce((t,[x,y])=>t+(x.length&&y.length?Math.abs(Math.min(...x)-Math.min(...y)):0),0);return[Math.round(m*100)/100,-asym]}
+ const better=(a,b)=>!b||a[0]>b[0]||(a[0]===b[0]&&a[1]>b[1]);
+ let bx=0,bs=null;for(let k=0;k<K;k++){const q={...p,sx:pw*k/K,sy:0},s=sc(q,['x']);if(s&&better(s,bs)){bs=s;bx=q.sx}}
+ let by=0;bs=null;for(let k=0;k<K;k++){const q={...p,sx:bx,sy:ph*k/K},s=sc(q,['y']);if(s&&better(s,bs)){bs=s;by=q.sy}}
+ $('anc').value='corner';$('sx').value=bx.toFixed(2);$('sy').value=by.toFixed(2);update();$('msg').textContent='Best fit applied: start at the wall with the shifts shown.'}
+function setUnit(u){if(u===unit)return;const f=u==='cm'?2.54:1/2.54;['W','H','tw','th','g'].forEach(i=>{$(i).value=+(+$(i).value*f).toFixed(3)});
+ $('sx').value=+(+$('sx').value*f).toFixed(3);$('sy').value=+(+$('sy').value*f).toFixed(3);unit=u;$('uin').setAttribute('aria-pressed',u==='in');$('ucm').setAttribute('aria-pressed',u==='cm');fillPresets();$('preset').value=0;$('msg').textContent='';update()}
+$('uin').onclick=()=>setUnit('in');$('ucm').onclick=()=>setUnit('cm');
+$('preset').onchange=()=>{const L=unit==='in'?PRE:PREC,p=L[+$('preset').value];if(p[1]){$('tw').value=p[1];$('th').value=p[2];$('sx').value=0;$('sy').value=0}update()};
+['tw','th'].forEach(i=>$(i).addEventListener('input',()=>{$('preset').value=0}));
+$('rot').onclick=()=>{const a=$('tw').value;$('tw').value=$('th').value;$('th').value=a;$('preset').value=0;update()};
+$('form').addEventListener('input',update);
+$('anc').addEventListener('change',()=>{$('msg').textContent=''});
+$('best').onclick=bestFit;
+$('reset').onclick=()=>{unit='in';$('uin').setAttribute('aria-pressed','true');$('ucm').setAttribute('aria-pressed','false');fillPresets();
+ const d={W:120,H:96,tw:12,th:24,g:0.125,sx:0,sy:0,waste:10,box:0};for(const k in d)$(k).value=d[k];$('pat').value='bond2';$('anc').value='tile';$('preset').value=2;$('msg').textContent='';update()};
+$('copy').onclick=async()=>{if(!last||last.r.error)return;const{p,r}=last,lines=[`Tile layout: room ${fmt(p.W)} x ${fmt(p.H)}, tile ${fmt(p.w)} x ${fmt(p.h)}, grout ${fmt(p.g)}`,`Pattern ${$('pat').selectedOptions[0].text}, start: ${$('anc').selectedOptions[0].text}, shift ${fmt(p.sx)} / ${fmt(p.sy)}`,`Whole ${r.whole}, cut ${r.cuts}, buy ${$('rBuy').textContent}`];
+ if(!r.diag)lines.push('Smallest edge cut '+(r.minCut===Infinity?'none':fmt(r.minCut)));const txt=lines.join('\n');
+ try{await navigator.clipboard.writeText(txt);$('msg').textContent='Summary copied.'}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('msg').textContent='Summary copied.'}catch(_){$('msg').textContent=txt}ta.remove()}};
+fillPresets();$('preset').value=2;update();
+window.__tile={layout,evaluate,params,setUnit};
+}
+</script>
+</body></html>
