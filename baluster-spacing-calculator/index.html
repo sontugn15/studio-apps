@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baluster Spacing Calculator – Count, Gap &amp; Layout</title>
+<meta name="description" content="Free baluster spacing calculator: enter the rail length to get how many balusters you need, the even gap and where to mark each one. 4 in sphere check.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/baluster-spacing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Baluster Spacing Calculator – Count, Gap &amp; Layout">
+<meta property="og:description" content="How many balusters, what gap, where to mark them. Drawn to scale with a 4 in sphere test for decks, balconies and stairs.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/baluster-spacing-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Baluster Spacing Calculator", "url": "https://sontugn15.github.io/studio-apps/baluster-spacing-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "Calculate how many balusters a railing needs, the even gap between them and where to mark each one, with a 4 inch sphere check for decks, balconies and stairs.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many balusters do I need for a deck railing?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the clear span between posts, minus one maximum gap, by the baluster width plus the maximum gap, then round up. For a 72 in span with 1.5 in square balusters and a 4 in maximum gap, that is (72 − 4) ÷ (1.5 + 4) = 12.4, so you need 13 balusters. The gaps then come out at 3.75 in each."}}, {"@type": "Question", "name": "What is the maximum baluster spacing allowed by code?", "acceptedAnswer": {"@type": "Answer", "text": "In the US, the IRC and IBC require guards that do not let a 4 inch sphere pass between balusters. On the open side of a stair the IRC allows an opening that stops a 4-3/8 inch sphere. In England and Wales, Approved Document K uses a 100 mm sphere. Local codes can differ, so confirm with your building department."}}, {"@type": "Question", "name": "How do I space balusters evenly?", "acceptedAnswer": {"@type": "Answer", "text": "Work out the number of balusters first, then divide the leftover space equally into one more gap than there are balusters. Cut a spacer block exactly the width of that gap. Start at one post, place the spacer, set a baluster against it, then move the spacer to the other side of that baluster and repeat."}}, {"@type": "Question", "name": "Is baluster spacing measured edge to edge or center to center?", "acceptedAnswer": {"@type": "Answer", "text": "Code limits apply to the clear opening, which is the edge-to-edge gap. Center-to-center spacing is just the gap plus the baluster width. Use center spacing to mark the rail and the edge gap to check the sphere rule."}}, {"@type": "Question", "name": "How do I space balusters on a stair rail?", "acceptedAnswer": {"@type": "Answer", "text": "The 4-3/8 in sphere rule uses the horizontal clear gap between the vertical balusters. This calculator spaces them by horizontal run, then converts each position to a distance along the sloped rail by dividing by the cosine of the stair angle. Mark the rail with the along-the-rail numbers."}}, {"@type": "Question", "name": "What if the gap comes out smaller than I want?", "acceptedAnswer": {"@type": "Answer", "text": "Use fewer balusters or slimmer ones. The calculator shows the gap for neighboring counts. Remember that a larger count always passes the sphere test, while a smaller count may fail, so the minimum count is the sparsest layout that complies."}}]}
+</script>
+<style>
+/* Layout: drafting sheet — inputs left, scaled side elevation + results right; one column on phones */
+:root{
+  --bg:#ECEFF3; --sheet:#FAFBFC; --ink:#17243A; --muted:#5A6577; --line:#C9D0DA; --grid:#E1E6EE;
+  --accent:#2A4FA0; --accent-soft:#DCE4F4; --timber:#B5752E; --timber-soft:#EFD9BE;
+  --ok:#2E7D4F; --ok-soft:#DDF0E4; --warn:#A35A00; --warn-soft:#F7E6CC; --bad:#B23A2E; --bad-soft:#F6DCD8;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1522; --sheet:#161E2E; --ink:#E3E9F3; --muted:#9AA6BA; --line:#2E3A50; --grid:#1D2738;
+  --accent:#86A8EE; --accent-soft:#22314F; --timber:#E0A45E; --timber-soft:#3F2E1A;
+  --ok:#6FCB94; --ok-soft:#173526; --warn:#EDB25E; --warn-soft:#3B2C12; --bad:#F08A7E; --bad-soft:#3F1D1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1522; --sheet:#161E2E; --ink:#E3E9F3; --muted:#9AA6BA; --line:#2E3A50; --grid:#1D2738;
+  --accent:#86A8EE; --accent-soft:#22314F; --timber:#E0A45E; --timber-soft:#3F2E1A;
+  --ok:#6FCB94; --ok-soft:#173526; --warn:#EDB25E; --warn-soft:#3B2C12; --bad:#F08A7E; --bad-soft:#3F1D1A; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.wrap>*,.tool>*,.grid2>*{min-width:0}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+h1{font:700 clamp(30px,5vw,44px)/1.05 var(--f-display);letter-spacing:.01em;margin:0;text-wrap:balance}
+.lede{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.units{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.units button{font:600 14px var(--f-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.units button[aria-pressed="true"]{background:var(--accent);color:var(--sheet)}
+.tool{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.panel h2{font:700 15px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.field{display:grid;gap:4px;margin-bottom:14px}
+.field label{font-weight:600;font-size:15px}
+.field .hint{font-size:13px;color:var(--muted)}
+.inrow{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.inrow:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.inrow input,.inrow select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 17px var(--f-mono);padding:10px 12px;outline:none}
+.inrow .u{display:flex;align-items:center;padding:0 12px;color:var(--muted);font:500 14px var(--f-mono);border-left:1px solid var(--line)}
+select.code{font:500 15px var(--f-body);width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px 12px}
+select.code:focus{outline:2px solid var(--accent);outline-offset:1px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split .field{margin-bottom:14px}
+.results{display:grid;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--sheet);padding:12px 14px;min-width:0}
+.kpi .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .v{font:600 22px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .s{font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+.drawing{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.drawing svg{display:block;width:100%;height:auto;min-width:320px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid);font-size:14px;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+.tbl{overflow-x:auto}
+.chip{display:inline-block;font:600 12px var(--f-body);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.alt tr{cursor:pointer}
+.alt tr:hover td{background:var(--accent-soft)}
+.alt tr.sel td{background:var(--accent-soft);font-weight:600}
+.alt tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{font:600 14px var(--f-body);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--sheet)}
+.btn:focus-visible,.units button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.verdict{font-weight:600}
+article{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px)}
+article h2{font:700 26px/1.15 var(--f-display);margin:28px 0 8px;text-wrap:balance}
+article h2:first-child{margin-top:0}
+article h3{font:600 18px/1.3 var(--f-body);margin:18px 0 4px}
+article p,article li{max-width:68ch}
+article code{font-family:var(--f-mono);font-size:14px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.formula{font-family:var(--f-mono);background:var(--bg);border:1px solid var(--grid);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;font-size:14px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.drawing svg *{transition:none}}
+
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--sheet)!important;text-decoration:none;font-weight:600}
+.kofi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.seg button{font:600 14px var(--f-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--sheet)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.related a{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:700}
+.related a:hover{border-color:var(--accent)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.sub{color:var(--muted);font-family:var(--f-mono);font-size:12px;display:block}
+.bigtbl{max-height:420px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Baluster Spacing Calculator</h1>
+      <p class="lede">Enter the rail length between posts. Get the number of balusters, the even gap, a spacer size and where to mark each one, drawn to scale and checked with the 4 in sphere rule.</p>
+    </div>
+    <div class="tools-bar">
+      <div class="seg" role="group" aria-label="Railing type">
+        <button type="button" id="m-level" aria-pressed="true">Level rail</button>
+        <button type="button" id="m-stair" aria-pressed="false">Stair rail</button>
+      </div>
+      <div class="units" role="group" aria-label="Units">
+        <button type="button" id="u-in" aria-pressed="true">inches</button>
+        <button type="button" id="u-mm" aria-pressed="false">mm</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="tool" aria-label="Baluster spacing calculator">
+    <form class="panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>Your railing</h2>
+      <div class="field">
+        <label for="span" id="span-label">Clear span between posts</label>
+        <div class="inrow"><input id="span" type="number" inputmode="decimal" step="any" min="0"><span class="u" data-u>in</span></div>
+        <span class="hint" id="span-hint">Post face to post face, along the rail.</span>
+      </div>
+      <div class="split">
+        <div class="field">
+          <label for="bw">Baluster width</label>
+          <div class="inrow"><input id="bw" type="number" inputmode="decimal" step="any" min="0"><span class="u" data-u>in</span></div>
+          <span class="hint">Square side or round diameter.</span>
+        </div>
+        <div class="field">
+          <label for="blen">Baluster length</label>
+          <div class="inrow"><input id="blen" type="number" inputmode="decimal" step="any" min="0"><span class="u" data-u>in</span></div>
+          <span class="hint">Between rails.</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="code">Rule</label>
+        <select id="code" class="code">
+          <option value="us4">US guards – 4 in sphere (IRC / IBC)</option>
+          <option value="us438">US open side of stairs – 4-3/8 in sphere (IRC)</option>
+          <option value="uk">UK Approved Doc K – 100 mm sphere</option>
+          <option value="custom">Custom maximum gap</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="maxgap">Maximum gap</label>
+        <div class="inrow"><input id="maxgap" type="number" inputmode="decimal" step="any" min="0"><span class="u" data-u>in</span></div>
+        <span class="hint">The sphere must not pass through a smaller opening.</span>
+      </div>
+      <div id="stair-only" hidden>
+        <div class="field">
+          <label for="angle">Stair angle</label>
+          <div class="inrow"><input id="angle" type="number" inputmode="decimal" step="any" min="0" max="60"><span class="u">°</span></div>
+          <span class="hint">Rail slope. From a stair calculator or 35° as a typical value.</span>
+        </div>
+      </div>
+      <div class="split">
+        <div class="field">
+          <label for="count">Balusters (optional)</label>
+          <div class="inrow"><input id="count" type="number" inputmode="numeric" step="1" min="0" placeholder="auto"></div>
+          <span class="hint">Leave blank for the minimum.</span>
+        </div>
+        <div class="field">
+          <label for="sections">Identical sections</label>
+          <div class="inrow"><input id="sections" type="number" inputmode="numeric" step="1" min="1"></div>
+          <span class="hint">For the total to buy.</span>
+        </div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn" id="reset">Load example</button>
+      </div>
+      <p class="note" id="example-note"></p>
+    </form>
+
+    <div class="results" aria-live="polite">
+      <div class="kpis" id="kpis"></div>
+      <div class="drawing" id="drawing" role="img" aria-label="Scaled elevation of the railing with balusters"></div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>Code check</h2>
+          <p class="verdict" id="verdict"></p>
+          <div class="tbl"><table id="checks"><thead><tr><th>Check</th><th>Yours</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h2>Other baluster counts</h2>
+          <p class="note" style="margin-top:0">Tap a row to use that count.</p>
+          <div class="tbl"><table class="alt" id="alts"><thead><tr><th>Count</th><th>Gap</th><th>Center to center</th><th>Sphere</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Layout marks</h2>
+        <p class="note" style="margin-top:0" id="spacer-note"></p>
+        <div class="tbl bigtbl"><table id="marks"><thead id="marks-head"></thead><tbody></tbody></table></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button type="button" class="btn primary" id="copy">Copy results</button>
+          <span class="note" id="copied" role="status" style="margin:0;align-self:center"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article>
+    <h2>How to use the baluster spacing calculator</h2>
+    <ol>
+      <li>Choose <strong>Level rail</strong> for a deck, porch or balcony, or <strong>Stair rail</strong> for a sloped guard, then pick inches or mm.</li>
+      <li>Measure the <strong>clear span</strong> from the face of one post to the face of the next. On a stair rail, use the horizontal distance between the post faces.</li>
+      <li>Enter the <strong>baluster width</strong> and choose the rule you need. The default is the 4 in sphere used for US guards.</li>
+      <li>Read the number of balusters, the equal gap and the center-to-center spacing. The drawing shows a sphere of the maximum size in the first opening.</li>
+      <li>Cut a spacer block to the gap shown, or mark the rail from the layout table, then fix the balusters one by one.</li>
+    </ol>
+
+    <h2>How the numbers are worked out</h2>
+    <p>The span is made of balusters and gaps. With n balusters there are n + 1 gaps, one against each post and one between each pair.</p>
+    <div class="formula">n          = ceil((span − max gap) ÷ (baluster width + max gap))
+gap        = (span − n × width) ÷ (n + 1)
+center     = gap + width
+edge of #k = k × gap + (k − 1) × width     (from the post face)
+stair rail = horizontal distance ÷ cos(angle)   (along the rail)</div>
+    <p>The count is the smallest whole number that keeps every gap at or below the maximum. Adding one more baluster always makes the gaps smaller, which is useful if you want a tighter look. Taking one away may let the sphere through, and the table of other counts shows exactly when.</p>
+    <p>On a stair the balusters stay vertical, so the sphere test uses the <strong>horizontal</strong> gap. The spacing along the sloped rail is larger by 1 ÷ cos(angle). If the balusters are cut with angled ends, the long point is longer than the short point by the baluster width times tan(angle).</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>How many balusters do I need for a deck railing?</h3>
+    <p>Divide the clear span between posts, minus one maximum gap, by the baluster width plus the maximum gap, then round up. For a 72 in span with 1.5 in square balusters and a 4 in maximum gap, that is (72 − 4) ÷ (1.5 + 4) = 12.4, so you need 13 balusters. The gaps then come out at 3.75 in each.</p>
+    <h3>What is the maximum baluster spacing allowed by code?</h3>
+    <p>In the US, the IRC and IBC require guards that do not let a 4 inch sphere pass between balusters. On the open side of a stair the IRC allows an opening that stops a 4-3/8 inch sphere. In England and Wales, Approved Document K uses a 100 mm sphere. Local codes can differ, so confirm with your building department.</p>
+    <h3>How do I space balusters evenly?</h3>
+    <p>Work out the number of balusters first, then divide the leftover space equally into one more gap than there are balusters. Cut a spacer block exactly the width of that gap. Start at one post, place the spacer, set a baluster against it, then move the spacer to the other side of that baluster and repeat.</p>
+    <h3>Is baluster spacing measured edge to edge or center to center?</h3>
+    <p>Code limits apply to the clear opening, which is the edge-to-edge gap. Center-to-center spacing is just the gap plus the baluster width. Use center spacing to mark the rail and the edge gap to check the sphere rule.</p>
+    <h3>How do I space balusters on a stair rail?</h3>
+    <p>The 4-3/8 in sphere rule uses the horizontal clear gap between the vertical balusters. This calculator spaces them by horizontal run, then converts each position to a distance along the sloped rail by dividing by the cosine of the stair angle. Mark the rail with the along-the-rail numbers.</p>
+    <h3>What if the gap comes out smaller than I want?</h3>
+    <p>Use fewer balusters or slimmer ones. The calculator shows the gap for neighboring counts. Remember that a larger count always passes the sphere test, while a smaller count may fail, so the minimum count is the sparsest layout that complies.</p>
+  </article>
+
+  <article>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="../stair-calculator/"><b>Stair Calculator</b><span>Risers, treads and stringers, with the stair angle</span></a>
+      <a href="../wheelchair-ramp-calculator/"><b>Wheelchair Ramp Calculator</b><span>Ramp length, landings and handrails</span></a>
+      <a href="../roof-pitch-converter/"><b>Roof Pitch Converter</b><span>Convert slopes between ratio, degrees and percent</span></a>
+    </div>
+  </article>
+
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Results are estimates; check local building rules before you build.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MM=25.4;
+  var CODES={us4:4, us438:4.375, uk:100/MM};
+  var DEF={level:{span:72,bw:1.5,blen:32,angle:35,sections:1}, stair:{span:96,bw:1.5,blen:32,angle:35,sections:1}};
+  var state={mode:"level",unit:"in",code:"us4",count:null};
+  var v={span:72,bw:1.5,blen:32,maxgap:4,angle:35,sections:1};
+  var $=function(id){return document.getElementById(id)};
+  var ids=["span","bw","blen","maxgap","angle","sections"];
+
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  function frac(x){var neg=x<0;x=Math.abs(x);var s=Math.round(x*16),w=Math.floor(s/16),r=s%16,o;
+    if(r===0)o=String(w);else{var g=gcd(r,16);o=(w?w+"-":"")+(r/g)+"/"+(16/g);}return (neg?"−":"")+o;}
+  function dec(x){return (Math.round(x*1000)/1000).toString();}
+  function fmt(inch){ if(state.unit==="mm")return (Math.round(inch*MM*10)/10)+" mm"; return frac(inch)+" in"; }
+  function fmtAlt(inch){ return state.unit==="mm"? dec(inch)+" in" : (Math.round(inch*MM*10)/10)+" mm"; }
+  function toDisp(inch){return state.unit==="mm"?+(inch*MM).toFixed(1):+inch.toFixed(4);}
+  function fromDisp(x){return state.unit==="mm"?x/MM:x;}
+
+  function load(){try{var s=JSON.parse(localStorage.getItem("baluster-spacing")||"null");
+    if(s&&s.v){Object.keys(v).forEach(function(k){if(isFinite(s.v[k]))v[k]=s.v[k];});
+      state.unit=s.unit==="mm"?"mm":"in";state.mode=s.mode==="stair"?"stair":"level";state.code=(s.code in CODES||s.code==="custom")?s.code:"us4";}}catch(e){}}
+  function save(){try{localStorage.setItem("baluster-spacing",JSON.stringify({v:v,unit:state.unit,mode:state.mode,code:state.code}))}catch(e){}}
+
+  function writeInputs(){
+    ids.forEach(function(k){$(k).value=(k==="angle"||k==="sections")?v[k]:toDisp(v[k]);});
+    document.querySelectorAll("[data-u]").forEach(function(e){e.textContent=state.unit});
+    $("u-in").setAttribute("aria-pressed",state.unit==="in");$("u-mm").setAttribute("aria-pressed",state.unit==="mm");
+    $("m-level").setAttribute("aria-pressed",state.mode==="level");$("m-stair").setAttribute("aria-pressed",state.mode==="stair");
+    $("code").value=state.code;$("stair-only").hidden=state.mode!=="stair";
+    $("count").value=state.count==null?"":state.count;
+    $("span-hint").textContent=state.mode==="stair"?"Post face to post face, measured horizontally.":"Post face to post face, along the rail.";
+    $("example-note").textContent=state.mode==="stair"?"Example: an 8 ft (96 in) horizontal run at 35°.":"Example: a 6 ft (72 in) deck rail section with 1½ in square balusters.";
+  }
+  function readInputs(){
+    ids.forEach(function(k){var x=parseFloat($(k).value);if(isFinite(x)&&x>=0){v[k]=(k==="angle"||k==="sections")?x:fromDisp(x);}});
+    var c=parseInt($("count").value,10);state.count=(isFinite(c)&&c>=0)?c:null;
+  }
+
+  function layout(n){
+    var gap=(v.span-n*v.bw)/(n+1);
+    return {n:n,gap:gap,cc:gap+v.bw};
+  }
+  function compute(){
+    if(!(v.span>0)||!(v.bw>0)||!(v.maxgap>0))return null;
+    var nmin=Math.max(0,Math.ceil((v.span-v.maxgap)/(v.bw+v.maxgap)-1e-9));
+    var n=state.count!=null?state.count:nmin;
+    var L=layout(n);
+    L.nmin=nmin;L.fits=n*v.bw<v.span;
+    L.pass=L.gap<=v.maxgap+1e-9;
+    var th=v.angle*Math.PI/180;L.th=th;
+    L.slope=state.mode==="stair"?1/Math.cos(th):1;
+    return L;
+  }
+  function chip(c,t){return '<span class="chip '+c+'">'+t+'</span>';}
+  function val(inch){var a=fmt(inch);return a+'<span class="sub">'+fmtAlt(inch)+'</span>';}
+
+  function render(){
+    var L=compute();
+    var k=$("kpis"),dr=$("drawing");
+    if(!L){k.innerHTML='<div class="kpi" style="grid-column:1/-1"><div class="k">Enter span and baluster width</div></div>';dr.innerHTML="";return;}
+    if(!L.fits){k.innerHTML='<div class="kpi" style="grid-column:1/-1"><div class="k">Too many balusters</div><div class="s">They are wider than the span.</div></div>';dr.innerHTML="";return;}
+    var tot=L.n*Math.max(1,Math.round(v.sections));
+    var kp=[["Balusters",String(L.n),"per section"],["Gap",null,"clear opening",L.gap],["Center to center",null,"mark spacing",L.cc],["Total to buy",String(tot),Math.max(1,Math.round(v.sections))+" section"+(Math.round(v.sections)>1?"s":"")]];
+    k.innerHTML=kp.map(function(p){return '<div class="kpi"><div class="k">'+p[0]+'</div><div class="v">'+(p[1]!==null?p[1]:fmt(p[3]))+'</div><div class="s">'+(p[1]!==null?p[2]:fmtAlt(p[3])+" · "+p[2])+'</div></div>';}).join("");
+
+    // checks
+    var rows=[];
+    rows.push(["Gap vs sphere",fmt(L.gap)+" ≤ "+fmt(v.maxgap),L.pass?chip("ok","Passes"):chip("bad","Sphere passes")]);
+    rows.push(["Minimum balusters",String(L.nmin),L.n>=L.nmin?chip("ok","Met"):chip("bad","Need "+L.nmin)]);
+    var gp=L.gap/(v.maxgap);
+    rows.push(["Gap at the posts",fmt(L.gap),L.pass?chip("ok","Same as the rest"):chip("bad","Too wide")]);
+    if(state.mode==="stair")rows.push(["Spacing along the rail",fmt(L.cc*L.slope),chip("ok","Mark this")]);
+    $("checks").querySelector("tbody").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td class=\"n\">"+r[1]+"</td><td>"+r[2]+"</td></tr>";}).join("");
+    var vd=$("verdict");
+    if(L.pass){vd.textContent=L.n===0?"No balusters needed: the span is already within the maximum gap.":"Good: "+L.n+" balusters give an equal gap of "+fmt(L.gap)+", under the "+fmt(v.maxgap)+" limit.";vd.style.color="var(--ok)";}
+    else{vd.textContent="The gap of "+fmt(L.gap)+" is larger than "+fmt(v.maxgap)+". Use at least "+L.nmin+" balusters.";vd.style.color="var(--bad)";}
+
+    // alts
+    var alts=[];for(var i=Math.max(0,L.nmin-2);i<=L.nmin+3;i++){if(i*v.bw<v.span)alts.push(layout(i));}
+    $("alts").querySelector("tbody").innerHTML=alts.map(function(a){var ok=a.gap<=v.maxgap+1e-9;
+      return '<tr tabindex="0" data-n="'+a.n+'" class="'+(a.n===L.n?"sel":"")+'"><td class="n">'+a.n+'</td><td class="n">'+fmt(a.gap)+'</td><td class="n">'+fmt(a.cc)+'</td><td>'+(ok?chip("ok","Passes"):chip("bad","Fails"))+'</td></tr>';}).join("");
+
+    // marks
+    var stair=state.mode==="stair";
+    $("spacer-note").innerHTML="Spacer block: cut one to <strong>"+fmt(L.gap)+"</strong> ("+fmtAlt(L.gap)+"). Put it against the post, set a baluster tight to it, then slide the spacer along."+(stair?" Marks along the rail are the horizontal distance ÷ cos("+dec(v.angle)+"°).":"");
+    $("marks-head").innerHTML="<tr><th>#</th><th>Post face to near edge</th><th>Post face to center</th>"+(stair?"<th>Along rail to center</th>":"")+"</tr>";
+    var mrows=[];
+    for(var j=1;j<=L.n;j++){var edge=j*L.gap+(j-1)*v.bw,ctr=edge+v.bw/2;
+      mrows.push("<tr><td class=\"n\">"+j+"</td><td class=\"n\">"+fmt(edge)+"</td><td class=\"n\">"+fmt(ctr)+"</td>"+(stair?"<td class=\"n\">"+fmt(ctr*L.slope)+"</td>":"")+"</tr>");}
+    $("marks").querySelector("tbody").innerHTML=mrows.join("")||'<tr><td colspan="4">No balusters.</td></tr>';
+    if(stair){
+      var lp=v.blen+v.bw*Math.tan(L.th);
+      $("spacer-note").innerHTML+=" Rail length along the slope: <strong>"+fmt(v.span*L.slope)+"</strong>. Angled baluster, short point "+fmt(v.blen)+", long point "+fmt(lp)+".";
+    }
+    drawSvg(L);
+  }
+
+  function drawSvg(L){
+    var stair=state.mode==="stair",th=L.th,tn=stair?Math.tan(th):0;
+    var postW=3.5,railT=1.5,bl=v.blen,span=v.span;
+    var rise=span*tn;
+    var xMin=-postW,xMax=span+postW;
+    var yMin=-railT-(stair?0:0),yMax=rise+bl+railT+(stair?0:0);
+    var W=xMax-xMin,H=yMax-yMin;
+    var pad=Math.max(W,H)*0.06;
+    var vb={x:xMin-pad,y:0,w:W+pad*2,h:H+pad*2};
+    var sx=function(x){return x-vb.x;},sy=function(y){return vb.h-(y-yMin+pad);};
+    var svg='<svg viewBox="0 0 '+vb.w.toFixed(2)+' '+vb.h.toFixed(2)+'" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,monospace">';
+    var fs=Math.max(vb.w,vb.h)/46;
+    function poly(pts,fill,stroke,sw){return '<polygon points="'+pts.map(function(p){return sx(p[0]).toFixed(2)+','+sy(p[1]).toFixed(2);}).join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sw||fs/10).toFixed(3)+'"/>';}
+    // posts
+    var postTop=rise+bl+railT+0.0,sw=fs/10;
+    svg+=poly([[-postW,yMin],[0,yMin],[0,yMax],[-postW,yMax]],"var(--timber-soft)","var(--timber)");
+    svg+=poly([[span,yMin],[span+postW,yMin],[span+postW,yMax],[span,yMax]],"var(--timber-soft)","var(--timber)");
+    // rails (parallel)
+    function rail(y0){return poly([[0,y0],[span,y0+rise],[span,y0+rise+railT],[0,y0+railT]],"var(--timber-soft)","var(--timber)");}
+    svg+=rail(0)+rail(railT+bl);
+    // balusters
+    for(var j=1;j<=L.n;j++){var x0=j*L.gap+(j-1)*v.bw,x1=x0+v.bw;
+      var yb0=railT+x0*tn,yb1=railT+x1*tn;
+      svg+=poly([[x0,yb0],[x1,yb1],[x1,yb1+bl],[x0,yb0+bl]],"var(--accent-soft)","var(--accent)");}
+    // sphere in first gap
+    var d=v.maxgap,cx=L.gap/2,cy=railT+(cx*tn)+bl/2;
+    svg+='<circle cx="'+sx(cx).toFixed(2)+'" cy="'+sy(cy).toFixed(2)+'" r="'+(d/2).toFixed(2)+'" fill="'+(L.pass?"var(--ok-soft)":"var(--bad-soft)")+'" fill-opacity=".7" stroke="'+(L.pass?"var(--ok)":"var(--bad)")+'" stroke-width="'+sw.toFixed(3)+'" stroke-dasharray="'+(fs/3).toFixed(2)+' '+(fs/4).toFixed(2)+'"/>';
+    svg+='<text x="'+sx(cx+d/2+fs*0.5).toFixed(2)+'" y="'+(sy(cy)+fs*.35).toFixed(2)+'" font-size="'+fs.toFixed(2)+'" fill="var(--muted)" text-anchor="start">sphere '+fmt(d)+'</text>';
+    // span dimension
+    var dy=sy(yMin-pad*0.2)+fs*1.2;
+    svg+='<text x="'+sx(span/2).toFixed(2)+'" y="'+(sy(yMin)-pad*0.25).toFixed(2)+'" font-size="'+(fs*1.1).toFixed(2)+'" fill="var(--ink)" text-anchor="middle">'+fmt(span)+(stair?" horizontal":" clear span")+' · '+L.n+' balusters · gap '+fmt(L.gap)+'</text>';
+    svg+='</svg>';
+    $("drawing").innerHTML=svg;
+  }
+
+  function summary(){var L=compute();if(!L||!L.fits)return"";
+    var t="Baluster spacing ("+(state.mode==="stair"?"stair rail":"level rail")+")\nSpan: "+fmt(v.span)+", baluster width: "+fmt(v.bw)+", max gap: "+fmt(v.maxgap)+"\nBalusters: "+L.n+" per section, "+(L.n*Math.max(1,Math.round(v.sections)))+" total\nGap: "+fmt(L.gap)+" ("+fmtAlt(L.gap)+")\nCenter to center: "+fmt(L.cc)+"\nFrom post face to near edge:\n";
+    for(var j=1;j<=L.n;j++)t+="  #"+j+": "+fmt(j*L.gap+(j-1)*v.bw)+"\n";
+    return t;}
+
+  function update(){readInputs();save();render();}
+  function init(){
+    load();writeInputs();render();
+    ids.concat(["count"]).forEach(function(id){$(id).addEventListener("input",function(){
+      if(id==="maxgap"){readInputs();state.code="custom";$("code").value="custom";}
+      update();});});
+    $("code").addEventListener("change",function(){state.code=$("code").value;if(state.code!=="custom"){v.maxgap=CODES[state.code];$("maxgap").value=toDisp(v.maxgap);}save();render();});
+    $("u-in").onclick=function(){readInputs();state.unit="in";writeInputs();save();render();};
+    $("u-mm").onclick=function(){readInputs();state.unit="mm";writeInputs();save();render();};
+    function setMode(m){readInputs();state.mode=m;
+      if(m==="stair"&&state.code==="us4"){state.code="us438";v.maxgap=CODES.us438;}
+      if(m==="level"&&state.code==="us438"){state.code="us4";v.maxgap=CODES.us4;}
+      state.count=null;writeInputs();save();render();}
+    $("m-level").onclick=function(){setMode("level");};$("m-stair").onclick=function(){setMode("stair");};
+    $("reset").onclick=function(){var d=DEF[state.mode];v.span=d.span;v.bw=d.bw;v.blen=d.blen;v.angle=d.angle;v.sections=d.sections;state.count=null;
+      if(state.code!=="custom")v.maxgap=CODES[state.code];else v.maxgap=4;writeInputs();save();render();};
+    $("alts").addEventListener("click",function(e){var tr=e.target.closest("tr[data-n]");if(!tr)return;state.count=+tr.dataset.n;$("count").value=state.count;save();render();});
+    $("alts").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-n]");if(tr){e.preventDefault();state.count=+tr.dataset.n;$("count").value=state.count;render();}}});
+    $("copy").onclick=function(){var t=summary();var done=function(m){$("copied").textContent=m;setTimeout(function(){$("copied").textContent="";},2500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done("Copied");},function(){done("Copy failed");});else done("Copy not available");};
+  }
+  init();
+})();
+</script>
+</body></html>
