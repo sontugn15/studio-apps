@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Title Block Generator – Sheet Border to PDF, DXF, SVG</title>
+<meta name="claude:search" content="A drawing title block and sheet border generator. Pick a sheet size such as A1, ANSI D or ARCH D, choose a corner box, right strip or bottom strip, fill in project, client, scale and revisions, and see the sheet drawn live. Also called a drawing border generator, title block template maker or CAD sheet template.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free title block generator: pick an ISO, ANSI or ARCH sheet, add project, scale and revisions, then download a true-size PDF, DXF, SVG or PNG.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/title-block-generator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Title Block Generator – Drawing Sheet Border and Title Block">
+<meta property="og:description" content="Make a drawing border and title block for A0–A4, ANSI A–E or ARCH A–E sheets with a revision table. Download PDF, DXF, SVG or 300 dpi PNG.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/title-block-generator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Title Block Generator","url":"https://sontugn15.github.io/studio-apps/title-block-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Generate a drawing border and title block with a revision table for ISO A0–A4, ANSI A–E, architectural A–E or custom sheets, and download it as a true-size PDF, DXF, SVG or 300 dpi PNG.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What goes in a drawing title block?","acceptedAnswer":{"@type":"Answer","text":"At minimum: the project name, the sheet title, the sheet number, the drawing scale, the date and the name of the firm that issued the sheet. Most architectural sets also show the client, the site address, the project number, who drew and who checked the sheet, and the current revision. A revision table above or beside the block records what changed and when."}},
+{"@type":"Question","name":"What size is an ARCH D sheet?","acceptedAnswer":{"@type":"Answer","text":"ARCH D is 24 x 36 inches (609.6 x 914.4 mm). ARCH A is 9 x 12 in, B is 12 x 18 in, C is 18 x 24 in and E is 36 x 48 in. These differ from ANSI sizes: ANSI D is 22 x 34 in (558.8 x 863.6 mm) and ANSI A is the 8.5 x 11 in letter sheet."}},
+{"@type":"Question","name":"Where should the title block go on the sheet?","acceptedAnswer":{"@type":"Answer","text":"ISO-style sheets usually put a box in the bottom-right corner. Many architectural sets use a tall strip down the right edge, and some offices use a long strip along the bottom. The generator offers all three, so pick the one your office or client standard asks for."}},
+{"@type":"Question","name":"How wide should the border margins be?","acceptedAnswer":{"@type":"Answer","text":"A common choice is 10 mm (about 3/8 in) on all sides, with a wider filing margin of 20 to 25 mm on the left if sheets are punched or bound. Printers also need a non-printable edge, so check your plotter. The generator lets you type any margin; follow your office or client CAD standard if it states one."}},
+{"@type":"Question","name":"Will the PDF and DXF come out at true size?","acceptedAnswer":{"@type":"Answer","text":"The PDF page is exactly the sheet size, so print it at 100 percent or actual size, not fit to page. The DXF is drawn in millimetres at 1:1 with separate FRAME, TITLEBLOCK and TEXT layers. Open it in your CAD program and scale the drawing into the sheet, or use it as the basis for a template."}}
+]}
+</script>
+<style>
+/* VOICE work tool for architects, drafters and students
+   IDEA a drafting sheet on the board: the whole sheet is drawn small, border and block inked, the controls beside it
+   PICTURE the live sheet with its border and title block, dimensions read out below
+   COLOUR graphite ground, white paper, black ink, red pencil accent, drafting blue for focus (same family as Scale Bar Generator)
+   TYPE Barlow Condensed (technical lettering) + Barlow
+   LAYOUT laptop: title row, sheet (wide, sticky) left and control panel right; phone: title, sheet, controls */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E4E2DD,#141517);--panel:light-dark(#FFFFFF,#1E2023);--ink:light-dark(#151515,#ECEBE7);--muted:light-dark(#5B5A56,#A7A59F);
+  --line:light-dark(#C9C6BF,#3A3C40);--red:light-dark(#C8361D,#FF7A5C);--blue:light-dark(#1D4ED8,#8DB0FF);--soft:light-dark(#F1EFEA,#26282C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+.lede{margin:.4rem 0 0;color:var(--muted);max-width:66ch}
+.tool{display:grid;gap:18px;margin-top:20px}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.sheetbox{position:sticky;top:16px}}
+.sheet{background:#8d8b86;background:light-dark(#CFCDC7,#2A2C30);border:1px solid var(--line);border-radius:4px;padding:clamp(10px,2.5vw,26px);display:flex;justify-content:center}
+#preview{width:100%;display:flex;justify-content:center}
+#preview svg{display:block;box-shadow:0 2px 10px rgba(0,0,0,.25);background:#fff}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.readout div{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.readout b{display:block;font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.readout small{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;display:grid;gap:14px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;display:grid;gap:12px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font:700 20px "Barlow Condensed",sans-serif;padding:0 8px 0 0;float:left;width:100%;margin-bottom:4px}
+legend+*{clear:both}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:500}
+input,select,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],input[type=text],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+textarea{resize:vertical;min-height:84px;font-size:15px}
+input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;background:var(--soft);padding:3px}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--soft);padding:10px 3px;min-height:44px;cursor:pointer;font-size:14px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:600}
+.lab{font-size:14px;font-weight:600;margin-bottom:4px}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#status{font-size:14px;color:var(--muted);min-height:1.4em;margin:0}
+.legend{font-size:13px;color:var(--muted);margin:0}
+.content{display:grid;gap:28px}
+@media(min-width:900px){.content{grid-template-columns:1fr 1fr;column-gap:48px}}
+.content h2{font-size:30px;margin-bottom:8px}
+.content p,.content li{max-width:68ch}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-x:auto;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--ink)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){.readout b{font-size:18px}.readout div{padding:8px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>Title Block Generator</h1>
+  <p class="lede">Build a drawing border and title block with a revision table for any ISO, ANSI or architectural sheet, then download it at true size as PDF, DXF, SVG or PNG.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tool">
+  <section class="sheetbox" aria-label="Sheet preview">
+    <div class="sheet"><div id="preview" aria-live="polite"></div></div>
+    <div class="readout">
+      <div><b id="rSheet">–</b><small id="rSheetS">sheet</small></div>
+      <div><b id="rFrame">–</b><small>inside the border</small></div>
+      <div><b id="rBlock">–</b><small>title block</small></div>
+    </div>
+  </section>
+
+  <form class="panel" id="f" autocomplete="off" onsubmit="return false">
+    <fieldset><legend>Sheet</legend>
+      <div class="row">
+        <label>Sheet size<select id="size"></select></label>
+        <div><div class="lab">Orientation</div>
+          <div class="seg" id="orient" role="group" aria-label="Orientation">
+            <button type="button" data-v="landscape" aria-pressed="true">Landscape</button>
+            <button type="button" data-v="portrait" aria-pressed="false">Portrait</button>
+          </div></div>
+      </div>
+      <div class="row3" id="customRow" hidden>
+        <label>Width<input type="number" id="cw" min="100" step="any" value="450"></label>
+        <label>Height<input type="number" id="ch" min="100" step="any" value="300"></label>
+        <label>Units<select id="cu"><option value="mm">mm</option><option value="in">in</option></select></label>
+      </div>
+      <div><div class="lab">Title block style</div>
+        <div class="seg" id="style" role="group" aria-label="Title block style">
+          <button type="button" data-v="corner" aria-pressed="true">Corner box</button>
+          <button type="button" data-v="right" aria-pressed="false">Right strip</button>
+          <button type="button" data-v="bottom" aria-pressed="false">Bottom strip</button>
+        </div></div>
+      <div class="row3">
+        <label>Margin (mm)<input type="number" id="mg" min="0" step="0.1" value="10"></label>
+        <label>Left margin (mm)<input type="number" id="ml" min="0" step="0.1" value="20"></label>
+        <label>Border line<select id="bw"><option value="0.5">0.5 mm</option><option value="0.7" selected>0.7 mm</option><option value="1">1.0 mm</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="cm"> Centring marks on each edge</label>
+      <label class="chk"><input type="checkbox" id="zoom"> Zoom preview to the title block</label>
+    </fieldset>
+
+    <fieldset><legend>Title block</legend>
+      <label>Firm or consultant<input type="text" id="firm" value="STUDIO NAME ARCHITECTS"></label>
+      <label>Project name<input type="text" id="project" value="RIVERSIDE HOUSE"></label>
+      <div class="row">
+        <label>Client<input type="text" id="client" value="J. and M. Carter"></label>
+        <label>Site address<input type="text" id="address" value="14 Mill Lane, Springfield"></label>
+      </div>
+      <label>Sheet title<input type="text" id="title" value="GROUND FLOOR PLAN"></label>
+      <div class="row3">
+        <label>Sheet no.<input type="text" id="sheetno" value="A-101"></label>
+        <label>Project no.<input type="text" id="projno" value="2026-014"></label>
+        <label>Scale<input type="text" id="scale" value="1:50"></label>
+      </div>
+      <div class="row3">
+        <label>Date<input type="text" id="date" value=""></label>
+        <label>Drawn by<input type="text" id="drawn" value="AB"></label>
+        <label>Checked by<input type="text" id="checked" value="CD"></label>
+      </div>
+      <label>Current revision<input type="text" id="rev" value="B"></label>
+    </fieldset>
+
+    <fieldset><legend>Revisions</legend>
+      <div class="row">
+        <label>Revision rows<input type="number" id="rr" min="0" max="10" step="1" value="4"></label>
+        <div><div class="lab">Text size</div>
+          <div class="seg" id="ts" role="group" aria-label="Text size">
+            <button type="button" data-v="S" aria-pressed="false">S</button>
+            <button type="button" data-v="M" aria-pressed="true">M</button>
+            <button type="button" data-v="L" aria-pressed="false">L</button>
+          </div></div>
+      </div>
+      <label>One revision per line: REV | DATE | DESCRIPTION<textarea id="revs">A | 2026-11-04 | Issued for review
+B | 2026-12-01 | Client comments</textarea></label>
+      <label>Ink colour<input type="color" id="ink" value="#111111"></label>
+      <label class="chk"><input type="checkbox" id="whiteBg" checked> White background in PNG</label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn main" id="dlPdf">Download PDF</button>
+      <button type="button" class="btn main" id="dlDxf">Download DXF</button>
+      <button type="button" class="btn" id="dlSvg">SVG</button>
+      <button type="button" class="btn" id="dlPng">PNG 300 dpi</button>
+      <button type="button" class="btn" id="copy">Copy SVG code</button>
+      <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+    <p id="status" role="status"></p>
+    <p class="legend">The PDF page equals the sheet size. Print at 100% (actual size), not "fit to page". The DXF is in millimetres at 1:1.</p>
+  </form>
+</div>
+</div></main>
+
+<section class="band"><div class="wrap content">
+  <div>
+    <h2>How to use</h2>
+    <ol>
+      <li>Pick the sheet size (ISO A0–A4, ANSI A–E, architectural A–E or a custom size) and the orientation.</li>
+      <li>Choose where the title block goes: a corner box, a strip down the right edge, or a strip along the bottom.</li>
+      <li>Type the project, client, sheet title, sheet number, scale, date and names. Add revisions one per line, with the revision letter, date and description separated by a vertical bar.</li>
+      <li>Download the PDF to print or place in a layout, the DXF to open in AutoCAD, BricsCAD, DraftSight or LibreCAD, or the SVG and PNG for Illustrator, Figma, Word or slides.</li>
+    </ol>
+    <h2 style="margin-top:24px">How the sheet is built</h2>
+    <p>The border is drawn inside the sheet edge by the margin you choose. The left margin is set separately so you can leave room for punching or binding. Title block sizes grow with the sheet: the right strip is 64 mm wide on A4 and A3 and about 106 to 108 mm on the largest sheets, and the corner box is between 153 and 207 mm wide.</p>
+    <div class="formula">frame width = sheet width − left margin − margin<br>frame height = sheet height − 2 × margin</div>
+    <p>Each field is a labelled cell. Text shrinks, down to a minimum size, and wraps onto extra lines until it fits its cell, so a long project name never spills into its neighbour. Thin lines are 0.25 mm and the border and block edge use the border weight you choose.</p>
+    <p>The DXF puts the border and centring marks on the FRAME layer, the cell lines on TITLEBLOCK and all text on TEXT. Line weights are not stored in the DXF, so assign them by layer in your CAD program. Text is plain single-line TEXT in your default style, with no fonts embedded.</p>
+  </div>
+  <div>
+    <h2>Common sheet sizes</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Size</th><th class="n">mm</th><th class="n">inches</th></tr></thead>
+      <tbody>
+        <tr><td>ISO A0</td><td class="n">841 × 1189</td><td class="n">33.1 × 46.8</td></tr>
+        <tr><td>ISO A1</td><td class="n">594 × 841</td><td class="n">23.4 × 33.1</td></tr>
+        <tr><td>ISO A2</td><td class="n">420 × 594</td><td class="n">16.5 × 23.4</td></tr>
+        <tr><td>ISO A3</td><td class="n">297 × 420</td><td class="n">11.7 × 16.5</td></tr>
+        <tr><td>ISO A4</td><td class="n">210 × 297</td><td class="n">8.3 × 11.7</td></tr>
+        <tr><td>ANSI A (Letter)</td><td class="n">215.9 × 279.4</td><td class="n">8.5 × 11</td></tr>
+        <tr><td>ANSI B (Tabloid)</td><td class="n">279.4 × 431.8</td><td class="n">11 × 17</td></tr>
+        <tr><td>ANSI C</td><td class="n">431.8 × 558.8</td><td class="n">17 × 22</td></tr>
+        <tr><td>ANSI D</td><td class="n">558.8 × 863.6</td><td class="n">22 × 34</td></tr>
+        <tr><td>ANSI E</td><td class="n">863.6 × 1117.6</td><td class="n">34 × 44</td></tr>
+        <tr><td>ARCH A</td><td class="n">228.6 × 304.8</td><td class="n">9 × 12</td></tr>
+        <tr><td>ARCH B</td><td class="n">304.8 × 457.2</td><td class="n">12 × 18</td></tr>
+        <tr><td>ARCH C</td><td class="n">457.2 × 609.6</td><td class="n">18 × 24</td></tr>
+        <tr><td>ARCH D</td><td class="n">609.6 × 914.4</td><td class="n">24 × 36</td></tr>
+        <tr><td>ARCH E1</td><td class="n">762 × 1066.8</td><td class="n">30 × 42</td></tr>
+        <tr><td>ARCH E</td><td class="n">914.4 × 1219.2</td><td class="n">36 × 48</td></tr>
+      </tbody>
+    </table></div>
+    <h2 style="margin-top:24px">FAQ</h2>
+    <details open><summary>What goes in a drawing title block?</summary><p>At minimum: the project name, sheet title, sheet number, scale, date and the firm that issued the sheet. Most architectural sets also show the client, site address, project number, who drew and who checked the sheet, and the current revision. A revision table above or beside the block records what changed and when.</p></details>
+    <details><summary>What size is an ARCH D sheet?</summary><p>ARCH D is 24 × 36 in (609.6 × 914.4 mm). ARCH A is 9 × 12 in, B is 12 × 18 in, C is 18 × 24 in and E is 36 × 48 in. These differ from ANSI sizes: ANSI D is 22 × 34 in, and ANSI A is the 8.5 × 11 in letter sheet.</p></details>
+    <details><summary>Where should the title block go on the sheet?</summary><p>ISO-style sheets usually put a box in the bottom-right corner. Many architectural sets use a tall strip down the right edge, and some offices use a long strip along the bottom. Pick the style your office or client standard asks for.</p></details>
+    <details><summary>How wide should the border margins be?</summary><p>A common choice is 10 mm (about 3/8 in) on all sides, with a wider filing margin of 20 to 25 mm on the left if sheets are punched or bound. Printers also need a non-printable edge, so check your plotter. Follow your office or client CAD standard if it states a margin.</p></details>
+    <details><summary>Will the PDF and DXF come out at true size?</summary><p>The PDF page is exactly the sheet size, so print it at 100 percent or actual size. The DXF is drawn in millimetres at 1:1 on separate layers. Open it in your CAD program, scale your drawing into the sheet, or use it as the base of a template. In Revit you can import the DXF into a title block family and replace the text with labels.</p></details>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:30px;margin-bottom:12px">Related tools</h2>
+  <div class="related">
+    <a href="../scale-bar-generator/">Scale Bar Generator<span>Graphic scale bars to place beside your title block</span></a>
+    <a href="../hatch-pattern-generator/">Hatch Pattern Generator<span>Brick, tile and herringbone .pat hatches for AutoCAD and Revit</span></a>
+    <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing measurements to real size and back</span></a>
+  </div>
+</div></section>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Check the first print against a ruler before you plot a full set.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SIZES=[
+ ['ISO A0',841,1189,'iso'],['ISO A1',594,841,'iso'],['ISO A2',420,594,'iso'],['ISO A3',297,420,'iso'],['ISO A4',210,297,'iso'],
+ ['ANSI A (Letter)',215.9,279.4,'us'],['ANSI B (Tabloid)',279.4,431.8,'us'],['ANSI C',431.8,558.8,'us'],['ANSI D',558.8,863.6,'us'],['ANSI E',863.6,1117.6,'us'],
+ ['ARCH A',228.6,304.8,'us'],['ARCH B',304.8,457.2,'us'],['ARCH C',457.2,609.6,'us'],['ARCH D',609.6,914.4,'us'],['ARCH E1',762,1066.8,'us'],['ARCH E',914.4,1219.2,'us']
+];
+const GROUPS=[['ISO A-series',0,5],['ANSI',5,10],['Architectural (ARCH)',10,16]];
+const st={orient:'landscape',style:'corner',ts:'M'};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DEF={size:'3',cw:450,ch:300,cu:'mm',mg:10,ml:20,bw:'0.7',firm:'STUDIO NAME ARCHITECTS',project:'RIVERSIDE HOUSE',client:'J. and M. Carter',address:'14 Mill Lane, Springfield',title:'GROUND FLOOR PLAN',sheetno:'A-101',projno:'2026-014',scale:'1:50',drawn:'AB',checked:'CD',rev:'B',rr:4,revs:'A | 2026-11-04 | Issued for review\nB | 2026-12-01 | Client comments',ink:'#111111'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r2=v=>Math.round(v*100)/100;
+const fmt=v=>String(parseFloat(v.toFixed(1)));
+const cv=document.createElement('canvas').getContext('2d');
+function mw(s,h,b){cv.font=(b?'bold ':'')+'100px Arial, Helvetica, sans-serif';return cv.measureText(s).width/100*h}
+
+function fillSizes(){
+  let h='';
+  GROUPS.forEach(([g,a,b])=>{h+='<optgroup label="'+g+'">';for(let i=a;i<b;i++){const s=SIZES[i];h+='<option value="'+i+'">'+esc(s[0])+' ('+fmt(s[1])+' × '+fmt(s[2])+' mm)</option>'}h+='</optgroup>'});
+  h+='<optgroup label="Other"><option value="custom">Custom size…</option></optgroup>';
+  $('size').innerHTML=h;
+}
+function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
+function sheetGroup(){const v=$('size').value;return v==='custom'?'iso':SIZES[+v][3]}
+function applyMargins(){const iso=sheetGroup()==='iso';$('mg').value=iso?10:12.7;$('ml').value=iso?20:12.7}
+function sheetDims(){
+  const v=$('size').value;let w,h;
+  if(v==='custom'){const u=$('cu').value==='in'?25.4:1;w=(+$('cw').value||0)*u;h=(+$('ch').value||0)*u}
+  else{w=SIZES[+v][1];h=SIZES[+v][2]}
+  if(!(w>=100&&h>=100)){w=420;h=297}
+  const L=Math.max(w,h),S=Math.min(w,h);
+  return st.orient==='landscape'?[r2(L),r2(S)]:[r2(S),r2(L)];
+}
+function vals(){
+  const o={};
+  ['firm','project','client','address','title','sheetno','projno','scale','date','drawn','checked','rev','revs','ink'].forEach(k=>o[k]=$(k).value);
+  o.mg=+$('mg').value||0;o.ml=+$('ml').value||0;o.bw=+$('bw').value;o.cm=$('cm').checked;o.zoom=$('zoom').checked;o.white=$('whiteBg').checked;
+  o.rr=clamp(Math.round(+$('rr').value||0),0,10);
+  o.style=st.style;o.ts=st.ts;
+  return o;
+}
+
+/* ---------- text fitting ---------- */
+function wrap(s,h,b,maxW){
+  const words=String(s).split(/\s+/).filter(Boolean),L=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(cur&&mw(t,h,b)>maxW){L.push(cur);cur=w}else cur=t}
+  if(cur)L.push(cur);return L;
+}
+function fit(s,maxW,hmax,hmin,maxLines,availH,b){
+  for(let h=hmax;h>=hmin-1e-6;h-=0.25){
+    const L=wrap(s,h,b,maxW);
+    if(L.length<=maxLines&&L.length*h*1.18<=availH+0.01&&L.every(l=>mw(l,h,b)<=maxW+0.01))return{h,L};
+  }
+  const h=hmin,nl=Math.max(1,Math.min(maxLines,Math.floor(availH/(h*1.18))));
+  let L=wrap(s,h,b,maxW).slice(0,nl);
+  L=L.map((l,i)=>{if(mw(l,h,b)<=maxW)return l;while(l.length>1&&mw(l+'…',h,b)>maxW)l=l.slice(0,-1);return l+'…'});
+  return{h,L};
+}
+
+/* ---------- model ---------- */
+function build(o){
+  const [W,H]=sheetDims(),short=Math.min(W,H);
+  const mg=clamp(o.mg,0,short*0.15),ml=clamp(o.ml,0,short*0.25);
+  const fx0=ml,fy0=mg,fx1=W-mg,fy1=H-mg,Wf=fx1-fx0,Hf=fy1-fy0;
+  const sc=clamp(short/420,0.8,1.35),bw=o.bw,LW=0.25;
+  const th=o.ts==='S'?2.8:o.ts==='L'?4.2:3.5,lh=o.ts==='S'?1.6:o.ts==='L'?2.0:1.8;
+  const prims=[];
+  function line(x1,y1,x2,y2,lw,layer){
+    let a=[x1,y1,x2,y2].map(r2);
+    if(a[0]>a[2]||(a[0]===a[2]&&a[1]>a[3]))a=[a[2],a[3],a[0],a[1]];
+    const hor=a[1]===a[3],ver=a[0]===a[2];
+    if(!hor&&!ver){prims.push({t:'l',x1:a[0],y1:a[1],x2:a[2],y2:a[3],lw,layer});return}
+    for(const p of prims){if(p.t!=='l'||p.lw<lw)continue;
+      if(hor&&p.y1===p.y2&&p.y1===a[1]&&p.x1<=a[0]&&p.x2>=a[2])return;
+      if(ver&&p.x1===p.x2&&p.x1===a[0]&&p.y1<=a[1]&&p.y2>=a[3])return}
+    prims.push({t:'l',x1:a[0],y1:a[1],x2:a[2],y2:a[3],lw,layer});
+  }
+  const rect=(x,y,w,h,lw,layer)=>{line(x,y,x+w,y,lw,layer);line(x,y+h,x+w,y+h,lw,layer);line(x,y,x,y+h,lw,layer);line(x+w,y,x+w,y+h,lw,layer)};
+  const text=(x,y,s,h,b,gray)=>{if(s)prims.push({t:'t',x:r2(x),y:r2(y),s:String(s),h:r2(h),b:!!b,gray:!!gray,layer:'TEXT'})};
+
+  rect(fx0,fy0,Wf,Hf,bw,'FRAME');
+  if(o.cm){
+    line(W/2,0,W/2,fy0,0.5,'FRAME');line(W/2,H,W/2,fy1,0.5,'FRAME');
+    line(0,H/2,fx0,H/2,0.5,'FRAME');line(W,H/2,fx1,H/2,0.5,'FRAME');
+  }
+
+  function cell(x,y,w,h,label,val,op){
+    op=op||{};rect(x,y,w,h,LW,'TITLEBLOCK');
+    const pad=1.0;
+    if(label)text(x+pad,y+0.7+lh*0.85,label,lh,false,true);
+    const top=y+(label?0.7+lh+0.8:0.8),avail=y+h-0.8-top;
+    if(!val||avail<1.5)return;
+    const hmax=Math.min(th*(op.k||1),avail/1.18);
+    const f=fit(val,w-2*pad,hmax,1.5,op.lines||1,avail,!!op.b);
+    const bh=f.L.length*f.h*1.18-0.18*f.h;
+    const t0=op.mid?top+(avail-bh)/2:top;
+    f.L.forEach((l,i)=>{const bx=op.c?x+(w-mw(l,f.h,!!op.b))/2:x+pad;text(bx,t0+f.h*0.82+i*f.h*1.18,l,f.h,!!op.b)});
+  }
+  const revs=o.revs.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.some(x=>x));
+  function revTable(x,y,w,n,rh){
+    if(n<=0)return 0;
+    const c1=w*0.12,c2=w*0.22,cols=[['REV',x,c1],['DATE',x+c1,c2],['DESCRIPTION',x+c1+c2,w-c1-c2]];
+    cols.forEach(([t,cx,cw],j)=>{
+      rect(cx,y,cw,rh,LW,'TITLEBLOCK');text(cx+1,y+rh/2+lh*0.35,t,lh,true,true);
+      for(let i=0;i<n;i++){
+        rect(cx,y+rh*(i+1),cw,rh,LW,'TITLEBLOCK');
+        const v=revs[i]&&revs[i][j];
+        if(v){const f=fit(v,cw-2,Math.min(th*0.75,rh*0.62),1.4,1,rh,false);text(cx+1,y+rh*(i+1)+rh/2+f.h*0.35,f.L[0],f.h,false)}
+      }
+    });
+    return rh*(n+1);
+  }
+
+  let info,zr;
+  if(o.style==='right'){
+    let n=o.rr,s=sc;
+    const f0=k=>24+(k?5.5*(k+1):0)+20+12+12+24+33+26;
+    while(n>0&&f0(n)*s>Hf-8*s)n--;
+    if(f0(n)*s>Hf)s=Hf/f0(n)*0.97;
+    const Wb=Math.round(80*sc),x0=fx1-Wb;let y=fy0;
+    cell(x0,y,Wb,24*s,'FIRM / CONSULTANT',o.firm,{b:1,k:1.15,lines:2});y+=24*s;
+    const flex=Hf-f0(n)*s;
+    if(flex>=6){cell(x0,y,Wb,flex,'NOTES / STAMP','');y+=flex}
+    y+=revTable(x0,y,Wb,n,5.5*s);
+    cell(x0,y,Wb,20*s,'PROJECT',o.project,{b:1,k:1.1,lines:3});y+=20*s;
+    cell(x0,y,Wb,12*s,'CLIENT',o.client,{lines:2});y+=12*s;
+    cell(x0,y,Wb,12*s,'SITE ADDRESS',o.address,{lines:2});y+=12*s;
+    cell(x0,y,Wb,24*s,'SHEET TITLE',o.title,{b:1,k:1.2,lines:3});y+=24*s;
+    const m=[['PROJECT NO.',o.projno,'DATE',o.date],['DRAWN BY',o.drawn,'CHECKED BY',o.checked],['SCALE',o.scale,'REVISION',o.rev]];
+    m.forEach(r=>{cell(x0,y,Wb/2,11*s,r[0],r[1]);cell(x0+Wb/2,y,Wb/2,11*s,r[2],r[3]);y+=11*s});
+    cell(x0,y,Wb,fy1-y,'SHEET NUMBER',o.sheetno,{b:1,k:3,mid:1,c:1});
+    line(x0,fy0,x0,fy1,bw,'FRAME');
+    zr=[x0-3,fy0-3,Wb+6,Hf+6];info={bw:Wb,bh:Hf,note:n<o.rr?'Revision rows reduced to '+n+' to fit the strip.':''};
+  }else if(o.style==='bottom'){
+    const Hb=Math.max(26,Math.round(30*sc)),y0=fy1-Hb,s=sc;
+    const rh=5*s,n=Math.min(o.rr,Math.max(0,Math.floor((Hf-Hb-40)/rh)-1)),tw=Math.min(Wf*0.55,200);
+    revTable(fx1-tw,y0-rh*(n+1),tw,n,rh);
+    const fr=[0.18,0.27,0.20,0.24,0.11];let x=fx0;const xs=[];
+    fr.forEach((f,i)=>{xs.push([x,i<4?Wf*f:fx1-x]);x+=Wf*f});
+    cell(xs[0][0],y0,xs[0][1],Hb,'FIRM / CONSULTANT',o.firm,{b:1,k:1.1,lines:3});
+    cell(xs[1][0],y0,xs[1][1],Hb*0.5,'PROJECT',o.project,{b:1,lines:2});
+    cell(xs[1][0],y0+Hb*0.5,xs[1][1],Hb*0.25,'CLIENT',o.client);
+    cell(xs[1][0],y0+Hb*0.75,xs[1][1],Hb*0.25,'SITE ADDRESS',o.address);
+    cell(xs[2][0],y0,xs[2][1],Hb,'SHEET TITLE',o.title,{b:1,k:1.2,lines:4});
+    const g=[['PROJECT NO.',o.projno],['DATE',o.date],['SCALE',o.scale],['DRAWN BY',o.drawn],['CHECKED BY',o.checked],['REVISION',o.rev]];
+    g.forEach((c,i)=>{const cw=xs[3][1]/3;cell(xs[3][0]+cw*(i%3),y0+Hb/2*Math.floor(i/3),cw,Hb/2,c[0],c[1])});
+    cell(xs[4][0],y0,xs[4][1],Hb,'SHEET NO.',o.sheetno,{b:1,k:2.6,mid:1,c:1});
+    line(fx0,y0,fx1,y0,bw,'FRAME');
+    zr=[fx0-3,y0-rh*(n+1)-3,Wf+6,Hb+rh*(n+1)+6];info={bw:Wf,bh:Hb,note:n<o.rr?'Revision rows reduced to '+n+' to fit the sheet.':''};
+  }else{
+    const s=Math.max(sc,0.85),Wb=Math.min(Wf,Math.round(180*Math.min(s,1.15)));
+    const hs=[13,13,12,10,12].map(v=>v*s),Hb=hs.reduce((a,b)=>a+b,0),x0=fx1-Wb,y0=fy1-Hb;
+    const rh=5*s,n=Math.min(o.rr,Math.max(0,Math.floor((Hf-Hb-40)/rh)-1));
+    revTable(x0,y0-rh*(n+1),Wb,n,rh);
+    let y=y0;
+    cell(x0,y,Wb,hs[0],'PROJECT',o.project,{b:1,k:1.15,lines:2});y+=hs[0];
+    cell(x0,y,Wb,hs[1],'SHEET TITLE',o.title,{b:1,k:1.15,lines:2});y+=hs[1];
+    cell(x0,y,Wb*0.4,hs[2],'FIRM / CONSULTANT',o.firm,{b:1,lines:2});
+    cell(x0+Wb*0.4,y,Wb*0.3,hs[2],'CLIENT',o.client,{lines:2});
+    cell(x0+Wb*0.7,y,Wb*0.3,hs[2],'SITE ADDRESS',o.address,{lines:2});y+=hs[2];
+    [['PROJECT NO.',o.projno],['DATE',o.date],['SCALE',o.scale],['REVISION',o.rev]].forEach((c,i)=>cell(x0+Wb/4*i,y,Wb/4,hs[3],c[0],c[1]));y+=hs[3];
+    cell(x0,y,Wb*0.22,hs[4],'DRAWN BY',o.drawn);
+    cell(x0+Wb*0.22,y,Wb*0.22,hs[4],'CHECKED BY',o.checked);
+    cell(x0+Wb*0.44,y,Wb*0.56,hs[4],'SHEET NUMBER',o.sheetno,{b:1,k:2.4,mid:1,c:1});
+    line(x0,y0,fx1,y0,bw,'FRAME');line(x0,y0,x0,fy1,bw,'FRAME');
+    zr=[x0-3,y0-rh*(n+1)-3,Wb+6,Hb+rh*(n+1)+6];info={bw:Wb,bh:Hb,note:n<o.rr?'Revision rows reduced to '+n+' to fit the sheet.':''};
+  }
+  return{W,H,prims,Wf,Hf,info,zr};
+}
+
+/* ---------- renderers ---------- */
+function toSVG(m,o,mode){
+  const W=m.W,H=m.H,ink=esc(o.ink);
+  let head;
+  if(mode==='preview'){const z=o.zoom&&m.zr?m.zr.map(r2):[0,0,W,H];head='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+z.join(' ')+'" style="width:100%;max-height:72vh;height:auto" role="img" aria-label="Sheet preview">'}
+  else if(Array.isArray(mode))head='<svg xmlns="http://www.w3.org/2000/svg" width="'+mode[0]+'" height="'+mode[1]+'" viewBox="0 0 '+W+' '+H+'">';
+  else head='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'mm" height="'+H+'mm" viewBox="0 0 '+W+' '+H+'">';
+  let s=head;
+  if(mode==='preview'||(Array.isArray(mode)&&o.white))s+='<rect x="-5" y="-5" width="'+(W+10)+'" height="'+(H+10)+'" fill="#fff"/><rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  s+='<g stroke="'+ink+'" fill="none" stroke-linecap="square">';
+  m.prims.forEach(p=>{if(p.t==='l')s+='<line x1="'+p.x1+'" y1="'+p.y1+'" x2="'+p.x2+'" y2="'+p.y2+'" stroke-width="'+p.lw+'"/>'});
+  s+='</g><g fill="'+ink+'" font-family="Arial,Helvetica,sans-serif">';
+  m.prims.forEach(p=>{if(p.t==='t')s+='<text x="'+p.x+'" y="'+p.y+'" font-size="'+p.h+'"'+(p.b?' font-weight="bold"':'')+(p.gray?' fill-opacity="0.65"':'')+'>'+esc(p.s)+'</text>'});
+  return s+'</g></svg>';
+}
+const latin=s=>String(s).replace(/[\u2010-\u2015\u2212]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/\u2026/g,'...').replace(/[^\x00-\xFF]/g,'?');
+function hexRgb(h){const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' ')}
+function toPDF(m,o){
+  const K=72/25.4,H=m.H,W=m.W,f=v=>(+v).toFixed(3),rgb=hexRgb(o.ink);
+  const pe=s=>latin(s).replace(/[\\()]/g,'\\$&');
+  let c='2 J\n'+rgb+' RG\n';
+  m.prims.forEach(p=>{
+    if(p.t==='l')c+=f(p.lw*K)+' w '+f(p.x1*K)+' '+f((H-p.y1)*K)+' m '+f(p.x2*K)+' '+f((H-p.y2)*K)+' l S\n';
+    else c+='BT '+(p.gray?'0.350 0.350 0.350':rgb)+' rg /'+(p.b?'F2':'F1')+' '+f(p.h*K)+' Tf '+f(p.x*K)+' '+f((H-p.y)*K)+' Td ('+pe(p.s)+') Tj ET\n';
+  });
+  const objs=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(W*K)+' '+f(H*K)+'] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>',
+    '<< /Length '+c.length+' >>\nstream\n'+c+'endstream',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
+  ];
+  let out='%PDF-1.4\n';const offs=[];
+  objs.forEach((b,i)=>{offs.push(out.length);out+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
+  const xr=out.length;
+  out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offs.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+  return u;
+}
+function toDXF(m){
+  const H=m.H,f=v=>(+v).toFixed(3);
+  let d='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n';
+  d+='0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n1\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n0\nENDTAB\n';
+  d+='0\nTABLE\n2\nLAYER\n70\n3\n';
+  [['FRAME',7],['TITLEBLOCK',7],['TEXT',7]].forEach(([n,c])=>d+='0\nLAYER\n2\n'+n+'\n70\n0\n62\n'+c+'\n6\nCONTINUOUS\n');
+  d+='0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
+  m.prims.forEach(p=>{
+    if(p.t==='l')d+='0\nLINE\n8\n'+p.layer+'\n10\n'+f(p.x1)+'\n20\n'+f(H-p.y1)+'\n30\n0.0\n11\n'+f(p.x2)+'\n21\n'+f(H-p.y2)+'\n31\n0.0\n';
+    else d+='0\nTEXT\n8\nTEXT\n10\n'+f(p.x)+'\n20\n'+f(H-p.y)+'\n30\n0.0\n40\n'+f(p.h*0.72)+'\n1\n'+latin(p.s)+'\n';
+  });
+  return d+'0\nENDSEC\n0\nEOF\n';
+}
+
+/* ---------- ui ---------- */
+let cur=null;
+function render(){
+  const o=vals();cur={o,m:build(o)};const m=cur.m;
+  $('preview').innerHTML=toSVG(m,o,'preview');
+  const inch=v=>fmt(v/25.4);
+  $('rSheet').textContent=fmt(m.W)+' × '+fmt(m.H)+' mm';
+  $('rSheetS').textContent=inch(m.W)+' × '+inch(m.H)+' in sheet';
+  $('rFrame').textContent=fmt(m.Wf)+' × '+fmt(m.Hf);
+  $('rBlock').textContent=fmt(m.info.bw)+' × '+fmt(m.info.bh);
+  $('status').textContent=m.info.note;
+}
+function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+const fname=ext=>{const v=$('size').value;const id=v==='custom'?'custom':SIZES[+v][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');return 'title-block-'+id+'-'+st.style+'.'+ext};
+function say(t){$('status').textContent=t}
+$('dlSvg').onclick=()=>{render();download(new Blob([toSVG(cur.m,cur.o,'file')],{type:'image/svg+xml'}),fname('svg'));say('SVG downloaded, sized in millimetres.')};
+$('dlPdf').onclick=()=>{render();download(new Blob([toPDF(cur.m,cur.o)],{type:'application/pdf'}),fname('pdf'));say('PDF downloaded. Print at 100%.')};
+$('dlDxf').onclick=()=>{render();download(new Blob([toDXF(cur.m)],{type:'application/dxf'}),fname('dxf'));say('DXF downloaded in millimetres, layers FRAME, TITLEBLOCK and TEXT.')};
+$('dlPng').onclick=()=>{
+  render();const {m,o}=cur;
+  let k=300/25.4;const long=Math.max(m.W,m.H)*k;if(long>9000)k*=9000/long;
+  const pw=Math.round(m.W*k),ph=Math.round(m.H*k),dpi=Math.round(k*25.4);
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d');g.drawImage(img,0,0,pw,ph);
+    c.toBlob(b=>{if(!b){say('PNG failed: the browser could not make an image this large.');return}download(b,fname('png'));say('PNG '+pw+' × '+ph+' px ('+dpi+' dpi).')},'image/png')};
+  img.onerror=()=>say('PNG failed to render. Try the PDF or SVG instead.');
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(toSVG(m,o,[pw,ph]));
+};
+$('copy').onclick=async()=>{render();try{await navigator.clipboard.writeText(toSVG(cur.m,cur.o,'file'));say('SVG code copied.')}catch(e){say('Copy blocked by the browser. Use Download SVG.')}};
+function reset(){
+  Object.keys(DEF).forEach(k=>{const e=$(k);if(e)e.value=DEF[k]});
+  $('date').value=today();$('cm').checked=false;$('whiteBg').checked=true;
+  st.orient='landscape';st.style='corner';st.ts='M';
+  setSeg('orient','landscape');setSeg('style','corner');setSeg('ts','M');
+  $('customRow').hidden=true;applyMargins();render();say('');
+}
+$('reset').onclick=reset;
+['orient','style','ts'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{st[id]=b.dataset.v;setSeg(id,b.dataset.v);render()}));
+$('size').addEventListener('change',()=>{$('customRow').hidden=$('size').value!=='custom';applyMargins();render()});
+document.querySelectorAll('#f input,#f select,#f textarea').forEach(e=>{if(e.id!=='size')e.addEventListener('input',render)});
+fillSizes();reset();
+}
+</script>
+</body></html>
