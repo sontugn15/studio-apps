@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Egress Window Size Calculator – IRC R310 Check</title>
+<meta name="claude:search" content="An egress window size calculator and checker. Enter the clear opening width, height and sill height of a bedroom or basement window to test it against the IRC R310 emergency escape rules, with a to-scale wall drawing and window well plan. Also called emergency escape and rescue opening calculator or bedroom window code check.">
+<meta name="description" content="Free egress window size calculator: enter the clear opening to check IRC R310 minimums (5.7 sq ft, 24 in high, 20 in wide, 44 in sill) and window well size.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/egress-window-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egress Window Size Calculator – Does My Window Meet Code?">
+<meta property="og:description" content="Check net clear opening area, height, width, sill height and window well size against IRC R310, drawn to scale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/egress-window-size-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Egress Window Size Calculator","url":"https://sontugn15.github.io/studio-apps/egress-window-size-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","description":"Checks an emergency escape and rescue window against the IRC R310 minimums for net clear opening area, height, width, sill height and window well size, with a to-scale drawing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"Studio App","url":"https://sontugn15.github.io/studio-apps/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How big does an egress window have to be?","acceptedAnswer":{"@type":"Answer","text":"Under the 2021 IRC R310.2, the net clear opening must be at least 5.7 square feet (5.0 square feet for grade-floor and below-grade openings), at least 24 inches high and at least 20 inches wide. All three must be met at the same time, so a 20 by 24 inch opening (3.3 sq ft) is too small even though it meets both minimums."}},
+{"@type":"Question","name":"What is the net clear opening of a window?","acceptedAnswer":{"@type":"Answer","text":"It is the unobstructed opening you can actually climb through with the window fully open, measured inside the frame, sash, and hardware. It is smaller than the nominal window size. A double-hung window only opens about half its height, and a slider only about half its width."}},
+{"@type":"Question","name":"How high can the sill of an egress window be?","acceptedAnswer":{"@type":"Answer","text":"The bottom of the clear opening may be no more than 44 inches above the finished floor (IRC R310.2.2). A higher sill makes it hard for a child or adult to climb out in an emergency."}},
+{"@type":"Question","name":"How big must a window well be for an egress window?","acceptedAnswer":{"@type":"Answer","text":"The IRC requires a window well with at least 9 square feet of horizontal area and at least 36 inches of width and projection from the wall. The window must be able to open fully into the well. If the well is deeper than 44 inches, a permanent ladder or steps is required."}},
+{"@type":"Question","name":"Does a 36 by 48 inch double-hung window meet egress requirements?","acceptedAnswer":{"@type":"Answer","text":"Usually not. A 36 by 48 inch double-hung window opens only about half its height, leaving roughly 33 by 21 inches clear, which is about 4.8 square feet and under the 24 inch height minimum. A casement or slider of similar size often passes, but always measure the actual clear opening."}},
+{"@type":"Question","name":"Do egress rules differ by state or city?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many jurisdictions adopt the IRC with amendments, and older homes may be covered by earlier codes, so some places still require 5.7 square feet for every opening. Confirm the numbers with your local building department before you buy or install a window."}}
+]}
+</script>
+<style>
+/* VOICE practical building-code helper for homeowners, remodelers and designers
+   IDEA a wall elevation drawn to scale: the window opening is inked on the wall, the 44 in sill line and the 20 x 24 in minimum box ride on it, verdict on top
+   PICTURE the elevation with the opening, plus a plan of the window well when it is a basement
+   COLOUR graphite ground, white paper, black ink, safety-green pass, signal-red fail, drafting blue focus
+   TYPE Barlow Condensed (technical lettering) + Barlow
+   LAYOUT laptop: drawing and verdict left (sticky), controls right; phone: verdict, drawing, controls */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E4E2DD,#141517);--panel:light-dark(#FFFFFF,#1E2023);--ink:light-dark(#151515,#ECEBE7);--muted:light-dark(#5B5A56,#A7A59F);
+  --line:light-dark(#C9C6BF,#3A3C40);--red:light-dark(#C8361D,#FF7A5C);--green:light-dark(#18794E,#58D39A);--blue:light-dark(#1D4ED8,#8DB0FF);--soft:light-dark(#F1EFEA,#26282C);
+  --wall:light-dark(#EDEAE3,#2B2D31);--glass:light-dark(#CFE6F5,#2F4A5E);--paper:light-dark(#FFFFFF,#1A1C1F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+.lede{margin:.4rem 0 0;color:var(--muted);max-width:66ch}
+.tool{display:grid;gap:18px;margin-top:20px}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.left{position:sticky;top:16px}}
+.verdict{border-radius:4px;padding:12px 14px;border:2px solid var(--line);background:var(--panel);margin-bottom:12px}
+.verdict b{font:700 26px "Barlow Condensed",sans-serif;display:block}
+.verdict.pass{border-color:var(--green)}.verdict.pass b{color:var(--green)}
+.verdict.fail{border-color:var(--red)}.verdict.fail b{color:var(--red)}
+.verdict p{margin:2px 0 0;font-size:15px}
+.sheet{background:light-dark(#CFCDC7,#2A2C30);border:1px solid var(--line);border-radius:4px;padding:clamp(8px,2vw,18px);display:grid;gap:12px}
+.sheet svg{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line)}
+.sheet .cap{font-size:13px;color:var(--muted);margin:0}
+table.chk{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);margin-top:12px}
+table.chk th,table.chk td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.chk td.s{font-weight:700;white-space:nowrap}
+.ok{color:var(--green)}.no{color:var(--red)}.nt{color:var(--blue)}
+.fix{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;display:grid;gap:14px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;display:grid;gap:12px}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font:700 20px "Barlow Condensed",sans-serif;padding:0 8px 0 0;float:left;width:100%;margin-bottom:4px}
+legend+*{clear:both}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--soft);padding:9px 6px;min-height:44px;cursor:pointer;font-size:14px;line-height:1.25}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:600}
+.lab{font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.btn{border:1px solid var(--ink);background:transparent;border-radius:4px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--soft)}
+.finder{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px;display:grid;gap:10px}
+.finder h2{font-size:24px}
+.finder output{display:block;font-weight:600}
+.content{display:grid;gap:28px}
+@media(min-width:900px){.content{grid-template-columns:1fr 1fr;column-gap:48px}}
+.content h2{font-size:30px;margin-bottom:8px}
+.content p,.content li{max-width:68ch}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;overflow-x:auto;font-size:15px}
+.scroll{overflow-x:auto}
+table.ref{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--ink)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){table.chk,table.ref{font-size:13px}table.chk th,table.chk td,table.ref th,table.ref td{padding:6px 4px}}
+</style>
+</head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>Egress Window Size Calculator</h1>
+  <p class="lede">Enter the clear opening of a bedroom or basement window to see whether it meets the IRC R310 emergency escape minimums: area, height, width, sill height and window well. Drawn to scale, in inches or centimetres.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tool">
+  <section class="left" aria-label="Result">
+    <div class="verdict" id="verdict" role="status" aria-live="polite"><b id="vHead">–</b><p id="vText"></p></div>
+    <div class="sheet">
+      <svg id="elev" role="img" aria-label="Wall elevation showing the window opening"></svg>
+      <svg id="plan" role="img" aria-label="Plan of the window well" hidden></svg>
+      <p class="cap" id="cap"></p>
+    </div>
+    <table class="chk" id="checks"><thead><tr><th>Check</th><th>Your window</th><th>Required</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="finder">
+      <h2>What size do I need?</h2>
+      <p class="hint">Enter one clear dimension to get the smallest other dimension that still passes.</p>
+      <div class="row">
+        <label>If clear width is<input type="number" id="fw" min="0" step="any" inputmode="decimal"></label>
+        <label>If clear height is<input type="number" id="fh" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <output id="fout" aria-live="polite">Type a width or a height.</output>
+    </div>
+  </section>
+
+  <form class="panel" id="f" autocomplete="off" onsubmit="return false">
+    <fieldset><legend>Where is the window?</legend>
+      <div class="seg" id="loc" role="group" aria-label="Window location">
+        <button type="button" data-v="upper" aria-pressed="false">Upper floor</button>
+        <button type="button" data-v="grade" aria-pressed="true">Ground floor</button>
+        <button type="button" data-v="basement" aria-pressed="false">Basement</button>
+      </div>
+      <p class="hint" id="locHint"></p>
+      <div><div class="lab">Units</div>
+        <div class="seg" id="unit" role="group" aria-label="Units">
+          <button type="button" data-v="in" aria-pressed="true">Inches</button>
+          <button type="button" data-v="cm" aria-pressed="false">Centimetres</button>
+        </div></div>
+    </fieldset>
+
+    <fieldset><legend>The window</legend>
+      <div class="seg" id="mode" role="group" aria-label="How to enter the opening">
+        <button type="button" data-v="measured" aria-pressed="true">I measured the opening</button>
+        <button type="button" data-v="estimate" aria-pressed="false">Estimate from window size</button>
+      </div>
+      <div id="mBox" class="row">
+        <label>Clear width <span class="u">(in)</span><input type="number" id="cw" min="0" step="any" value="24" inputmode="decimal"></label>
+        <label>Clear height <span class="u">(in)</span><input type="number" id="ch" min="0" step="any" value="36" inputmode="decimal"></label>
+      </div>
+      <p class="hint" id="mHint">Open the window fully. Measure the unobstructed width and height you can pass through, inside the sash, frame and hardware.</p>
+      <div id="eBox" hidden style="display:grid;gap:12px">
+        <label>Window type<select id="type">
+          <option value="hung">Double- or single-hung (opens about half the height)</option>
+          <option value="slider">Horizontal slider (opens about half the width)</option>
+          <option value="casement">Casement or awning (hinged sash)</option>
+        </select></label>
+        <div class="row">
+          <label>Window width <span class="u">(in)</span><input type="number" id="nw" min="0" step="any" value="36" inputmode="decimal"></label>
+          <label>Window height <span class="u">(in)</span><input type="number" id="nh" min="0" step="any" value="48" inputmode="decimal"></label>
+        </div>
+        <label>Sash, frame and hardware deduction <span class="u">(in)</span><input type="number" id="ded" min="0" step="any" value="3" inputmode="decimal"></label>
+        <p class="hint">A rough estimate only. Real clear openings depend on the make: measure the open window or read the manufacturer's net clear opening figure.</p>
+      </div>
+      <label>Sill height above finished floor <span class="u">(in)</span><input type="number" id="sill" min="0" step="any" value="36" inputmode="decimal"></label>
+      <p class="hint">Measure from the floor to the bottom of the clear opening.</p>
+    </fieldset>
+
+    <fieldset id="wellSet" hidden><legend>Window well</legend>
+      <div class="row">
+        <label>Well width <span class="u">(in)</span><input type="number" id="ww" min="0" step="any" value="48" inputmode="decimal"></label>
+        <label>Projection from wall <span class="u">(in)</span><input type="number" id="wp" min="0" step="any" value="36" inputmode="decimal"></label>
+      </div>
+      <label>Well depth, ground to well floor <span class="u">(in)</span><input type="number" id="wd" min="0" step="any" value="48" inputmode="decimal"></label>
+    </fieldset>
+
+    <button type="button" class="btn" id="copy">Copy result</button>
+    <p class="hint" id="status" aria-live="polite"></p>
+  </form>
+</div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap content">
+  <div>
+    <h2>How to use it</h2>
+    <ol>
+      <li>Pick where the window is: upper floor, ground floor, or basement. This sets the area minimum (5.7 or 5.0 sq ft) and shows window well fields for basements.</li>
+      <li>Open the window all the way and measure the clear width and height you could climb through, then enter them. Or choose "Estimate from window size" and give the nominal size and window type.</li>
+      <li>Enter the sill height from the floor to the bottom of the opening. For a basement, add the well width, projection and depth.</li>
+      <li>Read the verdict and the table. Each failing line says how much to change. Use "What size do I need?" to find the other dimension for a given width or height.</li>
+    </ol>
+    <h2 style="margin-top:24px">How the check works</h2>
+    <p>Net clear opening area is the clear width times the clear height, divided by 144 to get square feet. The 2021 IRC R310.2 sets four limits that must all be met at once:</p>
+    <div class="formula">area = width × height ÷ 144 (in → sq ft)<br>area ≥ 5.7 sq ft (5.0 at grade floor or below grade)<br>height ≥ 24 in, width ≥ 20 in<br>sill ≤ 44 in above the finished floor</div>
+    <p>A window well adds its own rules (R310.2.3): at least 9 sq ft of horizontal area, at least 36 in wide and 36 in out from the wall, with room for the window to open fully. A well deeper than 44 in needs a permanent ladder or steps.</p>
+    <p>To meet the 5.7 sq ft minimum, a window needs a clear height of at least 820.8 ÷ width. The table shows the smallest clear height at common widths.</p>
+  </div>
+  <div>
+    <h2>Minimum clear height for a given width</h2>
+    <div class="scroll"><table class="ref">
+      <thead><tr><th class="n">Clear width (in)</th><th class="n">Min height, 5.7 sq ft (in)</th><th class="n">Min height, 5.0 sq ft (in)</th></tr></thead>
+      <tbody>
+<tr><td class="n">20</td><td class="n">41.1</td><td class="n">36</td></tr>
+<tr><td class="n">22</td><td class="n">37.4</td><td class="n">32.8</td></tr>
+<tr><td class="n">24</td><td class="n">34.2</td><td class="n">30</td></tr>
+<tr><td class="n">26</td><td class="n">31.6</td><td class="n">27.7</td></tr>
+<tr><td class="n">28</td><td class="n">29.4</td><td class="n">25.8</td></tr>
+<tr><td class="n">30</td><td class="n">27.4</td><td class="n">24</td></tr>
+<tr><td class="n">32</td><td class="n">25.7</td><td class="n">24</td></tr>
+<tr><td class="n">34</td><td class="n">24.2</td><td class="n">24</td></tr>
+<tr><td class="n">36</td><td class="n">24</td><td class="n">24</td></tr>
+<tr><td class="n">40</td><td class="n">24</td><td class="n">24</td></tr>
+<tr><td class="n">44</td><td class="n">24</td><td class="n">24</td></tr>
+<tr><td class="n">48</td><td class="n">24</td><td class="n">24</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Heights are rounded up to 0.1 in and never go below the 24 in height minimum. Rules are from the US IRC; local codes may differ.</p>
+    <h2 style="margin-top:24px">FAQ</h2>
+    <details open><summary>How big does an egress window have to be?</summary><p>Under the 2021 IRC R310.2 the net clear opening must be at least 5.7 square feet (5.0 for grade-floor and below-grade openings), at least 24 in high and at least 20 in wide. All three apply together, so a 20 by 24 in opening is only 3.3 sq ft and fails.</p></details>
+    <details><summary>What is the net clear opening of a window?</summary><p>It is the unobstructed opening you can pass through with the window fully open, measured inside the frame, sash and hardware. It is always smaller than the nominal window size. A double-hung window opens about half its height, and a slider about half its width.</p></details>
+    <details><summary>How high can the sill be?</summary><p>The bottom of the clear opening may be no more than 44 in above the finished floor (R310.2.2). Above that, a person may not be able to climb out in an emergency.</p></details>
+    <details><summary>How big must a window well be?</summary><p>At least 9 sq ft of horizontal area, with a width and projection of at least 36 in, and room for the window to open fully (R310.2.3). If the well is more than 44 in deep it needs a permanent ladder or steps, with rungs at most 18 in apart, 12 in wide and at least 3 in from the wall.</p></details>
+    <details><summary>Does a 36 by 48 in double-hung window meet egress?</summary><p>Usually not. It opens about half its height, leaving about 33 by 21 in clear: 4.8 sq ft and under the 24 in height minimum. A casement or slider of similar size often passes, but always measure the actual opening or use the maker's net clear opening figure.</p></details>
+    <details><summary>Do the rules differ by state or city?</summary><p>Yes. Many places adopt the IRC with changes, and older codes asked for 5.7 sq ft everywhere. This tool is a planning check, not a code ruling: confirm with your local building department before you buy or install.</p></details>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:30px;margin-bottom:12px">Related tools</h2>
+  <div class="related">
+    <a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringers checked against code</span></a>
+    <a href="../wheelchair-ramp-calculator/">Wheelchair Ramp Calculator<span>Ramp length, slope and landings</span></a>
+    <a href="../bathroom-clearance-checker/">Bathroom Clearance Checker<span>Fixture clearances against IRC and NKBA</span></a>
+    <a href="../window-overhang-calculator/">Window Overhang Calculator<span>Shade a window in summer, not in winter</span></a>
+  </div>
+</div></section>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Based on IRC 2021 R310. A planning aid only: check local code before you build.</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const S={loc:'grade',unit:'in',mode:'measured'};
+const IN=2.54;
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:NaN};
+const toIn=v=>S.unit==='cm'?v/IN:v;
+const r1=x=>Math.round(x*10)/10;
+const fl=x=>(S.unit==='cm'?String(r1(x*IN)):String(r1(x)))+(S.unit==='cm'?' cm':' in');
+const sq=a=>a.toFixed(2)+' sq ft ('+(a*0.092903).toFixed(2)+' m²)';
+const LOC_HINT={upper:'Second floor or higher: the net clear opening must be at least 5.7 sq ft.',grade:'Ground floor with the sill within 44 in of the ground outside is a grade-floor opening: at least 5.0 sq ft.',basement:'Below-grade opening with a window well: at least 5.0 sq ft, plus the well rules.'};
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+function opening(){
+  if(S.mode==='measured')return{W:toIn(num('cw')),H:toIn(num('ch'))};
+  const w=toIn(num('nw')),h=toIn(num('nh')),d=toIn(num('ded'));const t=$('type').value;
+  if(t==='hung')return{W:w-d,H:h/2-d};
+  if(t==='slider')return{W:w/2-d,H:h-d};
+  return{W:w-d,H:h-d};
+}
+
+function compute(){
+  const {W,H}=opening();const sill=toIn(num('sill'));
+  const minA=S.loc==='upper'?5.7:5.0;
+  const R={W,H,sill,minA,rows:[],ok:true,valid:true};
+  if(![W,H,sill].every(isFinite)||W<=0||H<=0){R.valid=false;return R}
+  const area=W*H/144;R.area=area;
+  const add=(name,val,req,ok,fix,note)=>{R.rows.push({name,val,req,ok,fix,note});if(!ok&&!note)R.ok=false};
+  // area
+  let fx='';
+  if(area<minA-1e-9){const nh=Math.max(24,minA*144/W),nw=Math.max(20,minA*144/H);fx='Make it at least '+fl(nh)+' high at this width, or at least '+fl(nw)+' wide at this height.'}
+  add('Net clear opening',sq(area),'≥ '+minA.toFixed(1)+' sq ft',area>=minA-1e-9,fx);
+  add('Clear height',fl(H),'≥ '+fl(24),H>=24-1e-9,H<24?'Short by '+fl(24-H)+'.':'');
+  add('Clear width',fl(W),'≥ '+fl(20),W>=20-1e-9,W<20?'Short by '+fl(20-W)+'.':'');
+  add('Sill height',fl(sill),'≤ '+fl(44),sill<=44+1e-9,sill>44?'Lower the sill by '+fl(sill-44)+', or ask your building department about alternatives.':'');
+  if(S.loc==='basement'){
+    const ww=toIn(num('ww')),wp=toIn(num('wp')),wd=toIn(num('wd'));
+    if([ww,wp,wd].every(isFinite)){
+      const a=ww*wp/144;
+      add('Well area',sq(a),'≥ 9 sq ft',a>=9-1e-9,a<9?'Enlarge the well by '+(9-a).toFixed(2)+' sq ft.':'');
+      add('Well width',fl(ww),'≥ '+fl(36),ww>=36-1e-9,ww<36?'Short by '+fl(36-ww)+'.':'');
+      add('Well projection',fl(wp),'≥ '+fl(36),wp>=36-1e-9,wp<36?'Short by '+fl(36-wp)+'.':'');
+      if(ww<W-1e-9)add('Well vs window',fl(ww),'≥ window width ('+fl(W)+')',false,'The window must be able to open fully into the well.');
+      add('Ladder or steps',wd>44?'Required (depth '+fl(wd)+')':'Not needed (depth '+fl(wd)+')','Needed if deeper than '+fl(44),true,wd>44?'Fix a ladder or steps: 12 in wide, 3 in off the wall, rungs at most 18 in apart.':'',wd>44);
+    }else{R.ok=false;R.rows.push({name:'Window well',val:'enter all three well sizes',req:'',ok:false,fix:''})}
+  }
+  return R;
+}
+
+function drawElev(R){
+  const svg=$('elev');svg.textContent='';
+  const W=R.W,H=R.H,sill=R.sill;
+  const wallW=Math.max(W+40,76),wallH=Math.max(sill+H+22,Math.min(sill+H+30,60),52);
+  const padL=6,padR=34,padT=6,padB=22;
+  const vw=wallW+padL+padR,vh=wallH+padT+padB;
+  svg.setAttribute('viewBox','0 0 '+vw+' '+vh);
+  const Y=z=>padT+(wallH-z);const x0=padL+(wallW-W)/2;
+  const st='font-family:Barlow,sans-serif;fill:var(--ink)';
+  svg.appendChild(el('rect',{x:padL,y:padT,width:wallW,height:wallH,style:'fill:var(--wall);stroke:var(--line);stroke-width:.4'}));
+  const gl=el('rect',{x:x0,y:Y(sill+H),width:W,height:H,style:'fill:var(--glass);stroke:var(--ink);stroke-width:.7'});svg.appendChild(gl);
+  // minimum 20x24 box
+  const mx=x0+(W-20)/2,mh=Math.min(24,H),mw=Math.min(20,W);
+  svg.appendChild(el('rect',{x:x0+(W-mw)/2,y:Y(sill+mh),width:mw,height:mh,style:'fill:none;stroke:var(--red);stroke-width:.5;stroke-dasharray:2 1.4'}));
+  // floor
+  svg.appendChild(el('line',{x1:padL-2,x2:padL+wallW+2,y1:Y(0),y2:Y(0),style:'stroke:var(--ink);stroke-width:1.2'}));
+  // 44 line
+  if(44<wallH){svg.appendChild(el('line',{x1:padL,x2:padL+wallW,y1:Y(44),y2:Y(44),style:'stroke:var(--blue);stroke-width:.4;stroke-dasharray:3 2'}));
+    svg.appendChild(el('text',{x:padL+1.5,y:Y(44)-1.2,'font-size':3.2,style:'font-family:Barlow,sans-serif;fill:var(--blue)'},'44 in max sill'))}
+  const fs=3.8;
+  svg.appendChild(el('text',{x:x0+W/2,y:Y(sill+H/2)+1.4,'text-anchor':'middle','font-size':fs+.4,style:st+';font-weight:600'},fl(W)+' × '+fl(H)));
+  // sill dimension at right
+  const xr=padL+wallW+8;
+  svg.appendChild(el('line',{x1:xr,x2:xr,y1:Y(0),y2:Y(sill),style:'stroke:var(--ink);stroke-width:.4'}));
+  svg.appendChild(el('line',{x1:xr-2,x2:xr+2,y1:Y(0),y2:Y(0),style:'stroke:var(--ink);stroke-width:.4'}));
+  svg.appendChild(el('line',{x1:xr-2,x2:xr+2,y1:Y(sill),y2:Y(sill),style:'stroke:var(--ink);stroke-width:.4'}));
+  const t=el('text',{x:xr+2.6,y:Y(sill/2)+1.2,'font-size':3.4,style:st},fl(sill));svg.appendChild(t);
+  svg.appendChild(el('text',{x:padL+wallW/2,y:vh-7,'text-anchor':'middle','font-size':3.2,style:'font-family:Barlow,sans-serif;fill:var(--muted)'},'Wall elevation, to scale. Red dashes: 20 × 24 in minimum.'));
+  svg.appendChild(el('text',{x:padL+wallW/2,y:vh-2.5,'text-anchor':'middle','font-size':3.2,style:'font-family:Barlow,sans-serif;fill:var(--muted)'},'Floor line at the bottom; sill measured from it.'));
+}
+
+function drawPlan(R){
+  const svg=$('plan');svg.textContent='';
+  const ww=toIn(num('ww')),wp=toIn(num('wp'));
+  if(!isFinite(ww)||!isFinite(wp)||ww<=0||wp<=0){svg.setAttribute('hidden','');return}
+  svg.removeAttribute('hidden');
+  const W=R.W;const wallW=Math.max(ww+24,W+24,60),wallT=8;
+  const padB=16;const depth=Math.max(wp,10)+4;
+  const vw=Math.max(wallW+12,110),vh=wallT+depth+padB+6;
+  svg.setAttribute('viewBox','0 0 '+vw+' '+vh);
+  const cx=vw/2;
+  svg.appendChild(el('rect',{x:cx-wallW/2,y:4,width:wallW,height:wallT,style:'fill:var(--wall);stroke:var(--ink);stroke-width:.5'}));
+  svg.appendChild(el('rect',{x:cx-W/2,y:4,width:W,height:wallT,style:'fill:var(--glass);stroke:var(--ink);stroke-width:.5'}));
+  const ok=ww>=36&&wp>=36&&ww*wp/144>=9;
+  svg.appendChild(el('rect',{x:cx-ww/2,y:4+wallT,width:ww,height:wp,style:'fill:none;stroke:'+(ok?'var(--green)':'var(--red)')+';stroke-width:.8'}));
+  svg.appendChild(el('rect',{x:cx-18,y:4+wallT,width:36,height:36,style:'fill:none;stroke:var(--muted);stroke-width:.4;stroke-dasharray:2 1.4'}));
+  const st='font-family:Barlow,sans-serif;fill:var(--ink)';
+  svg.appendChild(el('text',{x:cx,y:4+wallT+wp/2+1.2,'text-anchor':'middle','font-size':3,style:st+';font-weight:600'},fl(ww)+' × '+fl(wp)+' = '+(ww*wp/144).toFixed(1)+' sq ft'));
+  svg.appendChild(el('text',{x:cx,y:vh-3,'text-anchor':'middle','font-size':2.8,style:'font-family:Barlow,sans-serif;fill:var(--muted)'},'Well plan, to scale. Dashed: 36 × 36 in minimum.'));
+}
+
+function render(){
+  document.querySelectorAll('.u').forEach(u=>u.textContent='('+S.unit+')');
+  $('locHint').textContent=LOC_HINT[S.loc];
+  $('wellSet').hidden=S.loc!=='basement';
+  $('mBox').hidden=S.mode!=='measured';$('mHint').hidden=S.mode!=='measured';$('eBox').hidden=S.mode!=='estimate';
+  const R=compute();
+  const tb=$('checks').querySelector('tbody');tb.textContent='';
+  if(!R.valid){
+    $('verdict').className='verdict';$('vHead').textContent='Enter the window size';$('vText').textContent='Width, height and sill height must be numbers above zero.';
+    $('elev').textContent='';$('plan').setAttribute('hidden','');$('cap').textContent='';return;
+  }
+  const fails=R.rows.filter(r=>!r.ok&&!r.note);
+  $('verdict').className='verdict '+(R.ok?'pass':'fail');
+  $('vHead').textContent=R.ok?'Meets IRC R310 minimums':'Does not meet IRC R310 minimums';
+  $('vText').textContent=(R.ok?'Net clear opening '+sq(R.area)+' against a minimum of '+R.minA.toFixed(1)+' sq ft.':fails.length+' check'+(fails.length>1?'s':'')+' failing: '+fails.map(f=>f.name.toLowerCase()).join(', ')+'.');
+  R.rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    const c=(t,cls)=>{const td=document.createElement('td');td.textContent=t;if(cls)td.className=cls;return td};
+    tr.appendChild(c(r.name));tr.appendChild(c(r.val));tr.appendChild(c(r.req));
+    const s=c(r.note?'Note':(r.ok?'Pass':'Fail'),'s '+(r.note?'nt':(r.ok?'ok':'no')));
+    if(r.fix){const sp=document.createElement('span');sp.className='fix';sp.textContent=r.fix;s.appendChild(sp)}
+    tr.appendChild(s);tb.appendChild(tr);
+  });
+  drawElev(R);
+  if(S.loc==='basement')drawPlan(R);else $('plan').setAttribute('hidden','');
+  $('cap').textContent=S.mode==='estimate'?'Estimated clear opening '+fl(R.W)+' × '+fl(R.H)+'. Measure the real window before you rely on this.':'';
+  finder();
+}
+
+function finder(){
+  const minA=S.loc==='upper'?5.7:5.0;const fw=num('fw'),fh=num('fh');const o=$('fout');
+  if(isFinite(fw)&&fw>0){const w=toIn(fw);const h=Math.max(24,Math.ceil(minA*144/w*10)/10);
+    o.textContent='At '+fl(w)+' wide you need at least '+fl(h)+' clear height'+(w<20?' (and the width itself must be at least '+fl(20)+')':'')+'.';return}
+  if(isFinite(fh)&&fh>0){const h=toIn(fh);const w=Math.max(20,Math.ceil(minA*144/h*10)/10);
+    o.textContent='At '+fl(h)+' high you need at least '+fl(w)+' clear width'+(h<24?' (and the height itself must be at least '+fl(24)+')':'')+'.';return}
+  o.textContent='Type a width or a height.';
+}
+
+function bindSeg(id,key){
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    const v=b.dataset.v;if(key==='unit'&&v!==S.unit)convert(v);
+    S[key]=v;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+}
+const IDS=['cw','ch','nw','nh','ded','sill','ww','wp','wd','fw','fh'];
+function convert(to){
+  IDS.forEach(id=>{const v=parseFloat($(id).value);if(!isFinite(v))return;
+    $(id).value=String(to==='cm'?Math.round(v*IN*10)/10:Math.round(v/IN*100)/100)});
+}
+bindSeg('loc','loc');bindSeg('unit','unit');bindSeg('mode','mode');
+document.querySelectorAll('#f input,#f select,.finder input').forEach(i=>i.addEventListener('input',render));
+$('copy').addEventListener('click',()=>{
+  const R=compute();let t='Egress window check: ';
+  if(!R.valid){t+='incomplete input'}else{t+=(R.ok?'meets':'does NOT meet')+' IRC R310 minimums. Clear opening '+fl(R.W)+' × '+fl(R.H)+' ('+R.area.toFixed(2)+' sq ft, minimum '+R.minA.toFixed(1)+'), sill '+fl(R.sill)+'.'}
+  t+=' https://sontugn15.github.io/studio-apps/egress-window-size-calculator/';
+  const done=()=>{$('status').textContent='Copied.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$('status').textContent=t});else $('status').textContent=t;
+});
+render();
+})();
+</script>
+</body></html>
