@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recessed Lighting Layout Calculator – Spacing & Count</title>
+<meta name="claude:search" content="A recessed lighting layout calculator. Enter the room size, ceiling height and light output, and it gives the number of recessed lights, the grid, the spacing between lights and the distance from each wall, drawn to scale on a ceiling plan with an optional joist check.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How many recessed lights and where? Enter room size and ceiling height to get the count, spacing and wall distance on a to-scale ceiling plan.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/recessed-lighting-layout-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recessed Lighting Layout Calculator – Spacing & Count">
+<meta property="og:description" content="Get the number of recessed lights, the spacing and the distance from the walls, drawn to scale on your ceiling, with a joist and circuit check.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/recessed-lighting-layout-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Recessed Lighting Layout Calculator","url":"https://sontugn15.github.io/studio-apps/recessed-lighting-layout-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Works out how many recessed lights a room needs from its size and target brightness, lays them out in an even grid, gives the spacing and distance from the walls, checks the spacing against the ceiling height, flags lights that land on joists and draws the ceiling plan to scale.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many recessed lights do I need for a room?","acceptedAnswer":{"@type":"Answer","text":"Multiply the room's area in square feet by the lumens per square foot the room needs, then divide by the lumens of one light. A 12 by 14 ft living room is 168 sq ft; at 20 lumens per sq ft it needs 3,360 lumens, which is 4 lights of 900 lumens. A kitchen of 120 sq ft at 70 lumens per sq ft needs 8,400 lumens, which is 10 lights of 900 lumens; the tool rounds that up to a 4 by 3 grid of 12 so the spacing stays even."}},
+{"@type":"Question","name":"How far apart should recessed lights be?","acceptedAnswer":{"@type":"Answer","text":"A common rule is to space recessed lights at half the ceiling height, so 4 ft apart under an 8 ft ceiling and 5 ft under a 10 ft ceiling. Spacing equal to the full ceiling height is the widest that still gives reasonably even light; beyond that, dark gaps appear between the lights."}},
+{"@type":"Question","name":"How far should recessed lights be from the wall?","acceptedAnswer":{"@type":"Answer","text":"Place the outer lights half the spacing from the wall. With lights 4 ft apart, the first row sits 2 ft from the wall. Closer than about 18 in puts a bright scallop of light on the wall, which is useful over artwork or a closet but uneven in a plain room."}},
+{"@type":"Question","name":"How many lumens does each room need?","acceptedAnswer":{"@type":"Answer","text":"Typical targets are about 10 lumens per sq ft for a hallway, 15 for a bedroom, 20 for a living room, 30 for a dining room, 60 for a home office and 70 for a kitchen or bathroom. These are rules of thumb; raise them for older eyes or dark walls and lower them if you also use lamps."}},
+{"@type":"Question","name":"Should I use 4-inch or 6-inch recessed lights?","acceptedAnswer":{"@type":"Answer","text":"A 4 in light gives roughly 600 to 750 lumens and suits low ceilings, hallways and tight spots. A 6 in light gives roughly 800 to 1,000 lumens, so fewer holes light the same room. Both look similar from below; pick the size by how many lumens each light should add."}},
+{"@type":"Question","name":"How many recessed lights can go on one circuit?","acceptedAnswer":{"@type":"Answer","text":"A 15 A, 120 V lighting circuit is limited to 1,440 W of continuous load (80 percent of 1,800 W). LED lights of 10 W each would allow 144 on paper, so the real limit is usually the local code or the electrician's plan, not the circuit. Old incandescent cans of 65 W allow only 22."}}
+]}
+</script>
+<style>
+/* VOICE everyday home project, choosing a light for a room
+   IDEA a lighting showroom spec sheet: the fixture drawn hanging in the room, dimensioned like a shop drawing
+   PICTURE a live elevation (ceiling, chain, chandelier, table, a person for scale) beside a plan with the fixture's footprint
+   COLOUR white ground, near-black ink, polished brass fixture with a warm glow, oak table, green/red for pass and fail
+   TYPE Archivo 800 titles + Archivo text (same family as the sibling Studio App tools)
+   LAYOUT laptop: title, then drawing wide left with result and inputs right; phone: title, result, drawing, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--panel:light-dark(#f4f1ea,#20232a);--ink:light-dark(#16171b,#eeeff2);--muted:light-dark(#56585f,#a8abb5);--line:light-dark(#d3ccbd,#41444e);--field:light-dark(#fff,#141619);--act:light-dark(#1c4fc4,#9db7ff);--onact:light-dark(#fff,#0b1636);--floor:light-dark(#fcfbf8,#181a1f);--wall:light-dark(#2b2c31,#9a9ca6);--brass:light-dark(#a8741a,#e2b458);--brass2:light-dark(#7a520c,#f5d48e);--glow:light-dark(#ffd36b,#ffcf5c);--wood:light-dark(#d8b685,#6e5434);--wood2:light-dark(#b98d55,#8c6b40);--person:light-dark(#b9bcc4,#4a4e58);--good:light-dark(#16703a,#7ddc9c);--bad:light-dark(#b8210d,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:800}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tool{display:grid;gap:16px;margin-top:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "a" "b"}
+.ta{grid-area:a}.tv{grid-area:v}.tb{grid-area:b}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 390px;grid-template-areas:"a v" "a b";align-items:start}}
+.verdict{display:grid;gap:4px;padding:14px 16px;border-radius:4px;background:var(--panel);border-left:6px solid var(--brass)}
+.verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--bad)}
+.vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px}
+.big{font-size:clamp(30px,3.8vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.yes .big{color:var(--good)}.no .big{color:var(--bad)}
+.tot{font-size:17px;font-weight:600}
+.verdict p{margin:0}
+.planbox{background:var(--panel);border-radius:4px;padding:10px 12px 12px}
+.fig{position:relative;height:clamp(440px,40vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--floor);stroke-width:4px;stroke-linejoin:round;font-family:inherit;font-size:14px;fill:var(--ink)}
+svg text.cap{font-weight:700;font-size:13px;fill:var(--muted)}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td.n{white-space:nowrap;font-weight:700}
+td small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.checks b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;color:var(--bg)}
+.checks .ok b{background:var(--good)}.checks .bad b{background:var(--bad)}.checks .na b{background:var(--muted)}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500;align-content:end}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.chips button{min-height:40px;padding:6px 12px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.err{color:var(--bad);font-size:14px;margin:0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600;overflow-wrap:anywhere;margin:8px 0}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer{font-size:15px;color:var(--muted);text-align:center}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:8px;font-weight:600}
+@media(max-width:600px){table{font-size:14px}.three{grid-template-columns:1fr 1fr}}
+
+.warn b{background:var(--warnc)}
+:root{--warnc:light-dark(#9a6200,#e8b64a)}
+.checks .warn b{background:var(--warnc)}
+.zone{fill:var(--glow);fill-opacity:.13;stroke:var(--brass);stroke-opacity:.45;stroke-dasharray:4 4}
+.joist{stroke:var(--wood2);stroke-width:3;opacity:.55}
+.lite{fill:var(--glow);stroke:var(--brass);stroke-width:2}
+.lite.hit{fill:var(--bad);stroke:var(--bad)}
+.dim{stroke:var(--wall);stroke-width:1.5;fill:none}
+.room{fill:var(--floor);stroke:var(--wall);stroke-width:3}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Recessed Lighting Layout Calculator</h1>
+<p class="lede">Choose the room, enter its size and the ceiling height. You get how many recessed lights it needs, how far apart to space them and how far from each wall, drawn to scale on a ceiling plan. Switch on the joist check to see which lights land on a joist.</p>
+<div class="chips" id="types" role="group" aria-label="Room type"></div>
+<div class="tool">
+<div class="tv verdict" id="verdict" aria-live="polite">
+<div class="vrow"><span class="big" id="vBig">4 lights</span><span class="tot" id="vTot"></span></div>
+<p id="vText"></p>
+</div>
+<div class="ta planbox">
+<div class="fig" id="fig"><svg id="draw" role="img" aria-label="Ceiling plan of the room with the recessed lights drawn to scale"></svg></div>
+<p class="hint" id="figNote">Ceiling plan, drawn to scale. Dashed boxes show the share of ceiling each light serves.</p>
+</div>
+<div class="tb panel">
+<div class="grp">
+<div class="head"><h3>Your room</h3><div class="seg" role="group" aria-label="Units"><button id="uFt" aria-pressed="true">ft / in</button><button id="uM" aria-pressed="false">m / cm</button></div></div>
+<div class="three"><label for="rL"><span class="lb" data-k="L">Length (ft)</span><input id="rL" type="number" inputmode="decimal" step="0.1" min="1"></label><label for="rW"><span class="lb" data-k="W">Width (ft)</span><input id="rW" type="number" inputmode="decimal" step="0.1" min="1"></label><label for="rH"><span class="lb" data-k="H">Ceiling (ft)</span><input id="rH" type="number" inputmode="decimal" step="0.1" min="1"></label></div>
+</div>
+<div class="grp">
+<h3>The lights</h3>
+<div class="head"><span>Trim size</span><div class="seg" id="trimSeg" role="group" aria-label="Trim size"><button id="t4" aria-pressed="false">4″</button><button id="t6" aria-pressed="true">6″</button></div></div>
+<div class="three"><label for="lum"><span class="lb">Lumens each</span><input id="lum" type="number" inputmode="decimal" step="50" min="100"></label><label for="tgt"><span class="lb" id="tgtLb">Target (lm/sq ft)</span><input id="tgt" type="number" inputmode="decimal" step="1" min="1"></label><label for="wat"><span class="lb">Watts each</span><input id="wat" type="number" inputmode="decimal" step="1" min="1"></label></div>
+<div class="head"><span>Layout</span><div class="seg" role="group" aria-label="Layout goal"><button id="mOut" aria-pressed="true">Match light output</button><button id="mEven" aria-pressed="false">Even spread</button></div></div>
+</div>
+<div class="grp">
+<div class="head"><h3>Joist check <span class="hint">(optional)</span></h3><div class="seg" role="group" aria-label="Joist direction"><button id="jOff" aria-pressed="true">Off</button><button id="jX" aria-pressed="false">Joists ↔</button><button id="jY" aria-pressed="false">Joists ↕</button></div></div>
+<div class="head" id="jsRow" hidden><span>Joist spacing</span><div class="seg" role="group" aria-label="Joist spacing"><button id="js16" aria-pressed="true">16″</button><button id="js24" aria-pressed="false">24″</button></div></div>
+<p class="hint" id="jHint">Assumes the first joist is against a wall; find yours with a stud finder before cutting.</p>
+</div>
+<p class="err" id="err" hidden></p>
+<div class="grp"><h3>Layout</h3><div class="scroll"><table><tbody id="rows"></tbody></table></div></div>
+<div class="grp"><h3>Checks</h3><ul class="checks" id="checks"></ul></div>
+<div class="acts"><button id="copy">Copy summary</button><button id="reset">Reset</button></div>
+<p class="hint" id="copyMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band read"><div class="wrap cols">
+<div>
+<h2>How to use</h2>
+<ol>
+<li>Pick the room type. It sets a typical brightness target and a starting room size.</li>
+<li>Enter the room's length, width and ceiling height, in feet or meters.</li>
+<li>Choose 4″ or 6″ lights and check the lumens each one gives (it is on the box). Change the target if you want the room brighter or dimmer.</li>
+<li>Read the count, the grid and the spacing. The plan shows every light and how far it sits from the walls.</li>
+<li>Planning to cut into the ceiling? Turn on the joist check, pick the joist direction and spacing, and move any red light sideways by the amount shown.</li>
+</ol>
+</div>
+<div>
+<h2>How the layout is worked out</h2>
+<p>The count comes from light output; the spacing comes from the ceiling height. Both are rules of thumb used by lighting suppliers and electricians, not a building code.</p>
+<p class="eq">Lights = room area (sq ft) × lumens per sq ft ÷ lumens per light, rounded up</p>
+<p class="eq">Spacing ≈ ceiling height ÷ 2 (never more than the ceiling height)</p>
+<p class="eq">Distance from the wall = spacing ÷ 2</p>
+<div class="scroll"><table><thead><tr><th>Room</th><th>Typical lumens per sq ft</th></tr></thead><tbody>
+<tr><td>Hallway</td><td>10</td></tr>
+<tr><td>Bedroom</td><td>15</td></tr>
+<tr><td>Living room</td><td>20</td></tr>
+<tr><td>Dining room</td><td>30</td></tr>
+<tr><td>Home office</td><td>60</td></tr>
+<tr><td>Kitchen, bathroom</td><td>70</td></tr>
+</tbody></table></div>
+<p>The tool rounds the count up (and never allows a gap wider than the ceiling height), then picks the whole-number grid (columns by rows) with the most even spacing and puts the lights at the middle of equal cells, so the wall distance is always half the spacing. Match light output uses the fewest lights that reach your target while keeping every gap under the ceiling height; Even spread adds lights until the spacing is at most half the ceiling height.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Recessed lighting layout FAQ</h2>
+<details open><summary>How many recessed lights do I need for a room?</summary><p>Multiply the room's area in square feet by the lumens per square foot the room needs, then divide by the lumens of one light. A 12 by 14 ft living room is 168 sq ft; at 20 lumens per sq ft it needs 3,360 lumens, which is 4 lights of 900 lumens. A kitchen of 120 sq ft at 70 lumens per sq ft needs 8,400 lumens, which is 10 lights of 900 lumens; the tool rounds that up to a 4 by 3 grid of 12 so the spacing stays even.</p></details>
+<details><summary>How far apart should recessed lights be?</summary><p>A common rule is to space recessed lights at half the ceiling height, so 4 ft apart under an 8 ft ceiling and 5 ft under a 10 ft ceiling. Spacing equal to the full ceiling height is the widest that still gives reasonably even light; beyond that, dark gaps appear between the lights.</p></details>
+<details><summary>How far should recessed lights be from the wall?</summary><p>Place the outer lights half the spacing from the wall. With lights 4 ft apart, the first row sits 2 ft from the wall. Closer than about 18 in puts a bright scallop of light on the wall, which is useful over artwork or a closet but uneven in a plain room.</p></details>
+<details><summary>How many lumens does each room need?</summary><p>Typical targets are about 10 lumens per sq ft for a hallway, 15 for a bedroom, 20 for a living room, 30 for a dining room, 60 for a home office and 70 for a kitchen or bathroom. These are rules of thumb; raise them for older eyes or dark walls and lower them if you also use lamps.</p></details>
+<details><summary>Should I use 4-inch or 6-inch recessed lights?</summary><p>A 4 in light gives roughly 600 to 750 lumens and suits low ceilings, hallways and tight spots. A 6 in light gives roughly 800 to 1,000 lumens, so fewer holes light the same room. Both look similar from below; pick the size by how many lumens each light should add.</p></details>
+<details><summary>How many recessed lights can go on one circuit?</summary><p>A 15 A, 120 V lighting circuit is limited to 1,440 W of continuous load (80 percent of 1,800 W). LED lights of 10 W each would allow 144 on paper, so the real limit is usually the local code or the electrician's plan, not the circuit. Old incandescent cans of 65 W allow only 22.</p></details>
+</div></section>
+
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../chandelier-size-calculator/">Chandelier Size Calculator<span>Size the fixture that hangs under the same ceiling</span></a>
+<a href="../lrv-calculator/">LRV Calculator<span>Light walls reflect more of the light you just planned</span></a>
+<a href="../kitchen-work-triangle-calculator/">Kitchen Work Triangle Calculator<span>Plan the kitchen these lights will brighten</span></a>
+<a href="../roomcalc/">RoomCalc<span>Get the paint and flooring quantities for the same room</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var ROOMS={living:{n:"Living room",lm:20,L:168,W:144,H:96},bed:{n:"Bedroom",lm:15,L:144,W:132,H:96},kitchen:{n:"Kitchen",lm:70,L:144,W:120,H:96},bath:{n:"Bathroom",lm:70,L:96,W:72,H:96},dining:{n:"Dining room",lm:30,L:144,W:132,H:96},hall:{n:"Hallway",lm:10,L:180,W:48,H:96},office:{n:"Home office",lm:60,L:132,W:120,H:96}};
+var S={room:"living",m:false,L:168,W:144,H:96,trim:6,lum:900,tgt:20,wat:10,mode:"out",joist:"off",js:16};
+var KEYS=Object.keys(ROOMS);
+function toIn(v){return S.m?v/0.0254:v*12}
+function fromIn(i){return S.m?i*0.0254:i/12}
+function r2(x){return Math.round(x*100)/100}
+function r3(x){return Math.round(x*1000)/1000}
+function fmtLen(i){
+ if(S.m){var cm=Math.round(i*2.54);return cm>=100?(cm/100).toFixed(2).replace(/0$/,"")+" m":cm+" cm"}
+ var t=Math.round(i*2)/2,f=Math.floor(t/12),n=t-f*12;
+ return f?f+"′ "+(n%1?n.toFixed(1):n)+"″":(n%1?n.toFixed(1):n)+"″"}
+function fmtN(x){return Math.round(x).toLocaleString("en-US")}
+function fmtB(lmft){return S.m?fmtN(lmft*10.7639)+" lux":fmtN(lmft)+" lm/sq ft"}
+function build(){
+ var ch=$("types");ch.innerHTML="";
+ KEYS.forEach(function(k){var b=document.createElement("button");b.textContent=ROOMS[k].n;b.setAttribute("aria-pressed",k===S.room);b.onclick=function(){pick(k)};ch.appendChild(b)});
+}
+function pick(k){var r=ROOMS[k];S.room=k;S.L=r.L;S.W=r.W;S.H=r.H;S.tgt=r.lm;fill();build();run()}
+function fill(){
+ $("rL").value=r3(fromIn(S.L));$("rW").value=r3(fromIn(S.W));$("rH").value=r3(fromIn(S.H));
+ $("lum").value=S.lum;$("wat").value=S.wat;$("tgt").value=S.m?Math.round(S.tgt*10.7639):S.tgt;
+ var u=S.m?"m":"ft";
+ $("rL").previousElementSibling.textContent="Length ("+u+")";$("rW").previousElementSibling.textContent="Width ("+u+")";$("rH").previousElementSibling.textContent="Ceiling ("+u+")";
+ $("tgtLb").textContent=S.m?"Target (lux)":"Target (lm/sq ft)";
+ $("t4").textContent=S.m?"100 mm":"4″";$("t6").textContent=S.m?"150 mm":"6″";
+ $("js16").textContent=S.m?"400 mm":"16″";$("js24").textContent=S.m?"600 mm":"24″";
+ $("uFt").setAttribute("aria-pressed",!S.m);$("uM").setAttribute("aria-pressed",S.m);
+ $("t4").setAttribute("aria-pressed",S.trim===4);$("t6").setAttribute("aria-pressed",S.trim===6);
+ $("mOut").setAttribute("aria-pressed",S.mode==="out");$("mEven").setAttribute("aria-pressed",S.mode==="even");
+ $("jOff").setAttribute("aria-pressed",S.joist==="off");$("jX").setAttribute("aria-pressed",S.joist==="x");$("jY").setAttribute("aria-pressed",S.joist==="y");
+ $("js16").setAttribute("aria-pressed",S.js===16);$("js24").setAttribute("aria-pressed",S.js===24);
+ $("jsRow").hidden=S.joist==="off";
+}
+function readIn(){
+ var L=toIn(parseFloat($("rL").value)),W=toIn(parseFloat($("rW").value)),H=toIn(parseFloat($("rH").value));
+ var lum=parseFloat($("lum").value),wat=parseFloat($("wat").value),tg=parseFloat($("tgt").value);
+ if(S.m)tg=tg/10.7639;
+ var e="";
+ if(!(L>=36&&L<=1200&&W>=36&&W<=1200))e="Enter a length and width of at least 3 ft (1 m) and at most 100 ft (30 m).";
+ else if(!(H>=72&&H<=360))e="Enter a ceiling height between 6 ft (1.8 m) and 30 ft (9 m).";
+ else if(!(lum>=100&&lum<=5000))e="Lumens per light should be between 100 and 5,000.";
+ else if(!(tg>=1&&tg<=300))e="Enter a brightness target above zero.";
+ else if(!(wat>=1&&wat<=200))e="Watts per light should be between 1 and 200.";
+ $("err").hidden=!e;$("err").textContent=e;
+ if(e)return false;
+ S.L=L;S.W=W;S.H=H;S.lum=lum;S.wat=wat;S.tgt=tg;return true;
+}
+function calc(){
+ var area=S.L*S.W/144,need=area*S.tgt,nLum=Math.max(1,Math.ceil(need/S.lum-1e-9));
+ var sMax=S.H/2,n0=Math.max(nLum,Math.ceil(S.L/S.H-1e-9)*Math.ceil(S.W/S.H-1e-9));
+ if(S.mode==="even"){n0=Math.max(n0,Math.ceil(S.L/sMax-1e-9)*Math.ceil(S.W/sMax-1e-9))}
+ var best=null;
+ for(var nx=1;nx<=24;nx++)for(var ny=1;ny<=24;ny++){
+  var n=nx*ny;if(n<n0||n>n0*2+3)continue;
+  var sx=S.L/nx,sy=S.W/ny;
+  if(S.mode==="even"&&(sx>sMax+1e-6||sy>sMax+1e-6))continue;
+  var sc=(n-n0)+6*Math.abs(sx-sy)/((sx+sy)/2);
+  if(!best||sc<best.sc-1e-9)best={nx:nx,ny:ny,n:n,sx:sx,sy:sy,sc:sc};
+ }
+ var g=best,hc=S.trim/2+1.25,hits=[],maxNudge=0;
+ g.pts=[];
+ for(var j=0;j<g.ny;j++)for(var i=0;i<g.nx;i++){
+  var x=(i+.5)*g.sx,y=(j+.5)*g.sy,hit=false;
+  if(S.joist!=="off"){
+   var c=S.joist==="x"?y:x,d=Math.abs(c-Math.round(c/S.js)*S.js);
+   if(d<hc){hit=true;maxNudge=Math.max(maxNudge,hc-d)}
+  }
+  g.pts.push({x:x,y:y,hit:hit});if(hit)hits.push(1);
+ }
+ g.area=area;g.need=need;g.nLum=nLum;g.prov=g.n*S.lum;g.ach=g.prov/area;g.watts=g.n*S.wat;g.hits=hits.length;g.nudge=maxNudge;g.hc=hc;
+ return g;
+}
+function run(){
+ if(!readIn())return;
+ var g=calc();S.g=g;
+ var ox=g.sx/2,oy=g.sy/2,uni=g.nx===1&&g.ny===1;
+ $("vBig").textContent=g.n+(g.n===1?" light":" lights");
+ $("vTot").textContent=g.nx+" × "+g.ny+" grid";
+ var t=uni?"Put the single light in the middle of the ceiling. ":"Space the lights "+fmtLen(g.sx)+" apart along the length"+(g.ny>1?" and "+fmtLen(g.sy)+" across the width":"")+", with the outer lights "+fmtLen(ox)+" from the end walls"+(g.ny>=1?" and "+fmtLen(oy)+" from the side walls":"")+". ";
+ t+="Together they give "+fmtN(g.prov)+" lm, or "+fmtB(g.ach)+", against a target of "+fmtN(g.need)+" lm.";
+ $("vText").textContent=t;
+ var rows=[["Lights",g.n+" ("+g.nx+" along the length × "+g.ny+" across)"],
+  ["Spacing along length",fmtLen(g.sx)],["Spacing across width",fmtLen(g.sy)],
+  ["From end walls",fmtLen(ox)],["From side walls",fmtLen(oy)],
+  ["Light needed",fmtN(g.need)+" lm ("+fmtB(S.tgt)+")"],
+  ["Light provided",fmtN(g.prov)+" lm ("+fmtB(g.ach)+")"],
+  ["Ceiling per light",(S.m?r2(S.L*S.W*0.00064516/g.n).toFixed(1)+" m²":r2(g.area/g.n).toFixed(1)+" sq ft")],
+  ["Total power",fmtN(g.watts)+" W ("+r2(g.watts/120).toFixed(1)+" A at 120 V)"]];
+ $("rows").innerHTML=rows.map(function(r){return "<tr><th>"+r[0]+"</th><td class='n'>"+r[1]+"</td></tr>"}).join("");
+ var ck=[],mx=Math.max(g.sx,g.sy),mn=Math.min(g.sx,g.sy),half=S.H/2;
+ ck.push(g.ach<=S.tgt*1.7?["ok","Light output "+fmtN(g.prov)+" lm meets the "+fmtN(g.need)+" lm target."]:["warn","Light output is "+fmtN(g.prov)+" lm, well above the "+fmtN(g.need)+" lm target; use a dimmer or lower-lumen lights."]);
+ if(uni)ck.push(["ok","One light: spacing does not apply."]);
+ else if(mx<=half+0.01)ck.push(["ok","Widest spacing "+fmtLen(mx)+" is within half the ceiling height ("+fmtLen(half)+")."]);
+ else if(mx<=S.H+0.01)ck.push(["warn","Widest spacing "+fmtLen(mx)+" is more than half the ceiling ("+fmtLen(half)+") but under its full height. Expect softer patches between lights; use wide-beam trims or Even spread."]);
+ else ck.push(["bad","Widest spacing "+fmtLen(mx)+" is more than the ceiling height ("+fmtLen(S.H)+"); dark gaps will show. Use more or brighter lights."]);
+ if(!uni)ck.push(Math.min(ox,oy)>=18?["ok","Closest wall distance "+fmtLen(Math.min(ox,oy))+" avoids heavy wall scallops."]:["warn","Lights are "+fmtLen(Math.min(ox,oy))+" from a wall: they will scallop it. Fine for wall washing, uneven in a plain room."]);
+ if(!uni)ck.push(mn>=24?["ok","Closest lights are "+fmtLen(mn)+" apart."]:["warn","Lights are only "+fmtLen(mn)+" apart. Fewer, brighter lights would look less cluttered."]);
+ if(S.joist!=="off")ck.push(g.hits===0?["ok","No light lands on a "+(S.m?(S.js===16?"400":"600")+" mm":S.js+"″")+" joist."]:["bad",g.hits+" of "+g.n+" lights land on a joist. Shift them across the joists (square to their direction) by up to "+fmtLen(g.nudge)+", or use new-work cans on bars."]);
+ ck.push(g.watts<=1440?["ok",fmtN(g.watts)+" W fits one 15 A, 120 V lighting circuit (1,440 W continuous)."]:["warn",fmtN(g.watts)+" W is over 1,440 W; split the lights across two 15 A circuits."]);
+ $("checks").innerHTML=ck.map(function(c){return "<li class='"+c[0]+"'><b>"+(c[0]==="ok"?"✓":c[0]==="bad"?"!":"i")+"</b><span>"+c[1]+"</span></li>"}).join("");
+ var bad=ck.some(function(c){return c[0]==="bad"});
+ $("verdict").className="tv verdict "+(bad?"no":"yes");
+ draw();
+}
+function draw(){
+ var g=S.g;if(!g)return;
+ var fig=$("fig"),w=fig.clientWidth,h=fig.clientHeight,svg=$("draw");
+ if(w<50||h<50)return;
+ var mL=44,mT=34,mR=14,mB=14,sc=Math.min((w-mL-mR)/S.L,(h-mT-mB)/S.W);
+ var ox0=mL+((w-mL-mR)-S.L*sc)/2,oy0=mT+((h-mT-mB)-S.W*sc)/2;
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ var P=function(x){return ox0+x*sc},Q=function(y){return oy0+y*sc};
+ var o="";
+ o+="<rect class='room' x='"+P(0)+"' y='"+Q(0)+"' width='"+S.L*sc+"' height='"+S.W*sc+"'/>";
+ for(var j=0;j<g.ny;j++)for(var i=0;i<g.nx;i++)o+="<rect class='zone' x='"+P(i*g.sx)+"' y='"+Q(j*g.sy)+"' width='"+g.sx*sc+"' height='"+g.sy*sc+"'/>";
+ if(S.joist==="x"){for(var y=0;y<=S.W+0.01;y+=S.js)o+="<line class='joist' x1='"+P(0)+"' x2='"+P(S.L)+"' y1='"+Q(y)+"' y2='"+Q(y)+"'/>"}
+ if(S.joist==="y"){for(var x=0;x<=S.L+0.01;x+=S.js)o+="<line class='joist' y1='"+Q(0)+"' y2='"+Q(S.W)+"' x1='"+P(x)+"' x2='"+P(x)+"'/>"}
+ var r=Math.max(S.trim/2*sc,5);
+ g.pts.forEach(function(p){o+="<circle class='lite"+(p.hit?" hit":"")+"' cx='"+P(p.x)+"' cy='"+Q(p.y)+"' r='"+r+"'/>"});
+ o+="<text class='cap' x='"+(P(0)+S.L*sc/2)+"' y='"+(Q(0)-10)+"' text-anchor='middle'>"+fmtLen(S.L)+"</text>";
+ o+="<text class='cap' transform='translate("+(P(0)-12)+","+(Q(0)+S.W*sc/2)+") rotate(-90)' text-anchor='middle'>"+fmtLen(S.W)+"</text>";
+ if(g.nx>1&&g.sx*sc>46){var y1=Q(g.sy/2),x1=P(g.sx/2),x2=P(g.sx*1.5);o+="<line class='dim' x1='"+x1+"' x2='"+x2+"' y1='"+(y1+r+8)+"' y2='"+(y1+r+8)+"'/><text x='"+(x1+x2)/2+"' y='"+(y1+r+24)+"' text-anchor='middle'>"+fmtLen(g.sx)+"</text>"}
+ if(g.ny>1&&g.sy*sc>30){var xx=P(g.sx/2),a=Q(g.sy/2),b=Q(g.sy*1.5);o+="<line class='dim' y1='"+a+"' y2='"+b+"' x1='"+(xx+r+8)+"' x2='"+(xx+r+8)+"'/><text x='"+(xx+r+12)+"' y='"+((a+b)/2+5)+"'>"+fmtLen(g.sy)+"</text>"}
+ if(g.sx/2*sc>34){var yy=Q(g.sy/2);o+="<line class='dim' x1='"+P(0)+"' x2='"+(P(g.sx/2)-r)+"' y1='"+(yy-r-8)+"' y2='"+(yy-r-8)+"'/><text x='"+(P(g.sx/4))+"' y='"+(yy-r-14)+"' text-anchor='middle'>"+fmtLen(g.sx/2)+"</text>"}
+ svg.innerHTML=o;
+}
+function summary(){
+ var g=S.g;if(!g)return "";
+ return "Recessed lighting layout – "+ROOMS[S.room].n+" "+fmtLen(S.L)+" × "+fmtLen(S.W)+", ceiling "+fmtLen(S.H)+"\n"+g.n+" lights ("+g.nx+" × "+g.ny+" grid), "+S.trim+(S.m?" in nominal":"″")+" trims\nSpacing "+fmtLen(g.sx)+" × "+fmtLen(g.sy)+"; "+fmtLen(g.sx/2)+" from end walls, "+fmtLen(g.sy/2)+" from side walls\nLight "+fmtN(g.prov)+" lm vs "+fmtN(g.need)+" lm needed; "+fmtN(g.watts)+" W total\nhttps://sontugn15.github.io/studio-apps/recessed-lighting-layout-calculator/";
+}
+function units(m){if(S.m===m)return;if(readIn()){}S.m=m;fill();run()}
+["rL","rW","rH","lum","wat","tgt"].forEach(function(i){$(i).addEventListener("input",run)});
+$("uFt").onclick=function(){units(false)};$("uM").onclick=function(){units(true)};
+$("t4").onclick=function(){S.trim=4;if(S.lum===900)S.lum=650;fill();run()};
+$("t6").onclick=function(){S.trim=6;if(S.lum===650)S.lum=900;fill();run()};
+$("mOut").onclick=function(){S.mode="out";fill();run()};$("mEven").onclick=function(){S.mode="even";fill();run()};
+$("jOff").onclick=function(){S.joist="off";fill();run()};$("jX").onclick=function(){S.joist="x";fill();run()};$("jY").onclick=function(){S.joist="y";fill();run()};
+$("js16").onclick=function(){S.js=16;fill();run()};$("js24").onclick=function(){S.js=24;fill();run()};
+$("copy").onclick=function(){var t=summary();function ok(){$("copyMsg").textContent="Summary copied."}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){$("copyMsg").textContent=t})}else{$("copyMsg").textContent=t}};
+$("reset").onclick=function(){S.m=false;S.trim=6;S.lum=900;S.wat=10;S.mode="out";S.joist="off";S.js=16;pick("living")};
+if(window.ResizeObserver)new ResizeObserver(function(){draw()}).observe($("fig"));else window.addEventListener("resize",draw);
+build();fill();run();
+})();
+</script>
+</body></html>
