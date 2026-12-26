@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paper Size Comparison – A4, Letter, ARCH D to Scale</title>
+<meta name="claude:search" content="A paper size comparison tool. Tick sizes such as A4, US Letter, Legal, Tabloid, ANSI D or ARCH D and see them drawn to true proportion, overlaid or side by side, with mm, inches, pixels at a chosen DPI and a counter for how many small sheets fit on a big one. Light work-table look with coloured outlines. Also called paper size chart or sheet size visualizer.">
+<meta name="description" content="Compare paper sizes to scale: overlay A0–A6, Letter, Legal, Tabloid, ANSI and ARCH sheets, see mm and inches, pixels at any DPI and how many small sheets fit.">
+<meta name="google-site-verification" content="oiJ4IBFvq0Jo61UPyVj0QHcU4zEp2_1uzNNuRLbtq7c">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/paper-size-comparison/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper Size Comparison – Overlay A4, Letter, ARCH D to Scale">
+<meta property="og:description" content="See any paper sizes drawn to true proportion, with mm, inches, pixels at your DPI and how many small sheets fit on a big one.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/paper-size-comparison/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Paper Size Comparison","url":"https://sontugn15.github.io/studio-apps/paper-size-comparison/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Compare ISO A, ANSI, ARCH and other paper sizes drawn to scale. Overlay or place them side by side, read sizes in mm and inches, get pixel dimensions at any DPI and count how many small sheets fit on a larger one.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between A4 and US Letter?","acceptedAnswer":{"@type":"Answer","text":"A4 is 210 x 297 mm (8.27 x 11.69 in). US Letter is 215.9 x 279.4 mm (8.5 x 11 in). Letter is about 6 mm wider and 18 mm shorter than A4, so A4 is the taller, narrower sheet."}},
+{"@type":"Question","name":"Why does each A size have half the area of the one before?","acceptedAnswer":{"@type":"Answer","text":"ISO 216 sheets keep a height-to-width ratio of 1 to the square root of 2 (about 1.414). Cutting a sheet in half across its long side gives two sheets with the same ratio, so A3 cut in half is two A4 sheets, and A0 has an area of exactly 1 square metre."}},
+{"@type":"Question","name":"How many pixels is an A4 page at 300 DPI?","acceptedAnswer":{"@type":"Answer","text":"An A4 page at 300 DPI is 2480 x 3508 pixels. At 150 DPI it is 1240 x 1754 pixels and at 72 DPI it is 595 x 842 pixels. US Letter at 300 DPI is 2550 x 3300 pixels."}},
+{"@type":"Question","name":"What is the difference between ANSI D and ARCH D?","acceptedAnswer":{"@type":"Answer","text":"ANSI D is 22 x 34 inches (558.8 x 863.6 mm) and ARCH D is 24 x 36 inches (609.6 x 914.4 mm). ARCH sheets are larger than the ANSI sheet with the same letter and are the usual sizes for architectural drawings in the US."}},
+{"@type":"Question","name":"Which ISO size is closest to Tabloid (11 x 17 in)?","acceptedAnswer":{"@type":"Answer","text":"A3 (297 x 420 mm, 11.69 x 16.54 in) is the closest. Tabloid, also called ANSI B, is 279.4 x 431.8 mm, so it is narrower and slightly longer than A3. A3 drawings printed on Tabloid usually need a small scale-to-fit adjustment."}},
+{"@type":"Question","name":"How does the fit counter work?","acceptedAnswer":{"@type":"Answer","text":"It lays the smaller sheet in a plain grid on the larger one, tries both orientations and reports the higher count. It does not mix orientations in one layout, so a clever hand-nested arrangement could occasionally fit one more sheet. Trim and bleed are not included."}}
+]}
+</script>
+<style>
+/* VOICE quick reference tool for designers, printers, students and architects
+   IDEA a flat-file drawer: the sheets lie on a light table, outlines in colour, controls beside
+   COLOUR warm grey ground, white paper, graphite ink, one orange accent; sheet outlines use a fixed colour set
+   TYPE system sans, tabular numbers
+   LAYOUT laptop: sheets left (sticky), controls right; phone: sheets, controls, tables */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E8E6E1,#16171A);--panel:light-dark(#FFFFFF,#1F2125);--ink:light-dark(#16171A,#EDECE8);--muted:light-dark(#5E5C57,#A9A7A1);
+  --line:light-dark(#CBC8C1,#3A3D42);--acc:light-dark(#C2410C,#FF9B6A);--soft:light-dark(#F3F1EC,#272A2F);--table:light-dark(#D8D5CE,#2B2E33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,38px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,46px)}
+h2{font-size:clamp(21px,3vw,28px);margin-bottom:10px}
+.lede{margin:.5rem 0 0;color:var(--muted);max-width:68ch}
+.tool{display:grid;gap:18px;margin-top:20px}
+@media(min-width:960px){.tool{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.stage{position:sticky;top:14px}}
+.table-top{background:var(--table);border:1px solid var(--line);border-radius:6px;padding:clamp(8px,2vw,20px)}
+#view{display:block;width:100%;height:auto;background:transparent;touch-action:manipulation}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:14px}
+.panel h3{font-size:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:5px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);border-radius:5px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:38px}
+.chip input{accent-color:var(--acc);margin:0}
+.chip i{width:10px;height:10px;border-radius:2px;display:inline-block;background:var(--c,#999)}
+.chip:has(input:checked){border-color:var(--ink);background:var(--panel)}
+.chip:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:1px}
+.grp{font-size:13px;color:var(--muted);margin:2px 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+select{font:inherit;font-size:15px;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);min-height:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.fit{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:18px}
+@media(min-width:760px){.fit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.fit .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+#fitSvg{width:100%;height:auto;max-height:340px;background:var(--soft);border:1px solid var(--line);border-radius:4px}
+.cols{display:grid;gap:22px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+p{margin:.5em 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--ink)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;text-decoration:none;font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>Paper Size Comparison</h1>
+  <p class="lede">Put A4, Letter, Legal, Tabloid, ANSI and ARCH sheets on one table, drawn to true proportion. Read every size in mm and inches, get pixels at your DPI, and see how many small sheets fit on a big one.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tool">
+  <div class="stage">
+    <div class="table-top"><svg id="view" viewBox="0 0 800 560" role="img" aria-label="Selected paper sizes drawn to scale"></svg></div>
+    <div class="scroll" style="margin-top:12px"><table id="legend" aria-live="polite"></table></div>
+  </div>
+  <div class="panel">
+    <div><h3>View</h3>
+      <div class="seg" id="segView" style="margin-top:8px">
+        <button type="button" data-v="overlay" aria-pressed="true">Overlay</button>
+        <button type="button" data-v="side" aria-pressed="false">Side by side</button>
+      </div></div>
+    <div><h3>Orientation</h3>
+      <div class="seg" id="segOri" style="margin-top:8px">
+        <button type="button" data-v="portrait" aria-pressed="true">Portrait</button>
+        <button type="button" data-v="landscape" aria-pressed="false">Landscape</button>
+      </div></div>
+    <div><h3>Units</h3>
+      <div class="seg" id="segUnit" style="margin-top:8px">
+        <button type="button" data-v="mm" aria-pressed="true">mm</button>
+        <button type="button" data-v="in" aria-pressed="false">inches</button>
+      </div></div>
+    <label class="f">Pixels at
+      <select id="dpi"><option value="72">72 DPI (screen / PDF points)</option><option value="96">96 DPI (CSS pixels)</option><option value="150">150 DPI</option><option value="300" selected>300 DPI (print)</option><option value="600">600 DPI</option></select></label>
+    <div><h3>Sizes</h3>
+      <div class="seg" style="margin:8px 0">
+        <button type="button" class="btn" data-preset="a">A-series</button>
+        <button type="button" class="btn" data-preset="letter">A4 vs Letter</button>
+        <button type="button" class="btn" data-preset="arch">ANSI vs ARCH</button>
+        <button type="button" class="btn" data-preset="none">Clear</button>
+      </div>
+      <div id="chips"></div></div>
+  </div>
+</div>
+
+<section class="fit" aria-labelledby="fitH">
+  <div>
+    <h2 id="fitH">How many sheets fit?</h2>
+    <div class="pick">
+      <label class="f">Big sheet<select id="big"></select></label>
+      <label class="f">Small sheet<select id="small"></select></label>
+    </div>
+    <p class="big" id="fitResult" aria-live="polite"></p>
+    <p id="fitNote" style="color:var(--muted);margin-top:0"></p>
+  </div>
+  <svg id="fitSvg" viewBox="0 0 400 300" role="img" aria-label="Small sheets laid out on the big sheet"></svg>
+</section>
+
+<section style="margin-top:26px" class="cols">
+  <div>
+    <h2>How to use</h2>
+    <ol style="padding-left:1.2em;margin:0">
+      <li>Tick the sizes you want to compare. The sheets are drawn at the same scale.</li>
+      <li>Choose <b>Overlay</b> to stack them from one corner, or <b>Side by side</b> to line them up.</li>
+      <li>Read mm, inches, pixels and area against the largest sheet in the table under the drawing.</li>
+      <li>Pick a big and a small sheet in the fit box to see how many of the small ones you can cut from or print on the big one.</li>
+    </ol>
+    <h2 style="margin-top:22px">How it works</h2>
+    <p>Every size is stored in millimetres. Inches are mm divided by 25.4, and pixels are inches times the DPI you pick, rounded to the nearest pixel. Area compared with the largest selected sheet is width times height divided by the largest sheet's width times height.</p>
+    <p>ISO A sizes keep a ratio of 1 : 1.414 (the square root of 2), which is why folding an A3 sheet in half gives A4 with no waste. US Letter, Legal and Tabloid, and the ARCH series, are based on inches and do not share one ratio, so they never nest as neatly.</p>
+    <p>The fit counter lays the small sheet in a plain grid on the big sheet in both orientations and shows the better count. Margins, trim and bleed are not included.</p>
+  </div>
+  <div>
+    <h2>Common sizes</h2>
+    <div class="scroll"><table id="ref"></table></div>
+  </div>
+</section>
+
+<section style="margin-top:26px">
+  <h2>FAQ</h2>
+  <details open><summary>What is the difference between A4 and US Letter?</summary><p>A4 is 210 × 297 mm (8.27 × 11.69 in). US Letter is 215.9 × 279.4 mm (8.5 × 11 in). Letter is about 6 mm wider and 18 mm shorter than A4, so A4 is the taller, narrower sheet. Printing one on the other usually needs “fit to page” or a small margin change.</p></details>
+  <details><summary>Why does each A size have half the area of the one before?</summary><p>ISO 216 sheets keep a height-to-width ratio of 1 to √2 (about 1.414). Cutting a sheet in half across its long side gives two sheets with the same ratio, so one A3 is exactly two A4 sheets, and A0 has an area of 1 square metre.</p></details>
+  <details><summary>How many pixels is an A4 page at 300 DPI?</summary><p>2480 × 3508 pixels. At 150 DPI it is 1240 × 1754 pixels and at 72 DPI it is 595 × 842 pixels. US Letter at 300 DPI is 2550 × 3300 pixels.</p></details>
+  <details><summary>What is the difference between ANSI D and ARCH D?</summary><p>ANSI D is 22 × 34 in (558.8 × 863.6 mm) and ARCH D is 24 × 36 in (609.6 × 914.4 mm). ARCH sheets are the usual choice for architectural drawings in the US and are larger than the ANSI sheet with the same letter.</p></details>
+  <details><summary>Which ISO size is closest to Tabloid (11 × 17 in)?</summary><p>A3 (297 × 420 mm, 11.69 × 16.54 in). Tabloid, also called ANSI B, is 279.4 × 431.8 mm, so it is narrower and slightly longer than A3. Printing an A3 file on Tabloid normally needs a small scale-to-fit adjustment.</p></details>
+  <details><summary>How does the fit counter work?</summary><p>It lays the smaller sheet in a plain grid on the larger one, tries both orientations and reports the higher count. It does not mix orientations in one layout, so a hand-nested arrangement can occasionally fit one more sheet. Trim and bleed are not included.</p></details>
+</section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Related tools</h2>
+  <div class="related">
+    <a href="../title-block-generator/">Title Block Generator<span>Sheet border and title block for ISO, ANSI and ARCH sizes</span></a>
+    <a href="../scale-bar-generator/">Scale Bar Generator<span>Graphic scale bars at any drawing scale</span></a>
+    <a href="../printable-furniture-templates/">Printable Furniture Templates<span>Scaled furniture cut-outs on Letter or A4</span></a>
+  </div>
+</div></section>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Sizes follow ISO 216 and common US standards; confirm with your printer.</footer>
+
+<script>
+(function(){
+"use strict";
+var SIZES=[
+ {id:"A0",n:"A0",g:"ISO A",w:841,h:1189},{id:"A1",n:"A1",g:"ISO A",w:594,h:841},{id:"A2",n:"A2",g:"ISO A",w:420,h:594},
+ {id:"A3",n:"A3",g:"ISO A",w:297,h:420},{id:"A4",n:"A4",g:"ISO A",w:210,h:297},{id:"A5",n:"A5",g:"ISO A",w:148,h:210},{id:"A6",n:"A6",g:"ISO A",w:105,h:148},
+ {id:"B4",n:"B4",g:"ISO B",w:250,h:353},{id:"B5",n:"B5",g:"ISO B",w:176,h:250},
+ {id:"LTR",n:"Letter",g:"US",w:215.9,h:279.4},{id:"LGL",n:"Legal",g:"US",w:215.9,h:355.6},{id:"TAB",n:"Tabloid (ANSI B)",g:"US",w:279.4,h:431.8},
+ {id:"EXE",n:"Executive",g:"US",w:184.15,h:266.7},{id:"STM",n:"Statement",g:"US",w:139.7,h:215.9},
+ {id:"ANC",n:"ANSI C",g:"ANSI",w:431.8,h:558.8},{id:"AND",n:"ANSI D",g:"ANSI",w:558.8,h:863.6},{id:"ANE",n:"ANSI E",g:"ANSI",w:863.6,h:1117.6},
+ {id:"RA",n:"ARCH A",g:"ARCH",w:228.6,h:304.8},{id:"RB",n:"ARCH B",g:"ARCH",w:304.8,h:457.2},{id:"RC",n:"ARCH C",g:"ARCH",w:457.2,h:609.6},
+ {id:"RD",n:"ARCH D",g:"ARCH",w:609.6,h:914.4},{id:"RE1",n:"ARCH E1",g:"ARCH",w:762,h:1066.8},{id:"RE",n:"ARCH E",g:"ARCH",w:914.4,h:1219.2}
+];
+var PAL=["#C2410C","#1D4ED8","#15803D","#A21CAF","#B45309","#0E7490","#BE123C","#4D7C0F","#6D28D9","#0F766E","#9F1239","#475569"];
+var st={view:"overlay",ori:"portrait",unit:"mm",dpi:300,sel:["A3","A4","A5","LTR"]};
+var $=function(i){return document.getElementById(i)};
+var NS="http://www.w3.org/2000/svg";
+function byId(id){for(var i=0;i<SIZES.length;i++)if(SIZES[i].id===id)return SIZES[i]}
+function dims(s){var a=Math.min(s.w,s.h),b=Math.max(s.w,s.h);return st.ori==="portrait"?[a,b]:[b,a]}
+function colour(id){var k=SIZES.indexOf(byId(id));return PAL[k%PAL.length]}
+function fmt(v,u){if(u==="mm"){return (Math.round(v*10)/10).toString()}return (Math.round(v/25.4*100)/100).toString()}
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+
+function buildChips(){
+  var box=$("chips"),g="",html="";
+  SIZES.forEach(function(s){
+    if(s.g!==g){if(g)html+="</div>";g=s.g;html+='<div class="grp">'+g+'</div><div class="chips" style="margin-bottom:10px">'}
+    html+='<label class="chip"><input type="checkbox" data-id="'+s.id+'"><i style="--c:'+colour(s.id)+'"></i>'+s.n+'</label>';
+  });
+  box.innerHTML=html+"</div>";
+  box.addEventListener("change",function(e){
+    var id=e.target.getAttribute("data-id");if(!id)return;
+    var i=st.sel.indexOf(id);
+    if(e.target.checked&&i<0)st.sel.push(id);
+    if(!e.target.checked&&i>=0)st.sel.splice(i,1);
+    render();
+  });
+}
+function syncChips(){
+  var c=$("chips").querySelectorAll("input");
+  for(var i=0;i<c.length;i++)c[i].checked=st.sel.indexOf(c[i].getAttribute("data-id"))>=0;
+}
+function chosen(){
+  return st.sel.map(byId).sort(function(a,b){var A=dims(a),B=dims(b);return B[0]*B[1]-A[0]*A[1]});
+}
+function drawMain(list){
+  var svg=$("view");while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var W=800,H=560,pad=24;
+  if(!list.length){svg.appendChild(el("text",{x:W/2,y:H/2,"text-anchor":"middle",fill:"currentColor","font-size":20},"Tick a size to start"));return}
+  var ds=list.map(dims),gap=0,totW,totH,sc;
+  if(st.view==="overlay"){
+    totW=Math.max.apply(null,ds.map(function(d){return d[0]}));totH=Math.max.apply(null,ds.map(function(d){return d[1]}));
+  }else{
+    gap=0;totW=ds.reduce(function(a,d){return a+d[0]},0);totH=Math.max.apply(null,ds.map(function(d){return d[1]}));
+    var gp=totW*0.05/Math.max(1,ds.length);gap=gp;totW+=gap*(ds.length-1);
+  }
+  sc=Math.min((W-2*pad)/totW,(H-2*pad)/totH);
+  var ox=(W-totW*sc)/2,oy=(H-totH*sc)/2,x=ox;
+  list.forEach(function(s,i){
+    var d=ds[i],w=d[0]*sc,h=d[1]*sc,px,py,c=colour(s.id);
+    if(st.view==="overlay"){px=ox;py=oy}else{px=x;py=oy+(totH*sc-h);x+=w+gap*sc}
+    var r=el("rect",{x:px,y:py,width:w,height:h,fill:c,"fill-opacity":st.view==="overlay"?0.14:0.2,stroke:c,"stroke-width":2,"data-size":s.id});
+    svg.appendChild(r);
+    var fs=Math.max(11,Math.min(22,w/7));
+    var lab=st.view==="overlay"?el("text",{x:px+w-6,y:py+h-8,"text-anchor":"end","font-size":fs,"font-weight":700,fill:c}):el("text",{x:px+w/2,y:py+h/2,"text-anchor":"middle","font-size":fs,"font-weight":700,fill:c});
+    lab.textContent=s.n.replace(" (ANSI B)","");
+    svg.appendChild(lab);
+    if(st.view==="side"){
+      var sub=el("text",{x:px+w/2,y:py+h/2+fs*1.1,"text-anchor":"middle","font-size":Math.max(9,fs*0.62),fill:"currentColor","fill-opacity":.75},fmt(d[0],st.unit)+" × "+fmt(d[1],st.unit)+" "+(st.unit==="mm"?"mm":"in"));
+      svg.appendChild(sub);
+    }
+  });
+}
+function drawLegend(list){
+  var t=$("legend"),u=st.unit==="mm"?"mm":"in",dpi=st.dpi;
+  if(!list.length){t.innerHTML="";return}
+  var big=dims(list[0]),A0=big[0]*big[1];
+  var h="<thead><tr><th>Size</th><th class=n>Width × height ("+u+")</th><th class=n>Pixels @ "+dpi+" DPI</th><th class=n>Area vs largest</th></tr></thead><tbody>";
+  list.forEach(function(s){
+    var d=dims(s),px=Math.round(d[0]/25.4*dpi),py=Math.round(d[1]/25.4*dpi),pc=d[0]*d[1]/A0*100;
+    h+='<tr data-row="'+s.id+'"><td><span class="sw" style="background:'+colour(s.id)+'"></span>'+s.n+'</td><td class="n">'+fmt(d[0],st.unit)+" × "+fmt(d[1],st.unit)+'</td><td class="n">'+px+" × "+py+'</td><td class="n">'+(pc>=99.95?"100":pc.toFixed(1))+"%</td></tr>";
+  });
+  t.innerHTML=h+"</tbody>";
+}
+function bestGrid(BW,BH,sw,sh){
+  var e=0.01,r=[];
+  [[sw,sh],[sh,sw]].forEach(function(o){
+    var c=Math.floor(BW/o[0]+e),rw=Math.floor(BH/o[1]+e);
+    r.push({cols:c,rows:rw,n:c*rw,w:o[0],h:o[1]});
+  });
+  return r[0].n>=r[1].n?r[0]:r[1];
+}
+function fitCalc(){
+  var b=byId($("big").value),s=byId($("small").value);
+  var BW=Math.min(b.w,b.h),BH=Math.max(b.w,b.h),sw=Math.min(s.w,s.h),sh=Math.max(s.w,s.h);
+  var g=bestGrid(BW,BH,sw,sh),n=Math.max(0,g.n);
+  var area=Math.round(sw*sh/(BW*BH)*1000)/10;
+  $("fitResult").textContent=n+" × "+s.n.replace(" (ANSI B)","")+" on "+b.n.replace(" (ANSI B)","");
+  var used=n*sw*sh/(BW*BH)*100;
+  $("fitNote").textContent=(n===0?"The small sheet is larger than the big one in at least one direction.":g.cols+" across × "+g.rows+" down, using "+used.toFixed(1)+"% of the sheet.")+" One "+s.n.replace(" (ANSI B)","")+" is "+area+"% of the area of one "+b.n.replace(" (ANSI B)","")+".";
+  var svg=$("fitSvg");while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var W=400,H=300,pad=12,sc=Math.min((W-2*pad)/BW,(H-2*pad)/BH),ox=(W-BW*sc)/2,oy=(H-BH*sc)/2;
+  svg.appendChild(el("rect",{x:ox,y:oy,width:BW*sc,height:BH*sc,fill:"#fff","fill-opacity":.9,stroke:"currentColor","stroke-width":1.5}));
+  for(var r=0;r<g.rows;r++)for(var c=0;c<g.cols;c++){
+    svg.appendChild(el("rect",{x:ox+c*g.w*sc+1,y:oy+r*g.h*sc+1,width:g.w*sc-2,height:g.h*sc-2,fill:colour(s.id),"fill-opacity":.35,stroke:colour(s.id),"stroke-width":1.2,"data-cell":1}));
+  }
+}
+function pressed(id,v){var bs=$(id).querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].getAttribute("data-v")===v?"true":"false")}
+function drawRef(){
+  var u=st.unit==="mm"?"mm":"in",h="<thead><tr><th>Size</th><th class=n>mm</th><th class=n>inches</th></tr></thead><tbody>";
+  SIZES.forEach(function(s){var a=Math.min(s.w,s.h),b=Math.max(s.w,s.h);
+    h+="<tr><td>"+s.n+"</td><td class=n>"+fmt(a,"mm")+" × "+fmt(b,"mm")+"</td><td class=n>"+fmt(a,"in")+" × "+fmt(b,"in")+"</td></tr>"});
+  $("ref").innerHTML=h+"</tbody>";
+}
+function render(){var l=chosen();syncChips();drawMain(l);drawLegend(l)}
+function init(){
+  buildChips();
+  var opts=SIZES.map(function(s){return '<option value="'+s.id+'">'+s.n+"</option>"}).join("");
+  $("big").innerHTML=opts;$("small").innerHTML=opts;$("big").value="RD";$("small").value="LTR";
+  $("big").onchange=fitCalc;$("small").onchange=fitCalc;
+  $("dpi").onchange=function(){st.dpi=+this.value;render()};
+  [["segView","view"],["segOri","ori"],["segUnit","unit"]].forEach(function(p){
+    $(p[0]).addEventListener("click",function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(!v)return;st[p[1]]=v;pressed(p[0],v);render()});
+  });
+  var pre={a:["A0","A1","A2","A3","A4","A5","A6"],letter:["A4","LTR","LGL"],arch:["AND","RD","ANC","RC"],none:[]};
+  document.querySelector(".panel").addEventListener("click",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-preset");if(k==null)return;st.sel=pre[k].slice();render()});
+  drawRef();render();fitCalc();
+}
+init();
+})();
+</script>
+</body></html>
