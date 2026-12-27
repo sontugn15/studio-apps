@@ -27,5 +27,6 @@
   {"slug": "title-block-generator", "name": "Title Block Generator", "desc": "Build a drawing border and title block with a revision table for ISO, ANSI or ARCH sheets, then download a true-size PDF, DXF, SVG or PNG.", "date": "2026-12-24"},
   {"slug": "egress-window-size-calculator", "name": "Egress Window Size Calculator", "desc": "Check a bedroom or basement window against IRC R310 egress rules: clear opening area, height, width, sill height and window well, drawn to scale.", "date": "2026-12-25"},
   {"slug": "recessed-lighting-layout-calculator", "name": "Recessed Lighting Layout Calculator", "desc": "Enter your room and ceiling height to get how many recessed lights you need, the spacing and wall distance on a to-scale ceiling plan, with a joist and circuit check.", "date": "2026-12-26"},
-  {"slug": "paper-size-comparison", "name": "Paper Size Comparison", "desc": "Overlay A4, Letter, Legal, Tabloid, ANSI and ARCH sheets to scale, read mm, inches and pixels at any DPI, and see how many small sheets fit on a big one.", "date": "2026-12-27"}
+  {"slug": "paper-size-comparison", "name": "Paper Size Comparison", "desc": "Overlay A4, Letter, Legal, Tabloid, ANSI and ARCH sheets to scale, read mm, inches and pixels at any DPI, and see how many small sheets fit on a big one.", "date": "2026-12-27"},
+  {"slug": "how-to-read-a-tape-measure", "name": "Tape Measure Reader", "desc": "Drag a pointer along an interactive tape to read any fraction of an inch or centimetre, see the marks counted step by step and practise with a quiz.", "date": "2026-12-28"}
 ]

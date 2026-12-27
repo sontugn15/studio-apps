@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How to Read a Tape Measure – Interactive Tape Reader</title>
+<meta name="claude:search" content="An interactive tape measure that teaches how to read fractions of an inch. Tap or drag the yellow tape to move a red pointer and see the reading in fractions, decimals and millimetres, with the marks counted step by step. Includes a practice quiz and a centimetre tape. Also called a tape measure reader, ruler reading practice or inch fraction trainer.">
+<meta name="google-site-verification" content="oiJ4IBFvq0Jo61UPyVj0QHcU4zEp2_1uzNNuRLbtq7c">
+<meta name="description" content="Learn how to read a tape measure: tap the tape to read any fraction of an inch, see the marks counted, and practise with a quiz. Inches and cm.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/how-to-read-a-tape-measure/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Read a Tape Measure – Interactive Tape Reader">
+<meta property="og:description" content="Tap the tape to read any fraction of an inch, see the marks counted, and practise with a quiz. Inches and centimetres.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/how-to-read-a-tape-measure/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tape Measure Reader","url":"https://sontugn15.github.io/studio-apps/how-to-read-a-tape-measure/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","description":"An interactive tape measure that shows how to read inches, fractions of an inch and centimetres: move the pointer, see the marks counted, look up a length on the tape and practise with a quiz.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do you read a tape measure?","acceptedAnswer":{"@type":"Answer","text":"Find the last whole number to the left of the line you are reading, count the small marks between that number and the line, and put the count over the number of marks in one inch (16 on most tapes). Simplify the fraction. Example: 10 marks past the 3 is 10/16, which simplifies to 5/8, so the reading is 3-5/8 inches."}},
+{"@type":"Question","name":"What do the lines on a tape measure mean?","acceptedAnswer":{"@type":"Answer","text":"The longest line is the inch, the next longest is 1/2 inch, then 1/4, 1/8 and 1/16. Each size is half the length of the one above it. A standard US tape has 16 marks per inch, so the smallest mark is 1/16 inch, about 1.6 mm."}},
+{"@type":"Question","name":"How do I read the 1/16 marks?","acceptedAnswer":{"@type":"Answer","text":"Count the small marks from the last whole number. Odd counts (1, 3, 5 up to 15) are true sixteenths: 1/16, 3/16, 5/16 and so on. Even counts simplify: 2/16 is 1/8, 4/16 is 1/4, 8/16 is 1/2 and 12/16 is 3/4."}},
+{"@type":"Question","name":"What do the red numbers and black diamonds on a tape measure mean?","acceptedAnswer":{"@type":"Answer","text":"Red numbers or marks appear every 16 inches because wall studs are usually spaced 16 inches on centre. Black diamonds appear every 19.2 inches, which divides an 8-foot (96 inch) sheet into five equal spaces and is used for truss and joist layout."}},
+{"@type":"Question","name":"Why does the hook on the end of a tape measure move?","acceptedAnswer":{"@type":"Answer","text":"The hook slides loosely by about its own thickness, around 1/16 inch. It moves out when you hook it on an edge and in when you push it against a surface, so both outside and inside measurements start from the true zero."}},
+{"@type":"Question","name":"How do I read a metric tape measure?","acceptedAnswer":{"@type":"Answer","text":"The numbered lines are centimetres. Between two numbers there are nine short lines, each 1 millimetre, and the middle one at 5 mm is slightly longer. Count the millimetre marks past the last number: 7 marks past 4 is 4.7 cm, which is 47 mm."}}
+]}
+</script>
+<style>
+/* VOICE friendly workshop teacher, plain and exact
+   IDEA the page is a big yellow steel tape with a red pointer you can drag
+   PICTURE the tape zoomed in so every 1/16 mark is large enough to count with your finger
+   COLOUR tape yellow, black ink, red pointer; white panels on warm paper
+   TYPE Barlow Condensed for numbers + Barlow for text
+   LAYOUT tape first, readout and controls below; the same stack on a phone */
+:root{--bg:#F6F3EA;--card:#FFFFFF;--ink:#16140F;--muted:#5C574B;--line:#D9D3C2;--tape:#F5C400;--tape-ink:#16140F;--red:#C8201E;--soft:#FFF6CC;--focus:#1D4ED8;--ok:#14733A;--bad:#B3261E;
+--f-d:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--f-b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13120E;--card:#1D1B16;--ink:#EFEBE0;--muted:#ABA493;--line:#36322A;--tape:#E9B900;--tape-ink:#15130D;--red:#E0433F;--soft:#2D2810;--focus:#93B4FF;--ok:#58C985;--bad:#FF8A80;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1160px;margin:0 auto;display:grid;gap:22px}
+h1{font:800 clamp(32px,5vw,50px)/1.02 var(--f-d);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);max-width:68ch}
+h2{font:700 26px/1.1 var(--f-d);margin:0 0 10px}
+h3{font:700 19px/1.2 var(--f-d);margin:18px 0 4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-bottom:12px}
+.bar label{margin:0 0 4px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{font:600 15px var(--f-b);border:0;background:transparent;color:var(--ink);padding:10px 14px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.seg button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible,.tapebox:focus-visible,.choice:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+input,select{font:500 18px var(--f-b);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;width:100%;min-height:44px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.tapebox{position:relative;height:190px;border-radius:12px;overflow:hidden;background:var(--tape);border:2px solid var(--tape-ink);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.tapebox.locked{cursor:default}
+.tapebox svg{display:block;position:absolute;inset:0}
+.ovbox{position:relative;height:74px;margin-top:10px;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line);touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ovbox svg{display:block}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px}
+.readout{background:var(--tape);color:var(--tape-ink);border-radius:12px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.readout .lbl{font-weight:600;font-size:15px}
+.result{font:800 clamp(52px,8vw,88px)/1 var(--f-d);letter-spacing:-.01em;white-space:nowrap}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px 14px;border-top:2px solid var(--tape-ink);padding-top:10px}
+.alts div{font-size:14px}
+.alts b{display:block;font:700 22px var(--f-d);white-space:nowrap}
+.work{font-size:15px;background:rgba(255,255,255,.5);border-radius:8px;padding:8px 10px}
+.btn{font:600 15px var(--f-b);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:44px}
+.btn.dark{background:var(--ink);color:var(--card)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin:6px 0 0}
+.note{color:var(--muted);font-size:14px;margin:6px 0 0}
+.find{display:flex;gap:8px}
+.find input{flex:1}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.choice{font:700 30px var(--f-d);border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;min-height:64px;cursor:pointer}
+.choice:hover:not(:disabled){border-color:var(--ink)}
+.choice.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.choice.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.fb{font-size:15px;min-height:3em}
+.score{font-weight:600;color:var(--muted)}
+.text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.text p,.text li{max-width:68ch}
+.formula{font:600 17px var(--f-b);background:var(--soft);border-left:4px solid var(--tape);padding:10px 12px;border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+.related{display:flex;flex-wrap:wrap;gap:10px}
+.related a{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.related a span{display:block;color:var(--muted);font-size:14px}
+.related a:hover{border-color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-top:10px}
+footer a{color:var(--red)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--ink);color:var(--card)!important;text-decoration:none;font-weight:600}
+.legend{position:relative;height:150px;border-radius:12px;overflow:hidden;background:var(--tape);border:2px solid var(--tape-ink);margin-bottom:12px}
+@media (max-width:820px){.grid2,.text{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.panel{padding:14px}.seg button{padding:9px 10px;font-size:14px}.tapebox{height:170px}.choice{font-size:26px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>How to Read a Tape Measure</h1>
+    <p class="lede">Tap or drag along the tape to move the red pointer. The reading appears as a fraction, a decimal and millimetres, and the marks are counted for you, so you can see exactly how 10 small marks become 5/8". Then test yourself with the quiz.</p>
+  </header>
+
+  <section class="panel" aria-label="Tape measure reader">
+    <div class="bar">
+      <div><label id="l-mode">Mode</label><div class="seg" role="group" aria-labelledby="l-mode"><button type="button" id="m-explore" aria-pressed="true">Read the tape</button><button type="button" id="m-quiz" aria-pressed="false">Quiz me</button></div></div>
+      <div><label id="l-unit">Tape</label><div class="seg" role="group" aria-labelledby="l-unit"><button type="button" id="u-in" aria-pressed="true">Inches</button><button type="button" id="u-cm" aria-pressed="false">Centimetres</button></div></div>
+      <div id="den-wrap"><label for="den">Smallest mark</label><select id="den"><option value="8">1/8"</option><option value="16" selected>1/16"</option><option value="32">1/32"</option></select></div>
+      <div><label id="l-zoom">Zoom</label><div class="seg" role="group" aria-labelledby="l-zoom" id="zoom"></div></div>
+      <label class="chk" id="count-wrap"><input type="checkbox" id="count" checked>Show the counting</label>
+    </div>
+    <div class="tapebox" id="tape" tabindex="0" role="slider" aria-label="Tape measure pointer. Use the left and right arrow keys to move one mark."></div>
+    <div class="ovbox" id="ov" aria-hidden="true"></div>
+    <p class="hint" id="tip">Drag on the tape, or click the small strip below it to jump. Arrow keys move the pointer one mark; hold Shift to move a whole unit.</p>
+  </section>
+
+  <section class="grid2" aria-label="Reading and controls">
+    <div class="readout" id="read-card" aria-live="polite">
+      <div class="lbl" id="r-lbl">The pointer reads</div>
+      <div class="result" id="result">3-5/8"</div>
+      <div class="alts">
+        <div id="a1l">Decimal inches<b id="a1"></b></div>
+        <div id="a2l">Millimetres<b id="a2"></b></div>
+        <div id="a3l">Feet and inches<b id="a3"></b></div>
+        <div id="a4l">Metres<b id="a4"></b></div>
+      </div>
+      <div class="work" id="work"></div>
+    </div>
+    <div>
+      <div class="panel" id="explore-card">
+        <h2>Find a length on the tape</h2>
+        <label for="find" id="find-l">Type a length</label>
+        <div class="find"><input id="find" inputmode="text" autocomplete="off" placeholder="3 5/8 or 1' 2-3/16 or 41 mm"><button type="button" class="btn dark" id="go">Show</button></div>
+        <p class="err" id="err" hidden></p><p class="note" id="find-note"></p>
+        <div class="btns" style="margin-top:14px"><button type="button" class="btn" id="b-m1">◀ −1/16"</button><button type="button" class="btn" id="b-p1">+1/16" ▶</button><button type="button" class="btn" id="b-mu">−1"</button><button type="button" class="btn" id="b-pu">+1"</button></div>
+      </div>
+      <div class="panel" id="quiz-card" hidden>
+        <h2>What does the red pointer read?</h2>
+        <div class="choices" id="choices"></div>
+        <p class="fb" id="fb" aria-live="polite">Count the marks past the last whole number, then simplify the fraction.</p>
+        <div class="btns"><button type="button" class="btn dark" id="next" hidden>Next question</button><span class="score" id="score">Score 0 / 0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Mark sizes">
+    <h2>What the marks mean</h2>
+    <div class="legend" id="legend" role="img" aria-label="One inch of tape with every sixteenth mark labelled"></div>
+    <div class="scroll"><table><thead><tr><th>Mark</th><th>Marks per inch</th><th>Millimetres</th><th>Length on the tape</th></tr></thead><tbody>
+      <tr><td>1 in</td><td>1</td><td>25.4</td><td>Longest, with the number</td></tr>
+      <tr><td>1/2 in</td><td>2</td><td>12.7</td><td>Second longest</td></tr>
+      <tr><td>1/4 in</td><td>4</td><td>6.35</td><td>Shorter again</td></tr>
+      <tr><td>1/8 in</td><td>8</td><td>3.175</td><td>Shorter again</td></tr>
+      <tr><td>1/16 in</td><td>16</td><td>1.5875</td><td>Shortest on most tapes</td></tr>
+      <tr><td>1/32 in</td><td>32</td><td>0.79375</td><td>Only on some rulers</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="panel text">
+    <div>
+      <h2>How to use this tape reader</h2>
+      <ol>
+        <li>Drag along the yellow tape, or tap it, to put the red pointer on any mark.</li>
+        <li>Read the big yellow panel: the length as a fraction, plus decimal inches, millimetres and feet.</li>
+        <li>Switch on <b>Show the counting</b> to see each small mark numbered from the last whole inch.</li>
+        <li>Type a length such as 3 5/8 or 41 mm in the box to see where it sits on the tape.</li>
+        <li>Press <b>Quiz me</b> to read a hidden pointer and choose the right answer.</li>
+      </ol>
+      <h2>How to read a tape measure</h2>
+      <p>Every inch is split into equal parts, each half the size of the one before, and each shorter mark is a smaller fraction. To read a length, find the last whole number to the left of the line, count the small marks between that number and the line, and put the count over the number of marks in one inch.</p>
+      <p class="formula">reading = whole inches + (marks counted ÷ marks per inch)</p>
+      <p>Worked example on a 1/16" tape: the line is 10 marks past the 3. That is 10/16, which simplifies to 5/8 (divide top and bottom by 2), so the reading is 3-5/8". As a decimal that is 3 + 0.625 = 3.625 in, or 92.075 mm.</p>
+      <p>Odd counts are already as simple as they get: 1/16, 3/16, 5/16 and so on up to 15/16. An even count can always be halved at least once, which is why the middle marks look longer.</p>
+    </div>
+    <div>
+      <h2>Frequently asked questions</h2>
+      <details open><summary>How do you read a tape measure?</summary><p>Find the last whole number to the left of the line you are reading, count the small marks between that number and the line, and put the count over the number of marks in one inch (16 on most tapes). Simplify the fraction. Example: 10 marks past the 3 is 10/16, which simplifies to 5/8, so the reading is 3-5/8 inches.</p></details>
+      <details><summary>What do the lines on a tape measure mean?</summary><p>The longest line is the inch, the next longest is 1/2 inch, then 1/4, 1/8 and 1/16. Each size is half the length of the one above it. A standard US tape has 16 marks per inch, so the smallest mark is 1/16 inch, about 1.6 mm.</p></details>
+      <details><summary>How do I read the 1/16 marks?</summary><p>Count the small marks from the last whole number. Odd counts (1, 3, 5 up to 15) are true sixteenths: 1/16, 3/16, 5/16 and so on. Even counts simplify: 2/16 is 1/8, 4/16 is 1/4, 8/16 is 1/2 and 12/16 is 3/4.</p></details>
+      <details><summary>What do the red numbers and black diamonds on a tape measure mean?</summary><p>Red numbers or marks appear every 16 inches because wall studs are usually spaced 16 inches on centre. Black diamonds appear every 19.2 inches, which divides an 8-foot (96 inch) sheet into five equal spaces and is used for truss and joist layout.</p></details>
+      <details><summary>Why does the hook on the end of a tape measure move?</summary><p>The hook slides loosely by about its own thickness, around 1/16 inch. It moves out when you hook it on an edge and in when you push it against a surface, so both outside and inside measurements start from the true zero.</p></details>
+      <details><summary>How do I read a metric tape measure?</summary><p>The numbered lines are centimetres. Between two numbers there are nine short lines, each 1 millimetre, and the middle one at 5 mm is slightly longer. Count the millimetre marks past the last number: 7 marks past 4 is 4.7 cm, which is 47 mm.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related tools</h2>
+    <div class="related">
+      <a href="../decimal-feet-to-feet-and-inches/">Decimal Feet to Feet and Inches<span>Turn survey decimals into tape-measure fractions</span></a>
+      <a href="../architectural-scale-converter/">Architectural Scale Converter<span>Drawing measurements to real size</span></a>
+      <a href="../stair-calculator/">Stair Calculator<span>Risers, treads and stringer layout</span></a>
+    </div>
+  </section>
+
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Always check critical dimensions twice before cutting.</footer>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const num=(x,d)=>String(parseFloat(x.toFixed(d)));
+const S={unit:'in',den:16,n:58,span:2,win:2,mode:'explore',count:true,quiz:null,ok:0,tot:0};
+const D=()=>S.unit==='in'?S.den:10;
+const MAXU=()=>S.unit==='in'?48:100;
+const SPANS={in:[1,2,4],cm:[2,5,10]};
+const PAD=16;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function fracStr(n,den){
+  const whole=Math.floor(n/den),rem=n%den;
+  if(rem===0)return whole+'"';
+  const g=gcd(rem,den),fr=(rem/g)+'/'+(den/g);
+  return whole?whole+'-'+fr+'"':fr+'"';
+}
+function info(i,unit,den){
+  if(unit==='in'){
+    const r=i%den;
+    if(r===0)return{f:1,d:1,major:true};
+    const d=den/gcd(r,den);
+    return{f:{2:.78,4:.62,8:.48,16:.36,32:.26}[d]||.2,d};
+  }
+  const r=i%10;
+  if(r===0)return{f:1,d:1,major:true};
+  return r===5?{f:.72,d:2}:{f:.46,d:10};
+}
+function drawTape(o){
+  const W=o.W,H=o.H,unit=o.unit,den=o.den,win=o.win,span=o.span;
+  const d=unit==='in'?den:10,maxU=unit==='in'?48:100;
+  const pw=W-2*PAD,X=v=>PAD+(v-win)/span*pw;
+  const i0=Math.max(0,Math.floor(win*d)),i1=Math.min(maxU*d,Math.ceil((win+span)*d));
+  const ppt=pw/(span*d),maxLen=H*.46;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif">`;
+  let ticks='',txt='';
+  for(let i=i0;i<=i1;i++){
+    const x=X(i/d),t=info(i,unit,den),len=t.f*maxLen;
+    ticks+=`M${x.toFixed(1)} 0V${len.toFixed(1)}`;
+    if(t.major){
+      txt+=`<text x="${(x).toFixed(1)}" y="${(maxLen+38).toFixed(0)}" text-anchor="middle" font-size="${H>=180?44:38}" font-weight="800" fill="#16140F">${i/d}</text>`;
+    }else if(o.labels){
+      if(unit==='in'){
+        if(ppt*den/t.d>=36){
+          const r=i%den,g=gcd(r,den);
+          txt+=`<text x="${x.toFixed(1)}" y="${(len+15).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16140F">${r/g}/${den/g}</text>`;
+        }
+      }else if(ppt>=22||(i%10===5&&ppt>=10)){
+        txt+=`<text x="${x.toFixed(1)}" y="${(len+15).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16140F">${i%10}</text>`;
+      }
+    }
+  }
+  let band='',dots='';
+  if(o.pointer!=null&&o.count){
+    const base=Math.floor(o.pointer/d)*d;
+    if(o.pointer>base){
+      band=`<rect x="${X(base/d).toFixed(1)}" y="0" width="${(X(o.pointer/d)-X(base/d)).toFixed(1)}" height="${H}" fill="#C8201E" opacity=".13"/>`;
+      for(let j=base+1;j<=o.pointer;j++){
+        const x=X(j/d);
+        if(x<0||x>W)continue;
+        if(ppt>=20)dots+=`<circle cx="${x.toFixed(1)}" cy="${H-22}" r="10" fill="#C8201E"/><text x="${x.toFixed(1)}" y="${H-17.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${j-base}</text>`;
+        else dots+=`<circle cx="${x.toFixed(1)}" cy="${H-22}" r="3.5" fill="#C8201E"/>`;
+      }
+    }
+  }
+  let ptr='';
+  if(o.pointer!=null){
+    const x=X(o.pointer/d);
+    if(x>=PAD-2&&x<=W-PAD+2)ptr=`<path d="M${x.toFixed(1)} 0V${H}" stroke="#C8201E" stroke-width="3"/><path d="M${(x-9).toFixed(1)} 0h18l-9 14z" fill="#C8201E"/>`;
+  }
+  s+=band+`<path d="${ticks}" stroke="#16140F" stroke-width="2" fill="none"/>`+txt+dots+ptr+'</svg>';
+  return s;
+}
+function drawOverview(W,H){
+  const unit=S.unit,maxU=MAXU(),pw=W-2*PAD,X=v=>PAD+v/maxU*pw;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif">`;
+  const per=pw/maxU,steps=[1,2,5,6,10,12],step=steps.find(k=>per*k>=30)||12;
+  let p='',t='';
+  for(let u=0;u<=maxU;u++){
+    const x=X(u),big=u%step===0;
+    p+=`M${x.toFixed(1)} ${H-4}V${big?H-26:H-14}`;
+    if(big)t+=`<text x="${x.toFixed(1)}" y="${H-30}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${u}</text>`;
+  }
+  s+=`<path d="${p}" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".7"/>`+t;
+  if(unit==='in'){
+    [16,32,48].forEach(u=>{s+=`<path d="M${X(u).toFixed(1)} 6V${H-4}" stroke="#C8201E" stroke-width="2"/>`;});
+    [19.2,38.4].forEach(u=>{const x=X(u);s+=`<path d="M${x.toFixed(1)} 6l5 7-5 7-5-7z" fill="currentColor"/>`;});
+  }
+  const x0=X(S.win),x1=X(S.win+S.span);
+  s+=`<rect x="${x0.toFixed(1)}" y="2" width="${Math.max(4,x1-x0).toFixed(1)}" height="${H-4}" fill="#F5C400" opacity=".35" stroke="#C8201E" stroke-width="2" rx="3"/>`;
+  const xp=X(S.n/D());
+  s+=`<path d="M${xp.toFixed(1)} 0V${H}" stroke="#C8201E" stroke-width="2"/></svg>`;
+  return s;
+}
+
+function ensureVisible(center){
+  const v=S.n/D();
+  const max=MAXU()-S.span;
+  if(center||v<S.win||v>S.win+S.span)S.win=clamp(Math.round(v-S.span/2),0,max);
+  S.win=clamp(S.win,0,max);
+}
+
+function render(){
+  const tape=$('tape'),W=tape.clientWidth||600,H=tape.clientHeight||190;
+  const quiz=S.mode==='quiz',revealed=quiz&&S.quiz&&S.quiz.picked!=null;
+  tape.innerHTML=drawTape({W,H,unit:S.unit,den:S.den,win:S.win,span:S.span,pointer:S.n,count:quiz?revealed:S.count,labels:!quiz});
+  tape.classList.toggle('locked',quiz);
+  const ov=$('ov');
+  ov.hidden=quiz;
+  if(!quiz)ov.innerHTML=drawOverview(ov.clientWidth||600,74);
+  const leg=$('legend');
+  leg.innerHTML=drawTape({W:leg.clientWidth||600,H:150,unit:'in',den:16,win:0,span:1,pointer:null,count:false,labels:true});
+  const d=D(),n=S.n,v=n/d;
+  const whole=Math.floor(n/d),rem=n%d;
+  const unitName=S.unit==='in'?'inch':'cm';
+  tape.setAttribute('aria-valuemin','0');tape.setAttribute('aria-valuemax',String(MAXU()*d));
+  if(quiz&&!revealed){
+    $('r-lbl').textContent='Reading hidden';
+    $('result').textContent='?';
+    ['a1','a2','a3','a4'].forEach(k=>{$(k).textContent='';$(k+'l').style.visibility='hidden'});
+    $('work').textContent='Read the red pointer, then choose an answer.';
+    tape.setAttribute('aria-valuenow','0');tape.setAttribute('aria-valuetext','hidden: quiz question');
+    return;
+  }
+  ['a1l','a2l','a3l','a4l'].forEach(k=>$(k).style.visibility='visible');
+  $('r-lbl').textContent='The pointer reads';
+  if(S.unit==='in'){
+    const f=fracStr(n,d);
+    $('result').textContent=f;
+    $('a1l').firstChild.nodeValue='Decimal inches';$('a1').textContent=num(v,4)+' in';
+    $('a2l').firstChild.nodeValue='Millimetres';$('a2').textContent=num(v*25.4,2)+' mm';
+    $('a3l').firstChild.nodeValue='Feet and inches';
+    if(v>=12){const ft=Math.floor(v/12);$('a3').textContent=ft+"' "+fracStr(n-ft*12*d,d)}else $('a3').textContent='under 1 ft';
+    $('a4l').firstChild.nodeValue='Marks counted';$('a4').textContent=rem+' of '+d;
+    let w;
+    if(rem===0)w=whole===0?'The pointer is at the very start of the tape (0).':`The pointer sits exactly on the ${whole}-inch mark, so there is nothing to count.`;
+    else{
+      const g=gcd(rem,d);
+      w=`Last whole-inch number: ${whole}. Count ${rem} small mark${rem>1?'s':''} past it (each is 1/${d} in), so ${rem}/${d}`+(g>1?` = ${rem/g}/${d/g} once you divide top and bottom by ${g}`:' (already as simple as it gets)')+`. Reading: ${f.replace(/"$/,'')} in.`;
+    }
+    $('work').textContent=w;
+    tape.setAttribute('aria-valuenow',String(n));tape.setAttribute('aria-valuetext',f.replace('"',' inches'));
+  }else{
+    $('result').textContent=num(n/10,1)+' cm';
+    $('a1l').firstChild.nodeValue='Millimetres';$('a1').textContent=n+' mm';
+    $('a2l').firstChild.nodeValue='Decimal inches';$('a2').textContent=num(n/25.4,4)+' in';
+    $('a3l').firstChild.nodeValue='Nearest 1/16"';$('a3').textContent=fracStr(Math.round(n/25.4*16),16);
+    $('a4l').firstChild.nodeValue='Metres';$('a4').textContent=num(n/1000,3)+' m';
+    $('work').textContent=rem===0?(whole===0?'The pointer is at the very start of the tape (0).':`The pointer sits exactly on the ${whole} cm mark.`):`Last whole-cm number: ${whole}. Count ${rem} small mark${rem>1?'s':''} past it (each is 1 mm): ${whole}.${rem} cm = ${n} mm.`;
+    tape.setAttribute('aria-valuenow',String(n));tape.setAttribute('aria-valuetext',num(n/10,1)+' centimetres');
+  }
+}
+
+function setN(n,centerWin){
+  S.n=clamp(Math.round(n),0,MAXU()*D());
+  ensureVisible(centerWin);
+  render();
+}
+function buildZoom(){
+  const z=$('zoom');z.innerHTML='';
+  SPANS[S.unit].forEach(sp=>{
+    const b=document.createElement('button');b.type='button';b.textContent=sp+(S.unit==='in'?' in':' cm');
+    b.setAttribute('aria-pressed',String(sp===S.span));
+    b.onclick=()=>{S.span=sp;buildZoom();if(S.mode==='quiz')placeQuizWin();else ensureVisible(true);render()};
+    z.appendChild(b);
+  });
+}
+function syncUi(){
+  const inch=S.unit==='in';
+  $('u-in').setAttribute('aria-pressed',String(inch));$('u-cm').setAttribute('aria-pressed',String(!inch));
+  $('m-explore').setAttribute('aria-pressed',String(S.mode==='explore'));$('m-quiz').setAttribute('aria-pressed',String(S.mode==='quiz'));
+  $('den-wrap').hidden=!inch;
+  $('explore-card').hidden=S.mode!=='explore';$('quiz-card').hidden=S.mode!=='quiz';
+  $('count-wrap').hidden=S.mode!=='explore';
+  $('tip').hidden=S.mode!=='explore';
+  $('b-m1').textContent=inch?`◀ −1/${S.den}"`:'◀ −1 mm';
+  $('b-p1').textContent=inch?`+1/${S.den}" ▶`:'+1 mm ▶';
+  $('b-mu').textContent=inch?'−1"':'−1 cm';$('b-pu').textContent=inch?'+1"':'+1 cm';
+  $('find').placeholder=inch?"3 5/8 or 1' 2-3/16 or 41 mm":'4.7 cm or 47 mm';
+  $('find-l').textContent=inch?'Type a length (inches, fractions or mm)':'Type a length (cm or mm)';
+}
+
+/* ---- parsing ---- */
+function parseInches(str){
+  let s=String(str).trim().toLowerCase().replace(/[”″“]/g,'"').replace(/[’′‘]/g,"'");
+  if(!s)return null;
+  let m;
+  if((m=s.match(/^(\d*\.?\d+)\s*mm$/)))return parseFloat(m[1])/25.4;
+  if((m=s.match(/^(\d*\.?\d+)\s*cm$/)))return parseFloat(m[1])/2.54;
+  let ft=0,had=false;
+  if((m=s.match(/^(\d*\.?\d+)\s*(?:'|ft|feet|foot)\s*(.*)$/))){ft=parseFloat(m[1]);s=m[2];had=true}
+  s=s.replace(/"|\s*(inches|inch|in)$/g,'').trim();
+  if(s==='')return had?ft*12:null;
+  let inch=null;
+  if((m=s.match(/^(\d+)\s*[- ]\s*(\d+)\s*\/\s*(\d+)$/))){if(+m[3]===0)return null;inch=+m[1]+(+m[2])/(+m[3])}
+  else if((m=s.match(/^(\d+)\s*\/\s*(\d+)$/))){if(+m[2]===0)return null;inch=(+m[1])/(+m[2])}
+  else if(/^(\d+\.?\d*|\.\d+)$/.test(s))inch=parseFloat(s);
+  if(inch==null)return null;
+  return ft*12+inch;
+}
+function parseCm(str){
+  const s=String(str).trim().toLowerCase().replace(/,/g,'.');let m;
+  if((m=s.match(/^(\d*\.?\d+)\s*mm$/)))return parseFloat(m[1])/10;
+  if((m=s.match(/^(\d*\.?\d+)\s*(cm)?$/)))return parseFloat(m[1]);
+  const i=parseInches(s);return i==null?null:i*2.54;
+}
+function doFind(){
+  const err=$('err'),note=$('find-note');err.hidden=true;note.textContent='';
+  const raw=$('find').value;
+  const val=S.unit==='in'?parseInches(raw):parseCm(raw);
+  if(val==null||!isFinite(val)){err.textContent='Could not read that. Try 3 5/8, 1\' 2-3/16, 0.75 or 41 mm.';err.hidden=false;return}
+  const d=D(),max=MAXU();
+  const exact=val*d;
+  if(val<0||val>max){err.textContent=`This tape runs from 0 to ${max} ${S.unit==='in'?'inches':'cm'}.`;err.hidden=false;return}
+  const n=Math.round(exact);
+  if(Math.abs(exact-n)>1e-6){
+    note.textContent=S.unit==='in'?`That length falls between marks on a 1/${d}" tape. The pointer is on the nearest mark, ${fracStr(n,d)}.`:`That falls between millimetre marks. The pointer is on the nearest mark, ${num(n/10,1)} cm.`;
+  }else note.textContent='That length sits exactly on a mark.';
+  setN(n,true);
+}
+
+/* ---- quiz ---- */
+function placeQuizWin(){
+  const d=D(),whole=Math.floor(S.n/d);
+  S.win=clamp(whole,0,MAXU()-S.span);
+  if(S.n/d>S.win+S.span-0.02)S.win=clamp(whole-S.span+2,0,MAXU()-S.span);
+}
+function labelFor(n){return S.unit==='in'?fracStr(n,S.den):num(n/10,1)+' cm'}
+function newQuestion(){
+  const d=D();
+  const whole=Math.floor(Math.random()*(S.unit==='in'?12:20));
+  let rem=1+Math.floor(Math.random()*(d-1));
+  const n=whole*d+rem;
+  const opts=new Set([n]);
+  const near=[-2,-1,1,2,-3,3,-4,4];
+  for(const k of near){if(opts.size>=4)break;const m=n+k;if(m>=0&&m!==n&&(m%d!==0)&&Math.random()<.75)opts.add(m)}
+  for(const k of near){if(opts.size>=4)break;const m=n+k;if(m>=0&&m!==n)opts.add(m)}
+  const arr=[...opts].sort(()=>Math.random()-.5);
+  S.quiz={n,choices:arr,picked:null};
+  S.n=n;placeQuizWin();
+  const box=$('choices');box.innerHTML='';
+  arr.forEach(c=>{
+    const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=labelFor(c);b.dataset.n=c;
+    b.onclick=()=>answer(c);box.appendChild(b);
+  });
+  $('fb').textContent=S.unit==='in'?'Find the last whole number left of the pointer, count the marks past it, then simplify.':'Find the last whole cm number left of the pointer and count the millimetre marks past it.';
+  $('next').hidden=true;
+  render();
+}
+function answer(c){
+  const q=S.quiz;if(!q||q.picked!=null)return;
+  q.picked=c;S.tot++;
+  const ok=c===q.n;if(ok)S.ok++;
+  [...$('choices').children].forEach(b=>{b.disabled=true;const v=+b.dataset.n;if(v===q.n)b.classList.add('ok');else if(v===c)b.classList.add('bad')});
+  const d=D(),whole=Math.floor(q.n/d),rem=q.n%d;
+  let why;
+  if(S.unit==='in'){const g=gcd(rem,d);why=`The pointer is ${rem} mark${rem>1?'s':''} past the ${whole}: ${rem}/${d}`+(g>1?` = ${rem/g}/${d/g}`:'')+`, so it reads ${fracStr(q.n,d)}.`}
+  else why=`The pointer is ${rem} mm past the ${whole} cm mark, so it reads ${whole}.${rem} cm.`;
+  $('fb').textContent=(ok?'Correct. ':'Not quite. ')+why;
+  $('score').textContent=`Score ${S.ok} / ${S.tot}`;
+  $('next').hidden=false;$('next').focus();
+  render();
+}
+function setMode(m){
+  S.mode=m;syncUi();
+  if(m==='quiz')newQuestion();else{ensureVisible(true);render()}
+}
+function setUnit(u){
+  if(S.unit===u)return;
+  const mm=S.unit==='in'?S.n/S.den*25.4:S.n;
+  S.unit=u;S.span=u==='in'?2:5;
+  S.n=u==='in'?Math.round(mm/25.4*S.den):Math.round(mm);
+  S.n=clamp(S.n,0,MAXU()*D());
+  $('err').hidden=true;$('find-note').textContent='';$('find').value='';
+  buildZoom();syncUi();
+  if(S.mode==='quiz')newQuestion();else{ensureVisible(true);render()}
+}
+
+/* ---- events ---- */
+const tape=$('tape'),ov=$('ov');
+function tapeToN(e){
+  const r=tape.getBoundingClientRect(),pw=r.width-2*PAD;
+  const v=S.win+((e.clientX-r.left-PAD)/pw)*S.span;
+  return v*D();
+}
+let drag=false;
+tape.addEventListener('pointerdown',e=>{if(S.mode==='quiz')return;drag=true;try{tape.setPointerCapture(e.pointerId)}catch(_){}S.n=clamp(Math.round(tapeToN(e)),0,MAXU()*D());render()});
+tape.addEventListener('pointermove',e=>{if(!drag)return;S.n=clamp(Math.round(tapeToN(e)),0,MAXU()*D());render()});
+['pointerup','pointercancel'].forEach(t=>tape.addEventListener(t,()=>{drag=false}));
+tape.addEventListener('keydown',e=>{
+  if(S.mode==='quiz')return;
+  const step=e.shiftKey?D():1;
+  if(e.key==='ArrowRight'||e.key==='ArrowUp'){setN(S.n+step);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setN(S.n-step);e.preventDefault()}
+  else if(e.key==='Home'){setN(0,true);e.preventDefault()}
+  else if(e.key==='End'){setN(MAXU()*D(),true);e.preventDefault()}
+});
+let odrag=false;
+function ovSet(e){const r=ov.getBoundingClientRect(),pw=r.width-2*PAD;const v=clamp((e.clientX-r.left-PAD)/pw,0,1)*MAXU();S.n=clamp(Math.round(v*D()),0,MAXU()*D());S.win=clamp(Math.round(v-S.span/2),0,MAXU()-S.span);render()}
+ov.addEventListener('pointerdown',e=>{odrag=true;try{ov.setPointerCapture(e.pointerId)}catch(_){}ovSet(e)});
+ov.addEventListener('pointermove',e=>{if(odrag)ovSet(e)});
+['pointerup','pointercancel'].forEach(t=>ov.addEventListener(t,()=>{odrag=false}));
+$('u-in').onclick=()=>setUnit('in');$('u-cm').onclick=()=>setUnit('cm');
+$('m-explore').onclick=()=>setMode('explore');$('m-quiz').onclick=()=>setMode('quiz');
+$('den').onchange=e=>{
+  const nd=+e.target.value,v=S.n/S.den;S.den=nd;S.n=Math.round(v*nd);
+  syncUi();
+  if(S.mode==='quiz')newQuestion();else{ensureVisible(true);render()}
+};
+$('count').onchange=e=>{S.count=e.target.checked;render()};
+$('go').onclick=doFind;
+$('find').addEventListener('keydown',e=>{if(e.key==='Enter')doFind()});
+$('b-m1').onclick=()=>setN(S.n-1);$('b-p1').onclick=()=>setN(S.n+1);
+$('b-mu').onclick=()=>setN(S.n-D());$('b-pu').onclick=()=>setN(S.n+D());
+$('next').onclick=newQuestion;
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,80)});
+buildZoom();syncUi();ensureVisible(true);render();
+window.__tm={S,fracStr,parseInches,parseCm,setN,render};
+}
+</script>
+</body></html>
