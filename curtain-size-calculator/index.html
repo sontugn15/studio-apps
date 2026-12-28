@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Curtain Size Calculator – Rod Width, Length & Panels</title>
+<meta name="claude:search" content="A curtain size calculator: enter the window and get the curtain rod width, rod height, finished curtain length, number of ready-made panels and fabric to sew, drawn to scale open and closed. Also called a curtain length calculator, drapery size calculator or curtain panel calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free curtain size calculator: enter your window to get the rod width, curtain length, number of panels and fabric needed, drawn to scale open and closed.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/curtain-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curtain Size Calculator – Rod Width, Length & Panels">
+<meta property="og:description" content="Find the curtain rod width, curtain length and number of panels for your window, drawn to scale open and closed. Inches or cm.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/curtain-size-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Curtain Size Calculator","url":"https://sontugn15.github.io/studio-apps/curtain-size-calculator/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","description":"Calculates curtain rod width, rod height, finished curtain length, the number of ready-made panels and the fabric needed to sew them from the window size, and draws the curtains to scale open and closed.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How wide should curtains be for my window?","acceptedAnswer":{"@type":"Answer","text":"Make the rod 8 to 16 inches wider than the window (4 to 8 inches past each side), then buy curtain fabric 2 to 2.5 times the rod width so the curtains look full when closed. Example: a 48 inch window with 6 inches of rod past each side needs a 60 inch rod and about 120 inches of flat fabric at 2x fullness, which is four 50 inch ready-made panels (two per side)."}},
+{"@type":"Question","name":"How high should I hang a curtain rod?","acceptedAnswer":{"@type":"Answer","text":"Hang the rod 4 to 6 inches above the top of the window frame. Going higher, up to a few inches below the ceiling, makes the window and the room look taller. The curtain length is measured from the rod down, so a higher rod needs a longer panel."}},
+{"@type":"Question","name":"How long should curtains be?","acceptedAnswer":{"@type":"Answer","text":"Floor length curtains end about 1/2 inch above the floor. Puddle curtains add 2 to 4 inches that rest on the floor. Sill length curtains end about 1/2 inch above the sill, and apron length curtains hang about 4 inches below the sill. For a rod 86 inches from the floor, floor length curtains on rings need an 84 inch panel."}},
+{"@type":"Question","name":"How many curtain panels do I need?","acceptedAnswer":{"@type":"Answer","text":"Divide the total fabric width you need (rod width times fullness, usually 2) by the width of one panel, then round up. Panels hung as a pair must be an even number, so 3 becomes 4. Most ready-made panels are 50 to 54 inches wide, so a 60 inch rod at 2x fullness (120 inches) needs four panels."}},
+{"@type":"Question","name":"How much fabric do I need to make curtains?","acceptedAnswer":{"@type":"Answer","text":"Cut each width 12 inches longer than the finished length (about 4 inches for the top hem and 8 inches for a double bottom hem). Add 3 inches of side hem for every panel to the total width, divide by the fabric width (54 inches is common) and round up to whole widths. Example: 84 inch curtains with 120 inches of fullness in 54 inch fabric need 3 widths of 96 inches, which is 8 yards."}},
+{"@type":"Question","name":"What is stack-back and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"Stack-back is the width the curtains take up when pulled open. A good rule of thumb is about one third of the closed panel width. If the rod does not extend at least that far past the window, the open curtains cover part of the glass and block light."}}
+]}
+</script>
+<style>
+/* VOICE a calm showroom assistant, plain and exact
+   IDEA the window wall drawn like a pattern-book elevation, the curtains hung on a real rod and drawn open or closed
+   PICTURE the wall from the front: ceiling, window, rod with finials, curtains in your fabric colour, floor, with the three key sizes marked
+   COLOUR white ground, deep teal ink for action, fabric swatches you can change, warm linen wall
+   TYPE Figtree
+   LAYOUT laptop: title, elevation wide left, settings right, sizes table below; phone: title, elevation, result, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13181a);--panel:light-dark(#f1f0ea,#1d2528);--ink:light-dark(#15221f,#eaf1ef);--muted:light-dark(#53605c,#a9b8b4);--line:light-dark(#c8cbc2,#3a4749);--field:light-dark(#fff,#13181a);--act:light-dark(#1b5f5a,#8fd8d0);--onact:light-dark(#fff,#08211e);--wall:light-dark(#efe8da,#2b3033);--wallink:light-dark(#15221f,#eaf1ef);--floor:light-dark(#cfa974,#4a3b2a);--glass:light-dark(#cfe3ee,#2f4654);--frame:light-dark(#fbfaf6,#c8cfd0);--good:light-dark(#1e6b3a,#7ddc9c);--bad:light-dark(#a3240f,#ff9d86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:66ch}
+.tool{display:grid;gap:18px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) 370px;align-items:start}.left{position:sticky;top:12px}}
+.fig{position:relative;height:clamp(320px,58vw,560px);background:var(--wall);border-radius:4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--wall);stroke-width:.9px;font-family:inherit;fill:var(--wallink)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px 18px;margin-top:12px;align-items:end}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:var(--act)}
+.k{font-size:14px;color:var(--muted);display:block}
+.v{font-size:20px;font-weight:700;white-space:nowrap}
+.note{margin:10px 0 0;max-width:70ch}
+.note .bad{color:var(--bad);font-weight:600}.note .ok{color:var(--good);font-weight:600}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.panel{display:grid;gap:16px;background:var(--panel);border-radius:4px;padding:16px}
+.grp{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw button[aria-pressed=true]{outline:3px solid var(--act);outline-offset:2px;border-color:var(--bg)}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td b{white-space:nowrap}
+.tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.t-fit{background:var(--act);color:var(--onact)}.t-hem{border:1px solid var(--good);color:var(--good)}.t-short{color:var(--bad);border:1px solid var(--bad)}
+tr.pick td{background:color-mix(in srgb,var(--act) 10%,transparent)}
+.read{background:var(--panel)}
+.cols{display:grid;gap:28px}
+@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em}.cols li{margin-bottom:6px}
+.eq{background:var(--bg);padding:12px 14px;border-radius:4px;font-weight:600}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+a{color:var(--act)}
+footer{color:var(--muted);font-size:15px}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--act);color:var(--onact);padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+@media(max-width:600px){th,td{padding-right:8px;font-size:14px}.seg button{padding:6px 10px}.v{font-size:18px}}
+</style></head><body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Curtain Size Calculator</h1>
+<p class="lede">Enter your window and how you want the curtains to hang. Get the rod width, curtain length and number of panels to buy, drawn on your wall open and closed.</p>
+<div class="tool">
+<div class="left">
+<div class="fig" id="fig"><svg id="plan" role="img" aria-label="Front view of the window wall with the curtain rod and curtains drawn to scale"></svg></div>
+<div class="res" aria-live="polite">
+<div><span class="k">Panel length to buy</span><span class="big" id="rec"></span></div>
+<div><span class="k">Rod width</span><span class="v" id="rodw"></span></div>
+<div><span class="k">Rod height from floor</span><span class="v" id="rodh"></span></div>
+<div><span class="k">Panels to buy</span><span class="v" id="panels"></span></div>
+</div>
+<p class="note" id="note"></p>
+<p class="note"><button id="copy">Copy measurements</button> <span class="hint" id="copied"></span></p>
+</div>
+<div class="panel">
+<div class="grp"><div class="head"><h2 style="font-size:20px">Window and wall</h2><div class="seg" id="unit" aria-label="Units"><button data-u="in">inches</button><button data-u="cm">cm</button></div></div>
+<div class="two"><label><span>Window width <span class="ub"></span></span><input id="winW" type="number" inputmode="decimal" step="any" min="6"></label><label><span>Window height <span class="ub"></span></span><input id="winH" type="number" inputmode="decimal" step="any" min="6"></label></div>
+<div class="two"><label><span>Sill height from floor <span class="ub"></span></span><input id="sill" type="number" inputmode="decimal" step="any" min="0"></label><label><span>Ceiling height <span class="ub"></span></span><input id="ceil" type="number" inputmode="decimal" step="any" min="24"></label></div></div>
+<div class="grp"><h3>Rod</h3>
+<div class="two"><label><span>Rod past each side <span class="ub"></span></span><input id="over" type="number" inputmode="decimal" step="any" min="0"></label><label><span>Rod above window <span class="ub"></span></span><input id="above" type="number" inputmode="decimal" step="any" min="0"></label></div>
+<label>How the curtain hangs<select id="head"><option value="rings">Rings or clips</option><option value="pocket">Rod pocket or tabs</option><option value="grommet">Grommets</option></select></label></div>
+<div class="grp"><h3>Curtains</h3>
+<label>Length<select id="style"><option value="floor">Floor length (1/2 in above floor)</option><option value="puddle">Puddle (3 in on the floor)</option><option value="sill">Sill length</option><option value="apron">Apron (4 in below sill)</option></select></label>
+<div><span class="k">Fullness</span><div class="seg" id="full"><button data-f="1.5">1.5x</button><button data-f="2">2x</button><button data-f="2.5">2.5x</button><button data-f="3">3x</button></div></div>
+<div><span class="k">Panels</span><div class="seg" id="pair"><button data-p="1">Pair (two panels)</button><button data-p="0">Single panel</button></div></div>
+<div class="two"><label><span>Ready-made panel width <span class="ub"></span></span><input id="panelW" type="number" inputmode="decimal" step="any" min="10"></label><label><span>Fabric width (sewing) <span class="ub"></span></span><input id="boltW" type="number" inputmode="decimal" step="any" min="20"></label></div></div>
+<div class="grp"><h3>Drawing</h3>
+<div class="seg" id="view"><button data-v="closed">Closed</button><button data-v="open">Open</button></div>
+<div class="sw" id="col" aria-label="Fabric colour"></div></div>
+<button id="reset">Reset to example</button>
+</div>
+</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Standard panel lengths for your window</h2>
+<div class="scroll"><table><thead><tr><th>Panel length</th><th>Where it ends</th><th>Result</th></tr></thead><tbody id="sizes"></tbody></table></div>
+<div class="res" style="margin-top:18px" id="more"></div>
+</div></section>
+<section class="band read"><div class="wrap"><div class="cols">
+<div><h2>How to use</h2><ol><li>Choose inches or cm, then enter the window width and height, the sill height from the floor and the ceiling height.</li><li>Set how far the rod runs past each side of the window (6 in is typical) and how far above the window it hangs (4 in).</li><li>Pick how the curtain hangs, how long it should be and the fullness. 2x is the standard full look.</li><li>Read the rod width, the panel length to buy and the number of panels. Check the drawing, then switch to Open to see whether the curtains clear the glass.</li></ol>
+<p>Your numbers are remembered on this device. Nothing is sent anywhere.</p></div>
+<div><h2>How the sizes are worked out</h2>
+<p class="eq">Rod width = window + 2 × overhang. Fabric width = rod width × fullness. Length = rod height − drop − end height</p>
+<p><b>Width.</b> The rod is the window plus the overhang on both sides. Flat fabric is rod width times fullness (1.5x light, 2x standard, 2.5x to 3x rich). The panel count is that total divided by one panel's width, rounded up, and made even if you hang a pair.</p>
+<p><b>Length.</b> The top of the fabric sits 1.5 in below the rod for rings and clips, about 1/2 in above it for a rod pocket and 1 in above it for grommets. The bottom ends 1/2 in above the floor, 3 in on it for a puddle, 1/2 in above the sill, or 4 in below the sill. The difference is the length to buy. Hanging details vary by product, so measure your own hardware and treat the result as accurate to about 1 in.</p>
+<p><b>Stack-back</b> is estimated as one third of the closed panel width. <b>Sewing.</b> Each width is cut 12 in longer than finished (4 in top, 8 in double hem) and 3 in of side hem is added per panel.</p></div>
+</div></div></section>
+<section class="band read" style="padding-top:0"><div class="wrap cols">
+<div><h2>Common curtain sizes</h2><div class="scroll"><table><thead><tr><th>Window or rod</th><th>Typical panels</th></tr></thead><tbody>
+<tr><td>36 in window, 48 in rod</td><td><b>Two 50 in</b> panels (2x)</td></tr>
+<tr><td>48 in window, 60 in rod</td><td><b>Four 50 in</b> or <b>two 60 in</b></td></tr>
+<tr><td>60 in window, 72 in rod</td><td><b>Four 50 in</b> or <b>two 72 in</b></td></tr>
+<tr><td>72 in window, 84 in rod</td><td><b>Four 54 in</b> panels</td></tr>
+<tr><td>Standard 8 ft ceiling</td><td><b>84 in</b> or <b>95 in</b> long</td></tr>
+<tr><td>9 ft ceiling</td><td><b>108 in</b> long</td></tr>
+<tr><td>10 ft ceiling</td><td><b>120 in</b> long</td></tr>
+</tbody></table></div><p class="hint">Typical ready-made sizes, 2x fullness. Check against your window with the calculator.</p></div>
+<div><h2>Common questions</h2>
+<details open><summary>How wide should curtains be for my window?</summary><p>Make the rod 8 to 16 inches wider than the window (4 to 8 inches past each side), then buy curtain fabric 2 to 2.5 times the rod width so the curtains look full when closed. Example: a 48 inch window with 6 inches of rod past each side needs a 60 inch rod and about 120 inches of flat fabric at 2x fullness, which is four 50 inch ready-made panels (two per side).</p></details>
+<details><summary>How high should I hang a curtain rod?</summary><p>Hang the rod 4 to 6 inches above the top of the window frame. Going higher, up to a few inches below the ceiling, makes the window and the room look taller. The curtain length is measured from the rod down, so a higher rod needs a longer panel.</p></details>
+<details><summary>How long should curtains be?</summary><p>Floor length curtains end about 1/2 inch above the floor. Puddle curtains add 2 to 4 inches that rest on the floor. Sill length curtains end about 1/2 inch above the sill, and apron length curtains hang about 4 inches below the sill. For a rod 86 inches from the floor, floor length curtains on rings need an 84 inch panel.</p></details>
+<details><summary>How many curtain panels do I need?</summary><p>Divide the total fabric width you need (rod width times fullness, usually 2) by the width of one panel, then round up. Panels hung as a pair must be an even number, so 3 becomes 4. Most ready-made panels are 50 to 54 inches wide, so a 60 inch rod at 2x fullness (120 inches) needs four panels.</p></details>
+<details><summary>How much fabric do I need to make curtains?</summary><p>Cut each width 12 inches longer than the finished length (about 4 inches for the top hem and 8 inches for a double bottom hem). Add 3 inches of side hem for every panel to the total width, divide by the fabric width (54 inches is common) and round up to whole widths. Example: 84 inch curtains with 120 inches of fullness in 54 inch fabric need 3 widths of 96 inches, which is 8 yards.</p></details>
+<details><summary>What is stack-back and why does it matter?</summary><p>Stack-back is the width the curtains take up when pulled open. A good rule of thumb is about one third of the closed panel width. If the rod does not extend at least that far past the window, the open curtains cover part of the glass and block light.</p></details>
+</div></div></section>
+<section class="band more"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Pick the rug that goes under the same window wall</span></a>
+<a href="../window-overhang-calculator/">Window Overhang Calculator<span>Shade the same window from summer sun</span></a>
+<a href="../60-30-10-color-rule-generator/">60-30-10 Color Rule Generator<span>Choose curtain, wall and sofa colours that work together</span></a>
+<a href="../chandelier-size-calculator/">Chandelier Size Calculator<span>Size the light for the same room</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),svg=$('plan'),KEY='curtain-size-calculator',IN=2.54;
+const DEF={u:'in',winW:48,winH:52,sill:30,ceil:96,over:6,above:4,style:'floor',head:'rings',full:2,pair:1,panelW:50,boltW:54,view:'closed',col:'#b5523b'};
+const S=Object.assign({},DEF);
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in DEF){if(k in o&&typeof o[k]===typeof DEF[k]&&(typeof o[k]!=='number'||isFinite(o[k])))S[k]=o[k]}}catch(e){}
+const NUM=['winW','winH','sill','ceil','over','above','panelW','boltW'];
+const COLS=[['#b5523b','Terracotta'],['#6f9275','Sage'],['#34476b','Navy'],['#d6c7a6','Oatmeal']];
+const LEN={in:[45,54,63,72,84,95,96,108,120,132,144],cm:[150,160,180,200,220,240,260].map(c=>c/IN)};
+const trim=n=>String(+n.toFixed(1));
+const fmt=v=>S.u==='in'?trim(v)+' in':trim(v*IN)+' cm';
+const disp=v=>S.u==='in'?+v.toFixed(2):+(v*IN).toFixed(1);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mx=(v,m)=>Math.max(m,v);
+function calc(){
+ const winW=mx(S.winW,6),winH=mx(S.winH,6),sill=mx(S.sill,0),ceil=mx(S.ceil,24),over=mx(S.over,0),above=mx(S.above,0);
+ const rodW=winW+2*over,rodH=sill+winH+above;
+ const top=rodH+{rings:-1.5,pocket:.5,grommet:1}[S.head];
+ const bottom={floor:.5,puddle:-3,sill:sill+.5,apron:sill-4}[S.style];
+ const need=top-bottom,groups=S.pair?2:1;
+ const total=rodW*S.full;
+ const pw=mx(S.panelW,10);
+ let n=Math.ceil(total/pw-1e-9);if(S.pair&&n%2)n++;n=Math.max(n,groups);
+ const actual=n*pw/rodW;
+ const rows=LEN[S.u].map(len=>{const diff=len-need,b=top-len;
+  let end;
+  if(S.style==='floor'||S.style==='puddle')end=b>=0?fmt(b)+' above floor':fmt(-b)+' on the floor';
+  else{const d=b-sill;end=d>=0?fmt(d)+' above sill':fmt(-d)+' below sill'}
+  const cls=diff>=-1&&diff<=1.5?'fit':diff>1.5?'hem':'short';
+  const txt=cls==='fit'?'Fits':cls==='hem'?'Hem up '+fmt(diff):'Too short by '+fmt(-diff);
+  return{len,end,cls,txt,diff}});
+ let rec=rows.find(r=>r.diff>=-1);const custom=!rec;if(custom)rec=rows[rows.length-1];
+ const cutLen=need+12,flat=total+3*groups,widths=Math.ceil(flat/mx(S.boltW,20)-1e-9),fab=widths*cutLen;
+ const closedW=rodW/groups,stack=closedW/3;
+ return{winW,winH,sill,ceil,over,above,rodW,rodH,top,bottom,need,groups,total,pw,n,actual,rows,rec,custom,cutLen,widths,fab,closedW,stack,clears:over>=stack-.01}
+}
+const f2=n=>n.toFixed(2).replace(/\.?0+$/,'');
+function fabricTxt(c){return S.u==='in'?f2(Math.ceil(c.fab/36*4)/4)+' yd':(Math.ceil(c.fab*IN/100*10)/10).toFixed(1)+' m'}
+function panelsTxt(c){return c.n+' × '+fmt(c.pw)}
+function dimH(y,x1,x2,t,fs){return `<g stroke="var(--wallink)" stroke-width=".35" fill="none"><path d="M${x1} ${y}H${x2}M${x1} ${y-1.2}V${y+1.2}M${x2} ${y-1.2}V${y+1.2}"/></g><text x="${(x1+x2)/2}" y="${y-1.8}" font-size="${fs}" text-anchor="middle" font-weight="700">${t}</text>`}
+function dimV(x,y1,y2,t,fs,anchor,tx){return `<g stroke="var(--wallink)" stroke-width=".35" fill="none"><path d="M${x} ${y1}V${y2}M${x-1.2} ${y1}H${x+1.2}M${x-1.2} ${y2}H${x+1.2}"/></g><text x="${tx}" y="${(y1+y2)/2+fs*.35}" font-size="${fs}" text-anchor="${anchor}" font-weight="700">${t}</text>`}
+function panel(x0,x1,yTop,yBot,fw,col,head){
+ const w=x1-x0,n=Math.max(2,Math.round(w/fw)),step=w/n;let s=`<rect x="${x0}" y="${yTop}" width="${w}" height="${yBot-yTop}" fill="${col}"/>`;
+ for(let i=0;i<n;i++)s+=`<rect x="${(x0+i*step).toFixed(2)}" y="${yTop}" width="${(step/2).toFixed(2)}" height="${yBot-yTop}" fill="#000" fill-opacity=".14"/><rect x="${(x0+i*step+step/2).toFixed(2)}" y="${yTop}" width="${(step*.18).toFixed(2)}" height="${yBot-yTop}" fill="#fff" fill-opacity=".14"/>`;
+ s+=`<rect x="${x0}" y="${yBot-3}" width="${w}" height="3" fill="#000" fill-opacity=".12"/>`;
+ if(head==='grommet'){for(let x=x0+2;x<x1-1;x+=Math.max(4,w/Math.round(w/5)))s+=`<circle cx="${x.toFixed(2)}" cy="${yTop+1.6}" r=".7" fill="#222" fill-opacity=".7"/>`}
+ return s
+}
+function draw(c){
+ const fs=Math.min(6,Math.max(2.5,(c.rodW+40)/28)),L=c.over+6+fs*9,vx0=-L,vx1=c.winW+L,vw=vx1-vx0;
+ const Y=h=>c.ceil-h,top=Y(c.ceil)-3,bot=Y(0)+5;
+ let s=`<rect x="${vx0}" y="${Y(c.ceil)}" width="${vw}" height="${c.ceil}" fill="var(--wall)"/>`;
+ s+=`<rect x="${vx0}" y="${Y(c.ceil)-3}" width="${vw}" height="3" fill="var(--frame)" stroke="var(--line)" stroke-width=".2"/>`;
+ s+=`<rect x="${vx0}" y="${Y(4)}" width="${vw}" height="4" fill="var(--frame)" stroke="var(--line)" stroke-width=".2"/><rect x="${vx0}" y="${Y(0)}" width="${vw}" height="5" fill="var(--floor)"/>`;
+ const wt=c.sill+c.winH;
+ s+=`<rect x="-2.5" y="${Y(wt+2.5)}" width="${c.winW+5}" height="${c.winH+5}" fill="var(--frame)" stroke="var(--line)" stroke-width=".25"/><rect x="0" y="${Y(wt)}" width="${c.winW}" height="${c.winH}" fill="var(--glass)"/>`;
+ if(c.winW>=30)s+=`<rect x="${c.winW/2-.6}" y="${Y(wt)}" width="1.2" height="${c.winH}" fill="var(--frame)"/>`;
+ if(c.winH>=40)s+=`<rect x="0" y="${Y(c.sill+c.winH*.55)-.6}" width="${c.winW}" height="1.2" fill="var(--frame)"/>`;
+ s+=`<rect x="-4.5" y="${Y(c.sill)-.2}" width="${c.winW+9}" height="1.8" fill="var(--frame)" stroke="var(--line)" stroke-width=".25"/>`;
+ const rx0=-c.over,rx1=c.winW+c.over,ry=Y(c.rodH),col=S.col,yT=Y(c.top),bd=c.bottom<0?0:c.bottom,yB=Y(bd);
+ const closed=S.view==='closed';
+ if(closed){
+  if(c.groups===2){const m=c.winW/2;s+=panel(rx0,m+.4,yT,yB,4.2,col,S.head)+panel(m-.4,rx1,yT,yB,4.2,col,S.head)}
+  else s+=panel(rx0,rx1,yT,yB,4.2,col,S.head);
+ }else{
+  const st=Math.min(c.stack,c.closedW-2)||1;
+  if(c.groups===2)s+=panel(rx0,rx0+st,yT,yB,2.4,col,S.head)+panel(rx1-st,rx1,yT,yB,2.4,col,S.head);
+  else s+=panel(rx1-st,rx1,yT,yB,2.4,col,S.head);
+ }
+ if(S.style==='puddle'&&closed){const cs=c.groups===2?[[rx0,c.winW/2],[c.winW/2,rx1]]:[[rx0,rx1]];for(const[a,b]of cs)s+=`<ellipse cx="${(a+b)/2}" cy="${Y(0)+.4}" rx="${(b-a)/2+1.5}" ry="2.2" fill="${col}"/>`}
+ if(S.head==='rings'){const cs=closed?(c.groups===2?[[rx0,c.winW/2],[c.winW/2,rx1]]:[[rx0,rx1]]):(c.groups===2?[[rx0,rx0+Math.min(c.stack,c.closedW-2)],[rx1-Math.min(c.stack,c.closedW-2),rx1]]:[[rx1-Math.min(c.stack,c.closedW-2),rx1]]);for(const[a,b]of cs){const k=Math.max(2,Math.round((b-a)/5));for(let i=0;i<=k;i++)s+=`<circle cx="${(a+(b-a)*i/k).toFixed(2)}" cy="${ry+.6}" r="1.3" fill="none" stroke="#9aa3a0" stroke-width=".5"/>`}}
+ s+=`<rect x="${rx0}" y="${ry-.7}" width="${rx1-rx0}" height="1.4" rx=".6" fill="#6d6a63"/><circle cx="${rx0-1.6}" cy="${ry}" r="1.7" fill="#4b4943"/><circle cx="${rx1+1.6}" cy="${ry}" r="1.7" fill="#4b4943"/>`;
+ s+=dimH(Y(c.rodH)-4,rx0,rx1,'Rod '+fmt(c.rodW),fs);
+ const lx=rx1+3.5+1.7;
+ s+=dimV(lx+3,yT,yB,fmt(c.need),fs,'start',lx+5.5);
+ s+=dimV(rx0-7,Y(0),ry,'Rod '+fmt(c.rodH),fs,'end',rx0-9);
+ svg.setAttribute('viewBox',`${vx0} ${top} ${vw} ${bot-top}`);
+ svg.innerHTML=s;
+}
+function render(){
+ const c=calc();
+ $('rec').textContent=c.custom?fmt(c.need):fmt(c.rec.len);
+ $('rodw').textContent=fmt(c.rodW);$('rodh').textContent=fmt(c.rodH);
+ $('panels').textContent=panelsTxt(c);
+ let h='';
+ if(c.custom)h+=`<span class="bad">No standard length is long enough</span>: order custom panels ${fmt(c.need)} long. `;
+ else if(c.rec.cls==='hem')h+=`The nearest standard panel is ${fmt(c.rec.len)}; hem it up ${fmt(c.rec.diff)} for an exact fit (exact length needed: ${fmt(c.need)}). `;
+ else h+=`Exact length needed: ${fmt(c.need)}, so the ${fmt(c.rec.len)} panel fits. `;
+ h+=`Fullness comes to <b>${trim(c.actual)}x</b> with ${c.n} panels of ${fmt(c.pw)}`;
+ if(c.actual<1.5)h+=` <span class="bad">(thin: add panels)</span>`;
+ h+=`. Or buy ${c.groups===2?'2 wider panels, each':'1 wider panel,'} at least ${fmt(c.total/c.groups)} wide. `;
+ h+=c.clears?`<span class="ok">Open curtains clear the glass</span> (about ${fmt(c.stack)} stack-back each side).`:`<span class="bad">Open curtains stack about ${fmt(c.stack)} and cover ${fmt(c.stack-c.over)} of glass each side.</span> Extend the rod to at least ${fmt(c.stack)} past the window (rod ${fmt(c.winW+2*c.stack)}).`;
+ if(c.rodH+2>c.ceil)h+=` <span class="bad">The rod is above the ceiling: lower it or check the heights.</span>`;
+ $('note').innerHTML=h;
+ $('sizes').innerHTML=c.rows.map(r=>`<tr${r===c.rec&&!c.custom?' class="pick"':''}><td><b>${fmt(r.len)}</b></td><td>${r.end}</td><td><span class="tag t-${r.cls}">${r.txt}</span></td></tr>`).join('');
+ $('more').innerHTML=`<div><span class="k">Flat fabric needed</span><span class="v">${fmt(c.total)}</span></div><div><span class="k">Fabric to sew (${c.widths} × ${fmt(c.cutLen)})</span><span class="v">${fabricTxt(c)}</span></div><div><span class="k">Closed panel width</span><span class="v">${fmt(c.closedW)}</span></div><div><span class="k">Stack-back each side</span><span class="v">${fmt(c.stack)}</span></div>`;
+ draw(c);
+ for(const b of document.querySelectorAll('#unit button'))b.setAttribute('aria-pressed',b.dataset.u===S.u);
+ for(const b of document.querySelectorAll('#full button'))b.setAttribute('aria-pressed',+b.dataset.f===S.full);
+ for(const b of document.querySelectorAll('#pair button'))b.setAttribute('aria-pressed',!!+b.dataset.p===!!S.pair);
+ for(const b of document.querySelectorAll('#view button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);
+ for(const b of document.querySelectorAll('#col button'))b.setAttribute('aria-pressed',b.dataset.c===S.col);
+ for(const e of document.querySelectorAll('.ub'))e.textContent='('+S.u+')';
+ window.__curtain=c;
+ save();
+}
+function fill(){for(const k of NUM)$(k).value=disp(S[k]);$('style').value=S.style;$('head').value=S.head}
+$('col').innerHTML=COLS.map(([c,n])=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('');
+for(const k of NUM)$(k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isFinite(v))return;S[k]=S.u==='in'?v:v/IN;render()});
+for(const k of ['style','head'])$(k).addEventListener('change',e=>{S[k]=e.target.value;render()});
+$('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const was=S.u;S.u=b.dataset.u;if(was!==S.u){if(S.u==='cm'){S.panelW=140/IN;S.boltW=140/IN}else{S.panelW=50;S.boltW=54}}fill();render()});
+$('full').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.full=+b.dataset.f;render()}});
+$('pair').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.pair=+b.dataset.p;render()}});
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.v;render()}});
+$('col').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.col=b.dataset.c;render()}});
+$('reset').addEventListener('click',()=>{const u=S.u;Object.assign(S,DEF);if(u==='cm'){S.u='cm';S.panelW=140/IN;S.boltW=140/IN}fill();render()});
+$('copy').addEventListener('click',async()=>{const c=calc();const t=`Curtain measurements\nWindow: ${fmt(c.winW)} × ${fmt(c.winH)}\nRod: ${fmt(c.rodW)} wide, ${fmt(c.rodH)} from the floor\nPanel length: ${fmt(c.custom?c.need:c.rec.len)} (exact ${fmt(c.need)})\nPanels: ${panelsTxt(c)} (${trim(c.actual)}x fullness)\nFabric to sew: ${fabricTxt(c)}`;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('copied').textContent=ok?'Copied.':'Copy not available here; select the numbers instead.';setTimeout(()=>$('copied').textContent='',2500)});
+fill();render();
+}
+</script>
+</body></html>
