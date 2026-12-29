@@ -29,5 +29,6 @@
   {"slug": "recessed-lighting-layout-calculator", "name": "Recessed Lighting Layout Calculator", "desc": "Enter your room and ceiling height to get how many recessed lights you need, the spacing and wall distance on a to-scale ceiling plan, with a joist and circuit check.", "date": "2026-12-26"},
   {"slug": "paper-size-comparison", "name": "Paper Size Comparison", "desc": "Overlay A4, Letter, Legal, Tabloid, ANSI and ARCH sheets to scale, read mm, inches and pixels at any DPI, and see how many small sheets fit on a big one.", "date": "2026-12-27"},
   {"slug": "how-to-read-a-tape-measure", "name": "Tape Measure Reader", "desc": "Drag a pointer along an interactive tape to read any fraction of an inch or centimetre, see the marks counted step by step and practise with a quiz.", "date": "2026-12-28"},
-  {"slug": "curtain-size-calculator", "name": "Curtain Size Calculator", "desc": "Enter your window to get the curtain rod width, panel length, number of panels and fabric to sew, drawn to scale open and closed.", "date": "2026-12-29"}
+  {"slug": "curtain-size-calculator", "name": "Curtain Size Calculator", "desc": "Enter your window to get the curtain rod width, panel length, number of panels and fabric to sew, drawn to scale open and closed.", "date": "2026-12-29"},
+  {"slug": "online-ruler", "name": "Online Ruler", "desc": "Calibrate an inch, cm and mm ruler to your screen with a credit card or coin, measure with two markers, or print a true-size ruler.", "date": "2026-12-30"}
 ]

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Online Ruler – Actual Size Inch, cm & mm Ruler</title>
+<meta name="description" content="Free online ruler in actual size: calibrate it with a credit card or coin, measure in inches, cm and mm with two markers, or print a true-size ruler.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/online-ruler/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online Ruler – Actual Size Inch, cm & mm Ruler">
+<meta property="og:description" content="Calibrate the ruler to your screen with a credit card, then measure in inches, cm and mm. Or print an actual-size ruler.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/online-ruler/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Online Ruler","url":"https://sontugn15.github.io/studio-apps/online-ruler/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"An actual-size online ruler in inches, centimetres and millimetres. Calibrate it to your own screen with a credit card or coin, measure with two draggable markers and print a true-size ruler.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is an online ruler accurate?","acceptedAnswer":{"@type":"Answer","text":"An online ruler is only accurate after you calibrate it to your own screen. A browser does not know the physical size of your display, so it assumes 96 CSS pixels per inch, which is wrong on most phones and many monitors. Hold a credit card (85.60 mm wide) against the screen, match the on-screen card to it, and the ruler is then usually accurate to within 1 mm."}},
+{"@type":"Question","name":"What size is a credit card?","acceptedAnswer":{"@type":"Answer","text":"A standard bank card (ISO/IEC 7810 ID-1) is 85.60 mm wide and 53.98 mm tall, which is 3.370 by 2.125 inches. Every debit card, credit card and most ID cards share this size, so it is the easiest reference to calibrate against."}},
+{"@type":"Question","name":"How many millimetres are in an inch?","acceptedAnswer":{"@type":"Answer","text":"One inch is exactly 25.4 millimetres, so one centimetre is about 0.3937 inch. One sixteenth of an inch, the smallest mark on most rulers, is 1.5875 mm. To convert, multiply inches by 25.4 for millimetres or divide millimetres by 25.4 for inches."}},
+{"@type":"Question","name":"Why does the ruler change size when I zoom the page?","acceptedAnswer":{"@type":"Answer","text":"Browser zoom changes how many screen pixels one CSS pixel covers, so a ruler drawn in pixels grows or shrinks with it. If you zoom or move the window to another screen, calibrate again. This ruler warns you when it detects that the pixel ratio changed since you last calibrated."}},
+{"@type":"Question","name":"Can I print an actual-size ruler?","acceptedAnswer":{"@type":"Answer","text":"Yes. The print button makes a 25 cm and 9 inch ruler that fits Letter and A4 paper. Printers use real physical units, so no screen calibration is needed, but choose scale 100 percent or Actual size in the print dialog. Check the printed ruler against a known object such as a credit card."}},
+{"@type":"Question","name":"What coin or object can I use to calibrate?","acceptedAnswer":{"@type":"Answer","text":"Use anything with a known size: a credit card (85.60 x 53.98 mm), a US quarter (24.26 mm across), a euro 2 coin (25.75 mm) or any length you measured with a real ruler. A longer object gives a more accurate calibration, so use the card where it fits on the screen, and its short side on a narrow phone."}}
+]}
+</script>
+<style>
+/* VOICE a calm workshop helper: plain, exact, no fuss
+   IDEA a ruler lying on a bench, calibrated by laying a real card on the glass
+   PICTURE a boxwood-yellow ruler with cm on the top edge and inch sixteenths on the bottom edge and two red measuring markers
+   COLOUR white ground, ink green for action, warm yellow ruler body
+   TYPE Figtree
+   LAYOUT laptop: title, ruler full width, readout and calibration side by side; phone: title, readout, ruler, calibration */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--panel:light-dark(#f2f0e8,#1e2528);--ink:light-dark(#17201e,#eaf0ee);--muted:light-dark(#56615d,#a9b7b3);--line:light-dark(#c9cbc1,#3a4749);--field:light-dark(#fff,#14181a);--act:light-dark(#1b5f5a,#8fd8d0);--onact:light-dark(#fff,#08211e);--rul:light-dark(#f2d77a,#b79a3b);--rulink:#2a2410;--mark:light-dark(#d1341f,#ff8a73);--bad:light-dark(#a3240f,#ff9d86);--good:light-dark(#1e6b3a,#7ddc9c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:28px}h3{font-size:18px;letter-spacing:0}
+.lede{margin:6px 0 0;color:var(--muted);max-width:66ch}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap}.seg button{border-radius:0;min-height:40px;padding:6px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 18px;margin-top:14px;align-items:end}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:var(--act)}
+.k{font-size:14px;color:var(--muted);display:block}
+.v{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rwrap{margin-top:14px;border:1px solid var(--line);border-radius:4px;overflow:auto;background:var(--panel)}
+.rwrap.h{max-width:100%}
+.rwrap.v{max-height:min(70vh,640px);width:fit-content;max-width:100%}
+#ruler{display:block}
+#ruler text{font-family:inherit;fill:var(--rulink);font-weight:600}
+.hd{touch-action:none;cursor:grab}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.cal{display:grid;gap:14px;background:var(--panel);border-radius:4px;padding:16px;margin-top:18px}
+.calgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.calgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;overflow:auto;min-height:130px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl input[type=range]{flex:1 1 180px;min-height:44px;accent-color:var(--act)}
+label{display:grid;gap:3px;font-size:14px;font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:42px}
+.warn{color:var(--bad);font-weight:600;margin:0}
+.ok{color:var(--good);font-weight:600}
+main section.band:nth-of-type(even){background:var(--panel)}
+.cols{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--bg)}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--act);color:var(--onact)!important;padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+#printsheet{display:none}
+@media print{
+ @page{size:landscape;margin:10mm}
+ body>*:not(#printsheet){display:none!important}
+ #printsheet{display:block;color:#000;background:#fff}
+ #printsheet svg{display:block;width:252mm;height:46mm}
+ #printsheet p{font:12px sans-serif;margin:6mm 0 0}
+}
+</style></head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>Online Ruler (Actual Size)</h1>
+<p class="lede">Calibrate once with a credit card or coin, then measure in inches, centimetres and millimetres with two markers. Or print a true-size ruler.</p>
+<div class="bar">
+ <div class="seg" id="units" role="group" aria-label="Units shown"><button data-s="both">cm + inch</button><button data-s="cm">cm / mm</button><button data-s="in">inch</button></div>
+ <div class="seg" id="orient" role="group" aria-label="Direction"><button data-o="h">Horizontal</button><button data-o="v">Vertical</button></div>
+ <button id="print">Print actual-size ruler</button>
+</div>
+<div class="read" aria-live="polite">
+ <div><span class="k">Between the markers</span><span class="big" id="rmm">0 mm</span></div>
+ <div><span class="k">Centimetres</span><span class="v" id="rcm">0 cm</span></div>
+ <div><span class="k">Inches (decimal)</span><span class="v" id="rin">0 in</span></div>
+ <div><span class="k">Nearest 1/16 inch</span><span class="v" id="rfr">0 in</span></div>
+</div>
+<div class="bar"><button id="copy">Copy measurement</button><button id="mreset">Reset markers</button><span class="hint" id="copied"></span></div>
+<div class="rwrap h" id="rwrap"><svg id="ruler" role="img" aria-label="Ruler with two draggable markers"></svg></div>
+<p class="hint">Drag the red handles, or tap the ruler to move the nearest marker. Scroll sideways (or down in vertical mode) for more length.</p>
+
+<div class="cal" id="calbox">
+ <h2>1. Calibrate to your screen</h2>
+ <p class="hint" style="margin:0">Hold a real object against the glass. Change the size until the shape on screen exactly matches the object. The ruler above then reads true.</p>
+ <div class="calgrid">
+  <div style="display:grid;gap:12px">
+   <label>Reference object
+    <select id="ref">
+     <option value="card-l">Credit card, long side (85.60 mm)</option>
+     <option value="card-s">Credit card, short side (53.98 mm)</option>
+     <option value="quarter">US quarter coin (24.26 mm)</option>
+     <option value="euro2">Euro 2 coin (25.75 mm)</option>
+     <option value="custom">Custom length I measured</option>
+    </select></label>
+   <label id="customrow" hidden>Custom length (mm)<input id="custom" type="number" inputmode="decimal" min="5" max="400" step="0.1" value="100"></label>
+   <div class="ctl">
+    <button id="m1" aria-label="Smaller, fine">−</button>
+    <input id="slider" type="range" min="2" max="14" step="0.005" aria-label="Pixels per millimetre">
+    <button id="p1" aria-label="Bigger, fine">+</button>
+   </div>
+   <div class="ctl"><button id="m5" aria-label="Smaller, coarse">− −</button><button id="p5" aria-label="Bigger, coarse">+ +</button><button id="def">Reset to 96 px/in</button></div>
+   <p class="hint" style="margin:0" id="scaleinfo"></p>
+   <p class="warn" id="zoomwarn" hidden>The page zoom or screen changed since you calibrated. Calibrate again for an accurate ruler.</p>
+  </div>
+  <div class="stage" id="stage" aria-label="Reference shape drawn at your current scale"></div>
+ </div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div><h2>How to use the online ruler</h2>
+<ol>
+<li>Pick a reference object you have: a credit card, a US quarter, a euro 2 coin, or a length you measured yourself.</li>
+<li>Put the object flat on the screen and press + or − (or drag the slider) until the drawn shape is exactly as wide as the object. On a narrow phone use the card's short side or a coin.</li>
+<li>Lay the item to measure along the ruler, or drag the two red markers to the ends of what you want to measure.</li>
+<li>Read the distance in mm, cm, decimal inches and the nearest 1/16 inch, then press Copy.</li>
+</ol>
+<p>Your calibration is saved in this browser. If you zoom the page or switch screens, calibrate again.</p></div>
+<div><h2>How the ruler works</h2>
+<p>A web page measures in CSS pixels, and a CSS pixel has no fixed physical size. Calibration fixes that: if a credit card is 85.60 mm wide and you stretch the on-screen card to match it at 323 px, the screen has 323 / 85.6 = 3.77 pixels per millimetre.</p>
+<p>The ruler then draws every tick at <b>pixels per mm × millimetres</b>. An inch is exactly 25.4 mm, so 1/16 inch is 1.5875 mm. The fraction readout rounds the distance to the nearest sixteenth and reduces it, so 41.3 mm reads 1 5/8 in.</p>
+<table><thead><tr><th>Object</th><th>Size</th></tr></thead><tbody>
+<tr><td>Credit / debit card</td><td><b>85.60 × 53.98 mm</b> (3.370 × 2.125 in)</td></tr>
+<tr><td>US quarter</td><td><b>24.26 mm</b> (0.955 in)</td></tr>
+<tr><td>Euro 2 coin</td><td><b>25.75 mm</b> (1.014 in)</td></tr>
+<tr><td>1 inch</td><td><b>25.4 mm</b> exactly</td></tr>
+<tr><td>1/16 inch</td><td><b>1.5875 mm</b></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Common questions</h2>
+<details open><summary>Is an online ruler accurate?</summary><p>An online ruler is only accurate after you calibrate it to your own screen. A browser does not know the physical size of your display, so it assumes 96 CSS pixels per inch, which is wrong on most phones and many monitors. Hold a credit card (85.60 mm wide) against the screen, match the on-screen card to it, and the ruler is then usually accurate to within 1 mm.</p></details>
+<details><summary>What size is a credit card?</summary><p>A standard bank card (ISO/IEC 7810 ID-1) is 85.60 mm wide and 53.98 mm tall, which is 3.370 by 2.125 inches. Every debit card, credit card and most ID cards share this size, so it is the easiest reference to calibrate against.</p></details>
+<details><summary>How many millimetres are in an inch?</summary><p>One inch is exactly 25.4 millimetres, so one centimetre is about 0.3937 inch. One sixteenth of an inch, the smallest mark on most rulers, is 1.5875 mm. To convert, multiply inches by 25.4 for millimetres or divide millimetres by 25.4 for inches.</p></details>
+<details><summary>Why does the ruler change size when I zoom the page?</summary><p>Browser zoom changes how many screen pixels one CSS pixel covers, so a ruler drawn in pixels grows or shrinks with it. If you zoom or move the window to another screen, calibrate again. This ruler warns you when it detects that the pixel ratio changed since you last calibrated.</p></details>
+<details><summary>Can I print an actual-size ruler?</summary><p>Yes. The print button makes a 25 cm and 9 inch ruler that fits Letter and A4 paper. Printers use real physical units, so no screen calibration is needed, but choose scale 100 percent or Actual size in the print dialog. Check the printed ruler against a known object such as a credit card.</p></details>
+<details><summary>What coin or object can I use to calibrate?</summary><p>Use anything with a known size: a credit card (85.60 x 53.98 mm), a US quarter (24.26 mm across), a euro 2 coin (25.75 mm) or any length you measured with a real ruler. A longer object gives a more accurate calibration, so use the card where it fits on the screen, and its short side on a narrow phone.</p></details>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../how-to-read-a-tape-measure/">Tape Measure Reader<span>Learn to read inch fractions on a tape</span></a>
+<a href="../paper-size-comparison/">Paper Size Comparison<span>See A4, Letter and ARCH sheets to scale</span></a>
+<a href="../decimal-feet-to-feet-and-inches/">Decimal Feet to Feet and Inches<span>Turn 12.37 ft into feet, inches and fractions</span></a>
+<a href="../architectural-scale-converter/">Architectural Scale Converter<span>Convert drawing sizes to real sizes</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<div id="printsheet" aria-hidden="true"></div>
+<script>
+{
+const $=id=>document.getElementById(id),svg=$('ruler'),KEY='online-ruler';
+const DEFPPM=96/25.4,REFS={'card-l':['Credit card long side',85.6,'card'],'card-s':['Credit card short side',53.98,'cardv'],quarter:['US quarter',24.26,'coin'],euro2:['Euro 2 coin',25.75,'coin'],custom:['Custom length',100,'bar']};
+const DEF={ppm:DEFPPM,dpr:0,ref:'card-l',custom:100,show:'both',o:'h',a:20,b:70};
+const S=Object.assign({},DEF);
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in DEF){if(k in o&&typeof o[k]===typeof DEF[k]&&(typeof o[k]!=='number'||isFinite(o[k])))S[k]=o[k]}}catch(e){}
+if(!S.dpr)S.dpr=window.devicePixelRatio||1;
+S.ppm=Math.min(14,Math.max(2,S.ppm));
+const LEN=400,T=120,X0=14,NS='http://www.w3.org/2000/svg';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const n1=v=>String(+v.toFixed(1)),n2=v=>String(+v.toFixed(2));
+function frac(inch){let s=Math.round(inch*16),w=Math.floor(s/16),r=s%16,d=16;while(r&&r%2===0){r/=2;d/=2}
+ return r===0?w+' in':(w?w+' ':'')+r+'/'+d+' in'}
+function measure(){const mm=Math.abs(S.b-S.a);return{mm,cm:mm/10,inch:mm/25.4}}
+function pt(a,c){return S.o==='h'?[X0+a*S.ppm,c]:[c,X0+a*S.ppm]}
+const line=(a1,c1,a2,c2,w)=>{const[p,q]=pt(a1,c1),[r,s]=pt(a2,c2);return`<line x1="${p}" y1="${q}" x2="${r}" y2="${s}" stroke="#2a2410" stroke-width="${w||1}"/>`};
+const txt=(a,c,t)=>{const[x,y]=pt(a,c);return`<text x="${x}" y="${y}" font-size="14" text-anchor="middle" dominant-baseline="middle">${t}</text>`};
+function drawRuler(){
+ const L=X0*2+LEN*S.ppm,W=T;let s=`<rect x="0" y="0" width="${S.o==='h'?L:W}" height="${S.o==='h'?W:L}" fill="var(--rul)"/>`;
+ const showCm=S.show!=='in',showIn=S.show!=='cm';
+ if(showCm)for(let m=0;m<=LEN;m++){const len=m%10===0?30:m%5===0?20:11;s+=line(m,0,m,len,m%10===0?1.4:1);if(m%10===0)s+=txt(m,44,m/10)}
+ if(showIn){const n=Math.floor(LEN/25.4*16);for(let i=0;i<=n;i++){const mm=i*25.4/16,len=i%16===0?32:i%8===0?24:i%4===0?18:i%2===0?13:8;s+=line(mm,T,mm,T-len,i%16===0?1.4:1);if(i%16===0)s+=txt(mm,T-46,i/16)}}
+  const lo=Math.min(S.a,S.b),hi=Math.max(S.a,S.b);
+ const[x1,y1]=pt(lo,0),[x2,y2]=pt(hi,T);
+ s+=`<rect x="${Math.min(x1,x2)}" y="${Math.min(y1,y2)}" width="${Math.abs(x2-x1)}" height="${Math.abs(y2-y1)}" fill="var(--mark)" fill-opacity=".14" pointer-events="none"/>`;
+ for(const k of['a','b']){const m=S[k],[px1,py1]=pt(m,0),[px2,py2]=pt(m,T),[cx,cy]=pt(m,T/2);
+  s+=`<line x1="${px1}" y1="${py1}" x2="${px2}" y2="${py2}" stroke="var(--mark)" stroke-width="2.5" pointer-events="none"/><g class="hd" data-k="${k}"><circle cx="${cx}" cy="${cy}" r="17" fill="var(--mark)" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy}" font-size="14" fill="#fff" style="fill:#fff" text-anchor="middle" dominant-baseline="central">${k==='a'?'A':'B'}</text></g>`}
+ svg.setAttribute('width',S.o==='h'?L:W);svg.setAttribute('height',S.o==='h'?W:L);
+ svg.innerHTML=s;
+ $('rwrap').className='rwrap '+S.o;
+}
+function stageDraw(){
+ const r=REFS[S.ref],mm=S.ref==='custom'?S.custom:r[1],w=mm*S.ppm;let h,html;
+ if(r[2]==='card'||r[2]==='cardv'){const ww=S.ref==='card-s'?53.98*S.ppm:85.6*S.ppm,hh=S.ref==='card-s'?85.6*S.ppm:53.98*S.ppm;
+  html=`<div style="width:${ww}px;height:${hh}px;border:2px solid var(--act);border-radius:${3.18*S.ppm}px;background:color-mix(in srgb,var(--act) 12%,transparent);display:grid;place-items:center;color:var(--act);font-weight:700;font-size:14px;text-align:center">${S.ref==='card-s'?'Card, 53.98 mm wide':'Card, 85.60 mm wide'}</div>`}
+ else if(r[2]==='coin'){html=`<div style="width:${w}px;height:${w}px;border:2px solid var(--act);border-radius:50%;background:color-mix(in srgb,var(--act) 12%,transparent);display:grid;place-items:center;color:var(--act);font-weight:700;font-size:12px">${mm} mm</div>`}
+ else{html=`<div style="width:${w}px;height:34px;border-left:2px solid var(--act);border-right:2px solid var(--act);display:grid;place-items:center;color:var(--act);font-weight:700;font-size:14px;background:linear-gradient(var(--act),var(--act)) center/100% 2px no-repeat">${n1(mm)} mm</div>`}
+ $('stage').innerHTML=html;
+ $('scaleinfo').textContent=`Scale: ${n2(S.ppm)} px per mm = ${n1(S.ppm*25.4)} px per inch (browsers assume 96).`;
+}
+function readout(){const m=measure();
+ $('rmm').textContent=n1(m.mm)+' mm';$('rcm').textContent=n2(m.cm)+' cm';$('rin').textContent=n2(m.inch)+' in';$('rfr').textContent=frac(m.inch);}
+function render(){
+ drawRuler();stageDraw();readout();
+ $('slider').value=S.ppm;$('ref').value=S.ref;$('custom').value=S.custom;$('customrow').hidden=S.ref!=='custom';
+ for(const b of document.querySelectorAll('#units button'))b.setAttribute('aria-pressed',b.dataset.s===S.show);
+ for(const b of document.querySelectorAll('#orient button'))b.setAttribute('aria-pressed',b.dataset.o===S.o);
+ $('zoomwarn').hidden=Math.abs((window.devicePixelRatio||1)-S.dpr)<.01;
+ window.__ruler=S;save();
+}
+function setPpm(v){S.ppm=Math.min(14,Math.max(2,v));S.dpr=window.devicePixelRatio||1;render()}
+$('slider').addEventListener('input',e=>setPpm(parseFloat(e.target.value)));
+$('m1').onclick=()=>setPpm(S.ppm-.01);$('p1').onclick=()=>setPpm(S.ppm+.01);
+$('m5').onclick=()=>setPpm(S.ppm-.1);$('p5').onclick=()=>setPpm(S.ppm+.1);
+$('def').onclick=()=>setPpm(DEFPPM);
+$('ref').addEventListener('change',e=>{S.ref=e.target.value;render()});
+$('custom').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=5&&v<=400){S.custom=v;render()}});
+$('units').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.show=b.dataset.s;render()}});
+$('orient').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.o=b.dataset.o;render()}});
+$('mreset').onclick=()=>{S.a=20;S.b=70;render()};
+function along(ev){const r=svg.getBoundingClientRect();const p=S.o==='h'?ev.clientX-r.left:ev.clientY-r.top;return Math.min(LEN,Math.max(0,(p-X0)/S.ppm))}
+let drag=null,moved=false;
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.hd');moved=false;if(g){drag=g.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault()}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;moved=true;S[drag]=along(e);drawRuler();readout()});
+svg.addEventListener('pointerup',e=>{if(drag){drag=null;render()}});
+svg.addEventListener('click',e=>{if(e.target.closest('.hd')||moved)return;const v=along(e),k=Math.abs(v-S.a)<=Math.abs(v-S.b)?'a':'b';S[k]=v;render()});
+$('copy').onclick=async()=>{const m=measure(),t=`${n1(m.mm)} mm = ${n2(m.cm)} cm = ${n2(m.inch)} in (${frac(m.inch)})`;
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied: '+t}catch(e){$('copied').textContent=t}};
+function sheet(){let s=`<svg viewBox="0 0 252 46" xmlns="${NS}"><rect x=".25" y=".25" width="251.5" height="45.5" fill="#fff" stroke="#000" stroke-width=".3"/>`;
+ for(let m=0;m<=250;m++){const x=1+m,len=m%10===0?7:m%5===0?5:3;s+=`<line x1="${x}" y1=".25" x2="${x}" y2="${len}" stroke="#000" stroke-width="${m%10===0?.3:.2}"/>`;if(m%10===0)s+=`<text x="${x}" y="12" font-size="3.5" text-anchor="middle" font-family="sans-serif">${m/10}</text>`}
+ for(let i=0;i<=Math.floor(228.6/25.4*16);i++){const x=1+i*25.4/16,len=i%16===0?9:i%8===0?7:i%4===0?5:i%2===0?3.5:2.5;s+=`<line x1="${x}" y1="45.75" x2="${x}" y2="${45.75-len}" stroke="#000" stroke-width="${i%16===0?.3:.2}"/>`;if(i%16===0)s+=`<text x="${x}" y="${45.75-12}" font-size="3.5" text-anchor="middle" font-family="sans-serif">${i/16}</text>`}
+ s+=`<text x="126" y="26" font-size="3" text-anchor="middle" font-family="sans-serif">cm (top)  |  inches (bottom)  |  print at 100% scale</text></svg><p>Actual-size ruler: 25 cm and 9 inches. Print at 100% / Actual size and check it against a credit card (85.6 mm wide).</p>`;
+ return s}
+$('print').onclick=()=>{$('printsheet').innerHTML=sheet();window.print()};
+render();
+}
+</script>
+</body></html>
