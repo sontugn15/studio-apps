@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wall Framing Calculator – Studs, Headers &amp; Cut List</title>
+<meta name="description" content="Free wall framing calculator: enter wall size and doors or windows to get stud count, kings, jacks, headers, plates, a cut list and a scaled drawing.">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/wall-framing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wall Framing Calculator – Studs, Headers &amp; Cut List">
+<meta property="og:description" content="Stud layout, king and jack studs, headers, cripples, plates and a cut list for any wall with doors and windows, drawn to scale.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/wall-framing-calculator/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wall Framing Calculator","url":"https://sontugn15.github.io/studio-apps/wall-framing-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Calculate stud count, king and jack studs, headers, cripples, sills, plates and a cut list for a framed wall with doors and windows, with a to-scale elevation drawing.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Studio App"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many studs do I need for a 12 foot wall?","acceptedAnswer":{"@type":"Answer","text":"At 16 inches on center, divide the wall length by the spacing and add one: 144 in ÷ 16 in = 9, plus 1 gives 10 studs for a plain 12 foot wall. At 24 inches on center it is 144 ÷ 24 + 1 = 7 studs. Add two extra studs for each corner and, for every door or window, two king studs, two jack studs and a header."}},
+{"@type":"Question","name":"How long should wall studs be?","acceptedAnswer":{"@type":"Answer","text":"Stud length is the wall height minus the plates. For an 8 foot (96 in) wall with one bottom plate and a doubled top plate, that is 96 − 3 × 1.5 = 91 1/2 inches. Precut studs sold as 92 5/8 inches are made for a framing height of 97 1/8 inches, which gives a finished ceiling of about 8 feet once drywall and flooring are added."}},
+{"@type":"Question","name":"What are king studs, jack studs and cripples?","acceptedAnswer":{"@type":"Answer","text":"A king stud runs full height on each side of an opening. A jack (trimmer) stud is shorter, sits inside the king and carries the header. Cripple studs are short pieces above the header, and below a window sill, that keep the regular stud spacing going so drywall and sheathing have something to nail to."}},
+{"@type":"Question","name":"What is the rough opening for a door or window?","acceptedAnswer":{"@type":"Answer","text":"The rough opening is the framed hole, measured between the jack studs and from the sill (or floor) to the underside of the header. It is larger than the unit so it can be shimmed plumb and level. A common rule is the door or window width plus 2 inches, and the height plus 2 inches for a door, but always use the manufacturer's stated rough opening."}},
+{"@type":"Question","name":"Is 16 or 24 inches on center better for stud spacing?","acceptedAnswer":{"@type":"Answer","text":"16 inches on center is the usual choice for load-bearing walls and gives a stiffer wall for drywall. 24 inches on center uses about 30 percent fewer studs on a 12 foot wall (7 instead of 10) and is allowed in many cases with 2×6 studs or lightly loaded walls. Check your local code and the sheathing and drywall thickness you plan to use."}}
+]}
+</script>
+<style>
+:root{
+  --bg:#ECEFF3; --sheet:#FAFBFC; --ink:#17243A; --muted:#5A6577; --line:#C9D0DA; --grid:#E1E6EE;
+  --accent:#2A4FA0; --accent-soft:#DCE4F4; --timber:#B5752E; --timber-soft:#EFD9BE;
+  --ok:#2E7D4F; --ok-soft:#DDF0E4; --warn:#A35A00; --warn-soft:#F7E6CC; --bad:#B23A2E; --bad-soft:#F6DCD8;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0F1522; --sheet:#161E2E; --ink:#E3E9F3; --muted:#9AA6BA; --line:#2E3A50; --grid:#1D2738;
+  --accent:#86A8EE; --accent-soft:#22314F; --timber:#E0A45E; --timber-soft:#3F2E1A;
+  --ok:#6FCB94; --ok-soft:#173526; --warn:#EDB25E; --warn-soft:#3B2C12; --bad:#F08A7E; --bad-soft:#3F1D1A; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.wrap>*,.tool>*{min-width:0}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+h1{font:700 clamp(30px,5vw,44px)/1.05 var(--f-display);letter-spacing:.01em;margin:0;text-wrap:balance}
+.lede{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.units{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.units button{font:600 14px var(--f-body);border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.units button[aria-pressed="true"]{background:var(--accent);color:var(--sheet)}
+.tool{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.panel h2{font:700 15px/1.2 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-weight:600;font-size:14px}
+.hint{font-size:13px;color:var(--muted)}
+input[type=text],select.code{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 11px;font:500 16px var(--f-mono);min-width:0}
+select.code{font:500 15px var(--f-body)}
+input[type=text]:focus,select.code:focus{outline:2px solid var(--accent);outline-offset:1px}
+input.bad{border-color:var(--bad)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 6px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.op{border:1px solid var(--line);border-radius:8px;padding:10px 12px 2px;margin-bottom:12px;background:var(--bg)}
+.op .oph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px}
+.op input[type=text],.op select.code{background:var(--sheet)}
+.lnk{font:600 13px var(--f-body);border:0;background:transparent;color:var(--accent);cursor:pointer;padding:4px 6px;text-decoration:underline}
+.lnk.danger{color:var(--bad)}
+.btn{font:600 14px var(--f-body);border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--sheet)}
+.btn:focus-visible,.units button:focus-visible,.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.results{display:grid;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--sheet);padding:12px 14px;min-width:0}
+.kpi .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .v{font:600 24px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .s{font-size:12.5px;color:var(--muted)}
+.drawing{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.drawing svg{display:block;width:100%;height:auto;min-width:320px}
+.drawing svg rect,.drawing svg path{vector-effect:non-scaling-stroke;stroke-width:1}
+.s-stud{fill:var(--timber-soft);stroke:var(--timber)}
+.s-king{fill:var(--accent-soft);stroke:var(--accent)}
+.s-jack{fill:var(--ok-soft);stroke:var(--ok)}
+.s-hdr{fill:var(--timber);stroke:var(--ink);fill-opacity:.75}
+.s-crip{fill:var(--warn-soft);stroke:var(--warn)}
+.s-sill{fill:var(--timber);stroke:var(--ink);fill-opacity:.5}
+.s-plate{fill:var(--timber);stroke:var(--ink);fill-opacity:.55}
+.s-ro{fill:var(--grid);stroke:var(--muted);stroke-dasharray:4 3}
+.s-txt{fill:var(--muted);font-family:var(--f-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid);font-size:14px;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.n{font-family:var(--f-mono);white-space:nowrap}
+.errs{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:12px 16px;font-weight:600}
+.errs ul{margin:4px 0 0;padding-left:20px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.marks{font-family:var(--f-mono);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+article{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px)}
+article h2{font:700 26px/1.15 var(--f-display);margin:28px 0 8px;text-wrap:balance}
+article h2:first-child{margin-top:0}
+article h3{font:600 18px/1.3 var(--f-body);margin:18px 0 4px}
+article p,article li{max-width:68ch}
+article code{font-family:var(--f-mono);font-size:14px;background:var(--bg);padding:1px 5px;border-radius:4px}
+article a{color:var(--accent)}
+.formula{font-family:var(--f-mono);background:var(--bg);border:1px solid var(--grid);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;font-size:14px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+.kofi{display:inline-block;margin:0 0 8px;padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--sheet)!important;text-decoration:none;font-weight:600}
+.kofi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Wall Framing Calculator</h1>
+      <p class="lede">Enter the wall length, height and any doors or windows. Get the stud count, king and jack studs, headers, cripples, plates and a cut list, drawn to scale.</p>
+    </div>
+    <div class="units" role="group" aria-label="Units">
+      <button type="button" id="u-imp" aria-pressed="true">Inches</button>
+      <button type="button" id="u-met" aria-pressed="false">Millimetres</button>
+    </div>
+  </header>
+
+  <div class="tool">
+    <section class="panel" aria-label="Wall inputs">
+      <h2>Wall</h2>
+      <div class="split">
+        <div class="field"><label for="len">Wall length</label><input type="text" id="len" inputmode="text" autocomplete="off" value="16' 0&quot;"></div>
+        <div class="field"><label for="hgt">Wall height</label><input type="text" id="hgt" inputmode="text" autocomplete="off" value="8' 0&quot;"></div>
+      </div>
+      <p class="hint" id="unit-hint" style="margin:-6px 0 12px">Type 16' 6", 16-6, 198 (inches) or 3 1/2. Height is subfloor to top of the top plate.</p>
+      <div class="split">
+        <div class="field"><label for="spc">Stud spacing (on center)</label><select class="code" id="spc"></select></div>
+        <div class="field"><label for="top">Top plates</label><select class="code" id="top"><option value="2" selected>Double (2)</option><option value="1">Single (1)</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="cl"> Left end is a corner (+2 studs)</label>
+      <label class="chk"><input type="checkbox" id="cr"> Right end is a corner (+2 studs)</label>
+      <h2 style="margin-top:18px">Doors and windows</h2>
+      <p class="hint" style="margin:-4px 0 10px">Rough opening size, between the jack studs. Position = distance from the left end of the wall to the left edge of the opening.</p>
+      <div id="ops"></div>
+      <div class="row-actions"><button type="button" class="btn" id="add">+ Add opening</button><button type="button" class="btn" id="reset">Reset</button></div>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div id="errs"></div>
+      <div id="out">
+        <div class="kpis" id="kpis"></div>
+        <div class="drawing" style="margin-top:16px"><div id="draw" role="img" aria-label="Scaled elevation of the framed wall"></div>
+          <div class="legend"><span><i style="background:var(--timber-soft);border-color:var(--timber)"></i>Stud</span><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>King</span><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Jack</span><span><i style="background:var(--timber);opacity:.75;border-color:var(--ink)"></i>Header / sill / plate</span><span><i style="background:var(--warn-soft);border-color:var(--warn)"></i>Cripple</span></div>
+        </div>
+        <div class="panel" style="margin-top:16px"><h2>Cut list</h2><div class="tbl" id="cuts"></div>
+          <div class="row-actions"><button type="button" class="btn primary" id="copy">Copy cut list</button><span class="note" id="copied" style="align-self:center"></span></div>
+          <p class="note">All studs, kings, jacks and cripples are 2× lumber, 1 1/2 in (38 mm) thick. Cut lengths are before any trimming; add 10% spare for crowned or split boards.</p>
+        </div>
+        <div class="panel" style="margin-top:16px"><h2>Opening layout</h2><div class="tbl" id="oplay"></div></div>
+        <div class="panel" style="margin-top:16px"><h2>Stud layout marks (from the left end)</h2><div class="marks" id="marks"></div><p class="note">Mark the stud centers on the plates at these distances. The end studs sit flush with the ends of the wall.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <article>
+    <h2>How to use the wall framing calculator</h2>
+    <ol>
+      <li>Enter the wall length and the height from the subfloor to the top of the top plate (96 in for a typical 8 ft wall).</li>
+      <li>Pick the stud spacing (16 in is standard, 24 in saves lumber) and one or two top plates.</li>
+      <li>Add each door or window with its rough opening width and height, its sill height (windows only) and its distance from the left end. Press Center to center it on the wall.</li>
+      <li>Read the stud count, cut list and layout marks. The drawing shows every member to scale, so you can spot a header that does not fit or an opening that is too close to a corner.</li>
+    </ol>
+
+    <h2>How the calculation works</h2>
+    <p>Studs are laid out from the left end of the wall: the first stud sits flush with the end, then a stud is centered on every multiple of the spacing, and the last stud sits flush with the right end. A stud that would land inside an opening is dropped and replaced by the opening's framing.</p>
+<div class="formula">stud length   = wall height − bottom plate − top plates
+              = 96 − 1.5 − 2 × 1.5 = 91 1/2 in
+plain wall    = length ÷ spacing + 1      (144 ÷ 16 + 1 = 10 studs)
+king studs    = 2 per opening, full stud length, outside the jacks
+jack studs    = 2 per opening, length = header bottom − bottom plate
+header        = rough opening width + 3 in, two pieces
+cripples      = layout studs that fall inside the opening, above the
+                header (and below a window sill)
+bottom plate  = wall length − door rough opening widths</div>
+    <p>Headers are shown as a doubled 2× member with the depth you pick. "Auto" uses a rule of thumb (2×6 up to 36 in, 2×8 up to 60 in, 2×10 up to 72 in, otherwise 2×12). That is a starting point for non-load-bearing or lightly loaded walls only. A load-bearing wall needs a header sized from your local code tables or by an engineer.</p>
+
+    <h2>Frequently asked questions</h2>
+    <h3>How many studs do I need for a 12 foot wall?</h3>
+    <p>At 16 inches on center, 144 in ÷ 16 in = 9, plus 1 gives 10 studs for a plain 12 foot wall. At 24 inches on center it is 144 ÷ 24 + 1 = 7 studs. Add two extra studs for each corner and, for every door or window, two king studs, two jack studs and a header.</p>
+    <h3>How long should wall studs be?</h3>
+    <p>Stud length is the wall height minus the plates. For an 8 foot (96 in) wall with one bottom plate and a doubled top plate, that is 96 − 3 × 1.5 = 91 1/2 inches. Precut studs sold as 92 5/8 inches are made for a framing height of 97 1/8 inches, which gives a finished ceiling of about 8 feet once drywall and flooring are added.</p>
+    <h3>What are king studs, jack studs and cripples?</h3>
+    <p>A king stud runs full height on each side of an opening. A jack (trimmer) stud is shorter, sits inside the king and carries the header. Cripple studs are short pieces above the header, and below a window sill, that keep the regular stud spacing going so drywall and sheathing have something to nail to.</p>
+    <h3>What is the rough opening for a door or window?</h3>
+    <p>The rough opening is the framed hole, measured between the jack studs and from the sill (or floor) to the underside of the header. It is larger than the unit so it can be shimmed plumb and level. A common rule is the unit width plus 2 inches, and the unit height plus 2 inches for a door, but always use the manufacturer's stated rough opening.</p>
+    <h3>Is 16 or 24 inches on center better for stud spacing?</h3>
+    <p>16 inches on center is the usual choice for load-bearing walls and gives a stiffer wall for drywall. 24 inches on center uses about 30 percent fewer studs on a 12 foot wall (7 instead of 10) and is allowed in many cases with 2×6 studs or lightly loaded walls. Check your local code and the sheathing and drywall thickness you plan to use.</p>
+
+    <h2>Related tools</h2>
+    <p><a href="../roomcalc/">RoomCalc</a> – paint, wallpaper, flooring and baseboard for the same room. <a href="../stair-calculator/">Stair Calculator</a> – risers, treads and stringer layout. <a href="../egress-window-size-calculator/">Egress Window Size Calculator</a> – check a bedroom window opening against the IRC.</p>
+  </article>
+
+  <footer><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Results are estimates for planning; check local building rules and have load-bearing walls and headers designed to code.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var T=1.5, P=1.5, EPS=1e-6;
+var U='imp';
+var $=function(id){return document.getElementById(id)};
+var DEF={imp:{len:"16' 0\"",hgt:"8' 0\""},met:{len:'4880',hgt:'2440'}};
+var ops=[];
+function defaults(){return U==='imp'
+  ?[{t:'window',w:'36',h:'48',s:'36',x:'48',hd:'auto'},{t:'door',w:'38',h:'82',s:'',x:'108',hd:'auto'}]
+  :[{t:'window',w:'900',h:'1200',s:'900',x:'1200',hd:'auto'},{t:'door',w:'970',h:'2080',s:'',x:'2750',hd:'auto'}];}
+var HD={'2x6':5.5,'2x8':7.25,'2x10':9.25,'2x12':11.25};
+
+/* ---------- parsing and formatting ---------- */
+function parseLen(s,u){
+  s=String(s==null?'':s).trim().toLowerCase().replace(/[′’]/g,"'").replace(/[″”]/g,'"');
+  if(!s)return NaN;
+  var m;
+  if(u==='met'){
+    m=s.match(/^(\d*\.?\d+)\s*(mm|cm|m)?$/); if(!m)return NaN;
+    return parseFloat(m[1])*(m[2]==='m'?1000:m[2]==='cm'?10:1)/25.4;
+  }
+  var ft=0,rest=s;
+  m=s.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet|foot)\s*(.*)$/);
+  if(m){ft=parseFloat(m[1]);rest=m[2];}
+  else{
+    m=s.match(/^(\d+)\s*-\s*(\d.*)$/);
+    if(m&&!/^\d+\s*\/\s*\d+$/.test(m[2])){ft=parseFloat(m[1]);rest=m[2];}
+    else if(m){rest=m[1]+' '+m[2];}
+  }
+  rest=rest.replace(/\s*(?:"|inches|inch|in)\s*$/,'').replace(/-/g,' ').trim();
+  var inch=0;
+  if(rest){
+    m=rest.match(/^(?:(\d+(?:\.\d+)?)\s+)?(\d+)\s*\/\s*(\d+)$/);
+    if(m){ if(+m[3]===0)return NaN; inch=(m[1]?parseFloat(m[1]):0)+(+m[2])/(+m[3]); }
+    else if(/^(\d+\.?\d*|\.\d+)$/.test(rest)){inch=parseFloat(rest);}
+    else return NaN;
+  } else if(!m&&ft===0&&!/^0/.test(s))return NaN;
+  return ft*12+inch;
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fr(x){
+  var neg=x<0;x=Math.abs(x);var w=Math.floor(x+1e-9),n=Math.round((x-w)*16);
+  if(n===16){w++;n=0}
+  var s='';if(n){var g=gcd(n,16);s=(n/g)+'/'+(16/g)}
+  var out=w?(s?w+' '+s:''+w):(s||'0');return (neg?'-':'')+out;
+}
+function fmt(x,ft){
+  if(U==='met')return Math.round(x*25.4)+' mm';
+  if(ft&&x>=12){
+    var f=Math.floor(x/12+1e-9),r=x-f*12,rs=fr(r);
+    if(rs==='12'){f++;rs='0'}
+    return f+"' "+rs+'"';
+  }
+  return fr(x)+'"';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ordinal(i){return 'Opening '+(i+1)}
+
+/* ---------- the model ---------- */
+function compute(){
+  var errs=[];
+  var L=parseLen($('len').value,U),H=parseLen($('hgt').value,U);
+  var S=parseFloat($('spc').value),top=parseInt($('top').value,10);
+  var cl=$('cl').checked,cr=$('cr').checked;
+  if(!(L>=6))errs.push('Enter a wall length of at least 6 in (150 mm).');
+  if(!(H>=24))errs.push('Enter a wall height of at least 24 in (600 mm).');
+  if(errs.length)return {errs:errs};
+  var studLen=H-P-top*T, studTop=H-top*T;
+  if(studLen<6)return {errs:['The wall height is too small for the plates.']};
+  var list=[];
+  ops.forEach(function(o,i){
+    var w=parseLen(o.w,U),h=parseLen(o.h,U),x=parseLen(o.x,U),s=o.t==='door'?0:parseLen(o.s,U),name=ordinal(i);
+    if(!(w>0)){errs.push(name+': enter a rough opening width.');return}
+    if(!(h>0)){errs.push(name+': enter a rough opening height.');return}
+    if(!(x>=0)){errs.push(name+': enter its distance from the left end.');return}
+    if(o.t==='window'&&!(s>=0)){errs.push(name+': enter the sill height.');return}
+    var Tt=s+h, hd=o.hd==='auto'?(w<=36?5.5:w<=60?7.25:w<=72?9.25:11.25):HD[o.hd];
+    var cripDown=0;
+    if(o.t==='window'){
+      cripDown=s-T-P;
+      if(cripDown<-EPS){errs.push(name+': the sill height must be at least '+fmt(T+P)+'.');return}
+    }
+    if(Tt+hd>studTop+EPS){errs.push(name+': the opening plus its header ('+fmt(Tt+hd)+') is taller than the studs ('+fmt(studTop)+'). Lower it or use a shallower header.');return}
+    var kl=x-2*T, kr=x+w+2*T;
+    var minL=T+(cl?2*T:0), maxR=L-T-(cr?2*T:0);
+    if(kl<minL-EPS){errs.push(name+': too close to the left end. Move it at least '+fmt(minL+2*T)+' from the end.');return}
+    if(kr>maxR+EPS){errs.push(name+': too close to the right end. Leave at least '+fmt(L-maxR+2*T)+' between its right edge and the end.');return}
+    list.push({i:i,t:o.t,w:w,h:h,x:x,s:s,T:Tt,hd:hd,hdName:o.hd==='auto'?(hd===5.5?'2×6':hd===7.25?'2×8':hd===9.25?'2×10':'2×12'):o.hd.replace('x','×'),kl:kl,kr:kr,cripDown:cripDown,up:studTop-(Tt+hd),crUp:[],crDn:[]});
+  });
+  if(errs.length)return {errs:errs};
+  list.sort(function(a,b){return a.x-b.x});
+  for(var k=1;k<list.length;k++){
+    if(list[k].kl<list[k-1].kr-EPS)return {errs:[ordinal(list[k-1].i)+' and '+ordinal(list[k].i)+' overlap. Their king studs need '+fmt(list[k-1].kr-list[k].kl)+' more room between them.']};
+  }
+  var centers=[];
+  for(var c=S;c+0.75<=L-T-(cr?3:0)+EPS;c+=S){
+    if(c-0.75<T+(cl?3:0)-EPS)continue;
+    var lo=c-0.75,hi=c+0.75,removed=false,inside=null;
+    for(var q=0;q<list.length;q++){
+      var o=list[q];
+      if(hi>o.kl+EPS&&lo<o.kr-EPS){
+        if(lo>=o.x-EPS&&hi<=o.x+o.w+EPS){inside=o}else removed=true;
+        break;
+      }
+    }
+    if(removed)continue;
+    if(inside){inside.crUp.push(c);if(inside.t==='window')inside.crDn.push(c);continue}
+    centers.push(c);
+  }
+  var ends=[0.75,L-0.75];
+  var corners=[];
+  if(cl)corners.push(2.25,3.75);
+  if(cr)corners.push(L-2.25,L-3.75);
+  var layoutN=centers.length+2+corners.length;
+  var nOp=list.length;
+  var studsFull=layoutN+2*nOp;
+  var jacks=2*nOp, cripples=0, sills=0;
+  list.forEach(function(o){
+    if(o.up>0.01)cripples+=o.crUp.length;
+    if(o.t==='window'){sills++; if(o.cripDown>0.01)cripples+=o.crDn.length;}
+  });
+  var doors=list.filter(function(o){return o.t==='door'});
+  var segs=[],cur=0;
+  doors.forEach(function(d){ if(d.x-cur>0.01)segs.push(d.x-cur); cur=d.x+d.w; });
+  if(L-cur>0.01)segs.push(L-cur);
+  var bottom=segs.reduce(function(a,b){return a+b},0);
+  var plateTotal=bottom+top*L;
+  return {errs:[],L:L,H:H,S:S,top:top,studLen:studLen,studTop:studTop,centers:centers,ends:ends,corners:corners,list:list,
+    studsFull:studsFull,layoutN:layoutN,jacks:jacks,cripples:cripples,sills:sills,headers:2*nOp,segs:segs,bottom:bottom,plateTotal:plateTotal,cl:cl,cr:cr};
+}
+
+/* ---------- output ---------- */
+function groupSegs(a){var m={};a.forEach(function(x){var k=Math.round(x*16)/16;m[k]=(m[k]||0)+1});return Object.keys(m).map(Number).sort(function(a,b){return b-a}).map(function(k){return {len:k,n:m[k]}})}
+function cutRows(r){
+  var rows=[];
+  rows.push(['Studs',r.layoutN,r.studLen,'layout studs, 2 end studs'+(r.corners.length?' and '+r.corners.length+' corner studs':'')]);
+  if(r.list.length)rows.push(['King studs',2*r.list.length,r.studLen,'2 per opening']);
+  r.list.forEach(function(o){
+    var n=ordinal(o.i)+' ('+(o.t==='door'?'door':'window')+')';
+    rows.push([n+' – jack studs',2,o.T-P,'under the header']);
+    rows.push([n+' – header',2,o.w+2*T,o.hdName+' doubled, 1/2 in spacer']);
+    if(o.up>0.01&&o.crUp.length)rows.push([n+' – cripples above',o.crUp.length,o.up,'above the header']);
+    if(o.t==='window'){
+      rows.push([n+' – sill',1,o.w,'flat 2×, between the jacks']);
+      if(o.cripDown>0.01&&o.crDn.length)rows.push([n+' – cripples below',o.crDn.length,o.cripDown,'under the sill']);
+    }
+  });
+  groupSegs(r.segs).forEach(function(g){rows.push(['Bottom plate',g.n,g.len,r.list.some(function(o){return o.t==='door'})?'cut at door openings':'full length'])});
+  rows.push(['Top plate',r.top,r.L,r.top===2?'doubled; stagger the splices':'single']);
+  return rows;
+}
+function drawSvg(r){
+  var L=r.L,H=r.H,fs=Math.max(L/42,H/30,2.6);
+  var padL=fs*1.2,padT=fs*1.2,padB=fs*3.6;
+  var out=[],Y=function(z){return H-z};
+  var rect=function(x,z0,z1,w,cls){return '<rect class="'+cls+'" x="'+(x).toFixed(3)+'" y="'+Y(z1).toFixed(3)+'" width="'+w.toFixed(3)+'" height="'+(z1-z0).toFixed(3)+'"/>'};
+  r.list.forEach(function(o){out.push(rect(o.x,o.t==='door'?0:o.s,o.T,o.w,'s-ro'))});
+  var bx=0;
+  var doors=r.list.filter(function(o){return o.t==='door'});
+  var cur=0;
+  doors.concat([{x:L,w:0}]).forEach(function(d){ if(d.x-cur>0.01)out.push(rect(cur,0,P,d.x-cur,'s-plate')); cur=d.x+d.w; });
+  for(var t=0;t<r.top;t++)out.push(rect(0,H-(t+1)*T,H-t*T,L,'s-plate'));
+  var base=P,topz=r.studTop;
+  r.centers.forEach(function(c){out.push(rect(c-0.75,base,topz,T,'s-stud'))});
+  r.ends.forEach(function(c){out.push(rect(c-0.75,base,topz,T,'s-stud'))});
+  r.corners.forEach(function(c){out.push(rect(c-0.75,base,topz,T,'s-stud'))});
+  r.list.forEach(function(o){
+    out.push(rect(o.kl,base,topz,T,'s-king'));out.push(rect(o.x+o.w+T,base,topz,T,'s-king'));
+    out.push(rect(o.x-T,base,o.T,T,'s-jack'));out.push(rect(o.x+o.w,base,o.T,T,'s-jack'));
+    out.push(rect(o.x-T,o.T,o.T+o.hd,o.w+2*T,'s-hdr'));
+    if(o.up>0.01)o.crUp.forEach(function(c){out.push(rect(c-0.75,o.T+o.hd,topz,T,'s-crip'))});
+    if(o.t==='window'){
+      out.push(rect(o.x,o.s-T,o.s,o.w,'s-sill'));
+      if(o.cripDown>0.01)o.crDn.forEach(function(c){out.push(rect(c-0.75,base,o.s-T,T,'s-crip'))});
+    }
+    var midz=(o.t==='door'?0:o.s)+(o.T-(o.t==='door'?0:o.s))/2;
+    out.push('<text class="s-txt" x="'+(o.x+o.w/2).toFixed(2)+'" y="'+Y(midz).toFixed(2)+'" font-size="'+fs.toFixed(2)+'" text-anchor="middle" dominant-baseline="middle">'+esc(fmt(o.w)+' × '+fmt(o.h))+'</text>');
+  });
+  var every=Math.max(1,Math.ceil((fs*3.6)/r.S)),yy=H+fs*1.35;
+  r.centers.forEach(function(c,i){
+    if(i%every===0){var lab=U==='met'?String(Math.round(c*25.4)):fr(c);out.push('<text class="s-txt" x="'+c.toFixed(2)+'" y="'+yy.toFixed(2)+'" font-size="'+(fs*0.8).toFixed(2)+'" text-anchor="middle">'+lab+'</text>')}
+  });
+  out.push('<path d="M0 '+(H+fs*2.6).toFixed(2)+'H'+L.toFixed(2)+'M0 '+(H+fs*2.2).toFixed(2)+'v'+(fs*0.8).toFixed(2)+'M'+L.toFixed(2)+' '+(H+fs*2.2).toFixed(2)+'v'+(fs*0.8).toFixed(2)+'" fill="none" stroke="currentColor" style="color:var(--muted)"/>');
+  out.push('<text class="s-txt" x="'+(L/2).toFixed(2)+'" y="'+(H+fs*3.4).toFixed(2)+'" font-size="'+fs.toFixed(2)+'" text-anchor="middle">'+esc(fmt(L,true))+' wall · '+esc(fmt(H,true))+' high · studs '+esc(fmt(r.studLen))+'</text>');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(-padL).toFixed(2)+' '+(-padT).toFixed(2)+' '+(L+2*padL).toFixed(2)+' '+(H+padT+padB).toFixed(2)+'" preserveAspectRatio="xMidYMid meet" role="presentation">'+out.join('')+'</svg>';
+}
+function render(){
+  var r=compute();
+  var errBox=$('errs'),outBox=$('out');
+  if(r.errs.length){
+    errBox.innerHTML='<div class="errs" role="alert">Check the inputs:<ul>'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>';
+    outBox.style.display='none';return;
+  }
+  errBox.innerHTML='';outBox.style.display='';
+  var spare=Math.ceil(r.studsFull*1.1);
+  var plate=fmt(r.plateTotal,true);
+  var boards=U==='imp'?'about '+Math.ceil(r.plateTotal/192)+' × 16 ft boards':'about '+Math.ceil(r.plateTotal*25.4/4800)+' × 4.8 m boards';
+  $('kpis').innerHTML=
+   '<div class="kpi"><div class="k">Full-length studs</div><div class="v">'+r.studsFull+'</div><div class="s">'+spare+' with 10% spare</div></div>'+
+   '<div class="kpi"><div class="k">Jacks, cripples, sills</div><div class="v">'+(r.jacks+r.cripples+r.sills)+'</div><div class="s">'+r.jacks+' jacks · '+r.cripples+' cripples · '+r.sills+(r.sills===1?' sill':' sills')+'</div></div>'+
+   '<div class="kpi"><div class="k">Header pieces</div><div class="v">'+r.headers+'</div><div class="s">'+(r.list.length?r.list.length+' doubled header'+(r.list.length>1?'s':''):'no openings')+'</div></div>'+
+   '<div class="kpi"><div class="k">Plate lumber</div><div class="v" style="font-size:20px">'+esc(plate)+'</div><div class="s">'+boards+'</div></div>';
+  $('draw').innerHTML=drawSvg(r);
+  var rows=cutRows(r);
+  $('cuts').innerHTML='<table><thead><tr><th>Piece</th><th>Qty</th><th>Cut length</th><th>Note</th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td>'+esc(x[0])+'</td><td class="n">'+x[1]+'</td><td class="n">'+esc(fmt(x[2],U==='imp'&&x[2]>=96))+'</td><td>'+esc(x[3])+'</td></tr>'}).join('')+'</tbody></table>';
+  if(r.list.length){
+    $('oplay').innerHTML='<table><thead><tr><th>#</th><th>Rough opening</th><th>Left edge</th><th>Right edge</th><th>Header bottom</th><th>Header</th></tr></thead><tbody>'+r.list.map(function(o){
+      return '<tr><td>'+(o.i+1)+' '+(o.t==='door'?'Door':'Window')+'</td><td class="n">'+esc(fmt(o.w)+' × '+fmt(o.h))+'</td><td class="n">'+esc(fmt(o.x,true))+'</td><td class="n">'+esc(fmt(o.x+o.w,true))+'</td><td class="n">'+esc(fmt(o.T,true))+'</td><td class="n">'+esc(o.hdName)+' ×2, '+esc(fmt(o.w+2*T))+'</td></tr>'}).join('')+'</tbody></table><p class="note">Left and right edges are the faces of the jack studs. King studs sit just outside them. Heights are from the subfloor.</p>';
+  } else $('oplay').innerHTML='<p class="note" style="margin:0">No openings added.</p>';
+  var m=['<strong>'+esc(fmt(0.75,false))+'</strong> end stud (flush)'];
+  var txt=r.centers.map(function(c){return esc(fmt(c,true))});
+  $('marks').innerHTML='End studs flush at both ends. Centers: '+(txt.length?txt.join(' · '):'none (the end studs are the only layout studs)')+'.';
+  window.__lastRows=rows;window.__lastR=r;
+}
+
+/* ---------- opening rows ---------- */
+function hdOpts(sel){return [['auto','Auto'],['2x6','2×6'],['2x8','2×8'],['2x10','2×10'],['2x12','2×12']].map(function(a){return '<option value="'+a[0]+'"'+(a[0]===sel?' selected':'')+'>'+a[1]+'</option>'}).join('')}
+function buildOps(){
+  $('ops').innerHTML=ops.map(function(o,i){
+    var win=o.t==='window';
+    return '<div class="op" data-i="'+i+'"><div class="oph"><strong>Opening '+(i+1)+'</strong><span><button type="button" class="lnk" data-act="center">Center</button><button type="button" class="lnk danger" data-act="rm">Remove</button></span></div>'+
+    '<div class="split"><div class="field"><label>Type</label><select class="code" data-k="t"><option value="door"'+(win?'':' selected')+'>Door</option><option value="window"'+(win?' selected':'')+'>Window</option></select></div>'+
+    '<div class="field"><label>Header</label><select class="code" data-k="hd">'+hdOpts(o.hd)+'</select></div></div>'+
+    '<div class="split"><div class="field"><label>Width</label><input type="text" data-k="w" value="'+esc(o.w)+'" autocomplete="off"></div>'+
+    '<div class="field"><label>Height</label><input type="text" data-k="h" value="'+esc(o.h)+'" autocomplete="off"></div></div>'+
+    '<div class="split"><div class="field"><label>Sill height'+(win?'':' (n/a)')+'</label><input type="text" data-k="s" value="'+esc(win?o.s:'')+'"'+(win?'':' disabled')+' autocomplete="off"></div>'+
+    '<div class="field"><label>Position</label><input type="text" data-k="x" value="'+esc(o.x)+'" autocomplete="off"></div></div></div>';
+  }).join('');
+}
+function setUnit(u){
+  if(u===U)return;
+  var conv=function(v){var n=parseLen(v,U);if(!(n>=0))return v;return u==='met'?String(Math.round(n*25.4)):(Math.abs(n-Math.round(n))<1e-6?String(Math.round(n)):fr(n))};
+  var len=parseLen($('len').value,U),hgt=parseLen($('hgt').value,U),spc=parseFloat($('spc').value);
+  ops=ops.map(function(o){return {t:o.t,w:conv(o.w),h:conv(o.h),s:conv(o.s),x:conv(o.x),hd:o.hd}});
+  U=u;
+  $('u-imp').setAttribute('aria-pressed',u==='imp');$('u-met').setAttribute('aria-pressed',u==='met');
+  var f=function(n,d){return n>=0?(u==='met'?String(Math.round(n*25.4)):fmt(n,true)):d};
+  $('len').value=f(len,DEF[u].len);$('hgt').value=f(hgt,DEF[u].hgt);
+  buildSpc(spc);buildOps();hint();render();
+}
+function buildSpc(prev){
+  var opts=U==='imp'?[12,16,19.2,24]:[300,400,450,600], sel;
+  var inch=function(v){return U==='imp'?v:v/25.4};
+  var pick=opts[1];
+  if(prev){opts.forEach(function(v){if(Math.abs(inch(v)-prev)<0.2||(U==='met'&&v===400&&Math.abs(prev-16)<0.2)||(U==='imp'&&v===16&&Math.abs(prev-15.748)<0.2))pick=v})}
+  $('spc').innerHTML=opts.map(function(v){return '<option value="'+inch(v)+'"'+(v===pick?' selected':'')+'>'+(U==='imp'?(v+' in'):(v+' mm'))+'</option>'}).join('');
+}
+function hint(){
+  $('unit-hint').textContent=U==='imp'
+    ?'Type 16\' 6", 16-6, 198 (a bare number is inches) or 3 1/2. Height is subfloor to top of the top plate.'
+    :'Type millimetres (4880) or 4.88m or 488cm. Height is subfloor to top of the top plate.';
+}
+function readOps(el){
+  var row=el.closest('.op');if(!row)return;
+  var i=+row.getAttribute('data-i'),k=el.getAttribute('data-k');if(!k)return;
+  ops[i][k]=el.value;
+  if(k==='t'){if(el.value==='window'&&!ops[i].s)ops[i].s=U==='imp'?'36':'900';buildOps()}
+}
+$('ops').addEventListener('input',function(e){readOps(e.target);render()});
+$('ops').addEventListener('change',function(e){readOps(e.target);render()});
+$('ops').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var i=+b.closest('.op').getAttribute('data-i');
+  if(b.getAttribute('data-act')==='rm'){ops.splice(i,1);buildOps();render();return}
+  var L=parseLen($('len').value,U),w=parseLen(ops[i].w,U);
+  if(L>0&&w>0){var x=(L-w)/2;ops[i].x=U==='met'?String(Math.round(x*25.4)):fr(x);buildOps();render()}
+});
+$('add').addEventListener('click',function(){if(ops.length>=6)return;ops.push(U==='imp'?{t:'window',w:'36',h:'48',s:'36',x:'',hd:'auto'}:{t:'window',w:'900',h:'1200',s:'900',x:'',hd:'auto'});buildOps();render()});
+$('reset').addEventListener('click',function(){$('len').value=DEF[U].len;$('hgt').value=DEF[U].hgt;$('top').value='2';$('cl').checked=false;$('cr').checked=false;buildSpc();ops=defaults();buildOps();render()});
+['len','hgt'].forEach(function(id){$(id).addEventListener('input',render)});
+['spc','top','cl','cr'].forEach(function(id){$(id).addEventListener('change',render)});
+$('u-imp').addEventListener('click',function(){setUnit('imp')});
+$('u-met').addEventListener('click',function(){setUnit('met')});
+$('copy').addEventListener('click',function(){
+  var rows=window.__lastRows;if(!rows)return;
+  var t='Wall framing cut list\n'+rows.map(function(x){return x[1]+' x '+x[0]+' @ '+fmt(x[2],U==='imp'&&x[2]>=96)}).join('\n');
+  var done=function(msg){$('copied').textContent=msg;setTimeout(function(){$('copied').textContent=''},2500)};
+  var fb=function(){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);done(ok?'Copied':'Copy not available')}catch(e){done('Copy not available')}};
+  try{navigator.clipboard.writeText(t).then(function(){done('Copied')},fb)}catch(e){fb()}
+});
+
+ops=defaults();buildSpc();buildOps();hint();render();
+})();
+</script>
+</body></html>
