@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How Big Is 200 Square Feet? Square Feet Visualizer</title>
+<meta name="description" content="See how big any square footage really is. Draw 200 sq ft or any area to scale next to a bed, sofa, parking space and more. Free, in feet or metres.">
+<meta name="google-site-verification" content="oiJ4IBFvq0Jo61UPyVj0QHcU4zEp2_1uzNNuRLbtq7c">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/square-feet-visualizer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Big Is 200 Square Feet? Square Feet Visualizer">
+<meta property="og:description" content="Draw any square footage to scale next to beds, sofas, parking spaces and courts. Works in feet or metres.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/square-feet-visualizer/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Square Feet Visualizer","url":"https://sontugn15.github.io/studio-apps/square-feet-visualizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Draws any area in square feet or square metres to scale beside a person, bed, sofa, parking space, garage or court, so you can see how big it really is.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big is 200 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "200 square feet is 18.6 square metres. As a square it measures about 14.1 ft by 14.1 ft, and as a rectangle it could be 10 by 20 ft or 8 by 25 ft. It is a little larger than one standard 9 by 18 ft parking space, which is 162 square feet."}}, {"@type": "Question", "name": "How do I calculate square feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the length by the width, both in feet. A room 12 ft wide and 15 ft long is 12 x 15 = 180 square feet. If you measured in inches, divide each side by 12 first. For an L-shaped room, split it into rectangles, find each area and add them together."}}, {"@type": "Question", "name": "How many square feet are in a square metre?", "acceptedAnswer": {"@type": "Answer", "text": "One square metre equals 10.7639 square feet, and one square foot equals 0.092903 square metres. To convert square metres to square feet, multiply by 10.764. To convert square feet to square metres, multiply by 0.0929."}}, {"@type": "Question", "name": "How many square feet are in an acre?", "acceptedAnswer": {"@type": "Answer", "text": "One acre is 43,560 square feet. If the acre were a perfect square, each side would be about 208.7 ft long. One acre is also about 4,047 square metres."}}, {"@type": "Question", "name": "How big is 500 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "500 square feet is 46.5 square metres. As a square it is about 22.4 ft by 22.4 ft, and as a rectangle it could be 20 by 25 ft. It equals about 3.5 rooms of 12 by 12 ft (144 square feet each)."}}, {"@type": "Question", "name": "Is the drawing the real size on my screen?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every object is drawn at the same scale relative to the others, so you can compare sizes, but the whole picture shrinks or grows with your screen. Use the scale bar and the printed dimensions for real lengths."}}, {"@type": "Question", "name": "Are the furniture and parking sizes exact?", "acceptedAnswer": {"@type": "Answer", "text": "They are typical sizes: a parking space is 9 x 18 ft, a queen bed is 60 x 80 in, a three-seat sofa is about 7 x 3 ft and a tennis court is 36 x 78 ft. Real products and local parking rules vary, so use them as a guide, not a plan."}}]}
+</script>
+<style>
+/* VOICE a friendly estate-agent's tape measure: plain, concrete, no jargon
+   IDEA lay a chalk outline on a floor, then put a bed and a parked car inside it to feel the size
+   PICTURE a blue chalk rectangle on a pale drawing sheet, grey furniture outlines beside it, one scale bar
+   COLOUR pale paper, chalk blue for the area, graphite for references
+   TYPE Figtree
+   LAYOUT laptop: controls, answer line, drawing on the left and equivalents on the right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#14181c);--panel:light-dark(#f0eee6,#1d2328);--ink:light-dark(#1b2024,#eaeff2);--muted:light-dark(#5a636a,#a6b2ba);--line:light-dark(#cfcdc2,#38444c);--field:light-dark(#fff,#14181c);--act:light-dark(#1f5fb4,#7db2f5);--onact:light-dark(#fff,#0c1a2b);--bad:light-dark(#b3261e,#ff9d94);--ref:light-dark(#4a5258,#b6c2ca);--grid:light-dark(#c3d3e8,#2d4560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:28px}
+.lede{margin:8px 0 0;color:var(--muted);max-width:66ch}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--act)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--onact)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.ctl{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;margin-top:18px;background:var(--panel);border-radius:4px;padding:16px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px;flex:1}
+.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}
+label,.lab{display:grid;gap:3px;font-size:14px;font-weight:500}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-height:44px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.quick button{min-height:40px;padding:6px 12px}
+.quick span{font-size:14px;color:var(--muted)}
+.answer{font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:-.01em;margin:20px 0 0;line-height:1.25}
+.answer em{font-style:normal;color:var(--act)}
+.warn{color:var(--bad);font-weight:600;margin:10px 0 0}
+.main{display:grid;gap:20px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.main{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px}
+#scene{display:block;width:100%;height:auto;max-height:74vh}
+#scene text{font-family:inherit;fill:var(--ink);font-weight:600}
+#scene .sub{fill:var(--muted);font-weight:500}
+.cap{font-size:14px;color:var(--muted);margin:8px 2px 0}
+.side h2{font-size:20px;letter-spacing:-.01em}
+.side ul{list-style:none;padding:0;margin:10px 0 0}
+.side li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+.side li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:40px;padding:6px 12px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin-top:14px}
+.k{font-size:14px;color:var(--muted);display:block}
+.v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+main section.band:nth-of-type(even){background:var(--panel)}
+.cols{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+.cols p,.cols li,details p{max-width:66ch}
+.cols ol{padding-left:1.2em;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:12px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:500}
+td button{min-height:36px;padding:4px 10px}
+.tw{overflow-x:auto}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:17px}details p{margin:8px 0}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--bg)}
+.related a:hover{border-color:var(--act)}
+.related span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+footer a{color:var(--act)}
+.kofi{display:inline-block;margin-bottom:10px;background:var(--act);color:var(--onact)!important;padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+</style></head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1>How Big Is 200 Square Feet?</h1>
+<p class="lede">Type any square footage to see it drawn to scale beside a person, a bed, a sofa, a parking space or a court. Works in square feet or square metres.</p>
+
+<div class="ctl">
+ <div class="lab">Enter by<div class="seg" role="group" aria-label="Enter by"><button type="button" id="mArea" aria-pressed="true">Area</button><button type="button" id="mDims" aria-pressed="false">Width × length</button></div></div>
+ <div class="lab">Units<div class="seg" role="group" aria-label="Units"><button type="button" id="uFt" aria-pressed="true">Feet</button><button type="button" id="uM" aria-pressed="false">Metres</button></div></div>
+ <label id="fArea"><span>Area (<span class="un">sq ft</span>)</span><input id="area" type="text" inputmode="decimal" value="200" autocomplete="off"></label>
+ <label id="fRatio">Room shape<select id="ratio"><option value="1" selected>Square (1 : 1)</option><option value="1.3333333">Near square (4 : 3)</option><option value="1.5">Rectangle (3 : 2)</option><option value="2">Long (2 : 1)</option><option value="3">Narrow (3 : 1)</option></select></label>
+ <label id="fW" hidden><span>Width (<span class="ul">ft</span>)</span><input id="w" type="text" inputmode="decimal" value="12" autocomplete="off"></label>
+ <label id="fL" hidden><span>Length (<span class="ul">ft</span>)</span><input id="l" type="text" inputmode="decimal" value="16" autocomplete="off"></label>
+</div>
+<div class="quick" id="quick"><span>Try:</span></div>
+<p class="answer" id="answer" aria-live="polite"></p>
+<p class="warn" id="warn" hidden></p>
+
+<div class="main">
+ <div>
+  <div class="stage"><svg id="scene" role="img" aria-label="Area drawn to scale beside everyday objects"></svg></div>
+  <p class="cap" id="cap"></p>
+  <h2 style="font-size:20px;margin-top:18px">Compare with</h2>
+  <div class="chips" id="chips"></div>
+ </div>
+ <aside class="side">
+  <h2>Measurements</h2>
+  <div class="facts">
+   <div><span class="k">Square feet</span><span class="v" id="rFt"></span></div>
+   <div><span class="k">Square metres</span><span class="v" id="rM"></span></div>
+   <div><span class="k">Square yards</span><span class="v" id="rYd"></span></div>
+   <div><span class="k">Acres</span><span class="v" id="rAc"></span></div>
+   <div><span class="k">Width</span><span class="v" id="rW"></span></div>
+   <div><span class="k">Length</span><span class="v" id="rL"></span></div>
+  </div>
+  <h2 style="margin-top:22px">Same floor area as</h2>
+  <ul id="eq"></ul>
+  <p class="cap">Counts compare floor area only. Real furniture also needs walking space around it.</p>
+ </aside>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>How to use the visualizer</h2>
+<ol>
+<li>Choose Area to type a total such as 200, or Width × length if you know the room sides.</li>
+<li>Pick feet or metres. The drawing and every number switch together.</li>
+<li>Turn comparison objects on or off. Everything is drawn at the same scale, so a queen bed next to 200 sq ft shows how much floor is left.</li>
+<li>Use the room shape menu to see the same area as a square or as a long, narrow room.</li>
+</ol>
+<p>The page address updates with your area, so you can copy the link to share it.</p>
+</div>
+<div>
+<h2>How the numbers work</h2>
+<p>Area is width multiplied by length. A 12 × 16 ft room is 192 sq ft. If you only know the area, the visualizer picks the sides from the room shape: for a ratio r, length = √(area ÷ r) and width = length × r.</p>
+<p>One square metre is 10.7639 square feet, one square yard is 9 square feet, and one acre is 43,560 square feet. Reference objects use typical sizes: a parking space is 9 × 18 ft (162 sq ft) and a queen bed is 60 × 80 in (33.3 sq ft). Real products vary, so treat them as a guide.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Square footage cheat sheet</h2>
+<p class="lede">If the room were a perfect square, this is how long each side would be.</p>
+<div class="tw"><table><thead><tr><th>Area</th><th>Square room</th><th>Square metres</th><th>12 × 12 ft rooms</th><th></th></tr></thead><tbody>
+<tr><td>100 sq ft</td><td>10.0 &times; 10.0 ft</td><td>9.29 m&sup2;</td><td>0.7</td><td><button type="button" data-area="100">Show</button></td></tr>
+<tr><td>150 sq ft</td><td>12.2 &times; 12.2 ft</td><td>13.94 m&sup2;</td><td>1.0</td><td><button type="button" data-area="150">Show</button></td></tr>
+<tr><td>200 sq ft</td><td>14.1 &times; 14.1 ft</td><td>18.58 m&sup2;</td><td>1.4</td><td><button type="button" data-area="200">Show</button></td></tr>
+<tr><td>300 sq ft</td><td>17.3 &times; 17.3 ft</td><td>27.87 m&sup2;</td><td>2.1</td><td><button type="button" data-area="300">Show</button></td></tr>
+<tr><td>400 sq ft</td><td>20.0 &times; 20.0 ft</td><td>37.16 m&sup2;</td><td>2.8</td><td><button type="button" data-area="400">Show</button></td></tr>
+<tr><td>500 sq ft</td><td>22.4 &times; 22.4 ft</td><td>46.45 m&sup2;</td><td>3.5</td><td><button type="button" data-area="500">Show</button></td></tr>
+<tr><td>600 sq ft</td><td>24.5 &times; 24.5 ft</td><td>55.74 m&sup2;</td><td>4.2</td><td><button type="button" data-area="600">Show</button></td></tr>
+<tr><td>800 sq ft</td><td>28.3 &times; 28.3 ft</td><td>74.32 m&sup2;</td><td>5.6</td><td><button type="button" data-area="800">Show</button></td></tr>
+<tr><td>1,000 sq ft</td><td>31.6 &times; 31.6 ft</td><td>92.90 m&sup2;</td><td>6.9</td><td><button type="button" data-area="1000">Show</button></td></tr>
+<tr><td>1,500 sq ft</td><td>38.7 &times; 38.7 ft</td><td>139.35 m&sup2;</td><td>10.4</td><td><button type="button" data-area="1500">Show</button></td></tr>
+<tr><td>2,000 sq ft</td><td>44.7 &times; 44.7 ft</td><td>185.81 m&sup2;</td><td>13.9</td><td><button type="button" data-area="2000">Show</button></td></tr>
+
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Frequently asked questions</h2>
+<details><summary>How big is 200 square feet?</summary><p>200 square feet is 18.6 square metres. As a square it measures about 14.1 ft by 14.1 ft, and as a rectangle it could be 10 by 20 ft or 8 by 25 ft. It is a little larger than one standard 9 by 18 ft parking space, which is 162 square feet.</p></details>
+<details><summary>How do I calculate square feet?</summary><p>Multiply the length by the width, both in feet. A room 12 ft wide and 15 ft long is 12 x 15 = 180 square feet. If you measured in inches, divide each side by 12 first. For an L-shaped room, split it into rectangles, find each area and add them together.</p></details>
+<details><summary>How many square feet are in a square metre?</summary><p>One square metre equals 10.7639 square feet, and one square foot equals 0.092903 square metres. To convert square metres to square feet, multiply by 10.764. To convert square feet to square metres, multiply by 0.0929.</p></details>
+<details><summary>How many square feet are in an acre?</summary><p>One acre is 43,560 square feet. If the acre were a perfect square, each side would be about 208.7 ft long. One acre is also about 4,047 square metres.</p></details>
+<details><summary>How big is 500 square feet?</summary><p>500 square feet is 46.5 square metres. As a square it is about 22.4 ft by 22.4 ft, and as a rectangle it could be 20 by 25 ft. It equals about 3.5 rooms of 12 by 12 ft (144 square feet each).</p></details>
+<details><summary>Is the drawing the real size on my screen?</summary><p>No. Every object is drawn at the same scale relative to the others, so you can compare sizes, but the whole picture shrinks or grows with your screen. Use the scale bar and the printed dimensions for real lengths.</p></details>
+<details><summary>Are the furniture and parking sizes exact?</summary><p>They are typical sizes: a parking space is 9 x 18 ft, a queen bed is 60 x 80 in, a three-seat sofa is about 7 x 3 ft and a tennis court is 36 x 78 ft. Real products and local parking rules vary, so use them as a guide, not a plan.</p></details>
+
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Related tools</h2><div class="related">
+<a href="../roomcalc/">RoomCalc<span>Paint, flooring and wallpaper for a room</span></a>
+<a href="../floor-plan-measuring-tool/">Floor Plan Measuring Tool<span>Measure room areas on a PDF or image plan</span></a>
+<a href="../rug-size-calculator/">Rug Size Calculator<span>Pick the right rug for the room, to scale</span></a>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a></div></footer>
+<script>
+(function(){
+"use strict";
+var SQM=0.09290304, FT=0.3048;
+var $=function(id){return document.getElementById(id)};
+var REFS=[
+ {id:"person",name:"Person",w:1.6,h:1,shape:"ellipse",on:true},
+ {id:"twin",name:"Twin bed",w:3.2,h:6.3,on:false},
+ {id:"queen",name:"Queen bed",w:5,h:6.67,on:true},
+ {id:"king",name:"King bed",w:6.33,h:6.67,on:false},
+ {id:"sofa",name:"3-seat sofa",w:7,h:3,on:true},
+ {id:"bath",name:"Full bathroom",w:5,h:8,on:false},
+ {id:"park",name:"Parking space",w:9,h:18,on:true},
+ {id:"car",name:"Single garage",w:12,h:22,on:false},
+ {id:"car2",name:"Two-car garage",w:20,h:20,on:false},
+ {id:"cont",name:"Shipping container",w:8,h:20,on:false},
+ {id:"pick",name:"Pickleball court",w:20,h:44,on:false},
+ {id:"tennis",name:"Tennis court",w:36,h:78,on:false},
+ {id:"bball",name:"Basketball court",w:50,h:94,on:false}
+];
+REFS.forEach(function(r){r.area=r.shape==="ellipse"?Math.PI/4*r.w*r.h:r.w*r.h});
+var st={mode:"area",unit:"ft"};
+
+function num(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:0})}
+function sig(x){return x>=100?num(x,0):x>=10?num(x,1):num(x,2)}
+function parse(s){var n=Number(String(s).replace(/[,\s]/g,""));return isFinite(n)?n:NaN}
+function len(ft){return st.unit==="ft"?sig(ft)+" ft":num(ft*FT,2)+" m"}
+function ftin(ft){var t=Math.round(ft*12),f=Math.floor(t/12);return f+"\u2032 "+(t%12)+"\u2033"}
+function areaTxt(A){return st.unit==="ft"?num(A,A<100?2:1)+" sq ft ("+num(A*SQM,2)+" m\u00b2)":num(A*SQM,2)+" m\u00b2 ("+num(A,1)+" sq ft)"}
+function dimTxt(r){return st.unit==="ft"?r.w+" \u00d7 "+r.h+" ft":num(r.w*FT,1)+" \u00d7 "+num(r.h*FT,1)+" m"}
+
+function geom(){
+ var A,W,L,v;
+ if(st.mode==="area"){
+  v=parse($("area").value); if(!(v>0)) return null;
+  A=st.unit==="ft"?v:v/SQM; if(A>1e7) return null;
+  var ra=Number($("ratio").value); L=Math.sqrt(A/ra); W=L*ra;
+ }else{
+  var w=parse($("w").value),l=parse($("l").value); if(!(w>0&&l>0)) return null;
+  var k=st.unit==="ft"?1:1/FT; W=w*k; L=l*k; A=W*L; if(A>1e7) return null;
+ }
+ return {A:A,W:W,L:L};
+}
+
+function niceLen(target){
+ var u=st.unit==="ft"?1:FT, t=target/u, p=Math.pow(10,Math.floor(Math.log10(t))), m=t/p;
+ var n=m>=5?5:m>=2?2:1; return n*p*u;
+}
+function gridStep(W,L){
+ var u=st.unit==="ft"?1:FT, steps=[1,2,5,10,20,50,100,200,500,1000,2000,5000];
+ for(var i=0;i<steps.length;i++){var s=steps[i]*u; if(W/s<=40&&L/s<=40) return s}
+ return null;
+}
+function layout(g,sel,fs){
+ var gap=fs*1.5, lab=fs*3, tallest=g.L, i;
+ for(i=0;i<sel.length;i++) tallest=Math.max(tallest,sel[i].h+lab);
+ var x=g.W+gap*1.5,y=0,colW=0,placed=[];
+ sel.forEach(function(r){
+  var hh=r.h+lab, cw=Math.max(r.w,(r.name.length+1)*fs*0.56,(dimTxt(r).length)*fs*0.5);
+  if(y>0&&y+hh>tallest+1e-9){x+=colW+gap;y=0;colW=0}
+  placed.push({r:r,x:x,y:y}); y+=hh+gap*0.5; colW=Math.max(colW,cw);
+ });
+ var right=sel.length?x+colW:g.W, bottom=tallest+gap*1.4;
+ var x0=-fs*4.2,y0=-fs*3,x1=right+fs,y1=bottom+fs*3;
+ return {placed:placed,x0:x0,y0:y0,sw:x1-x0,sh:y1-y0,sy:bottom,fs:fs};
+}
+function draw(g){
+ var sel=REFS.filter(function(r){return r.on}),fs=Math.max(g.W,g.L,12)/28,o,i;
+ for(i=0;i<4;i++){o=layout(g,sel,fs);fs=Math.max(o.sw/46,0.05)}
+ o=layout(g,sel,fs);
+ var h=[],f=function(n){return Math.round(n*1000)/1000};
+ h.push('<g>');
+ h.push('<rect x="0" y="0" width="'+f(g.W)+'" height="'+f(g.L)+'" fill="var(--act)" fill-opacity=".16" stroke="var(--act)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>');
+ var gs=gridStep(g.W,g.L), d="";
+ if(gs){for(var gx=gs;gx<g.W-1e-6;gx+=gs)d+="M"+f(gx)+" 0V"+f(g.L);for(var gy=gs;gy<g.L-1e-6;gy+=gs)d+="M0 "+f(gy)+"H"+f(g.W)}
+ if(d) h.push('<path d="'+d+'" stroke="var(--act)" stroke-opacity=".35" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>');
+ h.push('<text x="'+f(g.W/2)+'" y="'+f(-fs*0.7)+'" text-anchor="middle" font-size="'+f(fs*1.15)+'">'+len(g.W)+'</text>');
+ h.push('<text transform="translate('+f(-fs*0.8)+' '+f(g.L/2)+') rotate(-90)" text-anchor="middle" font-size="'+f(fs*1.15)+'">'+len(g.L)+'</text>');
+ if(g.W>fs*9&&g.L>fs*4){
+  h.push('<text x="'+f(g.W/2)+'" y="'+f(g.L/2)+'" text-anchor="middle" font-size="'+f(fs*2)+'" style="fill:var(--act)">'+(st.unit==="ft"?num(g.A,g.A<100?1:0)+" sq ft":num(g.A*SQM,g.A*SQM<100?1:0)+" m\u00b2")+'</text>');
+ }
+ h.push('</g>');
+ o.placed.forEach(function(p){
+  var r=p.r,t='<title>'+r.name+', '+dimTxt(r)+'</title>';
+  h.push('<g transform="translate('+f(p.x)+' '+f(p.y)+')">'+t+(r.shape==="ellipse"?'<ellipse cx="'+f(r.w/2)+'" cy="'+f(r.h/2)+'" rx="'+f(r.w/2)+'" ry="'+f(r.h/2)+'"':'<rect x="0" y="0" width="'+r.w+'" height="'+r.h+'"')+' fill="var(--ref)" fill-opacity=".12" stroke="var(--ref)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>'+
+  '<text x="0" y="'+f(r.h+fs*1.25)+'" font-size="'+f(fs)+'">'+r.name+'</text><text class="sub" x="0" y="'+f(r.h+fs*2.4)+'" font-size="'+f(fs*0.9)+'">'+dimTxt(r)+'</text></g>');
+ });
+ var sb=niceLen(o.sw/5), sy=o.sy+fs*0.6;
+ h.push('<g><path d="M0 '+f(sy)+'H'+f(sb)+'M0 '+f(sy-fs*0.4)+'V'+f(sy+fs*0.4)+'M'+f(sb)+' '+f(sy-fs*0.4)+'V'+f(sy+fs*0.4)+'" stroke="var(--ink)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><text x="'+f(sb+fs*0.7)+'" y="'+f(sy+fs*0.35)+'" font-size="'+f(fs)+'">'+len(sb)+'</text></g>');
+ var svg=$("scene");
+ svg.setAttribute("viewBox",f(o.x0)+" "+f(o.y0)+" "+f(o.sw)+" "+f(o.sh));
+ svg.innerHTML=h.join("");
+ svg.setAttribute("aria-label",areaTxt(g.A)+" drawn to scale"+(sel.length?" beside "+sel.map(function(r){return r.name.toLowerCase()}).join(", "):""));
+ var gtxt=gs?"Grid lines are "+(st.unit==="ft"?num(gs,0)+" ft":num(gs/FT,0)+" m")+" apart. ":"";
+ $("cap").textContent=gtxt+"Everything is drawn at the same scale; the scale bar shows "+len(sb)+".";
+}
+function shapeName(){var r=Number($("ratio").value);return r===1?"square":r<1.4?"near-square":r<1.6?"3 : 2":r<2.5?"2 : 1":"3 : 1"}
+function render(){
+ var g=geom(), warn=$("warn");
+ if(!g){warn.hidden=false;warn.textContent="Enter a number above zero (up to 10,000,000 sq ft).";return}
+ warn.hidden=true;
+ var A=g.A;
+ $("answer").innerHTML=st.mode==="area"?
+  '<em>'+areaTxt(A)+'</em> is '+len(g.W)+' \u00d7 '+len(g.L)+' as a '+shapeName()+' room.':
+  len(g.W)+' \u00d7 '+len(g.L)+' is <em>'+areaTxt(A)+'</em>.';
+ $("rFt").textContent=num(A,A<100?2:1);
+ $("rM").textContent=num(A*SQM,2);
+ $("rYd").textContent=num(A/9,2);
+ $("rAc").textContent=A/43560<0.01?"<0.01":num(A/43560,A/43560<10?3:1);
+ $("rW").textContent=len(g.W)+(st.unit==="ft"?" ("+ftin(g.W)+")":"");
+ $("rL").textContent=len(g.L)+(st.unit==="ft"?" ("+ftin(g.L)+")":"");
+ var eq=REFS.filter(function(r){return r.on}).map(function(r){
+  var q=A/r.area; return '<li><span>'+r.name+'</span><b>'+(q<0.1?"<0.1":num(q,q<10?1:0))+' \u00d7</b></li>';
+ }).join("");
+ $("eq").innerHTML=eq||'<li><span>Turn on a comparison object</span></li>';
+ draw(g);
+ try{history.replaceState(null,"","#a="+Math.round(A*1000)/1000)}catch(e){}
+}
+function setArea(A){
+ st.mode="area"; sync();
+ $("area").value=String(Math.round((st.unit==="ft"?A:A*SQM)*1000)/1000);
+ render();
+}
+function sync(){
+ var a=st.mode==="area",ft=st.unit==="ft";
+ $("mArea").setAttribute("aria-pressed",a);$("mDims").setAttribute("aria-pressed",!a);
+ $("uFt").setAttribute("aria-pressed",ft);$("uM").setAttribute("aria-pressed",!ft);
+ $("fArea").hidden=!a;$("fRatio").hidden=!a;$("fW").hidden=a;$("fL").hidden=a;
+ document.querySelector("#fArea .un").textContent=ft?"sq ft":"m\u00b2";
+ Array.prototype.forEach.call(document.querySelectorAll(".ul"),function(e){e.textContent=ft?"ft":"m"});
+ var q=$("quick"),vals=ft?[100,200,300,500,1000,1500,2000]:[10,20,30,50,100,150,200];
+ q.innerHTML="<span>Try:</span>";
+ vals.forEach(function(v){var b=document.createElement("button");b.type="button";b.textContent=num(v,0)+(ft?" sq ft":" m\u00b2");
+  b.addEventListener("click",function(){setArea(ft?v:v/SQM)});q.appendChild(b)});
+}
+function setMode(m){
+ if(m===st.mode)return;
+ var g=geom();
+ st.mode=m;
+ if(g&&m==="dims"){var k=st.unit==="ft"?1:FT;$("w").value=String(Math.round(g.W*k*1000)/1000);$("l").value=String(Math.round(g.L*k*1000)/1000)}
+ if(g&&m==="area"){$("area").value=String(Math.round((st.unit==="ft"?g.A:g.A*SQM)*1000)/1000)}
+ sync();render();
+}
+function setUnit(u){
+ if(u===st.unit)return;
+ var g=geom(); st.unit=u;
+ if(g){
+  var k=u==="ft"?1:FT;
+  $("area").value=String(Math.round((u==="ft"?g.A:g.A*SQM)*1000)/1000);
+  $("w").value=String(Math.round(g.W*k*1000)/1000);$("l").value=String(Math.round(g.L*k*1000)/1000);
+ }
+ sync();render();
+}
+function chips(){
+ var c=$("chips");c.innerHTML="";
+ REFS.forEach(function(r){
+  var b=document.createElement("button");b.type="button";b.textContent=r.name;b.setAttribute("aria-pressed",r.on);
+  b.addEventListener("click",function(){r.on=!r.on;b.setAttribute("aria-pressed",r.on);render()});
+  c.appendChild(b);
+ });
+}
+$("mArea").addEventListener("click",function(){setMode("area")});
+$("mDims").addEventListener("click",function(){setMode("dims")});
+$("uFt").addEventListener("click",function(){setUnit("ft")});
+$("uM").addEventListener("click",function(){setUnit("m")});
+["area","w","l"].forEach(function(id){$(id).addEventListener("input",render)});
+$("ratio").addEventListener("change",render);
+Array.prototype.forEach.call(document.querySelectorAll("[data-area]"),function(b){b.addEventListener("click",function(){setArea(Number(b.getAttribute("data-area")));window.scrollTo({top:0,behavior:"smooth"})})});
+try{var m=/[#&]a=([0-9.]+)/.exec(location.hash);if(m&&Number(m[1])>0&&Number(m[1])<=1e7)$("area").value=m[1]}catch(e){}
+chips();sync();render();
+})();
+</script>
+</body></html>
