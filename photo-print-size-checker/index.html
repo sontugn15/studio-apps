@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What Size Can I Print My Photo? Print Size Checker</title>
+<meta name="description" content="Find out what size you can print your photo. Drop a photo or enter pixels to see PPI and sharpness at 4x6, 8x10, 16x20, A4, A3 and poster sizes. Runs in your browser.">
+<meta name="google-site-verification" content="oiJ4IBFvq0Jo61UPyVj0QHcU4zEp2_1uzNNuRLbtq7c">
+<link rel="canonical" href="https://sontugn15.github.io/studio-apps/photo-print-size-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Size Can I Print My Photo? Print Size Checker">
+<meta property="og:description" content="Drop a photo or type its pixels and see the PPI, a sharpness rating and the crop for every standard print size, from 4x6 to 36x48 inches and A5 to 70x100 cm.">
+<meta property="og:url" content="https://sontugn15.github.io/studio-apps/photo-print-size-checker/">
+<meta property="og:site_name" content="Studio App">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Print Size Checker","url":"https://sontugn15.github.io/studio-apps/photo-print-size-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Check what size you can print a photo. Enter the pixel size or drop the photo (it never leaves your browser) to get the PPI, a sharpness rating and the crop for every standard print size, plus the largest print at 300, 200, 150 and 100 PPI.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size can I print a 12 megapixel photo?","acceptedAnswer":{"@type":"Answer","text":"A 12 megapixel photo of 4000 x 3000 pixels prints at 13.3 x 10 inches at 300 PPI (excellent), 20 x 15 inches at 200 PPI (good), 26.7 x 20 inches at 150 PPI and 40 x 30 inches at 100 PPI. Divide each pixel count by the PPI you want to get the print size in inches."}},
+{"@type":"Question","name":"How many PPI do I need to print a photo?","acceptedAnswer":{"@type":"Answer","text":"300 PPI is the usual target for prints held in the hand, such as 4x6 photos and photo books. 200 PPI still looks good for framed prints, 150 PPI is fine for a wall print seen from arm's length or more, and 100 PPI can work for large posters viewed from several feet away."}},
+{"@type":"Question","name":"How is print size calculated from pixels?","acceptedAnswer":{"@type":"Answer","text":"Print size in inches is the pixel count divided by PPI. A 3000 pixel side at 300 PPI is 10 inches. The PPI of a print is the pixel count divided by the print size in inches, so a 4000 pixel long side printed 20 inches long is 200 PPI."}},
+{"@type":"Question","name":"Does the DPI stored in my photo file matter?","acceptedAnswer":{"@type":"Answer","text":"No. The 72 or 300 DPI tag in the file is only a label. Print sharpness depends on the pixel dimensions and the size you print at. The same 4000 x 3000 photo is 13.3 x 10 inches at 300 PPI whichever DPI tag it carries."}},
+{"@type":"Question","name":"How far away should I stand for a lower PPI print to look sharp?","acceptedAnswer":{"@type":"Answer","text":"A person with normal vision cannot separate dots smaller than about 1 arcminute. That gives a needed PPI of roughly 3438 divided by the viewing distance in inches: about 286 PPI at 12 inches, 95 PPI at 3 feet and 48 PPI at 6 feet."}},
+{"@type":"Question","name":"Is my photo uploaded when I use this tool?","acceptedAnswer":{"@type":"Answer","text":"No. The photo is opened in your browser only to read its width and height and to show a small preview. Nothing is sent to a server, and the page keeps no copy."}}
+]}
+</script>
+<style>
+/* VOICE a practical lab-counter helper for anyone with a photo and a print size in mind
+   IDEA a contact sheet: the photo sits beside a ladder of print sizes, each one stamped with a verdict
+   COLOUR warm paper ground, graphite ink, one teal accent; ratings use green to red with a word beside every colour
+   TYPE system sans, tabular numbers
+   LAYOUT laptop: results left, inputs right (sticky); phone: inputs first, then results */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F1EFEA,#15171A);--panel:light-dark(#FFFFFF,#1E2125);--ink:light-dark(#17191C,#ECEBE7);--muted:light-dark(#5B5A56,#A8A6A0);
+  --line:light-dark(#CFCBC2,#3A3E44);--acc:light-dark(#0F766E,#5EEAD4);--soft:light-dark(#F7F5F0,#262A2F);
+  --r1:light-dark(#15803D,#4ADE80);--r2:light-dark(#4D7C0F,#A3E635);--r3:light-dark(#B45309,#FBBF24);--r4:light-dark(#C2410C,#FB923C);--r5:light-dark(#B91C1C,#F87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,38px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,5vw,44px)}
+h2{font-size:clamp(21px,3vw,28px);margin-bottom:10px}
+.lede{margin:.5rem 0 0;color:var(--muted);max-width:70ch}
+.tool{display:grid;gap:18px;margin-top:20px}
+@media(min-width:980px){.tool{grid-template-columns:minmax(0,1fr) 370px;align-items:start}.tool .panel{position:sticky;top:14px;order:2}.tool .out{order:1}}
+@media(max-width:979px){.tool .panel{order:1}.tool .out{order:2}}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.panel{display:grid;gap:14px}
+.panel h3{font-size:17px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed var(--line);border-radius:8px;padding:16px;background:var(--soft);cursor:pointer;min-height:96px}
+.drop.over{border-color:var(--acc);background:var(--panel)}
+.drop b{font-size:15px}
+.drop small{color:var(--muted)}
+.drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#thumbRow{display:flex;gap:12px;align-items:center}
+#thumb{width:84px;height:84px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
+#fname{font-size:13px;color:var(--muted);word-break:break-all}
+.row2{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.row2 .x{padding-bottom:10px;color:var(--muted)}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input[type=number],select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-height:42px;width:100%;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.seg button:hover{border-color:var(--ink)}
+.head{font-size:clamp(19px,2.6vw,24px);line-height:1.3;font-weight:650;margin:0}
+.head em{font-style:normal;color:var(--acc)}
+.sub{color:var(--muted);margin:.4rem 0 0}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.ladder .tier{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft);border-left:5px solid var(--c)}
+.tier .ppi{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tier .sz{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.tier .cm{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tier .nm{font-size:13px;margin-top:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.mine td{background:var(--soft);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.sub2{display:block;color:var(--muted);font-size:12px;font-weight:400}
+#diag{width:100%;height:auto;display:block;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+.cols{display:grid;gap:22px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+p{margin:.5em 0}
+.note{font-size:14px;color:var(--muted)}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+.related a:hover{border-color:var(--ink)}
+.related span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer a{color:var(--ink)}
+.kofi{display:inline-block;margin-bottom:8px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;text-decoration:none;font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+  <h1>What Size Can I Print My Photo?</h1>
+  <p class="lede">Drop a photo or type its pixel size. You get the PPI, a sharpness verdict and the crop for every standard print size, and the largest print you can make at 300, 200, 150 and 100 PPI. Your photo stays in your browser.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tool">
+  <div class="panel">
+    <div>
+      <h3>1. Your photo</h3>
+      <label class="drop" id="drop" style="margin-top:8px">
+        <b>Drop a photo here or tap to choose</b>
+        <small>Read on your device only. Nothing is uploaded.</small>
+        <input type="file" id="file" accept="image/*">
+      </label>
+      <div id="thumbRow" hidden style="margin-top:10px"><img id="thumb" alt="Preview of your photo"><div id="fname"></div></div>
+    </div>
+    <div>
+      <h3>or enter the pixels</h3>
+      <div class="row2" style="margin-top:8px">
+        <label class="f">Width (px)<input type="number" id="pw" min="1" max="100000" value="4000" inputmode="numeric"></label>
+        <span class="x">×</span>
+        <label class="f">Height (px)<input type="number" id="ph" min="1" max="100000" value="3000" inputmode="numeric"></label>
+      </div>
+      <div class="seg" id="presets" style="margin-top:10px"></div>
+    </div>
+    <div>
+      <h3>2. Options</h3>
+      <div class="seg" id="segUnit" style="margin-top:8px">
+        <button type="button" data-v="in" aria-pressed="true">Inches (US)</button>
+        <button type="button" data-v="cm" aria-pressed="false">Centimetres</button>
+      </div>
+      <div class="seg" id="segFit" style="margin-top:8px">
+        <button type="button" data-v="fill" aria-pressed="true">Fill the paper (crop)</button>
+        <button type="button" data-v="fit" aria-pressed="false">Fit whole photo</button>
+      </div>
+      <label class="f" style="margin-top:10px">Viewing distance (inches)
+        <input type="number" id="dist" min="4" max="600" value="36" inputmode="decimal">
+      </label>
+    </div>
+    <div>
+      <h3>3. Check your own size</h3>
+      <div class="row2" style="margin-top:8px">
+        <label class="f">Width<input type="number" id="cw" min="0.1" step="any" placeholder="e.g. 24" inputmode="decimal"></label>
+        <span class="x">×</span>
+        <label class="f">Height<input type="number" id="ch" min="0.1" step="any" placeholder="e.g. 36" inputmode="decimal"></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="card" aria-live="polite">
+      <p class="head" id="headline"></p>
+      <p class="sub" id="subline"></p>
+      <div class="ladder" id="ladder"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="font-size:20px">Every standard size</h2>
+      <p class="note" style="margin-top:0" id="tableNote"></p>
+      <div class="scroll"><table id="sizes"></table></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 style="font-size:20px">Sizes drawn to scale</h2>
+      <svg id="diag" viewBox="0 0 640 440" role="img" aria-label="Standard print sizes drawn to scale and coloured by sharpness for your photo"></svg>
+      <p class="note" style="margin-bottom:0">Outlines share one corner. Green is sharp, amber is fair, red is soft. The colour is also written in the table.</p>
+    </div>
+  </div>
+</div>
+
+<section style="margin-top:26px" class="cols">
+  <div>
+    <h2>How to use</h2>
+    <ol style="padding-left:1.2em;margin:0">
+      <li>Drop your photo on the box, or type its width and height in pixels. Phone and camera presets fill the pixels for you.</li>
+      <li>Read the headline for the largest sharp print, then the four cards for the largest size at 300, 200, 150 and 100 PPI.</li>
+      <li>Scan the table for the size you want. The PPI column is what your photo gives at that size and the verdict says how sharp it will look.</li>
+      <li>Use <b>Fill the paper</b> if the lab crops to fit the paper, or <b>Fit whole photo</b> if you want borders and no cropping.</li>
+    </ol>
+    <h2 style="margin-top:22px">How it works</h2>
+    <p>PPI, pixels per inch, is the pixel count divided by the print size in inches. A 4000 × 3000 px photo printed 10 × 8 inches with the paper filled uses its 3000 px side for 8 inches (375 PPI) and its 4000 px side for 10.7 inches, so 6.25% of the length is cropped to make the paper shape.</p>
+    <p>Ratings follow common lab practice: 300 PPI or more is excellent, 200 to 299 good, 150 to 199 fair, 100 to 149 soft but acceptable from a distance, and below 100 too low. The viewing-distance column uses the 1 arcminute limit of normal eyesight: a print looks sharp when PPI is at least 3438 divided by the distance in inches.</p>
+    <p>The photo is read in your browser only to get its width, height and a preview, and nothing is sent anywhere.</p>
+  </div>
+  <div>
+    <h2>Quick reference: pixels needed at 300 PPI</h2>
+    <div class="scroll"><table id="ref"></table></div>
+  </div>
+</section>
+
+<section style="margin-top:26px">
+  <h2>FAQ</h2>
+  <details open><summary>What size can I print a 12 megapixel photo?</summary><p>A 12 megapixel photo of 4000 × 3000 pixels prints at 13.3 × 10 inches at 300 PPI (excellent), 20 × 15 inches at 200 PPI (good), 26.7 × 20 inches at 150 PPI and 40 × 30 inches at 100 PPI. Divide each pixel count by the PPI you want to get the print size in inches.</p></details>
+  <details><summary>How many PPI do I need to print a photo?</summary><p>300 PPI is the usual target for prints held in the hand, such as 4×6 photos and photo books. 200 PPI still looks good for framed prints, 150 PPI is fine for a wall print seen from arm's length or more, and 100 PPI can work for large posters viewed from several feet away.</p></details>
+  <details><summary>How is print size calculated from pixels?</summary><p>Print size in inches is the pixel count divided by PPI. A 3000 px side at 300 PPI is 10 inches. Going the other way, a 4000 px long side printed 20 inches long is 200 PPI.</p></details>
+  <details><summary>Does the DPI stored in my photo file matter?</summary><p>No. The 72 or 300 DPI tag in a file is only a label. Sharpness depends on the pixel dimensions and the size you print at. The same 4000 × 3000 photo is 13.3 × 10 inches at 300 PPI whichever DPI tag it carries, and resaving it with a different tag adds no detail.</p></details>
+  <details><summary>How far away should I stand for a lower PPI print to look sharp?</summary><p>Normal eyesight cannot separate dots smaller than about 1 arcminute, so the PPI you need is roughly 3438 divided by the viewing distance in inches: about 286 PPI at 12 inches, 95 PPI at 3 feet and 48 PPI at 6 feet. This is why a large poster can look fine at 100 PPI while a 4×6 needs far more.</p></details>
+  <details><summary>Can I enlarge a low resolution photo?</summary><p>You can add pixels with upscaling software, but it estimates detail rather than recovering it. AI upscalers can give a cleaner 2× result than simple stretching, yet a photo that is too small at the size you want will still look softer than a photo that has the pixels. This tool always works from the pixels you start with.</p></details>
+  <details><summary>Is my photo uploaded when I use this tool?</summary><p>No. The photo is opened in your browser only to read its width and height and to draw a small preview. Nothing is sent to a server, and the page keeps no copy once you close it.</p></details>
+</section>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Related tools</h2>
+  <div class="related">
+    <a href="../gallery-wall-planner/">Gallery Wall Planner<span>Arrange frames on a wall to scale with nail positions</span></a>
+    <a href="../paper-size-comparison/">Paper Size Comparison<span>A4, Letter, ARCH and more drawn to scale, with pixels at any DPI</span></a>
+    <a href="../online-ruler/">Online Ruler<span>Actual-size ruler in inches, cm and mm</span></a>
+  </div>
+</div></section>
+<footer class="band"><a class="kofi" href="https://ko-fi.com/studioapp" target="_blank" rel="noopener">Support this tool</a><br>Made by <a href="../">Studio App</a> · Ratings are rules of thumb; printers and papers vary.</footer>
+
+<script>
+(function(){
+"use strict";
+var IN=2.54;
+var US=[[4,6],[5,7],[8,10],[8.5,11],[11,14],[12,18],[16,20],[18,24],[20,30],[24,36],[30,40],[36,48]];
+var MET=[[10,15],[13,18],[15,21],[20,30],[21,29.7],[30,40],[30,45],[40,50],[40,60],[50,70],[60,90],[70,100]];
+var NAMES={"21x29.7":"A4","15x21":"A5","29.7x42":"A3","42x59.4":"A2","8.5x11":"Letter"};
+var TIERS=[
+ {min:300,key:"r1",name:"Excellent"},
+ {min:200,key:"r2",name:"Good"},
+ {min:150,key:"r3",name:"Fair"},
+ {min:100,key:"r4",name:"Soft"},
+ {min:0,key:"r5",name:"Too low"}];
+var PRESETS=[["Phone 12 MP",4000,3000],["Phone 48 MP",8064,6048],["DSLR 24 MP",6000,4000],["Full HD",1920,1080],["4K",3840,2160],["Instagram",1080,1350]];
+var st={w:4000,h:3000,unit:"in",fit:"fill",dist:36};
+var $=function(i){return document.getElementById(i)};
+
+function fmt(n,d){var v=Math.round(n*Math.pow(10,d))/Math.pow(10,d);return String(v)}
+function tier(ppi){for(var i=0;i<TIERS.length;i++)if(ppi>=TIERS[i].min)return TIERS[i];return TIERS[4]}
+/* ppi the photo gives on a pw x ph inch print (already oriented like the photo) */
+function ppiFor(pw,ph){
+  var a=st.w/pw,b=st.h/ph;
+  return st.fit==="fill"?Math.min(a,b):Math.max(a,b);
+}
+/* fraction of the photo cropped when filling the paper */
+function cropFor(pw,ph){
+  if(st.fit!=="fill")return 0;
+  var p=ppiFor(pw,ph);
+  var iw=st.w/p,ih=st.h/p;
+  return Math.max(0,1-(pw*ph)/(iw*ih));
+}
+function orient(w,h){ // match photo orientation
+  var land=st.w>=st.h;
+  var lo=Math.min(w,h),hi=Math.max(w,h);
+  return land?[hi,lo]:[lo,hi];
+}
+function toUnit(inches){return st.unit==="in"?inches:inches*IN}
+function dimStr(inches){ // one dimension in current unit
+  return st.unit==="in"?fmt(inches,1):fmt(inches*IN,1);
+}
+function sizeStr(wi,hi){return dimStr(wi)+" × "+dimStr(hi)+(st.unit==="in"?" in":" cm")}
+function altStr(wi,hi){return st.unit==="in"?fmt(wi*IN,1)+" × "+fmt(hi*IN,1)+" cm":fmt(wi,1)+" × "+fmt(hi,1)+" in"}
+function nameFor(wi,hi){
+  var lo=Math.min(wi,hi),hiV=Math.max(wi,hi);
+  var k=fmt(lo,1)+"x"+fmt(hiV,1);
+  if(NAMES[k])return NAMES[k];
+  var kc=fmt(lo*IN,1)+"x"+fmt(hiV*IN,1);
+  return NAMES[kc]||"";
+}
+
+function rows(){
+  var list=st.unit==="in"?US.map(function(s){return{w:s[0],h:s[1],label:fmt(s[0],1)+"×"+fmt(s[1],1)+" in",cm:false}})
+    :MET.map(function(s){return{w:s[0]/IN,h:s[1]/IN,label:fmt(s[0],1)+"×"+fmt(s[1],1)+" cm",cm:true}});
+  if(st.unit==="in"){
+    list.forEach(function(r){r.wi=r.w;r.hi=r.h});
+  }else{list.forEach(function(r){r.wi=r.w;r.hi=r.h})}
+  return list.map(function(r){var o=orient(r.wi,r.hi);return{wi:o[0],hi:o[1],label:r.label,name:nameFor(o[0],o[1])}});
+}
+
+function render(){
+  var w=st.w,h=st.h;
+  if(!(w>0&&h>0)){$("headline").textContent="Enter the width and height of your photo in pixels.";$("subline").textContent="";$("ladder").innerHTML="";$("sizes").innerHTML="";$("diag").innerHTML="";return}
+  var mp=w*h/1e6;
+  var needAt=3438/st.dist;
+  // largest print at each PPI
+  var ladder=[300,200,150,100].map(function(p){
+    var wi=w/p,hi=h/p,t=tier(p);
+    return '<div class="tier" style="--c:var(--'+t.key+')"><div class="ppi">'+p+' PPI · '+t.name+'</div><div class="sz">'+sizeStr(wi,hi)+'</div><div class="cm">'+altStr(wi,hi)+'</div></div>';
+  }).join("");
+  $("ladder").innerHTML=ladder;
+  var sharp=[w/300,h/300],good=[w/200,h/200];
+  $("headline").innerHTML='Your '+w+' × '+h+' px photo ('+fmt(mp,1)+' MP) prints <em>excellent up to '+sizeStr(sharp[0],sharp[1])+'</em> and <em>good up to '+sizeStr(good[0],good[1])+'</em>.';
+  var dist=st.dist;
+  $("subline").textContent="At "+fmt(dist,0)+" in ("+fmt(dist*IN/100,2)+" m) viewing distance you need about "+Math.round(needAt)+" PPI, so the largest print that looks sharp from there is "+sizeStr(w/needAt,h/needAt)+".";
+
+  var rs=rows();
+  var custom=customRow();
+  if(custom)rs.push(custom);
+  rs.sort(function(a,b){return a.wi*a.hi-b.wi*b.hi});
+  var head='<thead><tr><th>Print size</th><th class="n">PPI</th><th>Verdict</th><th class="n">Cropped</th><th class="n">Sharp at '+fmt(dist,0)+' in</th></tr></thead>';
+  var body=rs.map(function(r){
+    var p=ppiFor(r.wi,r.hi),t=tier(p),c=cropFor(r.wi,r.hi);
+    var ok=p>=needAt;
+    return '<tr'+(r.mine?' class="mine"':'')+'><td>'+r.label+(r.name?' <span class="sub2">'+r.name+'</span>':'')+'<span class="sub2">'+altStr(r.wi,r.hi)+'</span></td>'+
+      '<td class="n">'+Math.round(p)+'</td>'+
+      '<td><span class="badge" style="--c:var(--'+t.key+')"><i></i>'+t.name+'</span></td>'+
+      '<td class="n">'+(st.fit==="fill"?fmt(c*100,1)+'%':'none')+'</td>'+
+      '<td class="n">'+(ok?'Yes':'No')+'</td></tr>';
+  }).join("");
+  $("sizes").innerHTML=head+'<tbody>'+body+'</tbody>';
+  $("tableNote").textContent=st.fit==="fill"?"Paper filled edge to edge. Cropped is the share of the photo's long side that is cut to match the paper shape.":"Whole photo fitted inside the paper, so there are borders on one pair of sides and nothing is cropped.";
+  drawDiag(rs);
+}
+function customRow(){
+  var a=parseFloat($("cw").value),b=parseFloat($("ch").value);
+  if(!(a>0&&b>0))return null;
+  var wi=st.unit==="in"?a:a/IN,hi=st.unit==="in"?b:b/IN;
+  var o=orient(wi,hi);
+  return{wi:o[0],hi:o[1],label:"Your size "+fmt(a,2)+"×"+fmt(b,2)+(st.unit==="in"?" in":" cm"),name:"",mine:true};
+}
+function colorVar(k){return getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim()||"#888"}
+function drawDiag(rs){
+  var svg=$("diag");
+  var maxW=0,maxH=0;
+  rs.forEach(function(r){maxW=Math.max(maxW,r.wi);maxH=Math.max(maxH,r.hi)});
+  var pad=24,W=640,H=440;
+  var s=Math.min((W-2*pad)/maxW,(H-2*pad)/maxH);
+  var ink=colorVar("ink"),mut=colorVar("muted");
+  var out="";
+  var sorted=rs.slice().sort(function(a,b){return b.wi*b.hi-a.wi*a.hi});
+  sorted.forEach(function(r){
+    var p=ppiFor(r.wi,r.hi),t=tier(p),col=colorVar(t.key);
+    var rw=r.wi*s,rh=r.hi*s,x=pad,y=H-pad-rh;
+    out+='<rect x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" fill="'+col+'" fill-opacity="0.10" stroke="'+col+'" stroke-width="'+(r.mine?3:1.6)+'"'+(r.mine?' stroke-dasharray="6 4"':'')+'/>';
+    if(rw>70&&rh>16){
+      out+='<text x="'+(x+rw-6)+'" y="'+(y+14)+'" text-anchor="end" font-size="11" fill="'+ink+'" font-family="system-ui,sans-serif">'+r.label.replace("Your size ","")+'</text>';
+    }
+  });
+  svg.innerHTML=out;
+}
+
+function buildRef(){
+  var data=[["4×6 in",4,6],["5×7 in",5,7],["8×10 in",8,10],["11×14 in",11,14],["16×20 in",16,20],["20×30 in",20,30],["24×36 in",24,36],["A4",210/25.4,297/25.4],["A3",297/25.4,420/25.4]];
+  var h='<thead><tr><th>Print</th><th class="n">Pixels at 300 PPI</th><th class="n">Megapixels</th></tr></thead><tbody>';
+  data.forEach(function(d){var a=Math.round(d[1]*300),b=Math.round(d[2]*300);h+='<tr><td>'+d[0]+'</td><td class="n">'+a+' × '+b+'</td><td class="n">'+fmt(a*b/1e6,1)+'</td></tr>'});
+  $("ref").innerHTML=h+'</tbody>';
+}
+
+function setPx(w,h){st.w=w;st.h=h;$("pw").value=w;$("ph").value=h;render()}
+function readInputs(){
+  st.w=parseInt($("pw").value,10)||0;st.h=parseInt($("ph").value,10)||0;
+  var d=parseFloat($("dist").value);st.dist=d>0?d:36;
+  render();
+}
+var presetsEl=$("presets");
+PRESETS.forEach(function(p){
+  var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=p[0];
+  b.title=p[1]+" × "+p[2]+" px";
+  b.addEventListener("click",function(){setPx(p[1],p[2]);$("thumbRow").hidden=true});
+  presetsEl.appendChild(b);
+});
+["pw","ph","dist","cw","ch"].forEach(function(id){$(id).addEventListener("input",readInputs)});
+function seg(id,key,after){
+  var box=$(id);
+  box.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    st[key]=b.getAttribute("data-v");
+    if(after)after();
+    render();
+  });
+}
+seg("segUnit","unit",function(){
+  var inch=st.unit==="in";
+  $("cw").placeholder=inch?"e.g. 24":"e.g. 60";$("ch").placeholder=inch?"e.g. 36":"e.g. 90";
+});
+seg("segFit","fit");
+
+function loadFile(f){
+  if(!f||!/^image\//.test(f.type))return;
+  var url=URL.createObjectURL(f);
+  var img=new Image();
+  img.onload=function(){
+    setPx(img.naturalWidth,img.naturalHeight);
+    $("thumb").src=url;$("thumbRow").hidden=false;
+    $("fname").textContent=f.name+" · "+img.naturalWidth+" × "+img.naturalHeight+" px";
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);$("fname").textContent="That file could not be read as an image.";$("thumbRow").hidden=false};
+  img.src=url;
+}
+$("file").addEventListener("change",function(e){loadFile(e.target.files[0])});
+var drop=$("drop");
+["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];loadFile(f)});
+window.addEventListener("dragover",function(e){e.preventDefault()});
+window.addEventListener("drop",function(e){if(!drop.contains(e.target))e.preventDefault()});
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+buildRef();render();
+window.__ppsc={st:st,render:render};
+})();
+</script>
+</body></html>

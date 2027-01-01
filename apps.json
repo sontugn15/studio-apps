@@ -32,5 +32,6 @@
   {"slug": "curtain-size-calculator", "name": "Curtain Size Calculator", "desc": "Enter your window to get the curtain rod width, panel length, number of panels and fabric to sew, drawn to scale open and closed.", "date": "2026-12-29"},
   {"slug": "online-ruler", "name": "Online Ruler", "desc": "Calibrate an inch, cm and mm ruler to your screen with a credit card or coin, measure with two markers, or print a true-size ruler.", "date": "2026-12-30"},
   {"slug": "wall-framing-calculator", "name": "Wall Framing Calculator", "desc": "Enter wall size, doors and windows to get stud count, kings, jacks, headers, plates and a cut list, drawn to scale.", "date": "2026-12-31"},
-  {"slug": "square-feet-visualizer", "name": "Square Feet Visualizer", "desc": "See how big any square footage really is: draw 200 sq ft or any area to scale beside a bed, sofa, parking space or court.", "date": "2027-01-01"}
+  {"slug": "square-feet-visualizer", "name": "Square Feet Visualizer", "desc": "See how big any square footage really is: draw 200 sq ft or any area to scale beside a bed, sofa, parking space or court.", "date": "2027-01-01"},
+  {"slug": "photo-print-size-checker", "name": "Photo Print Size Checker", "desc": "Drop a photo or enter its pixels to see the PPI, sharpness and crop at every standard print size, plus the largest print at 300, 200, 150 and 100 PPI.", "date": "2027-01-02"}
 ]
